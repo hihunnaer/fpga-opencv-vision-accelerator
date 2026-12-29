@@ -1,0 +1,31 @@
+name: RTL and integration
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install open-source simulation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends verilator iverilog yosys ffmpeg
+          python -m pip install -r requirements.txt
+      - name: Elaborate each RTL library independently
+        run: make rtl
+      - name: Run the Sobel to CCL regression
+        run: make integration
+      - name: Verify detector saturation before and after synthesis
+        run: make -C cores/streamdet test-requant
+      - name: Compare H.264 sample reconstructions against FFmpeg
+        run: bash cores/h264-intra-rtl/scripts/host_verify_samples.sh
+      - name: Check the archived stereo measurements
+        run: make -C cores/census-sgm-stereo verify-reports
