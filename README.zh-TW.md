@@ -1,71 +1,86 @@
-# fpga-opencv-vision-accelerator
+# FPGA 串流式 Sobel 邊緣偵測器
 
-[English](README.md)
+[English](README.md) · [自動測試紀錄](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/actions/workflows/ci.yml) · [HLS 報告](reports/)
 
-以 C++ 撰寫、用 Vitis HLS 2024.1 合成的串流式 3x3 Sobel 邊緣偵測器，影像走 AXI4-Stream，控制走 AXI4-Lite。RTL 輸出與 NumPy 黃金模型逐位元比對一致，黃金模型再與 OpenCV 交叉驗證。
+這個 3×3 Sobel 核心使用 C++ 與 Vitis HLS 開發，透過 AXI4-Stream 處理最高 **1920×1080** 的 8 位元灰階影像。你可以先在一般電腦執行同一份 C++ 核心，逐像素比對 NumPy 與 OpenCV 結果，也可以用 Vitis HLS 封裝成 Vivado IP。
 
-## 功能
+| 合成電路板輸入圖 · 480×320 | 經逐像素比對的 C++ 輸出 |
+|:---:|:---:|
+| ![灰階電路板、晶片與走線](examples/board.png) | ![晶片接腳、走線與導通孔的邊緣](examples/edges.png) |
 
+## 先在電腦上執行
+
+準備 Python 3.10 以上與支援 C++17 的編譯器（GCC、Clang 或 MSVC），在專案根目錄依序執行。
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/build_host.py
+python python/demo.py examples/board.png build/edges.png --host build/sobel_host
+python -m pytest -q -ra tests
 ```
-            AXI4-Lite（寬、高、start/done）
-                        |
- AXI4-Stream  +---------v----------+  AXI4-Stream
- 8 位元灰階 ->| 行緩衝（第 y-2 列）|-> 8 位元邊緣強度
- TUSER=SOF    | 行緩衝（第 y-1 列）|   TUSER=SOF、TLAST=EOL
- TLAST=EOL    | 3x3 視窗 -> |Gx|+|Gy|，飽和到 255
-              +--------------------+
+
+Windows 使用者可以開啟 Visual Studio Developer PowerShell，以 `./.venv/Scripts/Activate.ps1` 啟用虛擬環境，執行範例時改用 `--host build/sobel_host.exe`。建置腳本可用 `--cxx` 指定編譯器。若沒有編譯器，略過建置並移除 `--host` 及其路徑，即可單獨比對 NumPy 與 OpenCV。
+
+看到 **0 pixel mismatches** 表示所有像素都一致。輸入可換成自己的 8 位元灰階圖或彩色圖。程式會將彩色圖轉成灰階、忽略透明度，保留原始尺寸。輸出可選無損 PNG 或 PGM。再次寫入同一路徑請加 `--force`。比對失敗時程式會列出第一個不一致的座標，並保留原有輸出檔。
+
+## 影像與串流介面
+
+- 啟動前透過 AXI4-Lite 設定寬度（3–1920）與高度（3–1080）。硬體會將超出範圍的設定值限制在上下限，主機程式會拒絕尺寸不符的影像。
+- 由上到下、由左至右送入恰好 `寬 × 高` 個灰階位元組。輸出尺寸相同，最外圈一個像素固定為 0。其餘像素使用標準 3×3 Sobel 梯度計算 `min(255, |Gx| + |Gy|)`。
+- 核心依照設定尺寸計算輸入像素。輸出每張影像的第一個像素令 `TUSER=1`，**每一列**最後一個像素令 `TLAST=1`。其餘欄位固定為 `TKEEP=TSTRB=1` 及 `TID=TDEST=0`。串接 DMA 時，請使用支援視訊行尾標記的端點，或先轉換封包格式。
+- 兩條行緩衝搭配滑動視窗，迴圈共跑 `(高 + 1) × (寬 + 1)` 次，包含最後一列與一行的輸出。管線在有效資料區間的設計目標是每個時脈一個像素。
+- 主機執行檔可直接從標準輸入讀取一張原始灰階影像，從標準輸出寫出邊緣圖。傳完最後一個位元組後需關閉輸入串流。在 POSIX shell 可執行 `build/sobel_host 640 480 < gray.raw > edges.raw`。
+
+## 如何驗證
+
+| 指令或報告 | 驗證範圍 |
+|---|---|
+| `python -m pytest -q -ra tests` | NumPy 與 OpenCV 比對、彩色轉灰階、錯誤輸入、最高 1080p 的 C++ 測試、連續切換影格尺寸、六個 AXI 控制欄位，以及 Tcl 流程選擇 |
+| `python python/golden.py` 後接 `git diff --exit-code -- data` | 重新產生七組固定的測試影像與 PGM 參考答案，確認與提交版本相同 |
+| `(cd data && ../build/sobel_tb)` | 用獨立 C++ 測試平台檢查七組影像，偵測像素錯誤、遺漏、多餘輸出及未讀輸入 |
+| [原始 Vitis 協同模擬報告](reports/sobel_accel_cosim.rpt) | 使用 xsim 的 Verilog 協同模擬已通過原始七組測試，當時比對像素值、TUSER 與 TLAST |
+
+[GitHub Actions](.github/workflows/ci.yml) 會重新產生測試資料並執行 pytest。找不到 C++ 編譯器時會略過編譯測試。Tcl 測試需要 `tclsh`，使用模擬指令驗證流程。主機版透過 `SOBEL_HOST`、FIFO 和原生整數運算執行[相同的核心程式](src/sobel.cpp)，驗證影像內容及串流欄位。它沒有模擬時脈、完整的 HLS 任意位寬運算或 AXI 反壓。
+
+## 匯出 Vivado IP
+
+請使用 Vitis HLS 2024.1，並將專案置於不含空白的路徑。Linux 請先載入 Xilinx 環境設定，或把 `VITIS_HLS` 設為執行檔路徑。
+
+```sh
+bash scripts/run_hls.sh export
 ```
 
-- 內部像素輸出 `min(255, |Gx| + |Gy|)`，畫面最外圈一個像素固定輸出 0。
-- 每個時脈處理一個像素（`PIPELINE II=1`），兩條行緩衝最大支援 1920x1080，畫面尺寸在執行時設定。
-- 迴圈跑 `(高+1) x (寬+1)` 次，最後一列與最後一行不需要額外的排空階段，輸出畫面與輸入同尺寸。
+Windows 腳本也會建立 Python 環境、重建測試資料並執行 pytest。可透過 `-VitisHls` 指定安裝路徑。
 
-## 驗證
+```powershell
+.\scripts\run_all.ps1 -Mode export
+```
 
-| 步驟 | 工具 | 結果 |
-|---|---|---|
-| 黃金模型對 OpenCV `cv2.Sobel`（內部像素）、邊界、飽和、輸入檢查 | pytest | 16 項通過 |
-| C 模擬，7 張合成畫面，比對像素與 TUSER/TLAST | Vitis HLS csim | 0 筆不符 |
-| C/RTL 協同模擬，同樣 7 張畫面 | Vitis HLS cosim（xsim、Verilog） | Pass，0 筆不符 |
+| 模式 | 最後執行的步驟 |
+|---|---|
+| `csim` | C 模擬 |
+| `synth` | HLS 合成 |
+| `cosim` | Verilog 協同模擬 |
+| `export` | 協同模擬通過後封裝 Vivado IP |
 
-測試畫面由固定亂數種子產生（`python/golden.py`）：漸層 64x48、棋盤 32x32、雜訊 61x37、幾何圖形 80x60、3x3、3x17，以及用來測飽和的 0/255 畫面。
+每個模式都會先執行前面的步驟。兩個啟動腳本預設為 `cosim`。若直接執行 `vitis_hls -f scripts/run_hls.tcl`，則預設為 `synth`。每次執行都會重建 `build/hls_prj`。啟動腳本會將紀錄寫到 `build/hls_run.log`，新報告位於 `build/hls_prj/sol1/{syn,sim}/report`。
 
-## 合成估計
+匯出成功後會產生 **`build/sobel_accel.zip`**。若執行失敗，目錄中可能仍有上次成功的檔案，請先檢查結束狀態。解壓縮後將該目錄加入 Vivado 的 IP 儲存庫，連接視訊串流、AXI4-Lite 控制、時脈及重置信號。控制暫存器位址以當次產生的對照表為準。啟動資料來源之前，先讓下游接收端準備就緒。
 
-Vitis HLS 2024.1、`xc7z020clg400-1`、目標時脈 10 ns。完整報告在 [`reports/`](reports)。
+## 硬體數據與限制
+
+[儲存庫中的合成報告](reports/sobel_accel_csynth.rpt) 來自 Vitis HLS 2024.1，目標元件為 `xc7z020clg400-1`。以下為原始 HLS 執行結果。
 
 | 指標 | 數值 |
 |---|---|
-| 估計時脈週期 | 6.508 ns（目標 10 ns，不確定度 2.70 ns） |
-| LUT / FF | 1194 / 936（佔元件 2% / 不到 1%） |
+| 估計時脈週期 | 6.508 ns，目標 10 ns，不確定度 2.70 ns |
+| LUT / FF | 1,194 / 936 |
 | BRAM_18K / DSP | 2 / 1 |
-| 吞吐量 | 每個時脈 1 個像素 |
-| 1920x1080 延遲 | 2,076,610 個時脈 = 100 MHz 下 20.77 ms |
-| 協同模擬延遲（80x60） | 4983 個時脈 |
+| 1920×1080 延遲 | 2,076,610 個時脈，100 MHz 下約 20.77 ms |
+| 原始協同模擬最大延遲 | 80×60 影像共 4,983 個時脈 |
 
-## 重現
+輸入不足時硬體會持續等待，目前沒有逾時或依 TUSER 重新同步的機制。隨機反壓、Vivado 佈局繞線與實體板卡尚未驗證。專案提供 IP 核心，未包含特定板卡的區塊設計與驅動程式。請在 Vitis 執行 `export` 以驗證擴充後的測試平台並建立新的 IP 封裝。
 
-需要 Vitis HLS 2024.1 與 Python 3.10 以上。Windows：
-
-```powershell
-.\scripts\run_all.ps1
-```
-
-腳本會建立 `.venv`、重新產生 `data/`、跑 pytest，再跑 csim、csynth、cosim。只跑部分 HLS 流程：`vitis_hls -f scripts/run_hls.tcl csim`（或 `synth`、`cosim`）。專案路徑不能含空白，Xilinx 工具不支援。
-
-## 目錄
-
-`src/` HLS 原始碼 · `tb/` 自我檢查測試平台 · `python/` 黃金模型與測試向量產生器 · `tests/` pytest · `scripts/` Tcl 與 PowerShell · `data/` 產生的測試向量 · `reports/` 工具報告
-
-## 限制
-
-- 資源與時序數字是 HLS 估計值。還沒跑 Vivado 佈局繞線，實作後的時序與用量未知。
-- 沒有在實體開發板上執行過，也沒有 Vivado block design、影像來源／輸出或驅動程式。
-- 那 1 個 DSP 來自攤平迴圈的邊界乘法，尚未最佳化掉。
-- 反壓與輸入停頓只有 HLS 協同模擬預設涵蓋的程度，沒有隨機停頓測試。
-- 輸入畫面若比設定的 `寬 x 高` 短，核心會一直等輸入；沒有逾時或依 TUSER 重新同步的機制。
-- 只支援灰階。小於 3 的尺寸會被限制為 3。
-
-## 授權
-
-MIT，見 [LICENSE](LICENSE)。本專案不散布 Xilinx HLS 標頭檔。
+採用 [MIT 授權](LICENSE)，Xilinx 標頭檔由 Vitis HLS 提供。

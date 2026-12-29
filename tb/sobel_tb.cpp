@@ -1,26 +1,36 @@
 // Self-checking testbench: drives every vector listed in vectors.txt through
-// the DUT and compares pixel data and TUSER/TLAST sideband against the golden
+// the DUT and compares pixel data and all AXI sidebands against the golden
 // frames produced by python/golden.py. Returns non-zero on any mismatch.
+#include <cctype>
 #include <cstdio>
-#include <cstdlib>
+#include <fstream>
 #include <string>
 #include <vector>
 
 #include "../src/sobel.h"
 
+// Read the simple binary P5 format emitted by golden.py. Integer extraction
+// fails on overflow, so malformed dimensions cannot reach the allocation.
+static bool read_field(std::istream &f, int &value) {
+    if (!std::isspace(f.peek())) return false;
+    f >> std::ws;
+    return std::isdigit(f.peek()) && (f >> value);
+}
+
 static bool read_pgm(const std::string &path, int &w, int &h, std::vector<unsigned char> &px) {
-    FILE *f = std::fopen(path.c_str(), "rb");
-    if (!f) return false;
-    int maxval = 0;
-    if (std::fscanf(f, "P5 %d %d %d", &w, &h, &maxval) != 3 || maxval != 255) {
-        std::fclose(f);
+    std::ifstream f(path.c_str(), std::ios::binary);
+    int maxval;
+    if (f.get() != 'P' || f.get() != '5' ||
+        !read_field(f, w) || !read_field(f, h) || !read_field(f, maxval) ||
+        w < MIN_DIM || w > MAX_WIDTH || h < MIN_DIM || h > MAX_HEIGHT || maxval != 255)
         return false;
-    }
-    std::fgetc(f); // single whitespace after the header
-    px.resize((size_t)w * h);
-    size_t n = std::fread(px.data(), 1, px.size(), f);
-    std::fclose(f);
-    return n == px.size();
+    // Do not skip arbitrary whitespace here: the first pixel can itself be 0x0a.
+    const int separator = f.get();
+    if (!std::isspace(separator)) return false;
+    if (separator == '\r' && f.peek() == '\n') f.get();
+    px.resize(static_cast<std::size_t>(w) * h);
+    if (!f.read(reinterpret_cast<char *>(px.data()), px.size())) return false;
+    return f.peek() == EOF && !f.bad();
 }
 
 int main() {
@@ -66,7 +76,10 @@ int main() {
                 }
                 pixel_t p = out.read();
                 if ((unsigned)p.data != gold[(size_t)y * w + x]) data_bad++;
-                if ((bool)p.user != (y == 0 && x == 0) || (bool)p.last != (x == w - 1)) side_bad++;
+                if ((unsigned)p.user != (y == 0 && x == 0) || (unsigned)p.last != (x == w - 1) ||
+                    (unsigned)p.keep != 1 || (unsigned)p.strb != 1 || (unsigned)p.id != 0 ||
+                    (unsigned)p.dest != 0)
+                    side_bad++;
             }
         long extra = 0;
         while (!out.empty()) {
