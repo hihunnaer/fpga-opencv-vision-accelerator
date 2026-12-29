@@ -1,0 +1,196 @@
+
+
+================================================================
+== Vitis HLS Report for 'sobel_accel'
+================================================================
+* Date:           Sun Nov 22 15:09:47 2026
+
+* Version:        2024.1 (Build 5069499 on May 21 2024)
+* Project:        hls_prj
+* Solution:       sol1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.508 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+-----------+-----+---------+---------+
+    |  Latency (cycles) |  Latency (absolute)  |    Interval   | Pipeline|
+    |   min   |   max   |    min   |    max    | min |   max   |   Type  |
+    +---------+---------+----------+-----------+-----+---------+---------+
+    |       25|  2076610|  0.250 us|  20.766 ms|   26|  2076611|       no|
+    +---------+---------+----------+-----------+-----+---------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------+--------------------------------+---------+---------+----------+-----------+-----+---------+-----------------------------------------------+
+        |                                           |                                |  Latency (cycles) |  Latency (absolute)  |    Interval   |                    Pipeline                   |
+        |                  Instance                 |             Module             |   min   |   max   |    min   |    max    | min |   max   |                      Type                     |
+        +-------------------------------------------+--------------------------------+---------+---------+----------+-----------+-----+---------+-----------------------------------------------+
+        |grp_sobel_accel_Pipeline_rows_cols_fu_114  |sobel_accel_Pipeline_rows_cols  |       22|  2076607|  0.220 us|  20.766 ms|   17|  2076602|  loop auto-rewind stp(delay=0 clock cycles(s))|
+        +-------------------------------------------+--------------------------------+---------+---------+----------+-----------+-----+---------+-----------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    215|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        2|    1|     821|    945|    0|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     34|    -|
+|Register         |        -|    -|     115|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        2|    1|     936|   1194|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       ~0|   ~0|      ~0|      2|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------+--------------------------------+---------+----+-----+-----+-----+
+    |                  Instance                 |             Module             | BRAM_18K| DSP|  FF | LUT | URAM|
+    +-------------------------------------------+--------------------------------+---------+----+-----+-----+-----+
+    |ctrl_s_axi_U                               |ctrl_s_axi                      |        0|   0|   72|   88|    0|
+    |mul_11ns_11ns_22_1_1_U22                   |mul_11ns_11ns_22_1_1            |        0|   1|    0|    6|    0|
+    |grp_sobel_accel_Pipeline_rows_cols_fu_114  |sobel_accel_Pipeline_rows_cols  |        2|   0|  749|  851|    0|
+    +-------------------------------------------+--------------------------------+---------+----+-----+-----+-----+
+    |Total                                      |                                |        2|   1|  821|  945|    0|
+    +-------------------------------------------+--------------------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------------------------------+----------+----+---+----+------------+------------+
+    |                      Variable Name                     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------------------------------+----------+----+---+----+------------+------------+
+    |add_ln40_1_fu_252_p2                                    |         +|   0|  0|  12|          11|           1|
+    |add_ln40_fu_222_p2                                      |         +|   0|  0|  12|          11|           1|
+    |sub_i_i108_fu_299_p2                                    |         +|   0|  0|  12|          11|           2|
+    |sub_i_i136_fu_292_p2                                    |         +|   0|  0|  12|          11|           2|
+    |grp_sobel_accel_Pipeline_rows_cols_fu_114_out_r_TREADY  |       and|   0|  0|   2|           1|           1|
+    |empty_fu_192_p2                                         |      icmp|   0|  0|  12|          12|          11|
+    |icmp8_fu_246_p2                                         |      icmp|   0|  0|  14|           9|           1|
+    |icmp_fu_216_p2                                          |      icmp|   0|  0|  14|           9|           1|
+    |icmp_ln34_fu_164_p2                                     |      icmp|   0|  0|  12|          12|          11|
+    |icmp_ln35_fu_178_p2                                     |      icmp|   0|  0|  12|          12|          11|
+    |icmp_ln36_fu_266_p2                                     |      icmp|   0|  0|  12|          11|           2|
+    |icmp_ln37_fu_279_p2                                     |      icmp|   0|  0|  12|          11|           2|
+    |h_1_fu_284_p3                                           |    select|   0|  0|  11|           1|           2|
+    |h_fu_184_p3                                             |    select|   0|  0|  11|           1|          11|
+    |select_ln40_1_fu_228_p3                                 |    select|   0|  0|  11|           1|          11|
+    |select_ln40_2_fu_258_p3                                 |    select|   0|  0|  11|           1|          11|
+    |select_ln40_fu_198_p3                                   |    select|   0|  0|  11|           1|          11|
+    |w_1_fu_271_p3                                           |    select|   0|  0|  11|           1|           2|
+    |w_fu_170_p3                                             |    select|   0|  0|  11|           1|           9|
+    +--------------------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                                   |          |   0|  0| 215|         128|         103|
+    +--------------------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------+----+-----------+-----+-----------+
+    |           Name           | LUT| Input Size| Bits| Total Bits|
+    +--------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm                 |  25|          5|    1|          5|
+    |in_r_TREADY_int_regslice  |   9|          2|    1|          2|
+    +--------------------------+----+-----------+-----+-----------+
+    |Total                     |  34|          7|    2|          7|
+    +--------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------+----+----+-----+-----------+
+    |                          Name                          | FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                               |   4|   0|    4|          0|
+    |grp_sobel_accel_Pipeline_rows_cols_fu_114_ap_start_reg  |   1|   0|    1|          0|
+    |h_1_reg_347                                             |  11|   0|   11|          0|
+    |h_reg_325                                               |  11|   0|   11|          0|
+    |mul_ln21_reg_362                                        |  22|   0|   22|          0|
+    |select_ln40_1_reg_331                                   |  11|   0|   11|          0|
+    |select_ln40_2_reg_337                                   |  11|   0|   11|          0|
+    |sub_i_i108_reg_357                                      |  11|   0|   11|          0|
+    |sub_i_i136_reg_352                                      |  11|   0|   11|          0|
+    |w_1_reg_342                                             |  11|   0|   11|          0|
+    |w_reg_319                                               |  11|   0|   11|          0|
+    +--------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                   | 115|   0|  115|          0|
+    +--------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+----------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |  Source Object |    C Type    |
++--------------------+-----+-----+------------+----------------+--------------+
+|s_axi_ctrl_AWVALID  |   in|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_AWREADY  |  out|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_AWADDR   |   in|    5|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_WVALID   |   in|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_WREADY   |  out|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_WDATA    |   in|   32|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_WSTRB    |   in|    4|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_ARVALID  |   in|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_ARREADY  |  out|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_ARADDR   |   in|    5|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_RVALID   |  out|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_RREADY   |   in|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_RDATA    |  out|   32|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_RRESP    |  out|    2|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_BVALID   |  out|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_BREADY   |   in|    1|       s_axi|            ctrl|        scalar|
+|s_axi_ctrl_BRESP    |  out|    2|       s_axi|            ctrl|        scalar|
+|ap_clk              |   in|    1|  ap_ctrl_hs|     sobel_accel|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|     sobel_accel|  return value|
+|interrupt           |  out|    1|  ap_ctrl_hs|     sobel_accel|  return value|
+|in_r_TDATA          |   in|    8|        axis|   in_r_V_data_V|       pointer|
+|in_r_TVALID         |   in|    1|        axis|   in_r_V_dest_V|       pointer|
+|in_r_TREADY         |  out|    1|        axis|   in_r_V_dest_V|       pointer|
+|in_r_TDEST          |   in|    1|        axis|   in_r_V_dest_V|       pointer|
+|in_r_TKEEP          |   in|    1|        axis|   in_r_V_keep_V|       pointer|
+|in_r_TSTRB          |   in|    1|        axis|   in_r_V_strb_V|       pointer|
+|in_r_TUSER          |   in|    1|        axis|   in_r_V_user_V|       pointer|
+|in_r_TLAST          |   in|    1|        axis|   in_r_V_last_V|       pointer|
+|in_r_TID            |   in|    1|        axis|     in_r_V_id_V|       pointer|
+|out_r_TDATA         |  out|    8|        axis|  out_r_V_data_V|       pointer|
+|out_r_TVALID        |  out|    1|        axis|  out_r_V_dest_V|       pointer|
+|out_r_TREADY        |   in|    1|        axis|  out_r_V_dest_V|       pointer|
+|out_r_TDEST         |  out|    1|        axis|  out_r_V_dest_V|       pointer|
+|out_r_TKEEP         |  out|    1|        axis|  out_r_V_keep_V|       pointer|
+|out_r_TSTRB         |  out|    1|        axis|  out_r_V_strb_V|       pointer|
+|out_r_TUSER         |  out|    1|        axis|  out_r_V_user_V|       pointer|
+|out_r_TLAST         |  out|    1|        axis|  out_r_V_last_V|       pointer|
+|out_r_TID           |  out|    1|        axis|    out_r_V_id_V|       pointer|
++--------------------+-----+-----+------------+----------------+--------------+
+

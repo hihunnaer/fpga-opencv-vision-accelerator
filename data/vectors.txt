@@ -1,0 +1,7 @@
+gradient
+checker
+noise
+shapes
+tiny3x3
+narrow
+extremes
