@@ -1,0 +1,110 @@
+# hist_unit increment-conservation / no-loss proof. Properties + inductive invariants:
+# formal/hist_unit_fv.svh (included into rtl/hist_unit.sv). Runner: formal/run_hist_formal.py.
+#
+# Base tasks: LOG2B_P=4 (B=16), CNT_W=4 (saturation at 15); L is always 4 after clamping.
+#   prove    : unbounded proof, abc pdr (does not converge, bug_log_hist.md #8; not in the
+#              runner's default list)
+#   prove_pc : unbounded proof incl. 20-bit sc_pc shadow (PC_CHECK), abc pdr (not default)
+#   kind     : unbounded proof, smtbmc z3 k-induction (1-inductive; depth 2)
+#   kind_pc  : as kind, incl. sc_pc shadow
+#   bmc      : bounded model check, smtbmc z3
+#   cover    : reachability of saturated tracked bin scanned, pend/last-pop overlap
+# Partial-scan tasks (FV_LFREE): LOG2B_P=5 (B_P=32), CNT_W=4, in_l free -> L in {4,5} per pixel,
+# so scans of 16 of 32 bins and L changes between pixels (stale-bin clearing) are covered.
+# Assumes the dtof_top contract: L constant within a pixel, photon bin < 1<<L.
+#   kind_l5  : unbounded proof, smtbmc z3 k-induction
+#   bmc_l5   : bounded, abc bmc3, depth 120 (post-reset sweep is 32 cycles; reaches 4-5 pixels,
+#              e.g. L=5 -> L=4 -> L=5 in the same bank)
+#   cover_l5 : reachability of the base covers and of a completed partial (L=4) scan (step ~52)
+#   cover_l5_deep : + an upper-bin (>= 16) count in an L=5 scan after a partial scan (step ~70;
+#              slow for smtbmc, not in the runner's default list)
+# hist_unit4 (BPC_P = 4, stretch 3; tag h4): LOG2B_P=4, CNT_W=4, the same properties for the banked memory and
+# 4-bin scan beats (formal/hist_unit4_fv.svh, included into rtl/hist_unit4.sv)
+#   kind4    : unbounded proof, smtbmc z3 k-induction
+#   bmc4     : bounded, smtbmc z3, depth 30 (post-reset sweep is 4 cycles)
+#   cover4   : reachability of a saturated tracked bin scanned and of the pend / last-pop overlap
+# --unroll: z3 4.8.12 stalls on yosys' uninterpreted-function transition encoding of this model
+# (even a trivial step-0 query); unrolled encoding solves in seconds.
+[tasks]
+prove base
+prove_pc base
+kind base
+kind_pc base
+bmc base
+cover base
+kind_l5 l5
+bmc_l5 l5
+cover_l5 l5
+cover_l5_deep l5d
+kind4 h4
+bmc4 h4
+cover4 h4
+
+[options]
+prove: mode prove
+prove_pc: mode prove
+kind: mode prove
+kind: depth 2
+kind_pc: mode prove
+kind_pc: depth 2
+bmc: mode bmc
+bmc: depth 40
+cover: mode cover
+cover: depth 48
+kind_l5: mode prove
+kind_l5: depth 2
+bmc_l5: mode bmc
+bmc_l5: depth 120
+bmc_l5: vcd_sim on
+cover_l5: mode cover
+cover_l5: depth 60
+cover_l5_deep: mode cover
+cover_l5_deep: depth 80
+kind4: mode prove
+kind4: depth 2
+bmc4: mode bmc
+bmc4: depth 30
+cover4: mode cover
+cover4: depth 40
+
+[engines]
+prove: abc pdr
+prove_pc: abc pdr
+kind: smtbmc --unroll z3
+kind_pc: smtbmc --unroll z3
+bmc: smtbmc --unroll z3
+cover: smtbmc --unroll z3
+kind_l5: smtbmc --unroll z3
+bmc_l5: abc bmc3
+cover_l5: smtbmc --unroll z3
+cover_l5_deep: smtbmc --unroll z3
+kind4: smtbmc --unroll z3
+bmc4: smtbmc --unroll z3
+cover4: smtbmc --unroll z3
+
+[script]
+prove_pc: read_verilog -sv -formal -DPC_CHECK hist_unit.sv
+kind_pc: read_verilog -sv -formal -DPC_CHECK hist_unit.sv
+prove: read_verilog -sv -formal hist_unit.sv
+kind: read_verilog -sv -formal hist_unit.sv
+bmc: read_verilog -sv -formal hist_unit.sv
+cover: read_verilog -sv -formal hist_unit.sv
+l5: read_verilog -sv -formal -DFV_LFREE hist_unit.sv
+l5d: read_verilog -sv -formal -DFV_LFREE -DFV_COVER_DEEP hist_unit.sv
+h4: read_verilog -sv -formal hist_unit4.sv
+read_verilog -sv -formal hist_conservation_fv.sv
+base: chparam -set LOG2B_P 4 -set CNT_W 4 hist_conservation_fv
+l5: chparam -set LOG2B_P 5 -set CNT_W 4 hist_conservation_fv
+l5d: chparam -set LOG2B_P 5 -set CNT_W 4 hist_conservation_fv
+h4: chparam -set LOG2B_P 4 -set CNT_W 4 -set BPC_P 4 hist_conservation_fv
+prep -top hist_conservation_fv
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/hist_unit.sv
+../rtl/hist_unit4.sv
+hist_unit_fv.svh
+hist_unit4_fv.svh
+hist_conservation_fv.sv

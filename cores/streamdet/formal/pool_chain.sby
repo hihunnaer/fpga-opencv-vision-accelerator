@@ -1,0 +1,72 @@
+# Proof A2: reduced inter-layer chain sd_maxpool2 (C=1, MAX_W=4) -> sd_fifo (DEPTH 2):
+# every pooled output delivered exactly once, in raster order, with the right value and
+# sof/eol (docs/formal.md).
+#   prove       : unbounded (abc pdr), cfg_w in {2,4}, cfg_h in {2,4,6,8}, 8 free data bits
+#                 (did not converge in 40 min; not run by run_formal.sh -- see prove_wWhH)
+#   prove_wWhH  : unbounded (abc pdr), one fixed cfg each (W in {2,4}, H in {2,4,6,8}), 8 free
+#                 data bits -- together they cover the whole reduced configuration space
+#   prove_db2   : unbounded (abc pdr), cfg free as in `prove`, 2 free data bits
+#   cover       : reachability (smtbmc z3)
+#   mut_*       : broken copies of sd_maxpool2 (build/formal/mut/, made by run_formal.sh);
+#                 EXPECTED to FAIL
+#   v2.3 (F4_320: pool line buffers of 160 / 80 / 40 entries, not powers of two):
+#   prove_m6w6hH : unbounded (abc pdr), MAX_W 6 (3-entry line buffer), W 6, H 2 / 4, 8 free data bits
+#   mut_pool_lbd : line buffer one entry short (MAX_W/2 - 1), MAX_W 6, W 6: EXPECTED to FAIL
+[tasks]
+prove pdr
+prove_w2h2 pdr
+prove_w2h4 pdr
+prove_w2h6 pdr
+prove_w2h8 pdr
+prove_w4h2 pdr
+prove_w4h4 pdr
+prove_w4h6 pdr
+prove_w4h8 pdr
+prove_db2 pdr
+cover
+mut_pool_noready mut
+mut_pool_nolb mut
+prove_m6w6h2 pdr
+prove_m6w6h4 pdr
+mut_pool_lbd mut
+
+[options]
+timeout 2400
+~cover: aigsmt z3
+pdr: mode prove
+pdr: timeout 4800
+cover: mode cover
+cover: depth 30
+mut: mode bmc
+mut: depth 30
+
+[engines]
+pdr: abc pdr
+cover: smtbmc z3
+mut: abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_fifo.sv
+read -formal -DSYNTHESIS sd_maxpool2.sv
+read -formal fv_pool_chain.sv
+prove_w2h2: chparam -set FIX_W 2 -set FIX_H 2 fv_pool_chain
+prove_w2h4: chparam -set FIX_W 2 -set FIX_H 4 fv_pool_chain
+prove_w2h6: chparam -set FIX_W 2 -set FIX_H 6 fv_pool_chain
+prove_w2h8: chparam -set FIX_W 2 -set FIX_H 8 fv_pool_chain
+prove_w4h2: chparam -set FIX_W 4 -set FIX_H 2 fv_pool_chain
+prove_w4h4: chparam -set FIX_W 4 -set FIX_H 4 fv_pool_chain
+prove_w4h6: chparam -set FIX_W 4 -set FIX_H 6 fv_pool_chain
+prove_w4h8: chparam -set FIX_W 4 -set FIX_H 8 fv_pool_chain
+prove_db2: chparam -set DB 2 fv_pool_chain
+prove_m6w6h2: chparam -set MAX_W 6 -set FIX_W 6 -set FIX_H 2 fv_pool_chain
+prove_m6w6h4: chparam -set MAX_W 6 -set FIX_W 6 -set FIX_H 4 fv_pool_chain
+mut_pool_lbd: chparam -set MAX_W 6 -set FIX_W 6 -set FIX_H 2 fv_pool_chain
+prep -top fv_pool_chain
+
+[files]
+sd_fifo.sv ../rtl/sd_fifo.sv
+~mut: sd_maxpool2.sv ../rtl/sd_maxpool2.sv
+mut_pool_noready: sd_maxpool2.sv ../build/formal/mut/sd_maxpool2_noready.sv
+mut_pool_nolb: sd_maxpool2.sv ../build/formal/mut/sd_maxpool2_nolb.sv
+mut_pool_lbd: sd_maxpool2.sv ../build/formal/mut/sd_maxpool2_lbd.sv
+fv_pool_chain.sv

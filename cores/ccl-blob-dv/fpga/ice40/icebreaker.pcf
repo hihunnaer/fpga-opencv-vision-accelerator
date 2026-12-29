@@ -1,0 +1,22 @@
+# iCEBreaker (iCE40UP5K-SG48) + 12-bit VGA PMOD (Digilent PmodVGA layout) on PMOD1A (R, B) and PMOD1B (G, sync).
+# sw[1:0] are the breakout-board buttons BTN1/BTN2 (pattern select while held); LEDs are active low.
+set_io clk_12m 35
+set_io btn_n 10
+set_io sw[0] 20
+set_io sw[1] 19
+set_io led_drop_n 11
+set_io led_late_n 37
+set_io vga_r[0] 4
+set_io vga_r[1] 2
+set_io vga_r[2] 47
+set_io vga_r[3] 45
+set_io vga_b[0] 3
+set_io vga_b[1] 48
+set_io vga_b[2] 46
+set_io vga_b[3] 44
+set_io vga_g[0] 43
+set_io vga_g[1] 38
+set_io vga_g[2] 34
+set_io vga_g[3] 31
+set_io vga_hs 42
+set_io vga_vs 36

@@ -1,0 +1,502 @@
+{
+ "generated_unix": 1796714920.1847043,
+ "total": 33,
+ "killed": 33,
+ "killed_by_data": 33,
+ "mutants": {
+  "th_conf_strict": {
+   "file": "rtl/depth_threshold.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 42520,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.8
+  },
+  "th_depth_strict": {
+   "file": "rtl/depth_threshold.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 39302,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "rand_00",
+    "rand_01",
+    "scen_headline"
+   ],
+   "secs": 2.9
+  },
+  "th_ignore_valid": {
+   "file": "rtl/depth_threshold.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 21426,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.4
+  },
+  "no_up_right": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 96678,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "ur_cut_at_eol": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 3128,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 3.1
+  },
+  "ur_ignores_pw": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 20826,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.2
+  },
+  "no_second_nbr": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 41650,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.0
+  },
+  "no_up_left": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 26590,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "root_is_max": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 33942,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.0
+  },
+  "no_parent_write": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 34188,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.0
+  },
+  "bbox_xmin_max": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 6312,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "bbox_ymax_min": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 6172,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "count_or": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 18134,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "ovf_one_early": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 14118,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01"
+   ],
+   "secs": 2.9
+  },
+  "min_area_strict": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 20668,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.8
+  },
+  "eof_one_line_early": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 20412,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.8
+  },
+  "trunc_flag_lost": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 10,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 2.9
+  },
+  "pw_ignores_len": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 17560,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_multiframe"
+   ],
+   "secs": 3.0
+  },
+  "tuser_every_box": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 17760,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "out_ignores_ready": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 10412,
+   "runs_with_violation_or_failure": 5,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "ul_not_shifted": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 26590,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.8
+  },
+  "x_not_reset_eol": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 20906,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 2.3
+  },
+  "mina_sat_truncates": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 94,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 3.1
+  },
+  "x_no_saturate": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 52,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 3.0
+  },
+  "pw_wide_from_x": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 3172,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 2.9
+  },
+  "pw_not_reset_sof": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 20814,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.0
+  },
+  "ul_not_reset_eol": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 19948,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_headline",
+    "scen_multiframe"
+   ],
+   "secs": 3.0
+  },
+  "wide_flag_sticky": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 90,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 2.9
+  },
+  "ovf_flag_sticky": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 882,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01"
+   ],
+   "secs": 2.9
+  },
+  "lb_we_on_wide": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 3146,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 2.9
+  },
+  "tall_flag_never": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 4,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed"
+   ],
+   "secs": 2.9
+  },
+  "tall_ge": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 146,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "directed",
+    "rand_00",
+    "rand_01",
+    "scen_multiframe"
+   ],
+   "secs": 2.9
+  },
+  "count_no_saturate": {
+   "file": "rtl/ccl_blob.sv",
+   "build": "-GMAX_W=256 -GMAX_H=160 -GMAX_LABELS=255",
+   "detected": true,
+   "kill_type": "data",
+   "mismatched_records": 10,
+   "runs_with_violation_or_failure": 0,
+   "killed_by_stims": [
+    "big_sat"
+   ],
+   "secs": 0.8
+  }
+ },
+ "stims": [
+  "directed",
+  "scen_headline",
+  "scen_multiframe",
+  "rand_00",
+  "rand_01"
+ ],
+ "seeds": [
+  0,
+  1
+ ]
+}

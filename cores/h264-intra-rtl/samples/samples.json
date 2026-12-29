@@ -1,0 +1,22 @@
+{
+ "astronaut_640x480_qp30": {
+  "bytes": 29542,
+  "frames": 1
+ },
+ "pan_176x144_qp30_16f": {
+  "bytes": 92291,
+  "frames": 16
+ },
+ "tiny_16x16_qp28": {
+  "bytes": 421,
+  "frames": 3
+ },
+ "extreme_64x48_qp0_pcm": {
+  "bytes": 9616,
+  "frames": 2
+ },
+ "text_320x240_qp36": {
+  "bytes": 2881,
+  "frames": 1
+ }
+}

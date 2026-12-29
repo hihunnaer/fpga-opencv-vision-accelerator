@@ -1,0 +1,10 @@
+{
+ "gate": "unit_top",
+ "passed": true,
+ "metrics": {
+  "icarus_isp_top_bitexact": 1,
+  "icarus_skid_scoreboard": 1
+ },
+ "note": "Icarus 12: isp_top 2 frames bit-exact + regs; skid_buffer scoreboard",
+ "time": "2026-12-22T12:07:24"
+}

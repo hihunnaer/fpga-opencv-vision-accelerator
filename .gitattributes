@@ -2,3 +2,12 @@ data/* -text
 *.pgm binary
 
 *.sh text eol=lf
+cores/**/reports/** linguist-generated=true
+cores/**/rtl/generated/** linguist-generated=true
+cores/**/rtl/gen/** linguist-generated=true
+cores/**/scripts/vitis_hls/netm_hls4ml/firmware/** linguist-vendored=true
+*.264 binary
+*.yuv binary
+*.tflite binary
+*.npz binary
+*.keras binary

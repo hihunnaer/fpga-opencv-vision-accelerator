@@ -1,0 +1,77 @@
+{
+ "gate": "csi2_e2e",
+ "passed": true,
+ "metrics": {
+  "runs": 77,
+  "passed": 77,
+  "frames": 152,
+  "pixels": 5292756,
+  "real_runs": 7,
+  "lanes": [
+   1,
+   2,
+   4
+  ],
+  "raw_bits": [
+   8,
+   10,
+   12,
+   16
+  ],
+  "clock_setups": [
+   "10000/13468/sync0",
+   "13468/13468/sync1",
+   "13469/13468/sync0",
+   "20000/13468/sync0",
+   "8000/13468/sync0"
+  ],
+  "ready_profiles": [
+   0,
+   50,
+   70,
+   90
+  ],
+  "seeds": 77,
+  "bit_phases": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "failed": [],
+  "emb_lines": 96,
+  "emb_runs": 35,
+  "emb_captures_checked": 35,
+  "wall_s": 29.1,
+  "ce_runs": 9,
+  "ce_runs_total": 9,
+  "ce_lanes": [
+   1,
+   2,
+   4
+  ],
+  "yuv_runs": 16,
+  "yuv_runs_total": 16,
+  "yuv_pixels": 336288,
+  "yuv_bytes": 672576,
+  "yuv_lanes": [
+   1,
+   2,
+   4
+  ],
+  "yuv_clock_setups": 5,
+  "yuv_ready_profiles": [
+   0,
+   50,
+   70,
+   90
+  ],
+  "yuv_real": 1
+ },
+ "note": "sensor bytes -> TX model -> RTL CSI-2 RX -> ISP == RAW -> ISP on 77/77 runs (152 frames, 5292756 px, 7 on real 12-bit captures); lanes [1, 2, 4], RAW[8, 10, 12, 16], 5 clock setups, bit phases [0, 1, 2, 3, 4, 5, 6, 7], ISP back-pressure [0, 50, 70, 90]; 96 embedded-data lines (DT 0x12) mixed into 35 runs, CSR window == reference; YUV422 8-bit (ISP bypass): 16 runs, 672576 bytes byte-exact (lanes [1, 2, 4], 5 clock setups, back-pressure [0, 50, 70, 90], 1 realistic 640x480 frame); lane_ce strobe (1:4 PHY gearing / random gaps): 9 runs; every run also checks CSR read-back and STATUS write-1-to-clear",
+ "time": "2026-12-22T12:59:56"
+}

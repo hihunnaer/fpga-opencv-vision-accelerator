@@ -1,0 +1,776 @@
+==== kind: {'task': 'kind', 'status': 'PASS', 'wall_s': 7.4, 'limit_s': 900, 'what': 'unbounded, smtbmc z3 k-induction (P1-P4 + invariants)', 'bmc_depth_checked': 1, 'method': 'k-induction'}
+SBY  7:53:44 [hist_conservation_kind] Removing directory '<repo>/formal/hist_conservation_kind'.
+SBY  7:53:44 [hist_conservation_kind] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_kind/src/hist_unit.sv'.
+SBY  7:53:44 [hist_conservation_kind] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_kind/src/hist_unit4.sv'.
+SBY  7:53:44 [hist_conservation_kind] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_kind/src/hist_unit_fv.svh'.
+SBY  7:53:44 [hist_conservation_kind] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_kind/src/hist_unit4_fv.svh'.
+SBY  7:53:44 [hist_conservation_kind] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_kind/src/hist_conservation_fv.sv'.
+SBY  7:53:44 [hist_conservation_kind] engine_0: smtbmc --unroll z3
+SBY  7:53:44 [hist_conservation_kind] base: starting process "cd hist_conservation_kind/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:53:44 [hist_conservation_kind] base: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_kind] prep: starting process "cd hist_conservation_kind/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:53:44 [hist_conservation_kind] prep: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_kind] smt2: starting process "cd hist_conservation_kind/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:53:44 [hist_conservation_kind] smt2: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_kind] engine_0.basecase: starting process "cd hist_conservation_kind; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:53:44 [hist_conservation_kind] engine_0.induction: starting process "cd hist_conservation_kind; yosys-smtbmc -s z3 --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  7:53:44 [hist_conservation_kind] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  7:53:44 [hist_conservation_kind] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  7:53:44 [hist_conservation_kind] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:53:44 [hist_conservation_kind] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:53:44 [hist_conservation_kind] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  7:53:45 [hist_conservation_kind] engine_0.basecase: ##   0:00:01  Checking assumptions in step 1..
+SBY  7:53:45 [hist_conservation_kind] engine_0.induction: ##   0:00:01  Trying induction in step 1..
+SBY  7:53:47 [hist_conservation_kind] engine_0.basecase: ##   0:00:02  Checking assertions in step 1..
+SBY  7:53:48 [hist_conservation_kind] engine_0.basecase: ##   0:00:03  Status: passed
+SBY  7:53:48 [hist_conservation_kind] engine_0.basecase: finished (returncode=0)
+SBY  7:53:48 [hist_conservation_kind] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:53:51 [hist_conservation_kind] engine_0.induction: ##   0:00:06  Temporal induction successful.
+SBY  7:53:51 [hist_conservation_kind] engine_0.induction: ##   0:00:06  Status: passed
+SBY  7:53:51 [hist_conservation_kind] engine_0.induction: finished (returncode=0)
+SBY  7:53:51 [hist_conservation_kind] engine_0.induction: Status returned by engine for induction: pass
+SBY  7:53:51 [hist_conservation_kind] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:07 (7)
+SBY  7:53:51 [hist_conservation_kind] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:07 (7)
+SBY  7:53:51 [hist_conservation_kind] summary: engine_0 (smtbmc --unroll z3) returned pass for basecase
+SBY  7:53:51 [hist_conservation_kind] summary: engine_0 (smtbmc --unroll z3) returned pass for induction
+SBY  7:53:51 [hist_conservation_kind] summary: engine_0 did not produce any traces
+SBY  7:53:51 [hist_conservation_kind] summary: successful proof by k-induction.
+SBY  7:53:51 [hist_conservation_kind] DONE (PASS, rc=0)
+
+
+==== kind_pc: {'task': 'kind_pc', 'status': 'PASS', 'wall_s': 10.1, 'limit_s': 900, 'what': 'unbounded, smtbmc z3 k-induction, incl. 20-bit sc_pc shadow', 'bmc_depth_checked': 1, 'method': 'k-induction'}
+SBY  7:53:44 [hist_conservation_kind_pc] Removing directory '<repo>/formal/hist_conservation_kind_pc'.
+SBY  7:53:44 [hist_conservation_kind_pc] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_kind_pc/src/hist_unit.sv'.
+SBY  7:53:44 [hist_conservation_kind_pc] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_kind_pc/src/hist_unit4.sv'.
+SBY  7:53:44 [hist_conservation_kind_pc] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_kind_pc/src/hist_unit_fv.svh'.
+SBY  7:53:44 [hist_conservation_kind_pc] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_kind_pc/src/hist_unit4_fv.svh'.
+SBY  7:53:44 [hist_conservation_kind_pc] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_kind_pc/src/hist_conservation_fv.sv'.
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0: smtbmc --unroll z3
+SBY  7:53:44 [hist_conservation_kind_pc] base: starting process "cd hist_conservation_kind_pc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:53:44 [hist_conservation_kind_pc] base: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_kind_pc] prep: starting process "cd hist_conservation_kind_pc/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:53:44 [hist_conservation_kind_pc] prep: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_kind_pc] smt2: starting process "cd hist_conservation_kind_pc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:53:44 [hist_conservation_kind_pc] smt2: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.basecase: starting process "cd hist_conservation_kind_pc; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.induction: starting process "cd hist_conservation_kind_pc; yosys-smtbmc -s z3 --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:53:44 [hist_conservation_kind_pc] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  7:53:46 [hist_conservation_kind_pc] engine_0.basecase: ##   0:00:01  Checking assumptions in step 1..
+SBY  7:53:46 [hist_conservation_kind_pc] engine_0.induction: ##   0:00:01  Trying induction in step 1..
+SBY  7:53:47 [hist_conservation_kind_pc] engine_0.basecase: ##   0:00:03  Checking assertions in step 1..
+SBY  7:53:49 [hist_conservation_kind_pc] engine_0.basecase: ##   0:00:04  Status: passed
+SBY  7:53:49 [hist_conservation_kind_pc] engine_0.basecase: finished (returncode=0)
+SBY  7:53:49 [hist_conservation_kind_pc] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:53:54 [hist_conservation_kind_pc] engine_0.induction: ##   0:00:09  Temporal induction successful.
+SBY  7:53:54 [hist_conservation_kind_pc] engine_0.induction: ##   0:00:09  Status: passed
+SBY  7:53:54 [hist_conservation_kind_pc] engine_0.induction: finished (returncode=0)
+SBY  7:53:54 [hist_conservation_kind_pc] engine_0.induction: Status returned by engine for induction: pass
+SBY  7:53:54 [hist_conservation_kind_pc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:10 (10)
+SBY  7:53:54 [hist_conservation_kind_pc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:10 (10)
+SBY  7:53:54 [hist_conservation_kind_pc] summary: engine_0 (smtbmc --unroll z3) returned pass for basecase
+SBY  7:53:54 [hist_conservation_kind_pc] summary: engine_0 (smtbmc --unroll z3) returned pass for induction
+SBY  7:53:54 [hist_conservation_kind_pc] summary: engine_0 did not produce any traces
+SBY  7:53:54 [hist_conservation_kind_pc] summary: successful proof by k-induction.
+SBY  7:53:54 [hist_conservation_kind_pc] DONE (PASS, rc=0)
+
+
+==== bmc: {'task': 'bmc', 'status': 'PASS', 'wall_s': 336.1, 'limit_s': 1800, 'what': 'bounded, smtbmc z3', 'bmc_depth_checked': 39}
+SBY  7:53:44 [hist_conservation_bmc] Removing directory '<repo>/formal/hist_conservation_bmc'.
+SBY  7:53:44 [hist_conservation_bmc] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_bmc/src/hist_unit.sv'.
+SBY  7:53:44 [hist_conservation_bmc] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_bmc/src/hist_unit4.sv'.
+SBY  7:53:44 [hist_conservation_bmc] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_bmc/src/hist_unit_fv.svh'.
+SBY  7:53:44 [hist_conservation_bmc] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_bmc/src/hist_unit4_fv.svh'.
+SBY  7:53:44 [hist_conservation_bmc] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_bmc/src/hist_conservation_fv.sv'.
+SBY  7:53:44 [hist_conservation_bmc] engine_0: smtbmc --unroll z3
+SBY  7:53:44 [hist_conservation_bmc] base: starting process "cd hist_conservation_bmc/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:53:44 [hist_conservation_bmc] base: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_bmc] prep: starting process "cd hist_conservation_bmc/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:53:44 [hist_conservation_bmc] prep: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_bmc] smt2: starting process "cd hist_conservation_bmc/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:53:44 [hist_conservation_bmc] smt2: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_bmc] engine_0: starting process "cd hist_conservation_bmc; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 40  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:53:44 [hist_conservation_bmc] engine_0: ##   0:00:00  Solver: z3
+SBY  7:53:44 [hist_conservation_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:53:44 [hist_conservation_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  7:53:45 [hist_conservation_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  7:53:45 [hist_conservation_bmc] engine_0: ##   0:00:01  Checking assertions in step 1..
+SBY  7:53:46 [hist_conservation_bmc] engine_0: ##   0:00:01  Checking assumptions in step 2..
+SBY  7:53:47 [hist_conservation_bmc] engine_0: ##   0:00:02  Checking assertions in step 2..
+SBY  7:53:47 [hist_conservation_bmc] engine_0: ##   0:00:03  Checking assumptions in step 3..
+SBY  7:53:48 [hist_conservation_bmc] engine_0: ##   0:00:03  Checking assertions in step 3..
+SBY  7:53:49 [hist_conservation_bmc] engine_0: ##   0:00:04  Checking assumptions in step 4..
+SBY  7:53:49 [hist_conservation_bmc] engine_0: ##   0:00:05  Checking assertions in step 4..
+SBY  7:53:50 [hist_conservation_bmc] engine_0: ##   0:00:05  Checking assumptions in step 5..
+SBY  7:53:51 [hist_conservation_bmc] engine_0: ##   0:00:06  Checking assertions in step 5..
+SBY  7:53:51 [hist_conservation_bmc] engine_0: ##   0:00:07  Checking assumptions in step 6..
+SBY  7:53:52 [hist_conservation_bmc] engine_0: ##   0:00:07  Checking assertions in step 6..
+SBY  7:53:53 [hist_conservation_bmc] engine_0: ##   0:00:08  Checking assumptions in step 7..
+SBY  7:53:54 [hist_conservation_bmc] engine_0: ##   0:00:09  Checking assertions in step 7..
+SBY  7:53:54 [hist_conservation_bmc] engine_0: ##   0:00:10  Checking assumptions in step 8..
+SBY  7:53:55 [hist_conservation_bmc] engine_0: ##   0:00:11  Checking assertions in step 8..
+SBY  7:53:56 [hist_conservation_bmc] engine_0: ##   0:00:11  Checking assumptions in step 9..
+SBY  7:53:57 [hist_conservation_bmc] engine_0: ##   0:00:12  Checking assertions in step 9..
+SBY  7:53:58 [hist_conservation_bmc] engine_0: ##   0:00:13  Checking assumptions in step 10..
+SBY  7:53:59 [hist_conservation_bmc] engine_0: ##   0:00:14  Checking assertions in step 10..
+SBY  7:54:00 [hist_conservation_bmc] engine_0: ##   0:00:15  Checking assumptions in step 11..
+SBY  7:54:01 [hist_conservation_bmc] engine_0: ##   0:00:16  Checking assertions in step 11..
+SBY  7:54:02 [hist_conservation_bmc] engine_0: ##   0:00:17  Checking assumptions in step 12..
+SBY  7:54:03 [hist_conservation_bmc] engine_0: ##   0:00:18  Checking assertions in step 12..
+SBY  7:54:04 [hist_conservation_bmc] engine_0: ##   0:00:19  Checking assumptions in step 13..
+SBY  7:54:05 [hist_conservation_bmc] engine_0: ##   0:00:20  Checking assertions in step 13..
+SBY  7:54:05 [hist_conservation_bmc] engine_0: ##   0:00:21  Checking assumptions in step 14..
+SBY  7:54:06 [hist_conservation_bmc] engine_0: ##   0:00:22  Checking assertions in step 14..
+SBY  7:54:07 [hist_conservation_bmc] engine_0: ##   0:00:23  Checking assumptions in step 15..
+SBY  7:54:08 [hist_conservation_bmc] engine_0: ##   0:00:24  Checking assertions in step 15..
+SBY  7:54:09 [hist_conservation_bmc] engine_0: ##   0:00:25  Checking assumptions in step 16..
+SBY  7:54:10 [hist_conservation_bmc] engine_0: ##   0:00:26  Checking assertions in step 16..
+SBY  7:54:11 [hist_conservation_bmc] engine_0: ##   0:00:27  Checking assumptions in step 17..
+SBY  7:54:12 [hist_conservation_bmc] engine_0: ##   0:00:28  Checking assertions in step 17..
+SBY  7:54:13 [hist_conservation_bmc] engine_0: ##   0:00:28  Checking assumptions in step 18..
+SBY  7:54:14 [hist_conservation_bmc] engine_0: ##   0:00:29  Checking assertions in step 18..
+SBY  7:54:15 [hist_conservation_bmc] engine_0: ##   0:00:30  Checking assumptions in step 19..
+SBY  7:54:16 [hist_conservation_bmc] engine_0: ##   0:00:31  Checking assertions in step 19..
+SBY  7:54:17 [hist_conservation_bmc] engine_0: ##   0:00:32  Checking assumptions in step 20..
+SBY  7:54:18 [hist_conservation_bmc] engine_0: ##   0:00:33  Checking assertions in step 20..
+SBY  7:54:19 [hist_conservation_bmc] engine_0: ##   0:00:34  Checking assumptions in step 21..
+SBY  7:54:20 [hist_conservation_bmc] engine_0: ##   0:00:35  Checking assertions in step 21..
+SBY  7:54:21 [hist_conservation_bmc] engine_0: ##   0:00:37  Checking assumptions in step 22..
+SBY  7:54:22 [hist_conservation_bmc] engine_0: ##   0:00:38  Checking assertions in step 22..
+SBY  7:54:25 [hist_conservation_bmc] engine_0: ##   0:00:41  Checking assumptions in step 23..
+SBY  7:54:27 [hist_conservation_bmc] engine_0: ##   0:00:42  Checking assertions in step 23..
+SBY  7:54:32 [hist_conservation_bmc] engine_0: ##   0:00:47  Checking assumptions in step 24..
+SBY  7:54:33 [hist_conservation_bmc] engine_0: ##   0:00:48  Checking assertions in step 24..
+SBY  7:54:42 [hist_conservation_bmc] engine_0: ##   0:00:57  Checking assumptions in step 25..
+SBY  7:54:43 [hist_conservation_bmc] engine_0: ##   0:00:58  Checking assertions in step 25..
+SBY  7:54:54 [hist_conservation_bmc] engine_0: ##   0:01:09  Checking assumptions in step 26..
+SBY  7:54:55 [hist_conservation_bmc] engine_0: ##   0:01:10  Checking assertions in step 26..
+SBY  7:55:05 [hist_conservation_bmc] engine_0: ##   0:01:20  Checking assumptions in step 27..
+SBY  7:55:06 [hist_conservation_bmc] engine_0: ##   0:01:21  Checking assertions in step 27..
+SBY  7:55:23 [hist_conservation_bmc] engine_0: ##   0:01:39  Checking assumptions in step 28..
+SBY  7:55:25 [hist_conservation_bmc] engine_0: ##   0:01:40  Checking assertions in step 28..
+SBY  7:55:38 [hist_conservation_bmc] engine_0: ##   0:01:53  Checking assumptions in step 29..
+SBY  7:55:39 [hist_conservation_bmc] engine_0: ##   0:01:55  Checking assertions in step 29..
+SBY  7:55:56 [hist_conservation_bmc] engine_0: ##   0:02:12  Checking assumptions in step 30..
+SBY  7:55:58 [hist_conservation_bmc] engine_0: ##   0:02:13  Checking assertions in step 30..
+SBY  7:56:18 [hist_conservation_bmc] engine_0: ##   0:02:33  Checking assumptions in step 31..
+SBY  7:56:19 [hist_conservation_bmc] engine_0: ##   0:02:34  Checking assertions in step 31..
+SBY  7:56:47 [hist_conservation_bmc] engine_0: ##   0:03:02  Checking assumptions in step 32..
+SBY  7:56:48 [hist_conservation_bmc] engine_0: ##   0:03:03  Checking assertions in step 32..
+SBY  7:57:01 [hist_conservation_bmc] engine_0: ##   0:03:16  Checking assumptions in step 33..
+SBY  7:57:03 [hist_conservation_bmc] engine_0: ##   0:03:18  Checking assertions in step 33..
+SBY  7:57:19 [hist_conservation_bmc] engine_0: ##   0:03:35  Checking assumptions in step 34..
+SBY  7:57:21 [hist_conservation_bmc] engine_0: ##   0:03:36  Checking assertions in step 34..
+SBY  7:57:38 [hist_conservation_bmc] engine_0: ##   0:03:53  Checking assumptions in step 35..
+SBY  7:57:40 [hist_conservation_bmc] engine_0: ##   0:03:55  Checking assertions in step 35..
+SBY  7:58:01 [hist_conservation_bmc] engine_0: ##   0:04:17  Checking assumptions in step 36..
+SBY  7:58:03 [hist_conservation_bmc] engine_0: ##   0:04:19  Checking assertions in step 36..
+SBY  7:58:23 [hist_conservation_bmc] engine_0: ##   0:04:39  Checking assumptions in step 37..
+SBY  7:58:25 [hist_conservation_bmc] engine_0: ##   0:04:40  Checking assertions in step 37..
+SBY  7:58:43 [hist_conservation_bmc] engine_0: ##   0:04:58  Checking assumptions in step 38..
+SBY  7:58:45 [hist_conservation_bmc] engine_0: ##   0:05:00  Checking assertions in step 38..
+SBY  7:59:05 [hist_conservation_bmc] engine_0: ##   0:05:20  Checking assumptions in step 39..
+SBY  7:59:07 [hist_conservation_bmc] engine_0: ##   0:05:22  Checking assertions in step 39..
+SBY  7:59:20 [hist_conservation_bmc] engine_0: ##   0:05:35  Status: passed
+SBY  7:59:20 [hist_conservation_bmc] engine_0: finished (returncode=0)
+SBY  7:59:20 [hist_conservation_bmc] engine_0: Status returned by engine: pass
+SBY  7:59:20 [hist_conservation_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:05:35 (335)
+SBY  7:59:20 [hist_conservation_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:05:34 (334)
+SBY  7:59:20 [hist_conservation_bmc] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  7:59:20 [hist_conservation_bmc] summary: engine_0 did not produce any traces
+SBY  7:59:20 [hist_conservation_bmc] DONE (PASS, rc=0)
+
+
+==== cover: {'task': 'cover', 'status': 'PASS', 'wall_s': 331.2, 'limit_s': 1800, 'what': 'reachability, smtbmc z3', 'covers_reached': [{'svh_line': 271, 'label': 'cover (f_pop && pend);', 'step': 35}, {'svh_line': 270, 'label': 'cover (sc_fire && f_idx == f_t && sc_data == CMAX);', 'step': 36}, {'svh_line': 272, 'label': "cover (sc_fire && sc_last && f_q0 == CNT_W'(3));", 'step': 39}]}
+SBY  7:53:44 [hist_conservation_cover] Removing directory '<repo>/formal/hist_conservation_cover'.
+SBY  7:53:44 [hist_conservation_cover] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_cover/src/hist_unit.sv'.
+SBY  7:53:44 [hist_conservation_cover] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_cover/src/hist_unit4.sv'.
+SBY  7:53:44 [hist_conservation_cover] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_cover/src/hist_unit_fv.svh'.
+SBY  7:53:44 [hist_conservation_cover] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_cover/src/hist_unit4_fv.svh'.
+SBY  7:53:44 [hist_conservation_cover] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_cover/src/hist_conservation_fv.sv'.
+SBY  7:53:44 [hist_conservation_cover] engine_0: smtbmc --unroll z3
+SBY  7:53:44 [hist_conservation_cover] base: starting process "cd hist_conservation_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:53:44 [hist_conservation_cover] base: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_cover] prep: starting process "cd hist_conservation_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:53:44 [hist_conservation_cover] prep: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_cover] smt2: starting process "cd hist_conservation_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:53:44 [hist_conservation_cover] smt2: finished (returncode=0)
+SBY  7:53:44 [hist_conservation_cover] engine_0: starting process "cd hist_conservation_cover; yosys-smtbmc -s z3 --presat --unroll -c --noprogress -t 48  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Solver: z3
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  7:53:44 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 15..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 16..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 17..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 18..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 19..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 20..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 21..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 22..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 23..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:00  Checking cover reachability in step 24..
+SBY  7:53:45 [hist_conservation_cover] engine_0: ##   0:00:01  Checking cover reachability in step 25..
+SBY  7:53:46 [hist_conservation_cover] engine_0: ##   0:00:01  Checking cover reachability in step 26..
+SBY  7:53:46 [hist_conservation_cover] engine_0: ##   0:00:01  Checking cover reachability in step 27..
+SBY  7:53:47 [hist_conservation_cover] engine_0: ##   0:00:02  Checking cover reachability in step 28..
+SBY  7:53:49 [hist_conservation_cover] engine_0: ##   0:00:04  Checking cover reachability in step 29..
+SBY  7:53:51 [hist_conservation_cover] engine_0: ##   0:00:06  Checking cover reachability in step 30..
+SBY  7:53:57 [hist_conservation_cover] engine_0: ##   0:00:13  Checking cover reachability in step 31..
+SBY  7:54:07 [hist_conservation_cover] engine_0: ##   0:00:22  Checking cover reachability in step 32..
+SBY  7:54:17 [hist_conservation_cover] engine_0: ##   0:00:32  Checking cover reachability in step 33..
+SBY  7:54:36 [hist_conservation_cover] engine_0: ##   0:00:51  Checking cover reachability in step 34..
+SBY  7:55:07 [hist_conservation_cover] engine_0: ##   0:01:22  Checking cover reachability in step 35..
+SBY  7:55:24 [hist_conservation_cover] engine_0: ##   0:01:39  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:270.58-271.28 ($flatten/g1.dut.$cover$hist_unit_fv.svh:270$1321) in step 35.
+SBY  7:55:55 [hist_conservation_cover] engine_0: ##   0:02:10  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  7:55:56 [hist_conservation_cover] engine_0: ##   0:02:12  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  7:55:56 [hist_conservation_cover] engine_0: ##   0:02:12  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  7:55:56 [hist_conservation_cover] engine_0: ##   0:02:12  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  7:55:56 [hist_conservation_cover] engine_0: ##   0:02:12  Checking cover reachability in step 35..
+SBY  7:56:48 [hist_conservation_cover] engine_0: ##   0:03:04  Checking cover reachability in step 36..
+SBY  7:57:09 [hist_conservation_cover] engine_0: ##   0:03:25  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:269.20-270.57 ($flatten/g1.dut.$cover$hist_unit_fv.svh:269$1320) in step 36.
+SBY  7:57:49 [hist_conservation_cover] engine_0: ##   0:04:04  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  7:57:51 [hist_conservation_cover] engine_0: ##   0:04:06  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  7:57:51 [hist_conservation_cover] engine_0: ##   0:04:06  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  7:57:51 [hist_conservation_cover] engine_0: ##   0:04:06  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  7:57:51 [hist_conservation_cover] engine_0: ##   0:04:06  Checking cover reachability in step 36..
+SBY  7:57:54 [hist_conservation_cover] engine_0: ##   0:04:09  Checking cover reachability in step 37..
+SBY  7:57:58 [hist_conservation_cover] engine_0: ##   0:04:13  Checking cover reachability in step 38..
+SBY  7:58:03 [hist_conservation_cover] engine_0: ##   0:04:18  Checking cover reachability in step 39..
+SBY  7:58:21 [hist_conservation_cover] engine_0: ##   0:04:37  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:271.29-272.54 ($flatten/g1.dut.$cover$hist_unit_fv.svh:271$1322) in step 39.
+SBY  7:59:10 [hist_conservation_cover] engine_0: ##   0:05:25  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  7:59:12 [hist_conservation_cover] engine_0: ##   0:05:27  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  7:59:12 [hist_conservation_cover] engine_0: ##   0:05:27  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  7:59:12 [hist_conservation_cover] engine_0: ##   0:05:27  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  7:59:15 [hist_conservation_cover] engine_0: ##   0:05:30  Status: passed
+SBY  7:59:15 [hist_conservation_cover] engine_0: finished (returncode=0)
+SBY  7:59:15 [hist_conservation_cover] engine_0: Status returned by engine: pass
+SBY  7:59:15 [hist_conservation_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:05:31 (331)
+SBY  7:59:15 [hist_conservation_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:05:29 (329)
+SBY  7:59:15 [hist_conservation_cover] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  7:59:15 [hist_conservation_cover] summary: cover trace: hist_conservation_cover/engine_0/trace0.vcd
+SBY  7:59:15 [hist_conservation_cover] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:270$1321 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:270.58-271.28 in step 35
+SBY  7:59:15 [hist_conservation_cover] summary: cover trace: hist_conservation_cover/engine_0/trace1.vcd
+SBY  7:59:15 [hist_conservation_cover] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:269$1320 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:269.20-270.57 in step 36
+SBY  7:59:15 [hist_conservation_cover] summary: cover trace: hist_conservation_cover/engine_0/trace2.vcd
+SBY  7:59:15 [hist_conservation_cover] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:271$1322 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:271.29-272.54 in step 39
+SBY  7:59:15 [hist_conservation_cover] DONE (PASS, rc=0)
+
+
+==== kind_l5: {'task': 'kind_l5', 'status': 'PASS', 'wall_s': 15.9, 'limit_s': 900, 'what': 'LOG2B_P=5, L free in {4,5}: unbounded, smtbmc z3 k-induction (P1-P4 + invariants incl. partial-scan / stale-bin invariants)', 'bmc_depth_checked': 1, 'method': 'k-induction'}
+SBY  7:53:51 [hist_conservation_kind_l5] Removing directory '<repo>/formal/hist_conservation_kind_l5'.
+SBY  7:53:51 [hist_conservation_kind_l5] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_kind_l5/src/hist_unit.sv'.
+SBY  7:53:51 [hist_conservation_kind_l5] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_kind_l5/src/hist_unit4.sv'.
+SBY  7:53:51 [hist_conservation_kind_l5] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_kind_l5/src/hist_unit_fv.svh'.
+SBY  7:53:51 [hist_conservation_kind_l5] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_kind_l5/src/hist_unit4_fv.svh'.
+SBY  7:53:51 [hist_conservation_kind_l5] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_kind_l5/src/hist_conservation_fv.sv'.
+SBY  7:53:51 [hist_conservation_kind_l5] engine_0: smtbmc --unroll z3
+SBY  7:53:51 [hist_conservation_kind_l5] base: starting process "cd hist_conservation_kind_l5/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:53:52 [hist_conservation_kind_l5] base: finished (returncode=0)
+SBY  7:53:52 [hist_conservation_kind_l5] prep: starting process "cd hist_conservation_kind_l5/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:53:52 [hist_conservation_kind_l5] prep: finished (returncode=0)
+SBY  7:53:52 [hist_conservation_kind_l5] smt2: starting process "cd hist_conservation_kind_l5/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:53:52 [hist_conservation_kind_l5] smt2: finished (returncode=0)
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.basecase: starting process "cd hist_conservation_kind_l5; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.induction: starting process "cd hist_conservation_kind_l5; yosys-smtbmc -s z3 --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  7:53:52 [hist_conservation_kind_l5] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:53:54 [hist_conservation_kind_l5] engine_0.induction: ##   0:00:02  Trying induction in step 1..
+SBY  7:53:54 [hist_conservation_kind_l5] engine_0.basecase: ##   0:00:02  Checking assumptions in step 1..
+SBY  7:53:57 [hist_conservation_kind_l5] engine_0.basecase: ##   0:00:04  Checking assertions in step 1..
+SBY  7:54:00 [hist_conservation_kind_l5] engine_0.basecase: ##   0:00:07  Status: passed
+SBY  7:54:00 [hist_conservation_kind_l5] engine_0.basecase: finished (returncode=0)
+SBY  7:54:00 [hist_conservation_kind_l5] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:54:07 [hist_conservation_kind_l5] engine_0.induction: ##   0:00:14  Temporal induction successful.
+SBY  7:54:07 [hist_conservation_kind_l5] engine_0.induction: ##   0:00:14  Status: passed
+SBY  7:54:07 [hist_conservation_kind_l5] engine_0.induction: finished (returncode=0)
+SBY  7:54:07 [hist_conservation_kind_l5] engine_0.induction: Status returned by engine for induction: pass
+SBY  7:54:07 [hist_conservation_kind_l5] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:15 (15)
+SBY  7:54:07 [hist_conservation_kind_l5] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:15 (15)
+SBY  7:54:07 [hist_conservation_kind_l5] summary: engine_0 (smtbmc --unroll z3) returned pass for basecase
+SBY  7:54:07 [hist_conservation_kind_l5] summary: engine_0 (smtbmc --unroll z3) returned pass for induction
+SBY  7:54:07 [hist_conservation_kind_l5] summary: engine_0 did not produce any traces
+SBY  7:54:07 [hist_conservation_kind_l5] summary: successful proof by k-induction.
+SBY  7:54:07 [hist_conservation_kind_l5] DONE (PASS, rc=0)
+
+
+==== bmc_l5: {'task': 'bmc_l5', 'status': 'PASS', 'wall_s': 681.0, 'limit_s': 1800, 'what': 'LOG2B_P=5, L free in {4,5}: bounded, abc bmc3', 'abc_frames_clean': 120, 'abc_last_frame_at_s': 676.34}
+SBY  7:53:54 [hist_conservation_bmc_l5] Removing directory '<repo>/formal/hist_conservation_bmc_l5'.
+SBY  7:53:54 [hist_conservation_bmc_l5] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_bmc_l5/src/hist_unit.sv'.
+SBY  7:53:54 [hist_conservation_bmc_l5] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_bmc_l5/src/hist_unit4.sv'.
+SBY  7:53:54 [hist_conservation_bmc_l5] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_bmc_l5/src/hist_unit_fv.svh'.
+SBY  7:53:54 [hist_conservation_bmc_l5] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_bmc_l5/src/hist_unit4_fv.svh'.
+SBY  7:53:54 [hist_conservation_bmc_l5] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_bmc_l5/src/hist_conservation_fv.sv'.
+SBY  7:53:54 [hist_conservation_bmc_l5] engine_0: abc bmc3
+SBY  7:53:54 [hist_conservation_bmc_l5] base: starting process "cd hist_conservation_bmc_l5/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:53:54 [hist_conservation_bmc_l5] base: finished (returncode=0)
+SBY  7:53:54 [hist_conservation_bmc_l5] prep: starting process "cd hist_conservation_bmc_l5/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:53:54 [hist_conservation_bmc_l5] prep: finished (returncode=0)
+SBY  7:53:54 [hist_conservation_bmc_l5] aig: starting process "cd hist_conservation_bmc_l5/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  7:53:55 [hist_conservation_bmc_l5] aig: finished (returncode=0)
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: starting process "cd hist_conservation_bmc_l5; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 120 -v; write_cex -a engine_0/trace.aiw'"
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: ABC command line: "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 120 -v; write_cex -a engine_0/trace.aiw".
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: Running "bmc3". PI/PO/Reg = 519/1/419. And =   6521. Lev =   127. ObjNums =  3573.
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: Params: FramesMax = 120. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: 1 + : Var =    1681. Cla =     4188. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: 2 + : Var =    2115. Cla =     4883. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: 3 + : Var =    2410. Cla =     5059. Conf =      3. Learn =      2.    0 MB   4 MB     0.02 sec
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: 4 + : Var =    2704. Cla =     5255. Conf =      5. Learn =      3.    0 MB   4 MB     0.02 sec
+SBY  7:53:55 [hist_conservation_bmc_l5] engine_0: 5 + : Var =    2976. Cla =     5394. Conf =      5. Learn =      3.    0 MB   4 MB     0.02 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 6 + : Var =    3256. Cla =     5597. Conf =      9. Learn =      6.    0 MB   4 MB     0.02 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 7 + : Var =    3520. Cla =     5769. Conf =     13. Learn =      9.    0 MB   4 MB     0.02 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 8 + : Var =    3783. Cla =     5961. Conf =     17. Learn =     12.    0 MB   4 MB     0.02 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 9 + : Var =    4023. Cla =     6091. Conf =     17. Learn =     12.    0 MB   4 MB     0.02 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 10 + : Var =    4271. Cla =     6293. Conf =     19. Learn =     13.    0 MB   4 MB     0.02 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 11 + : Var =    4503. Cla =     6456. Conf =     22. Learn =     15.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 12 + : Var =    4734. Cla =     6647. Conf =     25. Learn =     17.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 13 + : Var =    4950. Cla =     6802. Conf =     27. Learn =     18.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 14 + : Var =    5174. Cla =     7013. Conf =     30. Learn =     20.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 15 + : Var =    5382. Cla =     7193. Conf =     34. Learn =     23.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 16 + : Var =    5589. Cla =     7393. Conf =     38. Learn =     26.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 17 + : Var =    5754. Cla =     7480. Conf =     40. Learn =     27.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 18 + : Var =    5935. Cla =     7672. Conf =     42. Learn =     28.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 19 + : Var =    6100. Cla =     7832. Conf =     44. Learn =     29.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 20 + : Var =    6265. Cla =     8016. Conf =     47. Learn =     31.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 21 + : Var =    6406. Cla =     8136. Conf =     49. Learn =     32.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 22 + : Var =    6555. Cla =     8320. Conf =     52. Learn =     34.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 23 + : Var =    6688. Cla =     8472. Conf =     57. Learn =     38.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 24 + : Var =    6821. Cla =     8648. Conf =     62. Learn =     42.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 25 + : Var =    6930. Cla =     8760. Conf =     64. Learn =     43.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 26 + : Var =    7047. Cla =     8944. Conf =     67. Learn =     45.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 27 + : Var =    7148. Cla =     9088. Conf =     71. Learn =     48.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 28 + : Var =    7249. Cla =     9264. Conf =     75. Learn =     51.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 29 + : Var =    7334. Cla =     9400. Conf =     78. Learn =     53.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 30 + : Var =    7427. Cla =     9592. Conf =     82. Learn =     56.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 31 + : Var =    7504. Cla =     9752. Conf =     87. Learn =     60.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 32 + : Var =    7581. Cla =     9936. Conf =     92. Learn =     64.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 33 + : Var =    7581. Cla =     9936. Conf =     92. Learn =     64.    0 MB   4 MB     0.03 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 34 + : Var =   12258. Cla =    19991. Conf =    133. Learn =    103.    0 MB   5 MB     0.04 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 35 + : Var =   12668. Cla =    21009. Conf =    283. Learn =    251.    0 MB   5 MB     0.04 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 36 + : Var =   14049. Cla =    24617. Conf =   1757. Learn =   1689.    1 MB   5 MB     0.06 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 37 + : Var =   16058. Cla =    30631. Conf =   6023. Learn =   5893.    1 MB   5 MB     0.16 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 38 + : Var =   18143. Cla =    36952. Conf =  12468. Learn =  10288.    1 MB   6 MB     0.37 sec
+SBY  7:53:56 [hist_conservation_bmc_l5] engine_0: 39 + : Var =   20266. Cla =    43433. Conf =  20438. Learn =  13002.    1 MB   8 MB     0.67 sec
+SBY  7:53:57 [hist_conservation_bmc_l5] engine_0: 40 + : Var =   22410. Cla =    50052. Conf =  32902. Learn =  18631.    1 MB  10 MB     1.23 sec
+SBY  7:53:58 [hist_conservation_bmc_l5] engine_0: 41 + : Var =   24562. Cla =    56778. Conf =  48551. Learn =  20981.    1 MB  10 MB     2.16 sec
+SBY  7:53:59 [hist_conservation_bmc_l5] engine_0: 42 + : Var =   26714. Cla =    63547. Conf =  65204. Learn =  23066.    1 MB  10 MB     3.28 sec
+SBY  7:54:00 [hist_conservation_bmc_l5] engine_0: 43 + : Var =   28866. Cla =    70326. Conf =  88576. Learn =  27285.    1 MB  12 MB     4.90 sec
+SBY  7:54:02 [hist_conservation_bmc_l5] engine_0: 44 + : Var =   31018. Cla =    77106. Conf = 116131. Learn =  39594.    1 MB  15 MB     6.70 sec
+SBY  7:54:04 [hist_conservation_bmc_l5] engine_0: 45 + : Var =   33170. Cla =    83886. Conf = 140404. Learn =  37887.    1 MB  15 MB     8.30 sec
+SBY  7:54:06 [hist_conservation_bmc_l5] engine_0: 46 + : Var =   35322. Cla =    90666. Conf = 173341. Learn =  41717.    1 MB  17 MB    10.63 sec
+SBY  7:54:09 [hist_conservation_bmc_l5] engine_0: 47 + : Var =   37474. Cla =    97446. Conf = 210011. Learn =  46048.    1 MB  18 MB    13.62 sec
+SBY  7:54:12 [hist_conservation_bmc_l5] engine_0: 48 + : Var =   39626. Cla =   104226. Conf = 247351. Learn =  59972.    1 MB  22 MB    16.71 sec
+SBY  7:54:16 [hist_conservation_bmc_l5] engine_0: 49 + : Var =   41778. Cla =   111006. Conf = 284399. Learn =  58781.    1 MB  21 MB    20.05 sec
+SBY  7:54:20 [hist_conservation_bmc_l5] engine_0: 50 + : Var =   43930. Cla =   117786. Conf = 336046. Learn =  70757.    1 MB  26 MB    24.74 sec
+SBY  7:54:26 [hist_conservation_bmc_l5] engine_0: 51 + : Var =   46082. Cla =   124566. Conf = 392484. Learn =  71688.    1 MB  25 MB    30.20 sec
+SBY  7:54:31 [hist_conservation_bmc_l5] engine_0: 52 + : Var =   48234. Cla =   131346. Conf = 446656. Learn =  82157.    1 MB  29 MB    35.53 sec
+SBY  7:54:38 [hist_conservation_bmc_l5] engine_0: 53 + : Var =   50386. Cla =   138126. Conf = 510521. Learn =  84680.    1 MB  31 MB    42.58 sec
+SBY  7:54:45 [hist_conservation_bmc_l5] engine_0: 54 + : Var =   52538. Cla =   144906. Conf = 573927. Learn = 100611.    1 MB  36 MB    49.30 sec
+SBY  7:54:51 [hist_conservation_bmc_l5] engine_0: 55 + : Var =   54690. Cla =   151686. Conf = 633177. Learn = 101927.    1 MB  39 MB    55.01 sec
+SBY  7:54:58 [hist_conservation_bmc_l5] engine_0: 56 + : Var =   56842. Cla =   158466. Conf = 695976. Learn = 106700.    1 MB  40 MB    62.08 sec
+SBY  7:55:07 [hist_conservation_bmc_l5] engine_0: 57 + : Var =   58994. Cla =   165246. Conf = 774674. Learn = 100552.    1 MB  38 MB    71.31 sec
+SBY  7:55:15 [hist_conservation_bmc_l5] engine_0: 58 + : Var =   61146. Cla =   172026. Conf = 845059. Learn = 114887.    1 MB  42 MB    79.16 sec
+SBY  7:55:24 [hist_conservation_bmc_l5] engine_0: 59 + : Var =   63298. Cla =   178806. Conf = 920448. Learn = 112156.    1 MB  41 MB    88.01 sec
+SBY  7:55:33 [hist_conservation_bmc_l5] engine_0: 60 + : Var =   65450. Cla =   185586. Conf = 998090. Learn = 114996.    1 MB  42 MB    96.67 sec
+SBY  7:55:42 [hist_conservation_bmc_l5] engine_0: 61 + : Var =   67602. Cla =   192366. Conf =1070499. Learn = 116463.    1 MB  42 MB   105.77 sec
+SBY  7:55:52 [hist_conservation_bmc_l5] engine_0: 62 + : Var =   69754. Cla =   199146. Conf =1148158. Learn = 124677.    1 MB  45 MB   116.23 sec
+SBY  7:56:02 [hist_conservation_bmc_l5] engine_0: 63 + : Var =   71906. Cla =   205926. Conf =1231643. Learn = 130300.    1 MB  48 MB   125.71 sec
+SBY  7:56:12 [hist_conservation_bmc_l5] engine_0: 64 + : Var =   74058. Cla =   212706. Conf =1309709. Learn = 148191.    1 MB  55 MB   135.26 sec
+SBY  7:56:21 [hist_conservation_bmc_l5] engine_0: 65 + : Var =   76210. Cla =   219486. Conf =1385747. Learn = 127351.    1 MB  46 MB   144.70 sec
+SBY  7:56:31 [hist_conservation_bmc_l5] engine_0: 66 + : Var =   78362. Cla =   226266. Conf =1464305. Learn = 146107.    1 MB  53 MB   154.37 sec
+SBY  7:56:44 [hist_conservation_bmc_l5] engine_0: 67 + : Var =   80514. Cla =   233046. Conf =1557837. Learn = 157284.    1 MB  59 MB   167.50 sec
+SBY  7:56:55 [hist_conservation_bmc_l5] engine_0: 68 + : Var =   82666. Cla =   239826. Conf =1641093. Learn = 167203.    1 MB  62 MB   178.23 sec
+SBY  7:57:06 [hist_conservation_bmc_l5] engine_0: 69 + : Var =   84818. Cla =   246606. Conf =1725721. Learn = 151719.    1 MB  55 MB   189.92 sec
+SBY  7:57:20 [hist_conservation_bmc_l5] engine_0: 70 + : Var =   86970. Cla =   253386. Conf =1807715. Learn = 173666.    1 MB  63 MB   203.43 sec
+SBY  7:57:31 [hist_conservation_bmc_l5] engine_0: 71 + : Var =   89122. Cla =   260166. Conf =1893101. Learn = 154622.    1 MB  56 MB   214.82 sec
+SBY  7:57:44 [hist_conservation_bmc_l5] engine_0: 72 + : Var =   91274. Cla =   266946. Conf =1988262. Learn = 186047.    1 MB  66 MB   227.36 sec
+SBY  7:57:53 [hist_conservation_bmc_l5] engine_0: 73 + : Var =   93426. Cla =   273726. Conf =2072719. Learn = 166180.    1 MB  59 MB   236.27 sec
+SBY  7:58:05 [hist_conservation_bmc_l5] engine_0: 74 + : Var =   95578. Cla =   280506. Conf =2170283. Learn = 199684.    1 MB  72 MB   248.42 sec
+SBY  7:58:17 [hist_conservation_bmc_l5] engine_0: 75 + : Var =   97730. Cla =   287286. Conf =2268585. Learn = 195711.    1 MB  71 MB   260.37 sec
+SBY  7:58:25 [hist_conservation_bmc_l5] engine_0: 76 + : Var =   99882. Cla =   294066. Conf =2342949. Learn = 198612.    1 MB  73 MB   267.97 sec
+SBY  7:58:38 [hist_conservation_bmc_l5] engine_0: 77 + : Var =  102034. Cla =   300846. Conf =2441287. Learn = 189098.    1 MB  75 MB   280.62 sec
+SBY  7:58:45 [hist_conservation_bmc_l5] engine_0: 78 + : Var =  104186. Cla =   307626. Conf =2516047. Learn = 191237.    1 MB  74 MB   288.34 sec
+SBY  7:58:53 [hist_conservation_bmc_l5] engine_0: 79 + : Var =  106338. Cla =   314406. Conf =2590722. Learn = 194432.    1 MB  75 MB   296.05 sec
+SBY  7:59:01 [hist_conservation_bmc_l5] engine_0: 80 + : Var =  108490. Cla =   321186. Conf =2666464. Learn = 197300.    1 MB  78 MB   304.01 sec
+SBY  7:59:10 [hist_conservation_bmc_l5] engine_0: 81 + : Var =  110642. Cla =   327966. Conf =2751363. Learn = 207988.    1 MB  81 MB   312.75 sec
+SBY  7:59:18 [hist_conservation_bmc_l5] engine_0: 82 + : Var =  112794. Cla =   334746. Conf =2830761. Learn = 212364.    1 MB  82 MB   320.89 sec
+SBY  7:59:26 [hist_conservation_bmc_l5] engine_0: 83 + : Var =  114946. Cla =   341526. Conf =2909127. Learn = 215911.    1 MB  84 MB   328.42 sec
+SBY  7:59:37 [hist_conservation_bmc_l5] engine_0: 84 + : Var =  117098. Cla =   348306. Conf =3014990. Learn = 209254.    1 MB  82 MB   339.69 sec
+SBY  7:59:45 [hist_conservation_bmc_l5] engine_0: 85 + : Var =  119250. Cla =   355086. Conf =3101006. Learn = 192304.    1 MB  89 MB   347.86 sec
+SBY  7:59:55 [hist_conservation_bmc_l5] engine_0: 86 + : Var =  121402. Cla =   361866. Conf =3182221. Learn = 183099.    1 MB  82 MB   357.83 sec
+SBY  8:00:06 [hist_conservation_bmc_l5] engine_0: 87 + : Var =  123554. Cla =   368646. Conf =3273456. Learn = 193582.    1 MB  86 MB   368.85 sec
+SBY  8:00:17 [hist_conservation_bmc_l5] engine_0: 88 + : Var =  125706. Cla =   375426. Conf =3357694. Learn = 205383.    1 MB  90 MB   379.33 sec
+SBY  8:00:25 [hist_conservation_bmc_l5] engine_0: 89 + : Var =  127858. Cla =   382206. Conf =3440274. Learn = 219717.    1 MB  94 MB   387.85 sec
+SBY  8:00:37 [hist_conservation_bmc_l5] engine_0: 90 + : Var =  130010. Cla =   388986. Conf =3533130. Learn = 247395.    1 MB 109 MB   399.94 sec
+SBY  8:00:48 [hist_conservation_bmc_l5] engine_0: 91 + : Var =  132162. Cla =   395766. Conf =3613882. Learn = 215154.    1 MB  94 MB   410.83 sec
+SBY  8:00:59 [hist_conservation_bmc_l5] engine_0: 92 + : Var =  134314. Cla =   402546. Conf =3688757. Learn = 239638.    1 MB 101 MB   421.54 sec
+SBY  8:01:08 [hist_conservation_bmc_l5] engine_0: 93 + : Var =  136466. Cla =   409326. Conf =3762361. Learn = 265125.    1 MB 111 MB   430.52 sec
+SBY  8:01:16 [hist_conservation_bmc_l5] engine_0: 94 + : Var =  138618. Cla =   416106. Conf =3836742. Learn = 251522.    1 MB 104 MB   438.52 sec
+SBY  8:01:26 [hist_conservation_bmc_l5] engine_0: 95 + : Var =  140770. Cla =   422886. Conf =3916813. Learn = 260265.    1 MB 114 MB   448.38 sec
+SBY  8:01:40 [hist_conservation_bmc_l5] engine_0: 96 + : Var =  142922. Cla =   429666. Conf =3999305. Learn = 221628.    1 MB  95 MB   462.07 sec
+SBY  8:01:47 [hist_conservation_bmc_l5] engine_0: 97 + : Var =  145074. Cla =   436446. Conf =4070675. Learn = 240296.    1 MB 104 MB   469.02 sec
+SBY  8:01:56 [hist_conservation_bmc_l5] engine_0: 98 + : Var =  147226. Cla =   443226. Conf =4144186. Learn = 263981.    1 MB 114 MB   478.06 sec
+SBY  8:02:04 [hist_conservation_bmc_l5] engine_0: 99 + : Var =  149378. Cla =   450006. Conf =4210300. Learn = 281844.    1 MB 121 MB   486.30 sec
+SBY  8:02:13 [hist_conservation_bmc_l5] engine_0: 100 + : Var =  151530. Cla =   456786. Conf =4286466. Learn = 246606.    1 MB 104 MB   495.45 sec
+SBY  8:02:22 [hist_conservation_bmc_l5] engine_0: 101 + : Var =  153682. Cla =   463566. Conf =4361795. Learn = 273893.    1 MB 116 MB   504.46 sec
+SBY  8:02:33 [hist_conservation_bmc_l5] engine_0: 102 + : Var =  155834. Cla =   470346. Conf =4449538. Learn = 259115.    1 MB 112 MB   515.11 sec
+SBY  8:02:40 [hist_conservation_bmc_l5] engine_0: 103 + : Var =  157986. Cla =   477126. Conf =4515198. Learn = 274242.    1 MB 116 MB   521.49 sec
+SBY  8:02:48 [hist_conservation_bmc_l5] engine_0: 104 + : Var =  160138. Cla =   483906. Conf =4585704. Learn = 290995.    1 MB 127 MB   530.09 sec
+SBY  8:02:56 [hist_conservation_bmc_l5] engine_0: 105 + : Var =  162290. Cla =   490686. Conf =4655254. Learn = 261849.    1 MB 113 MB   537.92 sec
+SBY  8:03:08 [hist_conservation_bmc_l5] engine_0: 106 + : Var =  164442. Cla =   497466. Conf =4759824. Learn = 269110.    1 MB 118 MB   549.51 sec
+SBY  8:03:16 [hist_conservation_bmc_l5] engine_0: 107 + : Var =  166594. Cla =   504246. Conf =4831303. Learn = 291790.    1 MB 126 MB   557.70 sec
+SBY  8:03:24 [hist_conservation_bmc_l5] engine_0: 108 + : Var =  168746. Cla =   511026. Conf =4898051. Learn = 308970.    1 MB 134 MB   566.03 sec
+SBY  8:03:33 [hist_conservation_bmc_l5] engine_0: 109 + : Var =  170898. Cla =   517806. Conf =4976952. Learn = 292470.    1 MB 128 MB   574.44 sec
+SBY  8:03:42 [hist_conservation_bmc_l5] engine_0: 110 + : Var =  173050. Cla =   524586. Conf =5049888. Learn = 268143.    2 MB 126 MB   584.01 sec
+SBY  8:03:50 [hist_conservation_bmc_l5] engine_0: 111 + : Var =  175202. Cla =   531366. Conf =5119301. Learn = 253566.    2 MB 118 MB   591.85 sec
+SBY  8:04:00 [hist_conservation_bmc_l5] engine_0: 112 + : Var =  177354. Cla =   538146. Conf =5200583. Learn = 257152.    2 MB 122 MB   601.84 sec
+SBY  8:04:10 [hist_conservation_bmc_l5] engine_0: 113 + : Var =  179506. Cla =   544926. Conf =5267242. Learn = 254923.    2 MB 118 MB   611.86 sec
+SBY  8:04:19 [hist_conservation_bmc_l5] engine_0: 114 + : Var =  181658. Cla =   551706. Conf =5331353. Learn = 319032.    2 MB 150 MB   620.28 sec
+SBY  8:04:29 [hist_conservation_bmc_l5] engine_0: 115 + : Var =  183810. Cla =   558486. Conf =5407888. Learn = 272088.    2 MB 126 MB   630.54 sec
+SBY  8:04:40 [hist_conservation_bmc_l5] engine_0: 116 + : Var =  185962. Cla =   565266. Conf =5493577. Learn = 302666.    2 MB 142 MB   641.34 sec
+SBY  8:04:51 [hist_conservation_bmc_l5] engine_0: 117 + : Var =  188114. Cla =   572046. Conf =5572461. Learn = 329039.    2 MB 153 MB   652.50 sec
+SBY  8:05:03 [hist_conservation_bmc_l5] engine_0: 118 + : Var =  190266. Cla =   578826. Conf =5657996. Learn = 281107.    2 MB 130 MB   665.14 sec
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: 119 + : Var =  192418. Cla =   585606. Conf =5741265. Learn = 307835.    2 MB 144 MB   676.34 sec
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: Runtime:  CNF = 0.2 sec (0.0 %)  UNSAT = 676.1 sec (100.0 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 163  Vars = 192418  Used = 191021 (99.27 %)
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: Buffs = 55094. Dups = 0.   Hash hits = 6205.  Hash misses = 142596.  UniProps = 0.
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: No output asserted in 120 frames. Resource limit reached (conf limit 0). Time =   676.36 sec
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: Counter-example is not available.
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: finished (returncode=0)
+SBY  8:05:15 [hist_conservation_bmc_l5] engine_0: Status returned by engine: PASS
+SBY  8:05:15 [hist_conservation_bmc_l5] summary: Elapsed clock time [H:MM:SS (secs)]: 0:11:20 (680)
+SBY  8:05:15 [hist_conservation_bmc_l5] summary: Elapsed process time [H:MM:SS (secs)]: 0:11:17 (677)
+SBY  8:05:15 [hist_conservation_bmc_l5] summary: engine_0 (abc bmc3) returned PASS
+SBY  8:05:15 [hist_conservation_bmc_l5] summary: engine_0 did not produce any traces
+SBY  8:05:15 [hist_conservation_bmc_l5] DONE (PASS, rc=0)
+
+
+==== cover_l5: {'task': 'cover_l5', 'status': 'PASS', 'wall_s': 857.1, 'limit_s': 1800, 'what': 'LOG2B_P=5, L free in {4,5}: reachability of the base covers and of a completed partial (L=4) scan, smtbmc z3', 'covers_reached': [{'svh_line': 275, 'label': "cover (sc_fire && sc_last && sc_l == 4'd4);", 'step': 51}, {'svh_line': 271, 'label': 'cover (f_pop && pend);', 'step': 51}, {'svh_line': 270, 'label': 'cover (sc_fire && f_idx == f_t && sc_data == CMAX);', 'step': 52}, {'svh_line': 272, 'label': "cover (sc_fire && sc_last && f_q0 == CNT_W'(3));", 'step': 55}]}
+SBY  7:54:07 [hist_conservation_cover_l5] Removing directory '<repo>/formal/hist_conservation_cover_l5'.
+SBY  7:54:07 [hist_conservation_cover_l5] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_cover_l5/src/hist_unit.sv'.
+SBY  7:54:07 [hist_conservation_cover_l5] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_cover_l5/src/hist_unit4.sv'.
+SBY  7:54:07 [hist_conservation_cover_l5] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_cover_l5/src/hist_unit_fv.svh'.
+SBY  7:54:07 [hist_conservation_cover_l5] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_cover_l5/src/hist_unit4_fv.svh'.
+SBY  7:54:07 [hist_conservation_cover_l5] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_cover_l5/src/hist_conservation_fv.sv'.
+SBY  7:54:07 [hist_conservation_cover_l5] engine_0: smtbmc --unroll z3
+SBY  7:54:07 [hist_conservation_cover_l5] base: starting process "cd hist_conservation_cover_l5/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:54:07 [hist_conservation_cover_l5] base: finished (returncode=0)
+SBY  7:54:07 [hist_conservation_cover_l5] prep: starting process "cd hist_conservation_cover_l5/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:54:07 [hist_conservation_cover_l5] prep: finished (returncode=0)
+SBY  7:54:07 [hist_conservation_cover_l5] smt2: starting process "cd hist_conservation_cover_l5/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:54:08 [hist_conservation_cover_l5] smt2: finished (returncode=0)
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: starting process "cd hist_conservation_cover_l5; yosys-smtbmc -s z3 --presat --unroll -c --noprogress -t 60  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Solver: z3
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 12..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 13..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 14..
+SBY  7:54:08 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 15..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:00  Checking cover reachability in step 16..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 17..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 18..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 19..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 20..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 21..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 22..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 23..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 24..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 25..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 26..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 27..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 28..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 29..
+SBY  7:54:09 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 30..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:01  Checking cover reachability in step 31..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 32..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 33..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 34..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 35..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 36..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 37..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 38..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 39..
+SBY  7:54:10 [hist_conservation_cover_l5] engine_0: ##   0:00:02  Checking cover reachability in step 40..
+SBY  7:54:11 [hist_conservation_cover_l5] engine_0: ##   0:00:03  Checking cover reachability in step 41..
+SBY  7:54:12 [hist_conservation_cover_l5] engine_0: ##   0:00:04  Checking cover reachability in step 42..
+SBY  7:54:14 [hist_conservation_cover_l5] engine_0: ##   0:00:06  Checking cover reachability in step 43..
+SBY  7:54:17 [hist_conservation_cover_l5] engine_0: ##   0:00:09  Checking cover reachability in step 44..
+SBY  7:54:22 [hist_conservation_cover_l5] engine_0: ##   0:00:14  Checking cover reachability in step 45..
+SBY  7:54:27 [hist_conservation_cover_l5] engine_0: ##   0:00:19  Checking cover reachability in step 46..
+SBY  7:54:39 [hist_conservation_cover_l5] engine_0: ##   0:00:31  Checking cover reachability in step 47..
+SBY  7:54:56 [hist_conservation_cover_l5] engine_0: ##   0:00:48  Checking cover reachability in step 48..
+SBY  7:55:11 [hist_conservation_cover_l5] engine_0: ##   0:01:02  Checking cover reachability in step 49..
+SBY  7:55:53 [hist_conservation_cover_l5] engine_0: ##   0:01:45  Checking cover reachability in step 50..
+SBY  7:56:40 [hist_conservation_cover_l5] engine_0: ##   0:02:32  Checking cover reachability in step 51..
+SBY  7:57:38 [hist_conservation_cover_l5] engine_0: ##   0:03:30  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:272.55-275.49 ($flatten/g1.dut.$cover$hist_unit_fv.svh:272$1504) in step 51.
+SBY  7:57:38 [hist_conservation_cover_l5] engine_0: ##   0:03:30  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:270.58-271.28 ($flatten/g1.dut.$cover$hist_unit_fv.svh:270$1502) in step 51.
+SBY  7:59:21 [hist_conservation_cover_l5] engine_0: ##   0:05:13  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  7:59:25 [hist_conservation_cover_l5] engine_0: ##   0:05:17  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  7:59:25 [hist_conservation_cover_l5] engine_0: ##   0:05:17  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  7:59:25 [hist_conservation_cover_l5] engine_0: ##   0:05:17  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  7:59:25 [hist_conservation_cover_l5] engine_0: ##   0:05:17  Checking cover reachability in step 51..
+SBY  8:00:25 [hist_conservation_cover_l5] engine_0: ##   0:06:17  waiting for solver (1 minute)
+SBY  8:00:37 [hist_conservation_cover_l5] engine_0: ##   0:06:29  Checking cover reachability in step 52..
+SBY  8:01:37 [hist_conservation_cover_l5] engine_0: ##   0:07:29  waiting for solver (1 minute)
+SBY  8:02:05 [hist_conservation_cover_l5] engine_0: ##   0:07:57  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:269.20-270.57 ($flatten/g1.dut.$cover$hist_unit_fv.svh:269$1501) in step 52.
+SBY  8:04:11 [hist_conservation_cover_l5] engine_0: ##   0:10:03  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  8:04:16 [hist_conservation_cover_l5] engine_0: ##   0:10:08  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  8:04:16 [hist_conservation_cover_l5] engine_0: ##   0:10:08  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  8:04:16 [hist_conservation_cover_l5] engine_0: ##   0:10:08  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  8:04:17 [hist_conservation_cover_l5] engine_0: ##   0:10:08  Checking cover reachability in step 52..
+SBY  8:04:26 [hist_conservation_cover_l5] engine_0: ##   0:10:18  Checking cover reachability in step 53..
+SBY  8:04:39 [hist_conservation_cover_l5] engine_0: ##   0:10:31  Checking cover reachability in step 54..
+SBY  8:04:56 [hist_conservation_cover_l5] engine_0: ##   0:10:48  Checking cover reachability in step 55..
+SBY  8:05:55 [hist_conservation_cover_l5] engine_0: ##   0:11:47  Reached cover statement at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:271.29-272.54 ($flatten/g1.dut.$cover$hist_unit_fv.svh:271$1503) in step 55.
+SBY  8:08:12 [hist_conservation_cover_l5] engine_0: ##   0:14:03  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  8:08:17 [hist_conservation_cover_l5] engine_0: ##   0:14:09  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  8:08:17 [hist_conservation_cover_l5] engine_0: ##   0:14:09  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  8:08:17 [hist_conservation_cover_l5] engine_0: ##   0:14:09  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  8:08:24 [hist_conservation_cover_l5] engine_0: ##   0:14:16  Status: passed
+SBY  8:08:24 [hist_conservation_cover_l5] engine_0: finished (returncode=0)
+SBY  8:08:24 [hist_conservation_cover_l5] engine_0: Status returned by engine: pass
+SBY  8:08:24 [hist_conservation_cover_l5] summary: Elapsed clock time [H:MM:SS (secs)]: 0:14:17 (857)
+SBY  8:08:24 [hist_conservation_cover_l5] summary: Elapsed process time [H:MM:SS (secs)]: 0:14:14 (854)
+SBY  8:08:24 [hist_conservation_cover_l5] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  8:08:24 [hist_conservation_cover_l5] summary: cover trace: hist_conservation_cover_l5/engine_0/trace0.vcd
+SBY  8:08:24 [hist_conservation_cover_l5] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:270$1502 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:270.58-271.28 in step 51
+SBY  8:08:24 [hist_conservation_cover_l5] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:272$1504 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:272.55-275.49 in step 51
+SBY  8:08:24 [hist_conservation_cover_l5] summary: cover trace: hist_conservation_cover_l5/engine_0/trace1.vcd
+SBY  8:08:24 [hist_conservation_cover_l5] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:269$1501 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:269.20-270.57 in step 52
+SBY  8:08:24 [hist_conservation_cover_l5] summary: cover trace: hist_conservation_cover_l5/engine_0/trace2.vcd
+SBY  8:08:24 [hist_conservation_cover_l5] summary:   reached cover statement hist_conservation_fv.$flatten\g1.dut.$cover$hist_unit_fv.svh:271$1503 at hist_conservation_fv.sv:39.64-45.54|hist_unit_fv.svh:271.29-272.54 in step 55
+SBY  8:08:24 [hist_conservation_cover_l5] DONE (PASS, rc=0)
+
+
+==== kind4: {'task': 'kind4', 'status': 'PASS', 'wall_s': 8.8, 'limit_s': 900, 'what': 'hist_unit4, LOG2B_P=4: unbounded, smtbmc z3 k-induction (P1-P4 + invariants incl. H1/H2 forwarding with bank id, H5 drain, H6 clear, H7 swap)', 'bmc_depth_checked': 1, 'method': 'k-induction'}
+SBY  7:59:15 [hist_conservation_kind4] Removing directory '<repo>/formal/hist_conservation_kind4'.
+SBY  7:59:15 [hist_conservation_kind4] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_kind4/src/hist_unit.sv'.
+SBY  7:59:15 [hist_conservation_kind4] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_kind4/src/hist_unit4.sv'.
+SBY  7:59:15 [hist_conservation_kind4] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_kind4/src/hist_unit_fv.svh'.
+SBY  7:59:15 [hist_conservation_kind4] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_kind4/src/hist_unit4_fv.svh'.
+SBY  7:59:15 [hist_conservation_kind4] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_kind4/src/hist_conservation_fv.sv'.
+SBY  7:59:15 [hist_conservation_kind4] engine_0: smtbmc --unroll z3
+SBY  7:59:15 [hist_conservation_kind4] base: starting process "cd hist_conservation_kind4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:59:15 [hist_conservation_kind4] base: finished (returncode=0)
+SBY  7:59:15 [hist_conservation_kind4] prep: starting process "cd hist_conservation_kind4/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:59:15 [hist_conservation_kind4] prep: finished (returncode=0)
+SBY  7:59:15 [hist_conservation_kind4] smt2: starting process "cd hist_conservation_kind4/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:59:16 [hist_conservation_kind4] smt2: finished (returncode=0)
+SBY  7:59:16 [hist_conservation_kind4] engine_0.basecase: starting process "cd hist_conservation_kind4; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 2  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:59:16 [hist_conservation_kind4] engine_0.induction: starting process "cd hist_conservation_kind4; yosys-smtbmc -s z3 --presat --unroll -i --noprogress -t 2  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  7:59:16 [hist_conservation_kind4] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  7:59:16 [hist_conservation_kind4] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  7:59:16 [hist_conservation_kind4] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:59:16 [hist_conservation_kind4] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  7:59:16 [hist_conservation_kind4] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  7:59:17 [hist_conservation_kind4] engine_0.basecase: ##   0:00:01  Checking assumptions in step 1..
+SBY  7:59:17 [hist_conservation_kind4] engine_0.induction: ##   0:00:01  Trying induction in step 1..
+SBY  7:59:19 [hist_conservation_kind4] engine_0.basecase: ##   0:00:03  Checking assertions in step 1..
+SBY  7:59:21 [hist_conservation_kind4] engine_0.basecase: ##   0:00:05  Status: passed
+SBY  7:59:21 [hist_conservation_kind4] engine_0.basecase: finished (returncode=0)
+SBY  7:59:21 [hist_conservation_kind4] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  7:59:24 [hist_conservation_kind4] engine_0.induction: ##   0:00:08  Temporal induction successful.
+SBY  7:59:24 [hist_conservation_kind4] engine_0.induction: ##   0:00:08  Status: passed
+SBY  7:59:24 [hist_conservation_kind4] engine_0.induction: finished (returncode=0)
+SBY  7:59:24 [hist_conservation_kind4] engine_0.induction: Status returned by engine for induction: pass
+SBY  7:59:24 [hist_conservation_kind4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:08 (8)
+SBY  7:59:24 [hist_conservation_kind4] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:08 (8)
+SBY  7:59:24 [hist_conservation_kind4] summary: engine_0 (smtbmc --unroll z3) returned pass for basecase
+SBY  7:59:24 [hist_conservation_kind4] summary: engine_0 (smtbmc --unroll z3) returned pass for induction
+SBY  7:59:24 [hist_conservation_kind4] summary: engine_0 did not produce any traces
+SBY  7:59:24 [hist_conservation_kind4] summary: successful proof by k-induction.
+SBY  7:59:24 [hist_conservation_kind4] DONE (PASS, rc=0)
+
+
+==== bmc4: {'task': 'bmc4', 'status': 'PASS', 'wall_s': 313.3, 'limit_s': 1800, 'what': 'hist_unit4, LOG2B_P=4: bounded, smtbmc z3', 'bmc_depth_checked': 29}
+SBY  7:59:20 [hist_conservation_bmc4] Removing directory '<repo>/formal/hist_conservation_bmc4'.
+SBY  7:59:20 [hist_conservation_bmc4] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_bmc4/src/hist_unit.sv'.
+SBY  7:59:20 [hist_conservation_bmc4] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_bmc4/src/hist_unit4.sv'.
+SBY  7:59:20 [hist_conservation_bmc4] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_bmc4/src/hist_unit_fv.svh'.
+SBY  7:59:20 [hist_conservation_bmc4] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_bmc4/src/hist_unit4_fv.svh'.
+SBY  7:59:20 [hist_conservation_bmc4] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_bmc4/src/hist_conservation_fv.sv'.
+SBY  7:59:20 [hist_conservation_bmc4] engine_0: smtbmc --unroll z3
+SBY  7:59:20 [hist_conservation_bmc4] base: starting process "cd hist_conservation_bmc4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:59:20 [hist_conservation_bmc4] base: finished (returncode=0)
+SBY  7:59:20 [hist_conservation_bmc4] prep: starting process "cd hist_conservation_bmc4/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:59:20 [hist_conservation_bmc4] prep: finished (returncode=0)
+SBY  7:59:20 [hist_conservation_bmc4] smt2: starting process "cd hist_conservation_bmc4/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:59:20 [hist_conservation_bmc4] smt2: finished (returncode=0)
+SBY  7:59:20 [hist_conservation_bmc4] engine_0: starting process "cd hist_conservation_bmc4; yosys-smtbmc -s z3 --presat --unroll --noprogress -t 30  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  7:59:20 [hist_conservation_bmc4] engine_0: ##   0:00:00  Solver: z3
+SBY  7:59:20 [hist_conservation_bmc4] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  7:59:20 [hist_conservation_bmc4] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  7:59:21 [hist_conservation_bmc4] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  7:59:22 [hist_conservation_bmc4] engine_0: ##   0:00:01  Checking assertions in step 1..
+SBY  7:59:23 [hist_conservation_bmc4] engine_0: ##   0:00:02  Checking assumptions in step 2..
+SBY  7:59:24 [hist_conservation_bmc4] engine_0: ##   0:00:03  Checking assertions in step 2..
+SBY  7:59:25 [hist_conservation_bmc4] engine_0: ##   0:00:04  Checking assumptions in step 3..
+SBY  7:59:25 [hist_conservation_bmc4] engine_0: ##   0:00:05  Checking assertions in step 3..
+SBY  7:59:26 [hist_conservation_bmc4] engine_0: ##   0:00:05  Checking assumptions in step 4..
+SBY  7:59:27 [hist_conservation_bmc4] engine_0: ##   0:00:06  Checking assertions in step 4..
+SBY  7:59:28 [hist_conservation_bmc4] engine_0: ##   0:00:07  Checking assumptions in step 5..
+SBY  7:59:29 [hist_conservation_bmc4] engine_0: ##   0:00:08  Checking assertions in step 5..
+SBY  7:59:30 [hist_conservation_bmc4] engine_0: ##   0:00:09  Checking assumptions in step 6..
+SBY  7:59:31 [hist_conservation_bmc4] engine_0: ##   0:00:10  Checking assertions in step 6..
+SBY  7:59:32 [hist_conservation_bmc4] engine_0: ##   0:00:11  Checking assumptions in step 7..
+SBY  7:59:33 [hist_conservation_bmc4] engine_0: ##   0:00:12  Checking assertions in step 7..
+SBY  7:59:34 [hist_conservation_bmc4] engine_0: ##   0:00:13  Checking assumptions in step 8..
+SBY  7:59:35 [hist_conservation_bmc4] engine_0: ##   0:00:14  Checking assertions in step 8..
+SBY  7:59:36 [hist_conservation_bmc4] engine_0: ##   0:00:16  Checking assumptions in step 9..
+SBY  7:59:38 [hist_conservation_bmc4] engine_0: ##   0:00:17  Checking assertions in step 9..
+SBY  7:59:39 [hist_conservation_bmc4] engine_0: ##   0:00:18  Checking assumptions in step 10..
+SBY  7:59:41 [hist_conservation_bmc4] engine_0: ##   0:00:20  Checking assertions in step 10..
+SBY  7:59:44 [hist_conservation_bmc4] engine_0: ##   0:00:23  Checking assumptions in step 11..
+SBY  7:59:45 [hist_conservation_bmc4] engine_0: ##   0:00:24  Checking assertions in step 11..
+SBY  7:59:51 [hist_conservation_bmc4] engine_0: ##   0:00:30  Checking assumptions in step 12..
+SBY  7:59:52 [hist_conservation_bmc4] engine_0: ##   0:00:31  Checking assertions in step 12..
+SBY  8:00:02 [hist_conservation_bmc4] engine_0: ##   0:00:41  Checking assumptions in step 13..
+SBY  8:00:03 [hist_conservation_bmc4] engine_0: ##   0:00:42  Checking assertions in step 13..
+SBY  8:00:17 [hist_conservation_bmc4] engine_0: ##   0:00:56  Checking assumptions in step 14..
+SBY  8:00:18 [hist_conservation_bmc4] engine_0: ##   0:00:58  Checking assertions in step 14..
+SBY  8:00:35 [hist_conservation_bmc4] engine_0: ##   0:01:14  Checking assumptions in step 15..
+SBY  8:00:36 [hist_conservation_bmc4] engine_0: ##   0:01:15  Checking assertions in step 15..
+SBY  8:01:01 [hist_conservation_bmc4] engine_0: ##   0:01:40  Checking assumptions in step 16..
+SBY  8:01:02 [hist_conservation_bmc4] engine_0: ##   0:01:41  Checking assertions in step 16..
+SBY  8:01:22 [hist_conservation_bmc4] engine_0: ##   0:02:02  Checking assumptions in step 17..
+SBY  8:01:24 [hist_conservation_bmc4] engine_0: ##   0:02:03  Checking assertions in step 17..
+SBY  8:01:56 [hist_conservation_bmc4] engine_0: ##   0:02:35  Checking assumptions in step 18..
+SBY  8:01:58 [hist_conservation_bmc4] engine_0: ##   0:02:37  Checking assertions in step 18..
+SBY  8:02:05 [hist_conservation_bmc4] engine_0: ##   0:02:44  Checking assumptions in step 19..
+SBY  8:02:06 [hist_conservation_bmc4] engine_0: ##   0:02:46  Checking assertions in step 19..
+SBY  8:02:16 [hist_conservation_bmc4] engine_0: ##   0:02:55  Checking assumptions in step 20..
+SBY  8:02:18 [hist_conservation_bmc4] engine_0: ##   0:02:57  Checking assertions in step 20..
+SBY  8:02:27 [hist_conservation_bmc4] engine_0: ##   0:03:06  Checking assumptions in step 21..
+SBY  8:02:29 [hist_conservation_bmc4] engine_0: ##   0:03:08  Checking assertions in step 21..
+SBY  8:02:38 [hist_conservation_bmc4] engine_0: ##   0:03:17  Checking assumptions in step 22..
+SBY  8:02:40 [hist_conservation_bmc4] engine_0: ##   0:03:19  Checking assertions in step 22..
+SBY  8:02:51 [hist_conservation_bmc4] engine_0: ##   0:03:30  Checking assumptions in step 23..
+SBY  8:02:53 [hist_conservation_bmc4] engine_0: ##   0:03:32  Checking assertions in step 23..
+SBY  8:03:05 [hist_conservation_bmc4] engine_0: ##   0:03:45  Checking assumptions in step 24..
+SBY  8:03:08 [hist_conservation_bmc4] engine_0: ##   0:03:47  Checking assertions in step 24..
+SBY  8:03:22 [hist_conservation_bmc4] engine_0: ##   0:04:02  Checking assumptions in step 25..
+SBY  8:03:25 [hist_conservation_bmc4] engine_0: ##   0:04:04  Checking assertions in step 25..
+SBY  8:03:38 [hist_conservation_bmc4] engine_0: ##   0:04:17  Checking assumptions in step 26..
+SBY  8:03:41 [hist_conservation_bmc4] engine_0: ##   0:04:20  Checking assertions in step 26..
+SBY  8:03:51 [hist_conservation_bmc4] engine_0: ##   0:04:30  Checking assumptions in step 27..
+SBY  8:03:53 [hist_conservation_bmc4] engine_0: ##   0:04:32  Checking assertions in step 27..
+SBY  8:04:05 [hist_conservation_bmc4] engine_0: ##   0:04:44  Checking assumptions in step 28..
+SBY  8:04:07 [hist_conservation_bmc4] engine_0: ##   0:04:46  Checking assertions in step 28..
+SBY  8:04:19 [hist_conservation_bmc4] engine_0: ##   0:04:59  Checking assumptions in step 29..
+SBY  8:04:22 [hist_conservation_bmc4] engine_0: ##   0:05:01  Checking assertions in step 29..
+SBY  8:04:33 [hist_conservation_bmc4] engine_0: ##   0:05:12  Status: passed
+SBY  8:04:33 [hist_conservation_bmc4] engine_0: finished (returncode=0)
+SBY  8:04:33 [hist_conservation_bmc4] engine_0: Status returned by engine: pass
+SBY  8:04:33 [hist_conservation_bmc4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:05:13 (313)
+SBY  8:04:33 [hist_conservation_bmc4] summary: Elapsed process time [H:MM:SS (secs)]: 0:05:12 (312)
+SBY  8:04:33 [hist_conservation_bmc4] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  8:04:33 [hist_conservation_bmc4] summary: engine_0 did not produce any traces
+SBY  8:04:33 [hist_conservation_bmc4] DONE (PASS, rc=0)
+
+
+==== cover4: {'task': 'cover4', 'status': 'PASS', 'wall_s': 532.8, 'limit_s': 1800, 'what': 'hist_unit4, LOG2B_P=4: reachability (saturated tracked bin scanned, pend / last-pop overlap), smtbmc z3'}
+SBY  7:59:24 [hist_conservation_cover4] Removing directory '<repo>/formal/hist_conservation_cover4'.
+SBY  7:59:24 [hist_conservation_cover4] Copy '<repo>/rtl/hist_unit.sv' to '<repo>/formal/hist_conservation_cover4/src/hist_unit.sv'.
+SBY  7:59:24 [hist_conservation_cover4] Copy '<repo>/rtl/hist_unit4.sv' to '<repo>/formal/hist_conservation_cover4/src/hist_unit4.sv'.
+SBY  7:59:24 [hist_conservation_cover4] Copy '<repo>/formal/hist_unit_fv.svh' to '<repo>/formal/hist_conservation_cover4/src/hist_unit_fv.svh'.
+SBY  7:59:24 [hist_conservation_cover4] Copy '<repo>/formal/hist_unit4_fv.svh' to '<repo>/formal/hist_conservation_cover4/src/hist_unit4_fv.svh'.
+SBY  7:59:24 [hist_conservation_cover4] Copy '<repo>/formal/hist_conservation_fv.sv' to '<repo>/formal/hist_conservation_cover4/src/hist_conservation_fv.sv'.
+SBY  7:59:24 [hist_conservation_cover4] engine_0: smtbmc --unroll z3
+SBY  7:59:24 [hist_conservation_cover4] base: starting process "cd hist_conservation_cover4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  7:59:24 [hist_conservation_cover4] base: finished (returncode=0)
+SBY  7:59:24 [hist_conservation_cover4] prep: starting process "cd hist_conservation_cover4/model; yosys -ql design_prep.log design_prep.ys"
+SBY  7:59:24 [hist_conservation_cover4] prep: finished (returncode=0)
+SBY  7:59:24 [hist_conservation_cover4] smt2: starting process "cd hist_conservation_cover4/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:59:24 [hist_conservation_cover4] smt2: finished (returncode=0)
+SBY  7:59:24 [hist_conservation_cover4] engine_0: starting process "cd hist_conservation_cover4; yosys-smtbmc -s z3 --presat --unroll -c --noprogress -t 40  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  7:59:24 [hist_conservation_cover4] engine_0: ##   0:00:00  Solver: z3
+SBY  7:59:24 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  7:59:24 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  7:59:24 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  7:59:24 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 5..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 6..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 7..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 8..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 9..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 10..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Checking cover reachability in step 11..
+SBY  7:59:25 [hist_conservation_cover4] engine_0: ##   0:00:00  Reached cover statement at hist_conservation_fv.sv:31.65-37.54|hist_unit4_fv.svh:176.73-177.28 ($flatten/g4.dut.$cover$hist_unit4_fv.svh:176$1725) in step 11.
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:11  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:11  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:11  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:11  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:11  Checking cover reachability in step 11..
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:11  Checking cover reachability in step 12..
+SBY  7:59:36 [hist_conservation_cover4] engine_0: ##   0:00:12  Checking cover reachability in step 13..
+SBY  7:59:37 [hist_conservation_cover4] engine_0: ##   0:00:12  Checking cover reachability in step 14..
+SBY  7:59:37 [hist_conservation_cover4] engine_0: ##   0:00:13  Checking cover reachability in step 15..
+SBY  7:59:39 [hist_conservation_cover4] engine_0: ##   0:00:14  Reached cover statement at hist_conservation_fv.sv:31.65-37.54|hist_unit4_fv.svh:177.29-178.54 ($flatten/g4.dut.$cover$hist_unit4_fv.svh:177$1726) in step 15.
+SBY  7:59:58 [hist_conservation_cover4] engine_0: ##   0:00:34  Writing trace to VCD file: engine_0/trace1.vcd
+SBY  7:59:59 [hist_conservation_cover4] engine_0: ##   0:00:34  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY  7:59:59 [hist_conservation_cover4] engine_0: ##   0:00:34  Writing trace to constraints file: engine_0/trace1.smtc
+SBY  7:59:59 [hist_conservation_cover4] engine_0: ##   0:00:34  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY  7:59:59 [hist_conservation_cover4] engine_0: ##   0:00:34  Checking cover reachability in step 15..
+SBY  8:00:01 [hist_conservation_cover4] engine_0: ##   0:00:36  Checking cover reachability in step 16..
+SBY  8:00:04 [hist_conservation_cover4] engine_0: ##   0:00:39  Checking cover reachability in step 17..
+SBY  8:00:10 [hist_conservation_cover4] engine_0: ##   0:00:45  Checking cover reachability in step 18..
+SBY  8:00:22 [hist_conservation_cover4] engine_0: ##   0:00:57  Checking cover reachability in step 19..
+SBY  8:00:47 [hist_conservation_cover4] engine_0: ##   0:01:22  Checking cover reachability in step 20..
+SBY  8:01:32 [hist_conservation_cover4] engine_0: ##   0:02:07  Checking cover reachability in step 21..
+SBY  8:02:32 [hist_conservation_cover4] engine_0: ##   0:03:07  waiting for solver (1 minute)
+SBY  8:03:17 [hist_conservation_cover4] engine_0: ##   0:03:52  Checking cover reachability in step 22..
+SBY  8:04:17 [hist_conservation_cover4] engine_0: ##   0:04:52  waiting for solver (1 minute)
+SBY  8:04:37 [hist_conservation_cover4] engine_0: ##   0:05:12  Checking cover reachability in step 23..
+SBY  8:05:37 [hist_conservation_cover4] engine_0: ##   0:06:12  waiting for solver (1 minute)
+SBY  8:06:46 [hist_conservation_cover4] engine_0: ##   0:07:22  Checking cover reachability in step 24..
+SBY  8:07:41 [hist_conservation_cover4] engine_0: ##   0:08:16  Reached cover statement at hist_conservation_fv.sv:31.65-37.54|hist_unit4_fv.svh:175.20-176.72 ($flatten/g4.dut.$cover$hist_unit4_fv.svh:175$1724) in step 24.
+SBY  8:08:14 [hist_conservation_cover4] engine_0: ##   0:08:49  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  8:08:15 [hist_conservation_cover4] engine_0: ##   0:08:50  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  8:08:15 [hist_conservation_cover4] engine_0: ##   0:08:50  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  8:08:15 [hist_conservation_cover4] engine_0: ##   0:08:50  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  8:08:16 [hist_conservation_cover4] engine_0: ##   0:08:52  Status: passed
+SBY  8:08:16 [hist_conservation_cover4] engine_0: finished (returncode=0)
+SBY  8:08:16 [hist_conservation_cover4] engine_0: Status returned by engine: pass
+SBY  8:08:16 [hist_conservation_cover4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:08:52 (532)
+SBY  8:08:16 [hist_conservation_cover4] summary: Elapsed process time [H:MM:SS (secs)]: 0:08:50 (530)
+SBY  8:08:16 [hist_conservation_cover4] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  8:08:16 [hist_conservation_cover4] summary: cover trace: hist_conservation_cover4/engine_0/trace0.vcd
+SBY  8:08:16 [hist_conservation_cover4] summary:   reached cover statement hist_conservation_fv.$flatten\g4.dut.$cover$hist_unit4_fv.svh:176$1725 at hist_conservation_fv.sv:31.65-37.54|hist_unit4_fv.svh:176.73-177.28 in step 11
+SBY  8:08:16 [hist_conservation_cover4] summary: cover trace: hist_conservation_cover4/engine_0/trace1.vcd
+SBY  8:08:16 [hist_conservation_cover4] summary:   reached cover statement hist_conservation_fv.$flatten\g4.dut.$cover$hist_unit4_fv.svh:177$1726 at hist_conservation_fv.sv:31.65-37.54|hist_unit4_fv.svh:177.29-178.54 in step 15
+SBY  8:08:16 [hist_conservation_cover4] summary: cover trace: hist_conservation_cover4/engine_0/trace2.vcd
+SBY  8:08:16 [hist_conservation_cover4] summary:   reached cover statement hist_conservation_fv.$flatten\g4.dut.$cover$hist_unit4_fv.svh:175$1724 at hist_conservation_fv.sv:31.65-37.54|hist_unit4_fv.svh:175.20-176.72 in step 24
+SBY  8:08:16 [hist_conservation_cover4] DONE (PASS, rc=0)
+

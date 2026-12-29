@@ -1,0 +1,5 @@
+frames 318 mixed I4/I16 pictures 111
+mode histogram {0: 2790, 1: 2561, 2: 5406, 3: 2421, 4: 1061, 5: 1262, 6: 1479, 7: 1334, 8: 2006}
+distinct CBP values 40 missing [4, 20, 21, 28, 32, 34, 38, 42]
+forced I_NxN: distinct CBP values 48 missing []
+PASS frames 720

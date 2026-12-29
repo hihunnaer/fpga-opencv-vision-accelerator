@@ -1,0 +1,142 @@
+[
+ {
+  "name": "peak_early_le",
+  "killed": true,
+  "rule": "\u00a73 earlier neighbour must be strictly smaller",
+  "file": "sd_nano_peak.sv",
+  "how": "lowthr          FAIL CSR 0x1c = 1045, expected 1024  cycles=65781388 out=1093 head=12288 wall=35s"
+ },
+ {
+  "name": "peak_later_lt",
+  "killed": true,
+  "rule": "\u00a73 later neighbour may be equal",
+  "file": "sd_nano_peak.sv",
+  "how": "lowthr          FAIL no progress for 300000 clocks while work remains (m_axis 1045/1072, head 12288/12288, input 786432/786432): deadlock or lost beats  cycles="
+ },
+ {
+  "name": "peak_thresh_ge",
+  "killed": true,
+  "rule": "\u00a73 score > THRESH (strict)",
+  "file": "sd_nano_peak.sv",
+  "how": "thresh_eq       FAIL CSR 0x1c = 131, expected 128  cycles=33199278 out=155 head=6144 wall=15s"
+ },
+ {
+  "name": "peak_argmax_tie",
+  "killed": true,
+  "rule": "\u00a73 argmax ties -> smallest class",
+  "file": "sd_nano_peak.sv",
+  "how": "sizes_rand      FAIL m_axis mismatches  cycles=23180700 out=210 head=4240 wall=12s"
+ },
+ {
+  "name": "peak_no_row_end",
+  "killed": true,
+  "rule": "\u00a73 last column of every row decided",
+  "file": "sd_nano_peak.sv",
+  "how": "sizes_rand      FAIL no progress for 300000 clocks while work remains (m_axis 107/210, head 3344/4240, input 214016/214016): deadlock or lost beats  cycles=1838"
+ },
+ {
+  "name": "peak_no_bottom_nb",
+  "killed": true,
+  "rule": "\u00a73 3x3 neighbourhood incl. next row",
+  "file": "sd_nano_peak.sv",
+  "how": "sizes_rand      FAIL CSR 0x1c = 170, expected 120  cycles=23181019 out=260 head=4240 wall=13s"
+ },
+ {
+  "name": "conv_no_left_pad",
+  "killed": true,
+  "rule": "\u00a72 zero padding (left column)",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL CSR 0x1c = 128, expected 120  cycles=23181019 out=218 head=4240 wall=11s"
+ },
+ {
+  "name": "conv_no_bottom_pad",
+  "killed": true,
+  "rule": "\u00a72 zero padding (bottom row)",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL CSR 0x1c = 128, expected 120  cycles=23181019 out=218 head=4240 wall=13s"
+ },
+ {
+  "name": "conv_row_select",
+  "killed": true,
+  "rule": "line buffer: tap row ky reads input row r-1+ky",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL no progress for 300000 clocks while work remains (m_axis 63/210, head 2176/4240, input 139264/139264): deadlock or lost beats  cycles=11998"
+ },
+ {
+  "name": "conv_dep_early",
+  "killed": true,
+  "rule": "line buffer: pixel (r,c) waits for input (r+1, c+1)",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL CSR 0x1c = 123, expected 120  cycles=23159575 out=213 head=4240 wall=12s"
+ },
+ {
+  "name": "conv_overwrite",
+  "killed": true,
+  "rule": "line buffer: no overwrite of a row still being read",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL no progress for 300000 clocks while work remains (m_axis 63/210, head 2176/4240, input 139264/139264): deadlock or lost beats  cycles=11998"
+ },
+ {
+  "name": "conv_pool_stale",
+  "killed": true,
+  "rule": "fused pool: block maximum restarts at each block",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL no progress for 300000 clocks while work remains (m_axis 48/210, head 2176/4240, input 139264/139264): deadlock or lost beats  cycles=11998"
+ },
+ {
+  "name": "conv_pool_rows",
+  "killed": true,
+  "rule": "fused pool: P x P block (rows too)",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL no report (crash?)  cycles=0 out=None head=None wall=0s"
+ },
+ {
+  "name": "conv_no_bias",
+  "killed": true,
+  "rule": "\u00a72 bias added once per output channel",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL CSR 0x1c = 381, expected 120  cycles=23181034 out=471 head=4240 wall=12s"
+ },
+ {
+  "name": "conv_eol",
+  "killed": true,
+  "rule": "\u00a74.3 eol flags of the pixel stream",
+  "file": "sd_nano_conv.sv",
+  "how": "sizes_rand      FAIL no report (crash?)  cycles=0 out=None head=None wall=0s"
+ },
+ {
+  "name": "rq_round",
+  "killed": true,
+  "rule": "\u00a72 round half up",
+  "file": "sd_conv_requant.sv",
+  "how": "sizes_rand      FAIL CSR 0x1c = 121, expected 120  cycles=23181012 out=211 head=4240 wall=12s"
+ },
+ {
+  "name": "top_shift",
+  "killed": true,
+  "rule": "constant requant shift = q-ROM shift",
+  "file": "TOP",
+  "how": "sizes_rand      FAIL no progress for 300000 clocks while work remains (m_axis 65/210, head 2176/4240, input 139264/139264): deadlock or lost beats  cycles=11998"
+ },
+ {
+  "name": "peak_ofs_swap",
+  "killed": true,
+  "rule": "\u00a73 v2: dx from ch12, dy from ch13",
+  "file": "sd_nano_peak.sv",
+  "how": "sizes_rand      FAIL m_axis mismatches  cycles=23180700 out=210 head=4240 wall=9s"
+ },
+ {
+  "name": "peak_ofs_clamp",
+  "killed": true,
+  "rule": "\u00a73 v2: offset code = clamp(v, -4, 3) + 4",
+  "file": "sd_nano_peak.sv",
+  "how": "sizes_rand      FAIL m_axis mismatches  cycles=23180700 out=210 head=4240 wall=9s"
+ },
+ {
+  "name": "peak_wh511",
+  "killed": false,
+  "rule": "\u00a73 v2: w/h clamp to 511 (9-bit fields)",
+  "file": "sd_nano_peak.sv",
+  "how": "all runs pass"
+ }
+]

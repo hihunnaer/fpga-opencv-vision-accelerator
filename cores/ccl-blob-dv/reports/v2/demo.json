@@ -1,0 +1,11 @@
+{
+ "scene_exact": true,
+ "moving_frames": 12,
+ "moving_footers": 12,
+ "moving_dumps": 12,
+ "moving_leftover_beats": 0,
+ "frame_count_reg": 12,
+ "moving_exact": 12,
+ "scene_objects": 16,
+ "counts_ok": true
+}

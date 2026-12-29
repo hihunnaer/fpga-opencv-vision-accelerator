@@ -1,0 +1,20 @@
+{
+ "gate": "dvi_tmds",
+ "passed": true,
+ "metrics": {
+  "sim": "RESULT cycles=2940000 cfg_done_cycle=61567 locked=1 resyncs=1 csi_errs=0 csi_frames=0",
+  "frames_decoded": 6,
+  "matched_tpg_frames": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_running_disparity": 8,
+  "problems": []
+ },
+ "note": "ULX3S DVI demo (simulation): 6 decoded frames bit-exact to tpg->twin, timing 800x525/hs96/vs2 ok=True, max disparity 8",
+ "time": "2026-12-22T12:29:01"
+}

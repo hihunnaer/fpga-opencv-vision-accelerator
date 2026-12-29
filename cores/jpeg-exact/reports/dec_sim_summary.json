@@ -1,0 +1,65 @@
+{
+ "campaign": "full",
+ "filtered": false,
+ "pillow": "13.0.0",
+ "libjpeg_turbo": "3.2.0",
+ "tvalid_gap": 20,
+ "cases_run": 674,
+ "cases_matched": 674,
+ "runs": 8693,
+ "runs_matched": 8693,
+ "by_mode": {
+  "gray": {
+   "run": 322,
+   "matched": 322
+  },
+  "444": {
+   "run": 157,
+   "matched": 157
+  },
+  "420": {
+   "run": 157,
+   "matched": 157
+  },
+  "422": {
+   "run": 38,
+   "matched": 38
+  }
+ },
+ "by_optimize": {
+  "False": {
+   "run": 505,
+   "matched": 505
+  },
+  "True": {
+   "run": 169,
+   "matched": 169
+  }
+ },
+ "by_source": {
+  "pil": {
+   "run": 316,
+   "matched": 316
+  },
+  "craft": {
+   "run": 55,
+   "matched": 55
+  },
+  "enc": {
+   "run": 303,
+   "matched": 303
+  }
+ },
+ "cycles_per_px_profile100": {
+  "min": 1.019,
+  "max": 1232.0,
+  "mean": 107.839
+ },
+ "symbols_per_clk_profile100": {
+  "min": 0.0313,
+  "max": 0.4999,
+  "mean": 0.2025
+ },
+ "failures": [],
+ "wall_seconds": 40.9
+}

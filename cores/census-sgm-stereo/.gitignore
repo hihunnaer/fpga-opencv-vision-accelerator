@@ -1,0 +1,26 @@
+.venv/
+build/
+obj_dir/
+*.vcd
+*.fst
+__pycache__/
+tools/
+dist/
+logs/
+formal/*/
+!formal/*.sby
+sim_build/
+results.xml
+extdata/
+cleanroom/
+reports/pnr/explore*
+# Generated local reports and benchmark images.
+reports/pnr/*.log
+reports/pnr/bitstream*.txt
+reports/coverage/annotated/
+reports/coverage/coverage.info
+reports/formal_partial.json
+docs/img/hero.png
+docs/img/rectify.png
+docs/img/error_maps.png
+docs/img/pointcloud.gif

@@ -1,0 +1,1576 @@
+{
+ "rows": [
+  {
+   "config": "D64_P4",
+   "D": 64,
+   "paths": 4,
+   "variant": "",
+   "ii": 1,
+   "lut4": 19819,
+   "ccu2c": 7584,
+   "ff": 8580,
+   "dp16kd": 71,
+   "mult": 0,
+   "seeds": 3,
+   "fmax_max": 25.64,
+   "fmax_median": 25.17,
+   "gate_all_seeds_met": true,
+   "bad2": 10.3,
+   "mpix_s": 25.17,
+   "fps_741x500": 67.5,
+   "fps_640x480": 81.4,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P3",
+   "D": 64,
+   "paths": 3,
+   "variant": "",
+   "ii": 1,
+   "lut4": 16102,
+   "ccu2c": 5673,
+   "ff": 7742,
+   "dp16kd": 71,
+   "mult": 0,
+   "seeds": 1,
+   "fmax_max": 32.46,
+   "fmax_median": 32.46,
+   "gate_all_seeds_met": null,
+   "bad2": 11.78,
+   "mpix_s": 32.46,
+   "fps_741x500": 87.1,
+   "fps_640x480": 105.0,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D32_P4",
+   "D": 32,
+   "paths": 4,
+   "variant": "",
+   "ii": 1,
+   "lut4": 10760,
+   "ccu2c": 3995,
+   "ff": 5121,
+   "dp16kd": 38,
+   "mult": 0,
+   "seeds": 1,
+   "fmax_max": 28.81,
+   "fmax_median": 28.81,
+   "gate_all_seeds_met": null,
+   "bad2": 63.4,
+   "mpix_s": 28.81,
+   "fps_741x500": 77.3,
+   "fps_640x480": 93.2,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P4_ii2",
+   "D": 64,
+   "paths": 4,
+   "variant": "ii2",
+   "ii": 2,
+   "lut4": 19653,
+   "ccu2c": 7023,
+   "ff": 15861,
+   "dp16kd": 71,
+   "mult": 0,
+   "seeds": 3,
+   "fmax_max": 57.86,
+   "fmax_median": 52.6,
+   "gate_all_seeds_met": true,
+   "bad2": 10.3,
+   "mpix_s": 26.3,
+   "fps_741x500": 70.6,
+   "fps_640x480": 85.1,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P4_lrusp",
+   "D": 64,
+   "paths": 4,
+   "variant": "lrusp",
+   "ii": 1,
+   "lut4": 23690,
+   "ccu2c": 8924,
+   "ff": 14778,
+   "dp16kd": 72,
+   "mult": 10,
+   "seeds": 1,
+   "fmax_max": 22.27,
+   "fmax_median": 22.27,
+   "gate_all_seeds_met": null,
+   "bad2": 10.3,
+   "mpix_s": 22.27,
+   "fps_741x500": 59.7,
+   "fps_640x480": 72.0,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P4_c7",
+   "D": 64,
+   "paths": 4,
+   "variant": "c7",
+   "ii": 1,
+   "lut4": 24948,
+   "ccu2c": 7789,
+   "ff": 10673,
+   "dp16kd": 73,
+   "mult": 0,
+   "seeds": 1,
+   "fmax_max": 24.72,
+   "fmax_median": 24.72,
+   "gate_all_seeds_met": null,
+   "bad2": 10.14,
+   "mpix_s": 24.72,
+   "fps_741x500": 66.2,
+   "fps_640x480": 79.8,
+   "fps_741x500_at_20MHz": 53.6
+  },
+  {
+   "config": "D128_P3",
+   "D": 128,
+   "paths": 3,
+   "variant": "",
+   "ii": 1,
+   "lut4": 30855,
+   "ccu2c": 10901,
+   "ff": 13854,
+   "dp16kd": 134,
+   "mult": 0,
+   "seeds": 1,
+   "fmax_max": 31.05,
+   "fmax_median": 31.05,
+   "gate_all_seeds_met": null,
+   "bad2": 19.98,
+   "mpix_s": 31.05,
+   "fps_741x500": 83.3,
+   "fps_640x480": 100.4,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P4_rect",
+   "D": 64,
+   "paths": 4,
+   "variant": "rect",
+   "ii": 1,
+   "lut4": 21208,
+   "ccu2c": 8165,
+   "ff": 10784,
+   "dp16kd": 111,
+   "mult": 14,
+   "seeds": 3,
+   "fmax_max": 25.03,
+   "fmax_median": 24.32,
+   "gate_all_seeds_met": true,
+   "bad2": 12.05,
+   "mpix_s": 24.32,
+   "fps_741x500": 63.4,
+   "fps_640x480": null,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P4_rectii2",
+   "D": 64,
+   "paths": 4,
+   "variant": "rectii2",
+   "ii": 2,
+   "lut4": 19645,
+   "ccu2c": 7976,
+   "ff": 18065,
+   "dp16kd": 111,
+   "mult": 14,
+   "seeds": 3,
+   "fmax_max": 54.73,
+   "fmax_median": 53.3,
+   "gate_all_seeds_met": null,
+   "bad2": 12.05,
+   "mpix_s": 26.65,
+   "fps_741x500": null,
+   "fps_640x480": null,
+   "fps_741x500_at_20MHz": 53.7
+  },
+  {
+   "config": "D64_P4_rectonly",
+   "D": 64,
+   "paths": 4,
+   "variant": "rectonly",
+   "ii": 1,
+   "lut4": 2127,
+   "ccu2c": 754,
+   "ff": 2281,
+   "dp16kd": 40,
+   "mult": 14,
+   "seeds": 1,
+   "fmax_max": 78.24,
+   "fmax_median": 78.24,
+   "gate_all_seeds_met": null,
+   "bad2": null,
+   "mpix_s": 78.24,
+   "fps_741x500": 204.1,
+   "fps_640x480": null,
+   "fps_741x500_at_20MHz": 53.7
+  }
+ ],
+ "details": {
+  "D64_P4": {
+   "row": {
+    "config": "D64_P4",
+    "D": 64,
+    "paths": 4,
+    "variant": "",
+    "ii": 1,
+    "lut4": 19819,
+    "ccu2c": 7584,
+    "ff": 8580,
+    "dp16kd": 71,
+    "mult": 0,
+    "seeds": 3,
+    "fmax_max": 25.64,
+    "fmax_median": 25.17,
+    "gate_all_seeds_met": true,
+    "bad2": 10.3,
+    "mpix_s": 25.17,
+    "fps_741x500": 67.5,
+    "fps_640x480": 81.4,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 19819,
+    "CCU2C": 7584,
+    "TRELLIS_FF": 8580,
+    "DP16KD": 71,
+    "MULT18X18D": 0,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 2285,
+    "L6MUX21": 250
+   },
+   "runs": [
+    {
+     "tag": "gate",
+     "variant": "",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "gate",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 24.9,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 43011,
+       "avail": 83640,
+       "pct": 51
+      },
+      "TRELLIS_FF": {
+       "used": 8580,
+       "avail": 83640,
+       "pct": 10
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 13.8,
+     "crit_routing_ns": 26.4,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_213.Q",
+      "Info:  1.8  2.3    Net u_dut.u_core.hpath.u_h.lp1[234] budget 0.000000 ns (88,67) -> (89,72)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.g[34].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_1$CCU2_COMB1.B",
+      "Info:  0.4  2.7  Source u_dut.u_core.hpath.u_h.g[34].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_1$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.FXB",
+      "Info:  0.2 38.1  Source u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.OFX",
+      "Info:  2.1 40.2    Net u_dut.u_core.hpath.u_h.mnew[4] budget 1.972000 ns (76,59) -> (89,50)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.m_TRELLIS_FF_Q_1.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    },
+    {
+     "tag": "gate",
+     "variant": "",
+     "D": 64,
+     "paths": 4,
+     "seed": 2,
+     "mode": "gate",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 25.17,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 43011,
+       "avail": 83640,
+       "pct": 51
+      },
+      "TRELLIS_FF": {
+       "used": 8580,
+       "avail": 83640,
+       "pct": 10
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 14.1,
+     "crit_routing_ns": 25.7,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_166.Q",
+      "Info:  1.4  1.9    Net u_dut.u_core.hpath.u_h.lp1[281] budget 0.000000 ns (105,56) -> (105,59)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.g[39].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB1.A",
+      "Info:  0.4  2.3  Source u_dut.u_core.hpath.u_h.g[39].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_5_D1_PFUMX_Z_ALUT_LUT4_Z.M",
+      "Info:  0.3 38.9  Source u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_5_D1_PFUMX_Z_ALUT_LUT4_Z.OFX",
+      "Info:  0.9 39.7    Net u_dut.u_core.hpath.u_h.mnew[0] budget 1.972000 ns (75,41) -> (78,41)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.m_TRELLIS_FF_Q_5.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    },
+    {
+     "tag": "gate",
+     "variant": "",
+     "D": 64,
+     "paths": 4,
+     "seed": 3,
+     "mode": "gate",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 25.64,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 43011,
+       "avail": 83640,
+       "pct": 51
+      },
+      "TRELLIS_FF": {
+       "used": 8580,
+       "avail": 83640,
+       "pct": 10
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 13.7,
+     "crit_routing_ns": 25.3,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_82.Q",
+      "Info:  1.4  1.9    Net u_dut.u_core.hpath.u_h.lp1[365] budget 0.000000 ns (71,28) -> (72,27)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.g[53].s1s.lohi_LUT4_Z_D_LUT4_Z_B_CCU2C_COUT_2$CCU2_COMB1.B",
+      "Info:  0.4  2.3  Source u_dut.u_core.hpath.u_h.g[53].s1s.lohi_LUT4_Z_D_LUT4_Z_B_CCU2C_COUT_2$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M",
+      "Info:  0.3 38.1  Source u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX",
+      "Info:  0.9 39.0    Net u_dut.u_core.hpath.u_h.mnew[5] budget 1.972000 ns (44,32) -> (44,35)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.m_TRELLIS_FF_Q.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    }
+   ]
+  },
+  "D64_P3": {
+   "row": {
+    "config": "D64_P3",
+    "D": 64,
+    "paths": 3,
+    "variant": "",
+    "ii": 1,
+    "lut4": 16102,
+    "ccu2c": 5673,
+    "ff": 7742,
+    "dp16kd": 71,
+    "mult": 0,
+    "seeds": 1,
+    "fmax_max": 32.46,
+    "fmax_median": 32.46,
+    "gate_all_seeds_met": null,
+    "bad2": 11.78,
+    "mpix_s": 32.46,
+    "fps_741x500": 87.1,
+    "fps_640x480": 105.0,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 16102,
+    "CCU2C": 5673,
+    "TRELLIS_FF": 7742,
+    "DP16KD": 71,
+    "MULT18X18D": 0,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 1132,
+    "L6MUX21": 93
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "",
+     "D": 64,
+     "paths": 3,
+     "seed": 1,
+     "mode": "report",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 32.46,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 33436,
+       "avail": 83640,
+       "pct": 39
+      },
+      "TRELLIS_FF": {
+       "used": 7742,
+       "avail": 83640,
+       "pct": 9
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 12.4,
+     "crit_routing_ns": 18.4,
+     "crit_path_excerpt": [
+      "Info:  5.8  5.8  Source u_dut.u_core.u_tr.u_rb.bank[21].u_ram.mem.0.0.DOB6",
+      "Info:  3.4  9.2    Net u_dut.u_core.u_tr.u_rb.bank[21].u_ram.mem.0.0_DOB12[6] budget 0.000000 ns (109,70) -> (94,39)",
+      "Info:                Sink u_dut.u_core.u_tr.u_rb.bank[21].u_ram.mem.0.0_DOB6_LUT4_B.C",
+      "Info:  0.2  9.5  Source u_dut.u_core.u_tr.u_rb.bank[21].u_ram.mem.0.0_DOB6_LUT4_B.F",
+      "...",
+      "Info:                Sink u_dut.u_core.u_tr.lnew_LUT4_Z_275.B",
+      "Info:  0.2 30.7  Source u_dut.u_core.u_tr.lnew_LUT4_Z_275.F",
+      "Info:  0.1 30.8    Net u_dut.u_core.u_tr.lnew[334] budget 4.155000 ns (111,8) -> (111,8)",
+      "Info:                Sink u_dut.u_core.u_tr.L_TRELLIS_FF_Q_104.DI"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  },
+  "D32_P4": {
+   "row": {
+    "config": "D32_P4",
+    "D": 32,
+    "paths": 4,
+    "variant": "",
+    "ii": 1,
+    "lut4": 10760,
+    "ccu2c": 3995,
+    "ff": 5121,
+    "dp16kd": 38,
+    "mult": 0,
+    "seeds": 1,
+    "fmax_max": 28.81,
+    "fmax_median": 28.81,
+    "gate_all_seeds_met": null,
+    "bad2": 63.4,
+    "mpix_s": 28.81,
+    "fps_741x500": 77.3,
+    "fps_640x480": 93.2,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 10760,
+    "CCU2C": 3995,
+    "TRELLIS_FF": 5121,
+    "DP16KD": 38,
+    "MULT18X18D": 0,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 1314,
+    "L6MUX21": 114
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "",
+     "D": 32,
+     "paths": 4,
+     "seed": 1,
+     "mode": "report",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 28.81,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 22934,
+       "avail": 83640,
+       "pct": 27
+      },
+      "TRELLIS_FF": {
+       "used": 5121,
+       "avail": 83640,
+       "pct": 6
+      },
+      "DP16KD": {
+       "used": 38,
+       "avail": 208,
+       "pct": 18
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 12.0,
+     "crit_routing_ns": 22.7,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_32.Q",
+      "Info:  1.5  2.0    Net u_dut.u_core.hpath.u_h.lp1[191] budget 0.000000 ns (114,31) -> (114,36)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.g[26].s1s.lohi_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.B",
+      "Info:  0.4  2.5  Source u_dut.u_core.hpath.u_h.g[26].s1s.lohi_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCO",
+      "...",
+      "Info:                Sink u_dut.u_core.hpath.u_h.mnew_PFUMX_Z_2_BLUT_LUT4_Z.M",
+      "Info:  0.3 33.7  Source u_dut.u_core.hpath.u_h.mnew_PFUMX_Z_2_BLUT_LUT4_Z.OFX",
+      "Info:  1.0 34.7    Net u_dut.u_core.hpath.u_h.mnew[3] budget 2.184000 ns (85,28) -> (94,28)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.m_TRELLIS_FF_Q_2.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  },
+  "D64_P4_ii2": {
+   "row": {
+    "config": "D64_P4_ii2",
+    "D": 64,
+    "paths": 4,
+    "variant": "ii2",
+    "ii": 2,
+    "lut4": 19653,
+    "ccu2c": 7023,
+    "ff": 15861,
+    "dp16kd": 71,
+    "mult": 0,
+    "seeds": 3,
+    "fmax_max": 57.86,
+    "fmax_median": 52.6,
+    "gate_all_seeds_met": true,
+    "bad2": 10.3,
+    "mpix_s": 26.3,
+    "fps_741x500": 70.6,
+    "fps_640x480": 85.1,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 19653,
+    "CCU2C": 7023,
+    "TRELLIS_FF": 15861,
+    "DP16KD": 71,
+    "MULT18X18D": 0,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 2566,
+    "L6MUX21": 9
+   },
+   "runs": [
+    {
+     "tag": "gate",
+     "variant": "ii2",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "gate",
+     "freq": 50,
+     "rc": 0,
+     "fmax_mhz": 57.86,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 41723,
+       "avail": 83640,
+       "pct": 49
+      },
+      "TRELLIS_FF": {
+       "used": 15861,
+       "avail": 83640,
+       "pct": 18
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 4.8,
+     "crit_routing_ns": 12.5,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.u_tl.rq2.mpr_TRELLIS_FF_Q_1.Q",
+      "Info:  5.8  6.3    Net u_dut.u_core.u_tl.rq2.mpr[5] budget 0.000000 ns (65,52) -> (56,5)",
+      "Info:                Sink u_dut.u_core.u_tl.rq2.g[1].am_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.B",
+      "Info:  0.4  6.8  Source u_dut.u_core.u_tl.rq2.g[1].am_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.u_core.u_tl.lnew_LUT4_Z_5.B",
+      "Info:  0.2 17.2  Source u_dut.u_core.u_tl.lnew_LUT4_Z_5.F",
+      "Info:  0.1 17.3    Net u_dut.u_core.u_tl.lnew[10] budget 2.147000 ns (63,4) -> (63,4)",
+      "Info:                Sink u_dut.u_core.u_tl.L_TRELLIS_FF_Q_374.DI"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    },
+    {
+     "tag": "gate",
+     "variant": "ii2",
+     "D": 64,
+     "paths": 4,
+     "seed": 2,
+     "mode": "gate",
+     "freq": 50,
+     "rc": 0,
+     "fmax_mhz": 52.6,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 41723,
+       "avail": 83640,
+       "pct": 49
+      },
+      "TRELLIS_FF": {
+       "used": 15861,
+       "avail": 83640,
+       "pct": 18
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 4.0,
+     "crit_routing_ns": 15.0,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.cnt_TRELLIS_FF_Q_1.Q",
+      "Info:  2.6  3.1    Net u_dut.cnt[0] budget 0.000000 ns (82,47) -> (82,16)",
+      "Info:                Sink u_dut.slot_LUT4_D_1.C",
+      "Info:  0.2  3.4  Source u_dut.slot_LUT4_D_1.F",
+      "...",
+      "Info:                Sink u_dut.u_guard.st_TRELLIS_FF_Q_CE_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB",
+      "Info:  0.2 18.6  Source u_dut.u_guard.st_TRELLIS_FF_Q_CE_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX",
+      "Info:  0.4 19.0    Net u_dut.u_guard.st_TRELLIS_FF_Q_CE budget 2.214000 ns (79,9) -> (80,9)",
+      "Info:                Sink u_dut.u_guard.st_TRELLIS_FF_Q.CE"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    },
+    {
+     "tag": "gate",
+     "variant": "ii2",
+     "D": 64,
+     "paths": 4,
+     "seed": 3,
+     "mode": "gate",
+     "freq": 50,
+     "rc": 0,
+     "fmax_mhz": 51.59,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 41723,
+       "avail": 83640,
+       "pct": 49
+      },
+      "TRELLIS_FF": {
+       "used": 15861,
+       "avail": 83640,
+       "pct": 18
+      },
+      "DP16KD": {
+       "used": 71,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 2.1,
+     "crit_routing_ns": 17.2,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.cnt_TRELLIS_FF_Q.Q",
+      "Info:  2.7  3.2    Net u_dut.cnt[1] budget 0.000000 ns (67,83) -> (27,83)",
+      "Info:                Sink u_dut.slot_LUT4_D_1.B",
+      "Info:  0.2  3.4  Source u_dut.slot_LUT4_D_1.F",
+      "...",
+      "Info:                Sink u_dut.e0_TRELLIS_FF_Q_4_DI_PFUMX_Z_BLUT_LUT4_Z.M",
+      "Info:  0.3 19.0  Source u_dut.e0_TRELLIS_FF_Q_4_DI_PFUMX_Z_BLUT_LUT4_Z.OFX",
+      "Info:  0.4 19.4    Net u_dut.e0_TRELLIS_FF_Q_4_DI budget 2.047000 ns (81,80) -> (81,80)",
+      "Info:                Sink u_dut.e0_TRELLIS_FF_Q_4.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    }
+   ]
+  },
+  "D64_P4_lrusp": {
+   "row": {
+    "config": "D64_P4_lrusp",
+    "D": 64,
+    "paths": 4,
+    "variant": "lrusp",
+    "ii": 1,
+    "lut4": 23690,
+    "ccu2c": 8924,
+    "ff": 14778,
+    "dp16kd": 72,
+    "mult": 10,
+    "seeds": 1,
+    "fmax_max": 22.27,
+    "fmax_median": 22.27,
+    "gate_all_seeds_met": null,
+    "bad2": 10.3,
+    "mpix_s": 22.27,
+    "fps_741x500": 59.7,
+    "fps_640x480": 72.0,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 23690,
+    "CCU2C": 8924,
+    "TRELLIS_FF": 14778,
+    "DP16KD": 72,
+    "MULT18X18D": 10,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 2434,
+    "L6MUX21": 371
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "lrusp",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "report",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 22.27,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 50896,
+       "avail": 83640,
+       "pct": 60
+      },
+      "TRELLIS_FF": {
+       "used": 14778,
+       "avail": 83640,
+       "pct": 17
+      },
+      "DP16KD": {
+       "used": 72,
+       "avail": 208,
+       "pct": 34
+      },
+      "MULT18X18D": {
+       "used": 10,
+       "avail": 156,
+       "pct": 6
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 22.3,
+     "crit_routing_ns": 22.6,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.u_post.proc.sbk[60]_TRELLIS_FF_Q_25.Q",
+      "Info:  1.0  1.5    Net u_dut.u_core.u_post.proc.sbk[60][4] budget 0.000000 ns (98,67) -> (98,65)",
+      "Info:                Sink u_dut.u_core.u_post.proc.lr.dr_PFUMX_Z_1_BLUT_LUT4_Z_B_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_C_PFUMX_Z_1_BLUT_LUT4_Z.B",
+      "Info:  0.4  1.9  Source u_dut.u_core.u_post.proc.lr.dr_PFUMX_Z_1_BLUT_LUT4_Z_B_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_D_L6MUX21_Z_SD_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z_C_PFUMX_Z_1_BLUT_LUT4_Z.OFX",
+      "...",
+      "Info:                Sink u_dut.lr_en_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB",
+      "Info:  0.2 44.5  Source u_dut.lr_en_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX",
+      "Info:  0.4 44.9    Net u_dut.u_core.u_post.proc.lr.lrb_TRELLIS_FF_Q_DI budget 4.568000 ns (92,74) -> (92,74)",
+      "Info:                Sink u_dut.u_core.u_post.proc.lr.lrb_TRELLIS_FF_Q.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  },
+  "D64_P4_c7": {
+   "row": {
+    "config": "D64_P4_c7",
+    "D": 64,
+    "paths": 4,
+    "variant": "c7",
+    "ii": 1,
+    "lut4": 24948,
+    "ccu2c": 7789,
+    "ff": 10673,
+    "dp16kd": 73,
+    "mult": 0,
+    "seeds": 1,
+    "fmax_max": 24.72,
+    "fmax_median": 24.72,
+    "gate_all_seeds_met": null,
+    "bad2": 10.14,
+    "mpix_s": 24.72,
+    "fps_741x500": 66.2,
+    "fps_640x480": 79.8,
+    "fps_741x500_at_20MHz": 53.6
+   },
+   "synth": {
+    "LUT4": 24948,
+    "CCU2C": 7789,
+    "TRELLIS_FF": 10673,
+    "DP16KD": 73,
+    "MULT18X18D": 0,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 3254,
+    "L6MUX21": 186
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "c7",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "report",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 24.72,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 48750,
+       "avail": 83640,
+       "pct": 58
+      },
+      "TRELLIS_FF": {
+       "used": 10673,
+       "avail": 83640,
+       "pct": 12
+      },
+      "DP16KD": {
+       "used": 73,
+       "avail": 208,
+       "pct": 35
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 14.3,
+     "crit_routing_ns": 26.1,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_66.Q",
+      "Info:  2.2  2.7    Net u_dut.u_core.hpath.u_h.lp1[381] budget 0.000000 ns (100,43) -> (94,40)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.g[53].s1s.lohi_LUT4_Z_D_LUT4_Z_B_CCU2C_COUT_1$CCU2_COMB1.A",
+      "Info:  0.4  3.1  Source u_dut.u_core.hpath.u_h.g[53].s1s.lohi_LUT4_Z_D_LUT4_Z_B_CCU2C_COUT_1$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M",
+      "Info:  0.3 38.9  Source u_dut.u_core.hpath.u_h.mnew_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX",
+      "Info:  1.6 40.5    Net u_dut.u_core.hpath.u_h.mnew[5] budget 2.934000 ns (77,42) -> (60,43)",
+      "Info:                Sink u_dut.u_core.hpath.u_h.m_TRELLIS_FF_Q.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  },
+  "D128_P3": {
+   "row": {
+    "config": "D128_P3",
+    "D": 128,
+    "paths": 3,
+    "variant": "",
+    "ii": 1,
+    "lut4": 30855,
+    "ccu2c": 10901,
+    "ff": 13854,
+    "dp16kd": 134,
+    "mult": 0,
+    "seeds": 1,
+    "fmax_max": 31.05,
+    "fmax_median": 31.05,
+    "gate_all_seeds_met": null,
+    "bad2": 19.98,
+    "mpix_s": 31.05,
+    "fps_741x500": 83.3,
+    "fps_640x480": 100.4,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 30855,
+    "CCU2C": 10901,
+    "TRELLIS_FF": 13854,
+    "DP16KD": 134,
+    "MULT18X18D": 0,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 2023,
+    "L6MUX21": 280
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "",
+     "D": 128,
+     "paths": 3,
+     "seed": 1,
+     "mode": "report",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 31.05,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 64273,
+       "avail": 83640,
+       "pct": 76
+      },
+      "TRELLIS_FF": {
+       "used": 13854,
+       "avail": 83640,
+       "pct": 16
+      },
+      "DP16KD": {
+       "used": 134,
+       "avail": 208,
+       "pct": 64
+      },
+      "MULT18X18D": {
+       "used": 0,
+       "avail": 156,
+       "pct": 0
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 11.7,
+     "crit_routing_ns": 20.5,
+     "crit_path_excerpt": [
+      "Info:  5.8  5.8  Source u_dut.u_core.u_tl.u_rb.bank[42].u_ram.mem.0.0.DOB12",
+      "Info:  2.2  8.0    Net u_dut.u_core.u_tl.u_rb.bank[42].u_ram.mem.0.0_DOB12[1] budget 0.000000 ns (96,70) -> (95,50)",
+      "Info:                Sink u_dut.u_core.u_tl.u_rb.bank[42].u_ram.mem.0.0_DOB12_LUT4_B.C",
+      "Info:  0.2  8.2  Source u_dut.u_core.u_tl.u_rb.bank[42].u_ram.mem.0.0_DOB12_LUT4_B.F",
+      "...",
+      "Info:                Sink u_dut.u_core.u_tl.lnew_LUT4_Z_545.B",
+      "Info:  0.2 32.1  Source u_dut.u_core.u_tl.lnew_LUT4_Z_545.F",
+      "Info:  0.1 32.2    Net u_dut.u_core.u_tl.lnew[658] budget 4.155000 ns (107,12) -> (107,12)",
+      "Info:                Sink u_dut.u_core.u_tl.L_TRELLIS_FF_Q_90.DI"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  },
+  "D64_P4_rect": {
+   "row": {
+    "config": "D64_P4_rect",
+    "D": 64,
+    "paths": 4,
+    "variant": "rect",
+    "ii": 1,
+    "lut4": 21208,
+    "ccu2c": 8165,
+    "ff": 10784,
+    "dp16kd": 111,
+    "mult": 14,
+    "seeds": 3,
+    "fmax_max": 25.03,
+    "fmax_median": 24.32,
+    "gate_all_seeds_met": true,
+    "bad2": 12.05,
+    "mpix_s": 24.32,
+    "fps_741x500": 63.4,
+    "fps_640x480": null,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 21208,
+    "CCU2C": 8165,
+    "TRELLIS_FF": 10784,
+    "DP16KD": 111,
+    "MULT18X18D": 14,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 2812,
+    "L6MUX21": 252
+   },
+   "runs": [
+    {
+     "tag": "gate",
+     "variant": "rect",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "gate",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 24.29,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 46236,
+       "avail": 83640,
+       "pct": 55
+      },
+      "TRELLIS_FF": {
+       "used": 10784,
+       "avail": 83640,
+       "pct": 12
+      },
+      "DP16KD": {
+       "used": 111,
+       "avail": 208,
+       "pct": 53
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 14.7,
+     "crit_routing_ns": 26.5,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.sg.u_sgm.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_285.Q",
+      "Info:  1.3  1.9    Net u_dut.sg.u_sgm.u_core.hpath.u_h.lp1[162] budget 0.000000 ns (39,38) -> (38,39)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.g[22].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB1.A",
+      "Info:  0.4  2.3  Source u_dut.sg.u_sgm.u_core.hpath.u_h.g[22].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.mnew_PFUMX_Z_BLUT_LUT4_Z.F1",
+      "Info:  0.2 39.6  Source u_dut.sg.u_sgm.u_core.hpath.u_h.mnew_PFUMX_Z_BLUT_LUT4_Z.OFX",
+      "Info:  1.6 41.2    Net u_dut.sg.u_sgm.u_core.hpath.u_h.mnew[5] budget 1.736000 ns (66,39) -> (48,39)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.m_TRELLIS_FF_Q.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    },
+    {
+     "tag": "gate",
+     "variant": "rect",
+     "D": 64,
+     "paths": 4,
+     "seed": 2,
+     "mode": "gate",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 24.32,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 46236,
+       "avail": 83640,
+       "pct": 55
+      },
+      "TRELLIS_FF": {
+       "used": 10784,
+       "avail": 83640,
+       "pct": 12
+      },
+      "DP16KD": {
+       "used": 111,
+       "avail": 208,
+       "pct": 53
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 14.0,
+     "crit_routing_ns": 27.1,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.sg.u_sgm.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_363.Q",
+      "Info:  1.4  1.9    Net u_dut.sg.u_sgm.u_core.hpath.u_h.lp1[84] budget 0.000000 ns (60,49) -> (59,50)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.g[13].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB0.B",
+      "Info:  0.4  2.3  Source u_dut.sg.u_sgm.u_core.hpath.u_h.g[13].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB0.FCO",
+      "...",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.mnew_PFUMX_Z_2_BLUT_LUT4_Z.F1",
+      "Info:  0.2 39.9  Source u_dut.sg.u_sgm.u_core.hpath.u_h.mnew_PFUMX_Z_2_BLUT_LUT4_Z.OFX",
+      "Info:  1.2 41.1    Net u_dut.sg.u_sgm.u_core.hpath.u_h.mnew[3] budget 1.736000 ns (93,41) -> (89,43)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.m_TRELLIS_FF_Q_2.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    },
+    {
+     "tag": "gate",
+     "variant": "rect",
+     "D": 64,
+     "paths": 4,
+     "seed": 3,
+     "mode": "gate",
+     "freq": 20,
+     "rc": 0,
+     "fmax_mhz": 25.03,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 46236,
+       "avail": 83640,
+       "pct": 55
+      },
+      "TRELLIS_FF": {
+       "used": 10784,
+       "avail": 83640,
+       "pct": 12
+      },
+      "DP16KD": {
+       "used": 111,
+       "avail": 208,
+       "pct": 53
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 14.8,
+     "crit_routing_ns": 25.2,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.sg.u_sgm.u_core.hpath.u_h.lp1_TRELLIS_FF_Q_314.Q",
+      "Info:  1.7  2.2    Net u_dut.sg.u_sgm.u_core.hpath.u_h.lp1[133] budget 0.000000 ns (48,76) -> (49,80)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.g[20].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB0.A",
+      "Info:  0.4  2.7  Source u_dut.sg.u_sgm.u_core.hpath.u_h.g[20].s1s.lohi_LUT4_Z_D_LUT4_Z_C_CCU2C_COUT_2$CCU2_COMB0.FCO",
+      "...",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.mnew_PFUMX_Z_1_BLUT_LUT4_Z.F1",
+      "Info:  0.2 39.5  Source u_dut.sg.u_sgm.u_core.hpath.u_h.mnew_PFUMX_Z_1_BLUT_LUT4_Z.OFX",
+      "Info:  0.4 40.0    Net u_dut.sg.u_sgm.u_core.hpath.u_h.mnew[4] budget 1.736000 ns (55,63) -> (56,63)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.hpath.u_h.m_TRELLIS_FF_Q_1.M"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true,
+     "gate_valid": true
+    }
+   ]
+  },
+  "D64_P4_rectii2": {
+   "row": {
+    "config": "D64_P4_rectii2",
+    "D": 64,
+    "paths": 4,
+    "variant": "rectii2",
+    "ii": 2,
+    "lut4": 19645,
+    "ccu2c": 7976,
+    "ff": 18065,
+    "dp16kd": 111,
+    "mult": 14,
+    "seeds": 3,
+    "fmax_max": 54.73,
+    "fmax_median": 53.3,
+    "gate_all_seeds_met": null,
+    "bad2": 12.05,
+    "mpix_s": 26.65,
+    "fps_741x500": null,
+    "fps_640x480": null,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 19645,
+    "CCU2C": 7976,
+    "TRELLIS_FF": 18065,
+    "DP16KD": 111,
+    "MULT18X18D": 14,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 1439,
+    "L6MUX21": 6
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "rectii2",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "report",
+     "freq": 50,
+     "rc": 0,
+     "fmax_mhz": 54.73,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 44295,
+       "avail": 83640,
+       "pct": 52
+      },
+      "TRELLIS_FF": {
+       "used": 18065,
+       "avail": 83640,
+       "pct": 21
+      },
+      "DP16KD": {
+       "used": 111,
+       "avail": 208,
+       "pct": 53
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 2.6,
+     "crit_routing_ns": 15.7,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.sg.u_sgm.slot_TRELLIS_FF_Q.Q",
+      "Info:  0.9  1.4    Net u_dut.sg.u_sgm.slot budget 0.000000 ns (74,14) -> (74,14)",
+      "Info:                Sink u_dut.sg.u_sgm.slot_LUT4_D_1.D",
+      "Info:  0.2  1.7  Source u_dut.sg.u_sgm.slot_LUT4_D_1.F",
+      "...",
+      "Info:                Sink u_dut.sg.u_sgm.eof_push_LUT4_Z.C",
+      "Info:  0.2 16.9  Source u_dut.sg.u_sgm.eof_push_LUT4_Z.F",
+      "Info:  1.4 18.3    Net u_dut.sg.u_sgm.eof_push budget 1.637000 ns (39,40) -> (39,51)",
+      "Info:                Sink u_dut.sg.u_sgm.last_cycles_TRELLIS_FF_Q.CE"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    },
+    {
+     "tag": "report",
+     "variant": "rectii2",
+     "D": 64,
+     "paths": 4,
+     "seed": 2,
+     "mode": "report",
+     "freq": 50,
+     "rc": 0,
+     "fmax_mhz": 49.64,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 44295,
+       "avail": 83640,
+       "pct": 52
+      },
+      "TRELLIS_FF": {
+       "used": 18065,
+       "avail": 83640,
+       "pct": 21
+      },
+      "DP16KD": {
+       "used": 111,
+       "avail": 208,
+       "pct": 53
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 2.6,
+     "crit_routing_ns": 17.6,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.sg.u_sgm.cnt_TRELLIS_FF_Q.Q",
+      "Info:  0.8  1.4    Net u_dut.sg.u_sgm.cnt[1] budget 0.000000 ns (63,12) -> (63,12)",
+      "Info:                Sink u_dut.sg.u_sgm.slot_LUT4_D_1.B",
+      "Info:  0.2  1.6  Source u_dut.sg.u_sgm.slot_LUT4_D_1.F",
+      "...",
+      "Info:                Sink u_dut.sg.u_sgm.eof_push_LUT4_Z.C",
+      "Info:  0.2 19.5  Source u_dut.sg.u_sgm.eof_push_LUT4_Z.F",
+      "Info:  0.7 20.1    Net u_dut.sg.u_sgm.eof_push budget 1.637000 ns (18,45) -> (20,44)",
+      "Info:                Sink u_dut.sg.u_sgm.u_regs.frames_TRELLIS_FF_Q.CE"
+     ],
+     "log_final_verdict": "FAIL",
+     "timing_met_20mhz": true
+    },
+    {
+     "tag": "report",
+     "variant": "rectii2",
+     "D": 64,
+     "paths": 4,
+     "seed": 3,
+     "mode": "report",
+     "freq": 50,
+     "rc": 0,
+     "fmax_mhz": 53.3,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 44295,
+       "avail": 83640,
+       "pct": 52
+      },
+      "TRELLIS_FF": {
+       "used": 18065,
+       "avail": 83640,
+       "pct": 21
+      },
+      "DP16KD": {
+       "used": 111,
+       "avail": 208,
+       "pct": 53
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 4.9,
+     "crit_routing_ns": 13.9,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.sg.u_sgm.u_core.u_tl.rq2.mpr_TRELLIS_FF_Q_6.Q",
+      "Info:  7.1  7.7    Net u_dut.sg.u_sgm.u_core.u_tl.rq2.mpr[0] budget 0.000000 ns (39,51) -> (11,87)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.u_tl.rq2.g[7].am_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB0.B",
+      "Info:  0.4  8.1  Source u_dut.sg.u_sgm.u_core.u_tl.rq2.g[7].am_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB0.FCO",
+      "...",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.u_tl.lnew_LUT4_Z_280.B",
+      "Info:  0.2 18.6  Source u_dut.sg.u_sgm.u_core.u_tl.lnew_LUT4_Z_280.F",
+      "Info:  0.1 18.8    Net u_dut.sg.u_sgm.u_core.u_tl.lnew[46] budget 2.147000 ns (19,85) -> (19,85)",
+      "Info:                Sink u_dut.sg.u_sgm.u_core.u_tl.L_TRELLIS_FF_Q_344.DI"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  },
+  "D64_P4_rectonly": {
+   "row": {
+    "config": "D64_P4_rectonly",
+    "D": 64,
+    "paths": 4,
+    "variant": "rectonly",
+    "ii": 1,
+    "lut4": 2127,
+    "ccu2c": 754,
+    "ff": 2281,
+    "dp16kd": 40,
+    "mult": 14,
+    "seeds": 1,
+    "fmax_max": 78.24,
+    "fmax_median": 78.24,
+    "gate_all_seeds_met": null,
+    "bad2": null,
+    "mpix_s": 78.24,
+    "fps_741x500": 204.1,
+    "fps_640x480": null,
+    "fps_741x500_at_20MHz": 53.7
+   },
+   "synth": {
+    "LUT4": 2127,
+    "CCU2C": 754,
+    "TRELLIS_FF": 2281,
+    "DP16KD": 40,
+    "MULT18X18D": 14,
+    "TRELLIS_DPR16X4": 0,
+    "PFUMX": 355,
+    "L6MUX21": 58
+   },
+   "runs": [
+    {
+     "tag": "report",
+     "variant": "rectonly",
+     "D": 64,
+     "paths": 4,
+     "seed": 1,
+     "mode": "report",
+     "freq": 60,
+     "rc": 0,
+     "fmax_mhz": 78.24,
+     "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+     "util": {
+      "TRELLIS_COMB": {
+       "used": 4071,
+       "avail": 83640,
+       "pct": 4
+      },
+      "TRELLIS_FF": {
+       "used": 2281,
+       "avail": 83640,
+       "pct": 2
+      },
+      "DP16KD": {
+       "used": 40,
+       "avail": 208,
+       "pct": 19
+      },
+      "MULT18X18D": {
+       "used": 14,
+       "avail": 156,
+       "pct": 8
+      },
+      "TRELLIS_IO": {
+       "used": 7,
+       "avail": 365,
+       "pct": 1
+      }
+     },
+     "crit_logic_ns": 6.6,
+     "crit_routing_ns": 6.2,
+     "crit_path_excerpt": [
+      "Info:  0.5  0.5  Source u_dut.u_rect.lane[0].h01_TRELLIS_FF_Q_4.Q",
+      "Info:  1.3  1.9    Net u_dut.u_rect.lane[0].h01[3] budget 0.000000 ns (56,72) -> (55,71)",
+      "Info:                Sink u_dut.u_rect.lane[0].dt_CCU2C_S0_3$CCU2_COMB1.A",
+      "Info:  0.4  2.3  Source u_dut.u_rect.lane[0].dt_CCU2C_S0_3$CCU2_COMB1.FCO",
+      "...",
+      "Info:                Sink u_dut.u_rect.lane[0].top_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCI",
+      "Info:  0.4 12.7  Source u_dut.u_rect.lane[0].top_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.F",
+      "Info:  0.1 12.8    Net u_dut.u_rect.lane[0].top_TRELLIS_FF_Q_DI[9] budget 2.494000 ns (47,69) -> (47,69)",
+      "Info:                Sink u_dut.u_rect.lane[0].top_TRELLIS_FF_Q.DI"
+     ],
+     "log_final_verdict": "PASS",
+     "timing_met_20mhz": true
+    }
+   ]
+  }
+ },
+ "xilinx_xc7z020_estimate": {
+  "LUT1": 0,
+  "LUT2": 4321,
+  "LUT3": 5512,
+  "LUT4": 3628,
+  "LUT5": 6118,
+  "LUT6": 2037,
+  "CARRY4": 2619,
+  "FDRE": 5502,
+  "FDSE": 145,
+  "RAMB36E1": 0,
+  "RAMB18E1": 71,
+  "MUXF7": 24,
+  "MUXF8": 8,
+  "DSP48E1": 0,
+  "RAM64M": 0,
+  "RAM32M": 0,
+  "LUT_total": 21616,
+  "FF_total": 5647
+ },
+ "bitstream": {
+  "exists": true,
+  "bytes": 1034994
+ },
+ "bitstream_rect": {
+  "exists": true,
+  "bytes": 1187481
+ },
+ "rtl_sha256_all_runs": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00"
+}

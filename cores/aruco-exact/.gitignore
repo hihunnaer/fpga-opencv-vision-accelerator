@@ -1,0 +1,57 @@
+# build outputs (make all writes everything under build/)
+build/
+obj_dir/
+*.o
+*.a
+*.d
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+
+# waveforms
+*.vcd
+*.fst
+*.ghw
+*.lxt
+*.lxt2
+*.wlf
+
+# SymbiYosys work directories (formal/<job>/)
+formal/*/
+
+# FPGA bitstreams, P&R / synthesis outputs and reports
+*.bit
+*.bin
+*.svf
+*.config
+*.asc
+*.dcp
+*.rpt
+*.jou
+*.log
+*.str
+vivado/out/
+.Xil/
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.ip_user_files/
+
+# clean-room runs, release archives, coverage data
+cleanroom/
+*.zip
+*.dat
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

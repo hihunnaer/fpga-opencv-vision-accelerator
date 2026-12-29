@@ -1,0 +1,27 @@
+{
+ "block": "peak_unit4",
+ "netlist": true,
+ "params": {
+  "LOG2B_P": 6,
+  "TOP2_P": 1
+ },
+ "simulator": "icarus",
+ "passed": 3,
+ "failed": 0,
+ "sim_assert_errors": 0,
+ "tests": [
+  {
+   "name": "test_full_speed",
+   "status": "pass"
+  },
+  {
+   "name": "test_gaps_and_backpressure",
+   "status": "pass"
+  },
+  {
+   "name": "test_credit_limit",
+   "status": "pass"
+  }
+ ],
+ "wall_s": 60.6
+}

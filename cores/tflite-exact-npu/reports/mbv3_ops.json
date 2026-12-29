@@ -1,0 +1,37 @@
+{
+ "results": {
+  "HARD_SWISH": {
+   "cases": 1000,
+   "elements": 318904,
+   "mismatches": 0,
+   "refused_by_tflite": 64,
+   "skipped_int32_overflow": 0,
+   "notes": [
+    "case 40: RuntimeError: tensorflow/lite/kernels/activations.cc:289 params->output_multiplier_exponent <= 0 was not true.Node number 0 (HARD_SWIS",
+    "case 52: RuntimeError: tensorflow/lite/kernels/activations.cc:289 params->output_multiplier_exponent <= 0 was not true.Node number 0 (HARD_SWIS",
+    "case 64: RuntimeError: tensorflow/lite/kernels/activations.cc:289 params->output_multiplier_exponent <= 0 was not true.Node number 0 (HARD_SWIS"
+   ]
+  },
+  "MEAN": {
+   "cases": 1000,
+   "elements": 32867,
+   "mismatches": 0,
+   "refused_by_tflite": 0,
+   "skipped_int32_overflow": 0,
+   "notes": []
+  },
+  "MUL": {
+   "cases": 1000,
+   "elements": 4840669,
+   "mismatches": 0,
+   "refused_by_tflite": 0,
+   "skipped_int32_overflow": 3,
+   "notes": [
+    "case 28: skipped, MultiplyByQuantizedMultiplier: int32 overflow after left shift",
+    "case 112: skipped, MultiplyByQuantizedMultiplier: int32 overflow after left shift"
+   ]
+  }
+ },
+ "all_exact": true,
+ "cases_per_op": 1000
+}

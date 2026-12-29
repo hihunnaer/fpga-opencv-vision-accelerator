@@ -1,0 +1,50 @@
+{
+ "total": 80,
+ "killed": 76,
+ "equivalent": 4,
+ "non_equivalent": 76,
+ "score_pct": 100.0,
+ "survivors_non_equivalent": [],
+ "not_run": [],
+ "per_method": {
+  "exhaustive": 61,
+  "vl_random": 68,
+  "model": 68,
+  "sva": 43
+ },
+ "only_killer": {
+  "exhaustive": [],
+  "vl_random": [
+   50,
+   74,
+   75,
+   77
+  ],
+  "model": [
+   3,
+   16,
+   17,
+   52,
+   79
+  ],
+  "sva": [
+   23,
+   24,
+   73
+  ]
+ },
+ "reference_ok": true,
+ "key": "ebc5d277b437dfbc5e004214327e3592561da0e6a4aa3d20e1d5ca1e40da2099",
+ "rtl_sha256": {
+  "rtl/sdp_ram.sv": "85a38aa9b3a410086581bf9f747821521753a356fbb773793ff2f16b80ca72e7",
+  "rtl/axis_skid.sv": "7b7d7f3d31286a313e2498acfe056e8569ceaaf7e85f7e240d69d50cbe004cbd",
+  "rtl/record_fifo.sv": "e7e73f1242047fcef4d9cd4cece4b2fdcef57ce580a75d116db627e74dbf30e0",
+  "rtl/fwft_fifo.sv": "9383bad046ce83a77530e306b63eeb0707eece9c4fcbf67ac3d3d8f86eea7f33",
+  "rtl/eof_scanner.sv": "d96bf51a60ccb1bb3174d855d76c6eab4ff55d4cf3b5e679da5e73ca93c32cb4",
+  "rtl/axil_regs.sv": "095c32d0fc5be454ec8370c5565bb789e9ce1629e8da21abb34a241ad97bec0b",
+  "rtl/rle/rle_guard.sv": "ac0b2724d2caa69d51356450dfc84206f71a0403c661d138bcda7b325f90545c",
+  "rtl/rle/rle_runs.sv": "70efc37cf6d754c2cedb47bf74d293cb1766efe436d428933310f4a56da01fe0",
+  "rtl/rle/cca_rle_core.sv": "74cbace5678dc524305a63e812b86724987c698b5467fd7ac6c30d3272d544ef",
+  "rtl/rle/rle_top.sv": "c41787418afcbcbb4f371a8f22971b31ab4ed7e2daf62e64a955bc1835b83062"
+ }
+}

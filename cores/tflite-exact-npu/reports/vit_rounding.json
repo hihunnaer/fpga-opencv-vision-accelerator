@@ -1,0 +1,129 @@
+{
+ "tensorflow": "2.22.0",
+ "n_images": 50,
+ "n_random": 200,
+ "adopted": {
+  "CONV_2D": 0,
+  "FULLY_CONNECTED": 1,
+  "BATCH_MATMUL": 0,
+  "MUL": 0,
+  "MEAN": 0,
+  "ADD": 0,
+  "SUB": 0,
+  "DEPTHWISE_CONV_2D": 0
+ },
+ "results": {
+  "images_mode0": {
+   "bad": {
+    "CONV_2D": 0,
+    "RESHAPE": 0,
+    "ADD": 0,
+    "MEAN": 0,
+    "SUB": 0,
+    "MUL": 0,
+    "RSQRT": 0,
+    "FULLY_CONNECTED": 674,
+    "TRANSPOSE": 0,
+    "BATCH_MATMUL": 0,
+    "SOFTMAX": 0,
+    "GELU": 0
+   },
+   "elements": {
+    "CONV_2D": 38400,
+    "RESHAPE": 345600,
+    "ADD": 234400,
+    "MEAN": 10400,
+    "SUB": 192000,
+    "MUL": 473600,
+    "RSQRT": 4000,
+    "FULLY_CONNECTED": 538100,
+    "TRANSPOSE": 307200,
+    "BATCH_MATMUL": 128000,
+    "SOFTMAX": 51200,
+    "GELU": 153600
+   }
+  },
+  "images_mode1": {
+   "bad": {
+    "CONV_2D": 7,
+    "RESHAPE": 0,
+    "ADD": 0,
+    "MEAN": 1782,
+    "SUB": 12,
+    "MUL": 3158,
+    "RSQRT": 0,
+    "FULLY_CONNECTED": 0,
+    "TRANSPOSE": 0,
+    "BATCH_MATMUL": 436,
+    "SOFTMAX": 0,
+    "GELU": 0
+   },
+   "elements": {
+    "CONV_2D": 38400,
+    "RESHAPE": 345600,
+    "ADD": 234400,
+    "MEAN": 10400,
+    "SUB": 192000,
+    "MUL": 473600,
+    "RSQRT": 4000,
+    "FULLY_CONNECTED": 538100,
+    "TRANSPOSE": 307200,
+    "BATCH_MATMUL": 128000,
+    "SOFTMAX": 51200,
+    "GELU": 153600
+   }
+  },
+  "random_mode0": {
+   "bad": {
+    "CONV_2D": 0,
+    "ADD": 0,
+    "MEAN": 0,
+    "SUB": 0,
+    "MUL": 0,
+    "RSQRT": 0,
+    "FULLY_CONNECTED": 2805,
+    "BATCH_MATMUL": 0,
+    "SOFTMAX": 0,
+    "GELU": 0
+   },
+   "elements": {
+    "CONV_2D": 15360,
+    "ADD": 937600,
+    "MEAN": 41600,
+    "SUB": 768000,
+    "MUL": 1894400,
+    "RSQRT": 16000,
+    "FULLY_CONNECTED": 2152400,
+    "BATCH_MATMUL": 512000,
+    "SOFTMAX": 204800,
+    "GELU": 614400
+   }
+  },
+  "random_mode1": {
+   "bad": {
+    "CONV_2D": 8,
+    "ADD": 0,
+    "MEAN": 2207,
+    "SUB": 2,
+    "MUL": 10568,
+    "RSQRT": 0,
+    "FULLY_CONNECTED": 0,
+    "BATCH_MATMUL": 837,
+    "SOFTMAX": 0,
+    "GELU": 0
+   },
+   "elements": {
+    "CONV_2D": 15360,
+    "ADD": 937600,
+    "MEAN": 41600,
+    "SUB": 768000,
+    "MUL": 1894400,
+    "RSQRT": 16000,
+    "FULLY_CONNECTED": 2152400,
+    "BATCH_MATMUL": 512000,
+    "SOFTMAX": 204800,
+    "GELU": 614400
+   }
+  }
+ }
+}

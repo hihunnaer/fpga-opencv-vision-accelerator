@@ -1,0 +1,79 @@
+{
+ "gate": "bitexact",
+ "passed": true,
+ "metrics": {
+  "runs": 283,
+  "runs_passed": 283,
+  "pixels": 54876977,
+  "synthetic_frame_sizes": 87,
+  "synthetic_runs": 185,
+  "data_runs": 63,
+  "real_raw_runs": 36,
+  "real_raw_phases": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "real_raw_sizes": [
+   "160x120",
+   "1920x1080",
+   "640x480"
+  ],
+  "profiles": [
+   "always",
+   "bursty",
+   "p10",
+   "p50",
+   "p90"
+  ],
+  "raw_bits": [
+   10,
+   12
+  ],
+  "modes": [
+   0,
+   1
+  ],
+  "phases": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "max_frame": 4194304,
+  "directed_runs": 21,
+  "failed": [],
+  "runtime_s": 81.2,
+  "synthetic_only": false,
+  "real_raw_requirement": "met",
+  "throughput": [
+   {
+    "W": 1920,
+    "H": 1080,
+    "pixels": 2073600,
+    "cycles_per_frame": 2081320,
+    "overhead": 7720,
+    "efficiency": 0.99629
+   },
+   {
+    "W": 640,
+    "H": 480,
+    "pixels": 307200,
+    "cycles_per_frame": 309800,
+    "overhead": 2600,
+    "efficiency": 0.99161
+   },
+   {
+    "W": 64,
+    "H": 48,
+    "pixels": 3072,
+    "cycles_per_frame": 3368,
+    "overhead": 296,
+    "efficiency": 0.91211
+   }
+  ]
+ },
+ "note": "283/283 runs, 54876977 px bit-exact (87 synthetic sizes, 36 real-RAW runs, 21 directed)",
+ "time": "2026-12-22T12:09:10"
+}

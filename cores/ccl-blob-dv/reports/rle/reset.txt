@@ -1,0 +1,6 @@
+RESETS resets=386 frames_after_reset=346 frames_after_reset_bad=0
+RESULT mode=random frames=3000 markers=6 mismatches=0 errors=0 cycles=1646534 blobs=11049 aborted=107 overflow=0 reg_latency_max=4 seconds=0.47 frames_per_s=5659
+RESETS resets=8 frames_after_reset=7 frames_after_reset_bad=0
+RESULT mode=random-stream frames=2000 markers=0 mismatches=0 errors=0 cycles=841339 blobs=6336 aborted=71 overflow=0 reg_latency_max=4 seconds=0.24 frames_per_s=7584
+RESETS resets=247 frames_after_reset=245 frames_after_reset_bad=0
+RESULT mode=random frames=5000 markers=2 mismatches=0 errors=0 cycles=474991 blobs=3823 aborted=170 overflow=292 reg_latency_max=4 seconds=0.10 frames_per_s=45949

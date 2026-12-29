@@ -1,0 +1,18 @@
+Total coverage (1186/1194) 99.00%
+See lines with '%00' in <repo>/reports/coverage_b/annotated
+per-file line coverage (rtl/):
+  acc_unit.sv              9/    9  100.00%
+  axil_regs.sv            86/   87   98.85%
+  dma_engine.sv           64/   65   98.46%
+  img_loader.sv           96/   96  100.00%
+  mac_array_b.sv          40/   40  100.00%
+  npu_top.sv             136/  136  100.00%
+  ppu.sv                  45/   45  100.00%
+  result_unit.sv          26/   28   92.86%
+  sdp_ram.sv               4/    4  100.00%
+  sequencer.sv           475/  476   99.79%
+  smax_recip.sv           41/   43   95.35%
+  vpu_alu.sv              29/   29  100.00%
+  vpu_core.sv            129/  130   99.23%
+  vpu_lut.sv               6/    6  100.00%
+  TOTAL                 1186/ 1194   99.33%

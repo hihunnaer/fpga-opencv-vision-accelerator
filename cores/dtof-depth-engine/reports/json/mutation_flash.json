@@ -1,0 +1,171 @@
+{
+ "block": "dtof_flash_top (FLASH_P = 4)",
+ "cases": [
+  "multiframe/m00",
+  "bulk/b00_b0p05_n1000",
+  "pileup/p_sweep"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "mutants": [
+  {
+   "id": "join_off",
+   "desc": "output join removed: every lane pops when TREADY",
+   "killed": true,
+   "kill": "data",
+   "need_data": true,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 47360,
+   "violations": 0,
+   "crash": 6,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "valid_l0",
+   "desc": "P-wide TVALID from lane 0 only",
+   "killed": true,
+   "kill": "data",
+   "need_data": true,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 355202,
+   "violations": 1692,
+   "crash": 0,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "in_swap",
+   "desc": "lane k gets the TDATA of lane k+1",
+   "killed": true,
+   "kill": "data",
+   "need_data": true,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 17588,
+   "violations": 0,
+   "crash": 0,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "last_l0",
+   "desc": "every lane uses lane 0's TLAST",
+   "killed": true,
+   "kill": "data",
+   "need_data": true,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 47360,
+   "violations": 0,
+   "crash": 6,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "out_rev",
+   "desc": "output lanes in reverse order",
+   "killed": true,
+   "kill": "data",
+   "need_data": true,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 12384,
+   "violations": 0,
+   "crash": 0,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "user_rev",
+   "desc": "TUSER lanes in reverse order",
+   "killed": false,
+   "kill": null,
+   "need_data": null,
+   "runs": 6,
+   "all_pass": true,
+   "data_mismatch": 0,
+   "violations": 0,
+   "crash": 0,
+   "sim_equivalent": true,
+   "ok": true
+  },
+  {
+   "id": "tlast_rev",
+   "desc": "TLAST lanes in reverse order",
+   "killed": false,
+   "kill": null,
+   "need_data": null,
+   "runs": 6,
+   "all_pass": true,
+   "data_mismatch": 0,
+   "violations": 0,
+   "crash": 0,
+   "sim_equivalent": true,
+   "ok": true
+  },
+  {
+   "id": "hready_sw",
+   "desc": "lane k's hist uses lane k+1's TREADY",
+   "killed": true,
+   "kill": "data",
+   "need_data": true,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 11064,
+   "violations": 0,
+   "crash": 0,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "rsel_live",
+   "desc": "read data selected by the live ARADDR, not the one captured at the AR handshake",
+   "killed": true,
+   "kill": "violation",
+   "need_data": false,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 0,
+   "violations": 12,
+   "crash": 0,
+   "sim_equivalent": false,
+   "ok": true
+  },
+  {
+   "id": "rsel_l0",
+   "desc": "reads always return lane 0",
+   "killed": true,
+   "kill": "violation",
+   "need_data": false,
+   "runs": 6,
+   "all_pass": false,
+   "data_mismatch": 0,
+   "violations": 18,
+   "crash": 0,
+   "sim_equivalent": false,
+   "ok": true
+  }
+ ],
+ "reference": {
+  "runs": 6,
+  "all_pass": true,
+  "data_mismatch": 0,
+  "violations": 0,
+  "crash": 0
+ },
+ "n": 10,
+ "killed": 8,
+ "killed_by_data": 6,
+ "required_data": 6,
+ "sim_equivalent": [
+  "user_rev",
+  "tlast_rev"
+ ],
+ "killed_non_equivalent": "8/8",
+ "pass": true
+}

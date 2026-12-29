@@ -1,0 +1,29 @@
+# Overflow, MAX_LABELS=8 (capacity 7): 6x5 frame with 9 isolated pixels; the 8th/9th allocation overflows.
+#   #.#.#.
+#   ......
+#   #.#.#.
+#   ......
+#   #.#.#.
+# P1-P4 asserted (P4c/P4h: no records, blob_count=0, overflow flag, labels_used=7). Marker at step 105, depth 108.
+[options]
+mode bmc
+depth 108
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DML=8 -DCHECK_P1 -DCHECK_P2 -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DFRAME_PAT=30'b010101000000010101000000010101 -DPAT_W=6 -DPAT_H=5 -DNO_ABORT -DR_READY_ONE
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

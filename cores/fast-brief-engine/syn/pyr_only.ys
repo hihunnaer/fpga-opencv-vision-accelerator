@@ -1,0 +1,10 @@
+# 2-level pyramid chain alone (level-0 MAX_W = 1280): fbe_pyrdown (1280) -> fbe_lvl_raster
+# -> fbe_pyrdown (640) -> fbe_lvl_raster, Yosys 0.33 synth_ecp5.
+# Run from the project root:  mkdir -p build/pyr_only && yosys -l build/pyr_only/yosys.log syn/pyr_only.ys
+# Report: build/pyr_only/stat.txt (whole chain, flattened).
+# The wrapper is the unit-test chain (tb/pyr_unit/tb_pyr_chain.sv, default FIFO_DEPTH 32,
+# LAG 0); all pin buses are ports, so nothing is optimised away.
+read_verilog -sv -DSYNTHESIS rtl/fbe_brief_linebuf.sv rtl/fbe_fifo.sv rtl/fbe_pyrdown.sv rtl/fbe_lvl_raster.sv tb/pyr_unit/tb_pyr_chain.sv
+hierarchy -top tb_pyr_chain
+synth_ecp5 -top tb_pyr_chain -json build/pyr_only/pyr_only.json
+tee -o build/pyr_only/stat.txt stat

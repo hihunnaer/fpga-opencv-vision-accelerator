@@ -1,0 +1,9 @@
+`verilator_config
+// Probes read by the full-system C++ harness (tb/verilator/tb_top.cpp): inter-layer FIFO
+// levels, frame-info / detection FIFO levels, conv line-buffer write-ahead D.
+public_flat_rd -module "streamdet_top" -var "lvl_*"
+public_flat_rd -module "streamdet_top" -var "fi_level"
+public_flat_rd -module "streamdet_top" -var "det_level"
+public_flat_rd -module "sd_conv3x3" -var "dcnt"
+// reserved q-ROM bits (same waiver as tb/cocotb/conv/conv_lint.vlt)
+lint_off -rule UNUSEDSIGNAL -file "*/sd_conv_core.sv" -match "*Bits of signal are not used: 'q'*"

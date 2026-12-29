@@ -1,0 +1,91 @@
+# frame_guard (MAX_W = MAX_H = 8): reference-model equivalence with
+# guard_stream, well-formed output frames, fill, sticky bits, counters.
+#   bmc       : smtbmc z3, depth 24 (with the white-box invariants)
+#   prove     : abc pdr (unbounded), with the white-box invariants
+#   prove_bb  : abc pdr (unbounded), port-level properties only
+#   kind      : smtbmc z3 k-induction (unbounded), with the white-box invariants
+#   cover     : reachability of every event / frame kind
+#   emb_bmc   : bmc incl. the RTL's embedded `ifdef FORMAL properties
+#   emb_prove : abc pdr incl. the RTL's embedded `ifdef FORMAL properties
+#   rst_quiet : PASS (fixed finding) - no events / tready during the datapath reset
+#   drop_ready: EXPECTED FAIL - documents the accepted deviation from the old spec text "DROP: tready high"
+#   cfg_oob   : PASS (fixed finding: size clamped to 2..MAX) - WIDTH/HEIGHT 0..15 (abc pdr)
+#   cfg_big   : PASS (fixed finding) - WIDTH/HEIGHT 2..15 (> MAX) (abc pdr)
+#
+# Tags: wb  = white-box invariants (GUARD_WHITEBOX + `connect -set` of DUT internals)
+#       emb = the RTL's own `ifdef FORMAL block is elaborated
+#       pdr = abc pdr engine (counterexample replay with z3)
+#
+# The model is bit-blasted to an AND/NOT netlist after prep: with the
+# word-level model z3 4.8.12 needs minutes and GBs of RAM just to parse the
+# transition function of this module (BMC step 0 never finishes).
+[tasks]
+bmc        wb
+prove      wb pdr
+prove_bb   pdr
+kind       wb
+cover
+emb_bmc    wb emb
+emb_prove  wb emb pdr
+rst_quiet
+drop_ready
+cfg_oob    pdr
+cfg_big    pdr
+
+[options]
+# counterexample replay for abc pdr uses z3 (yices is not installed)
+pdr:        aigsmt z3
+bmc:        mode bmc
+bmc:        depth 24
+prove:      mode prove
+prove_bb:   mode prove
+kind:       mode prove
+kind:       depth 6
+cover:      mode cover
+cover:      depth 40
+emb_bmc:    mode bmc
+emb_bmc:    depth 20
+emb_prove:  mode prove
+rst_quiet:  mode bmc
+rst_quiet:  depth 12
+drop_ready: mode bmc
+drop_ready: depth 16
+drop_ready: expect fail
+cfg_oob:    mode prove
+cfg_big:    mode prove
+
+[engines]
+pdr:        abc pdr
+~pdr:       smtbmc z3
+
+[script]
+wb:         read -define GUARD_WHITEBOX
+cover:      read -define GUARD_COVER
+rst_quiet:  read -define GUARD_RST_QUIET
+drop_ready: read -define GUARD_DROP_READY
+cfg_oob:    read -define GUARD_CFG_OOB
+cfg_big:    read -define GUARD_CFG_OOB -define GUARD_CFG_GE2
+# RTL read without FORMAL/SYNTHESIS: its `ifndef SYNTHESIS sanity asserts are
+# elaborated, its `ifdef FORMAL block only with tag emb
+~emb:       read_verilog -sv -nosynthesis frame_guard.sv
+emb:        read -formal frame_guard.sv
+read -formal frame_guard_props.sv
+chparam -set MAX_W 8 -set MAX_H 8 frame_guard_props
+prep -top frame_guard_props
+flatten
+# white-box helpers: drive the wrapper's w_* wires from DUT internals
+wb:         connect -set w_state dut.state
+wb:         connect -set w_x dut.x
+wb:         connect -set w_y dut.y
+wb:         connect -set w_wm1 dut.wm1
+wb:         connect -set w_hm1 dut.hm1
+wb:         connect -set w_hold_after dut.hold_after
+wb:         connect -set w_hold_data dut.hold_data
+techmap
+opt -fast
+aigmap
+opt_clean
+
+[files]
+../rtl/frame_guard.sv
+frame_guard_props.sv

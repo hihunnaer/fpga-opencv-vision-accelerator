@@ -1,0 +1,16 @@
+{
+ "gate": "ulx3s_csi2_bitstream",
+ "passed": true,
+ "metrics": {
+  "fmax_per_clock": {
+   "$glbnet$clk_pixel": 44.2,
+   "$glbnet$clk_shift": 256.34
+  },
+  "bitstream_sha256": "ebd42a9c7d14476c19486a1f907680d9c2a27d77931193b4c22cf7adaf4d2948",
+  "nextpnr_warnings": 0,
+  "bitstream_bytes": 469775,
+  "hardware_tested": false
+ },
+ "note": "ULX3S CSI-2 self-test (tpg -> CSI-2 TX -> csi2_rx -> ISP -> DVI) P&R met (pixel 25 MHz, shift 125 MHz, Fmax 44.2, 256.3 MHz, 0 nextpnr warnings); bitstream generated - NOT tested on hardware",
+ "time": "2026-12-22T12:58:17"
+}

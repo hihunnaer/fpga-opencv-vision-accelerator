@@ -1,0 +1,4108 @@
+{
+ "scenarios": 73,
+ "failed": 0,
+ "frames": 521,
+ "seeds": 73,
+ "backpressure_profiles": [
+  [
+   3,
+   5,
+   4
+  ],
+  [
+   4,
+   3,
+   5
+  ],
+  [
+   50,
+   90,
+   20
+  ],
+  [
+   60,
+   40,
+   50
+  ],
+  [
+   70,
+   20,
+   60
+  ],
+  [
+   70,
+   50,
+   60
+  ],
+  [
+   75,
+   55,
+   65
+  ],
+  [
+   80,
+   50,
+   70
+  ],
+  [
+   80,
+   60,
+   70
+  ],
+  [
+   80,
+   70,
+   90
+  ],
+  [
+   85,
+   50,
+   70
+  ],
+  [
+   85,
+   60,
+   0
+  ],
+  [
+   85,
+   60,
+   70
+  ],
+  [
+   85,
+   60,
+   75
+  ],
+  [
+   85,
+   65,
+   75
+  ],
+  [
+   85,
+   70,
+   80
+  ],
+  [
+   85,
+   75,
+   85
+  ],
+  [
+   90,
+   1,
+   50
+  ],
+  [
+   90,
+   2,
+   3
+  ],
+  [
+   90,
+   3,
+   4
+  ],
+  [
+   90,
+   30,
+   95
+  ],
+  [
+   90,
+   40,
+   60
+  ],
+  [
+   90,
+   50,
+   50
+  ],
+  [
+   90,
+   70,
+   80
+  ],
+  [
+   90,
+   70,
+   85
+  ],
+  [
+   90,
+   75,
+   85
+  ],
+  [
+   90,
+   80,
+   85
+  ],
+  [
+   92,
+   80,
+   88
+  ],
+  [
+   95,
+   80,
+   90
+  ],
+  [
+   95,
+   85,
+   90
+  ],
+  [
+   97,
+   3,
+   2
+  ],
+  [
+   97,
+   3,
+   4
+  ],
+  [
+   100,
+   100,
+   100
+  ]
+ ],
+ "frames_with_backpressure": 503,
+ "i4_frames": 198,
+ "i4_mbs": 5600,
+ "bytes": 873586,
+ "runtime_s": 40.8,
+ "results": [
+  {
+   "name": "s1_q0_16x16",
+   "W": 16,
+   "H": 16,
+   "qp": 0,
+   "frames": 4,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 1021,
+   "seed": 100,
+   "pv": 75,
+   "pbs": 55,
+   "prec": 65,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 4,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 55472,
+    "in_beats": 1024,
+    "out_bytes": 1021,
+    "rec_words": 384,
+    "frames": 4,
+    "last_out_cycle": 5471,
+    "timeout": false,
+    "sim_s": 0.2343430519104004
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 1021,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s1_q10_48x32",
+   "W": 48,
+   "H": 32,
+   "qp": 10,
+   "frames": 4,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    10
+   ],
+   "bytes": 4675,
+   "seed": 110,
+   "pv": 75,
+   "pbs": 55,
+   "prec": 65,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 73863,
+    "in_beats": 6144,
+    "out_bytes": 4675,
+    "rec_words": 2304,
+    "frames": 4,
+    "last_out_cycle": 23862,
+    "timeout": false,
+    "sim_s": 0.15851473808288574
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 4675,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s1_q22_64x48",
+   "W": 64,
+   "H": 48,
+   "qp": 22,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 2244,
+   "seed": 122,
+   "pv": 75,
+   "pbs": 55,
+   "prec": 65,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 47,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 96978,
+    "in_beats": 12288,
+    "out_bytes": 2244,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 46977,
+    "timeout": false,
+    "sim_s": 0.3145925998687744
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 2244,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s1_q28_176x144",
+   "W": 176,
+   "H": 144,
+   "qp": 28,
+   "frames": 4,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 14684,
+   "seed": 128,
+   "pv": 75,
+   "pbs": 55,
+   "prec": 65,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 410432,
+    "in_beats": 101376,
+    "out_bytes": 14684,
+    "rec_words": 38016,
+    "frames": 4,
+    "last_out_cycle": 360431,
+    "timeout": false,
+    "sim_s": 1.1630189418792725
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 14684,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s1_q36_96x80",
+   "W": 96,
+   "H": 80,
+   "qp": 36,
+   "frames": 4,
+   "sizes": [
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    36
+   ],
+   "bytes": 1480,
+   "seed": 136,
+   "pv": 75,
+   "pbs": 55,
+   "prec": 65,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 56,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 197040,
+    "in_beats": 30720,
+    "out_bytes": 1480,
+    "rec_words": 11520,
+    "frames": 4,
+    "last_out_cycle": 147039,
+    "timeout": false,
+    "sim_s": 0.5756464004516602
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 1480,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s1_q51_16x16",
+   "W": 16,
+   "H": 16,
+   "qp": 51,
+   "frames": 4,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 160,
+   "seed": 151,
+   "pv": 75,
+   "pbs": 55,
+   "prec": 65,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 54076,
+    "in_beats": 1024,
+    "out_bytes": 160,
+    "rec_words": 384,
+    "frames": 4,
+    "last_out_cycle": 4075,
+    "timeout": false,
+    "sim_s": 0.2247607707977295
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 160,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s2_q0_48x32",
+   "W": 48,
+   "H": 32,
+   "qp": 0,
+   "frames": 4,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 5419,
+   "seed": 200,
+   "pv": 70,
+   "pbs": 50,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": false,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 22,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 75391,
+    "in_beats": 6144,
+    "out_bytes": 5419,
+    "rec_words": 2304,
+    "frames": 4,
+    "last_out_cycle": 25390,
+    "timeout": false,
+    "sim_s": 0.16550469398498535
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 5419,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "s2_q10_64x48",
+   "W": 64,
+   "H": 48,
+   "qp": 10,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    10
+   ],
+   "bytes": 7723,
+   "seed": 210,
+   "pv": 70,
+   "pbs": 50,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 96768,
+    "in_beats": 12288,
+    "out_bytes": 7723,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 46767,
+    "timeout": false,
+    "sim_s": 0.28134703636169434
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 7723,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "s2_q22_176x144",
+   "W": 176,
+   "H": 144,
+   "qp": 22,
+   "frames": 4,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 44579,
+   "seed": 222,
+   "pv": 70,
+   "pbs": 50,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": false,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 393,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 429995,
+    "in_beats": 101376,
+    "out_bytes": 44579,
+    "rec_words": 38016,
+    "frames": 4,
+    "last_out_cycle": 379994,
+    "timeout": false,
+    "sim_s": 1.0566563606262207
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 44579,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "s2_q28_96x80",
+   "W": 96,
+   "H": 80,
+   "qp": 28,
+   "frames": 4,
+   "sizes": [
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 6540,
+   "seed": 228,
+   "pv": 70,
+   "pbs": 50,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 159986,
+    "in_beats": 30720,
+    "out_bytes": 6540,
+    "rec_words": 11520,
+    "frames": 4,
+    "last_out_cycle": 109985,
+    "timeout": false,
+    "sim_s": 0.34993720054626465
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 6540,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "s2_q36_16x16",
+   "W": 16,
+   "H": 16,
+   "qp": 36,
+   "frames": 4,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    36
+   ],
+   "bytes": 246,
+   "seed": 236,
+   "pv": 70,
+   "pbs": 50,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": false,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 4,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 54563,
+    "in_beats": 1024,
+    "out_bytes": 246,
+    "rec_words": 384,
+    "frames": 4,
+    "last_out_cycle": 4562,
+    "timeout": false,
+    "sim_s": 0.13390183448791504
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 246,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "s2_q51_48x32",
+   "W": 48,
+   "H": 32,
+   "qp": 51,
+   "frames": 4,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 237,
+   "seed": 251,
+   "pv": 70,
+   "pbs": 50,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 72918,
+    "in_beats": 6144,
+    "out_bytes": 237,
+    "rec_words": 2304,
+    "frames": 4,
+    "last_out_cycle": 22917,
+    "timeout": false,
+    "sim_s": 0.3090200424194336
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 237,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "s3_q0_64x48",
+   "W": 64,
+   "H": 48,
+   "qp": 0,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 15973,
+   "seed": 300,
+   "pv": 90,
+   "pbs": 30,
+   "prec": 95,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 47,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 122579,
+    "in_beats": 12288,
+    "out_bytes": 15973,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 72578,
+    "timeout": false,
+    "sim_s": 0.29701805114746094
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 15973,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s3_q10_176x144",
+   "W": 176,
+   "H": 144,
+   "qp": 10,
+   "frames": 4,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    10
+   ],
+   "bytes": 43036,
+   "seed": 310,
+   "pv": 90,
+   "pbs": 30,
+   "prec": 95,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 431969,
+    "in_beats": 101376,
+    "out_bytes": 43036,
+    "rec_words": 38016,
+    "frames": 4,
+    "last_out_cycle": 381968,
+    "timeout": false,
+    "sim_s": 1.2060742378234863
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 43036,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s3_q22_96x80",
+   "W": 96,
+   "H": 80,
+   "qp": 22,
+   "frames": 4,
+   "sizes": [
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 5641,
+   "seed": 322,
+   "pv": 90,
+   "pbs": 30,
+   "prec": 95,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 116,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 166380,
+    "in_beats": 30720,
+    "out_bytes": 5641,
+    "rec_words": 11520,
+    "frames": 4,
+    "last_out_cycle": 116379,
+    "timeout": false,
+    "sim_s": 0.6863582134246826
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 5641,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s3_q28_16x16",
+   "W": 16,
+   "H": 16,
+   "qp": 28,
+   "frames": 4,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 439,
+   "seed": 328,
+   "pv": 90,
+   "pbs": 30,
+   "prec": 95,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 54644,
+    "in_beats": 1024,
+    "out_bytes": 439,
+    "rec_words": 384,
+    "frames": 4,
+    "last_out_cycle": 4643,
+    "timeout": false,
+    "sim_s": 0.11609053611755371
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 439,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s3_q36_48x32",
+   "W": 48,
+   "H": 32,
+   "qp": 36,
+   "frames": 4,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    36
+   ],
+   "bytes": 600,
+   "seed": 336,
+   "pv": 90,
+   "pbs": 30,
+   "prec": 95,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 22,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 74729,
+    "in_beats": 6144,
+    "out_bytes": 600,
+    "rec_words": 2304,
+    "frames": 4,
+    "last_out_cycle": 24728,
+    "timeout": false,
+    "sim_s": 0.15633583068847656
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 600,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s3_q51_64x48",
+   "W": 64,
+   "H": 48,
+   "qp": 51,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 216,
+   "seed": 351,
+   "pv": 90,
+   "pbs": 30,
+   "prec": 95,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 94196,
+    "in_beats": 12288,
+    "out_bytes": 216,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 44195,
+    "timeout": false,
+    "sim_s": 0.1974778175354004
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 216,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s4_q0_176x144",
+   "W": 176,
+   "H": 144,
+   "qp": 0,
+   "frames": 4,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 72325,
+   "seed": 400,
+   "pv": 50,
+   "pbs": 90,
+   "prec": 20,
+   "rec_en": true,
+   "deblock": false,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 297,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 513433,
+    "in_beats": 101376,
+    "out_bytes": 72325,
+    "rec_words": 38016,
+    "frames": 4,
+    "last_out_cycle": 463432,
+    "timeout": false,
+    "sim_s": 1.6913650035858154
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 72325,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "s4_q10_96x80",
+   "W": 96,
+   "H": 80,
+   "qp": 10,
+   "frames": 4,
+   "sizes": [
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    10
+   ],
+   "bytes": 29577,
+   "seed": 410,
+   "pv": 50,
+   "pbs": 90,
+   "prec": 20,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 181281,
+    "in_beats": 30720,
+    "out_bytes": 29577,
+    "rec_words": 11520,
+    "frames": 4,
+    "last_out_cycle": 131280,
+    "timeout": false,
+    "sim_s": 0.4346168041229248
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 29577,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "s4_q22_16x16",
+   "W": 16,
+   "H": 16,
+   "qp": 22,
+   "frames": 4,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 531,
+   "seed": 422,
+   "pv": 50,
+   "pbs": 90,
+   "prec": 20,
+   "rec_en": true,
+   "deblock": false,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 4,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 55376,
+    "in_beats": 1024,
+    "out_bytes": 531,
+    "rec_words": 384,
+    "frames": 4,
+    "last_out_cycle": 5375,
+    "timeout": false,
+    "sim_s": 0.21065711975097656
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 531,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "s4_q28_48x32",
+   "W": 48,
+   "H": 32,
+   "qp": 28,
+   "frames": 4,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 1480,
+   "seed": 428,
+   "pv": 50,
+   "pbs": 90,
+   "prec": 20,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 76277,
+    "in_beats": 6144,
+    "out_bytes": 1480,
+    "rec_words": 2304,
+    "frames": 4,
+    "last_out_cycle": 26276,
+    "timeout": false,
+    "sim_s": 0.18712234497070312
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 1480,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "s4_q36_64x48",
+   "W": 64,
+   "H": 48,
+   "qp": 36,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    36
+   ],
+   "bytes": 2860,
+   "seed": 436,
+   "pv": 50,
+   "pbs": 90,
+   "prec": 20,
+   "rec_en": true,
+   "deblock": false,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 36,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 107156,
+    "in_beats": 12288,
+    "out_bytes": 2860,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 57155,
+    "timeout": false,
+    "sim_s": 0.23048758506774902
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 2860,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "s4_q51_176x144",
+   "W": 176,
+   "H": 144,
+   "qp": 51,
+   "frames": 4,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 3286,
+   "seed": 451,
+   "pv": 50,
+   "pbs": 90,
+   "prec": 20,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 470329,
+    "in_beats": 101376,
+    "out_bytes": 3286,
+    "rec_words": 38016,
+    "frames": 4,
+    "last_out_cycle": 420328,
+    "timeout": false,
+    "sim_s": 1.1271991729736328
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 3286,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 3
+   },
+   "ok": true
+  },
+  {
+   "name": "s5_q0_96x80",
+   "W": 96,
+   "H": 80,
+   "qp": 0,
+   "frames": 4,
+   "sizes": [
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 20488,
+   "seed": 500,
+   "pv": 85,
+   "pbs": 65,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 91,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 186363,
+    "in_beats": 30720,
+    "out_bytes": 20488,
+    "rec_words": 11520,
+    "frames": 4,
+    "last_out_cycle": 136362,
+    "timeout": false,
+    "sim_s": 0.5236485004425049
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 20488,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s5_q10_16x16",
+   "W": 16,
+   "H": 16,
+   "qp": 10,
+   "frames": 4,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    10
+   ],
+   "bytes": 716,
+   "seed": 510,
+   "pv": 85,
+   "pbs": 65,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 54977,
+    "in_beats": 1024,
+    "out_bytes": 716,
+    "rec_words": 384,
+    "frames": 4,
+    "last_out_cycle": 4976,
+    "timeout": false,
+    "sim_s": 0.14678049087524414
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 716,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s5_q22_48x32",
+   "W": 48,
+   "H": 32,
+   "qp": 22,
+   "frames": 4,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 2777,
+   "seed": 522,
+   "pv": 85,
+   "pbs": 65,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 22,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 75730,
+    "in_beats": 6144,
+    "out_bytes": 2777,
+    "rec_words": 2304,
+    "frames": 4,
+    "last_out_cycle": 25729,
+    "timeout": false,
+    "sim_s": 0.21576714515686035
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 2777,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s5_q28_64x48",
+   "W": 64,
+   "H": 48,
+   "qp": 28,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 2502,
+   "seed": 528,
+   "pv": 85,
+   "pbs": 65,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 94734,
+    "in_beats": 12288,
+    "out_bytes": 2502,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 44733,
+    "timeout": false,
+    "sim_s": 0.1973884105682373
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 2502,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "s5_q36_176x144",
+   "W": 176,
+   "H": 144,
+   "qp": 36,
+   "frames": 4,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    36
+   ],
+   "bytes": 5541,
+   "seed": 536,
+   "pv": 85,
+   "pbs": 65,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 275,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 486144,
+    "in_beats": 101376,
+    "out_bytes": 5541,
+    "rec_words": 38016,
+    "frames": 4,
+    "last_out_cycle": 436143,
+    "timeout": false,
+    "sim_s": 1.7384209632873535
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 5541,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "s5_q51_96x80",
+   "W": 96,
+   "H": 80,
+   "qp": 51,
+   "frames": 4,
+   "sizes": [
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 1605,
+   "seed": 551,
+   "pv": 85,
+   "pbs": 65,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 159229,
+    "in_beats": 30720,
+    "out_bytes": 1605,
+    "rec_words": 11520,
+    "frames": 4,
+    "last_out_cycle": 109228,
+    "timeout": false,
+    "sim_s": 0.37158894538879395
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 1605,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "edge_16x16_extremes",
+   "W": 16,
+   "H": 16,
+   "qp": 0,
+   "frames": 6,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 2966,
+   "seed": 7,
+   "pv": 100,
+   "pbs": 100,
+   "prec": 100,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 55529,
+    "in_beats": 1536,
+    "out_bytes": 2966,
+    "rec_words": 576,
+    "frames": 6,
+    "last_out_cycle": 5528,
+    "timeout": false,
+    "sim_s": 0.23923897743225098
+   },
+   "csr": {
+    "0x10": 6,
+    "0x14": 2966,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "edge_qp51_extremes",
+   "W": 32,
+   "H": 32,
+   "qp": 51,
+   "frames": 5,
+   "sizes": [
+    [
+     32,
+     32
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 583,
+   "seed": 8,
+   "pv": 60,
+   "pbs": 40,
+   "prec": 50,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 69402,
+    "in_beats": 5120,
+    "out_bytes": 583,
+    "rec_words": 1920,
+    "frames": 5,
+    "last_out_cycle": 19401,
+    "timeout": false,
+    "sim_s": 0.15643978118896484
+   },
+   "csr": {
+    "0x10": 5,
+    "0x14": 583,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "edge_qp0_pcm",
+   "W": 64,
+   "H": 32,
+   "qp": 0,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     32
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 13201,
+   "seed": 9,
+   "pv": 80,
+   "pbs": 70,
+   "prec": 90,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 82623,
+    "in_beats": 8192,
+    "out_bytes": 13201,
+    "rec_words": 3072,
+    "frames": 4,
+    "last_out_cycle": 32622,
+    "timeout": false,
+    "sim_s": 0.17554235458374023
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 13201,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "b2b_moving_48x48",
+   "W": 48,
+   "H": 48,
+   "qp": 26,
+   "frames": 12,
+   "sizes": [
+    [
+     48,
+     48
+    ]
+   ],
+   "qps": [
+    26
+   ],
+   "bytes": 5478,
+   "seed": 10,
+   "pv": 95,
+   "pbs": 85,
+   "prec": 90,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 147967,
+    "in_beats": 27648,
+    "out_bytes": 5478,
+    "rec_words": 10368,
+    "frames": 12,
+    "last_out_cycle": 97966,
+    "timeout": false,
+    "sim_s": 0.31406497955322266
+   },
+   "csr": {
+    "0x10": 12,
+    "0x14": 5478,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "proto_errors",
+   "W": 48,
+   "H": 32,
+   "qp": 28,
+   "frames": 11,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 3027,
+   "seed": 11,
+   "pv": 80,
+   "pbs": 60,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 110663,
+    "in_beats": 15397,
+    "out_bytes": 3027,
+    "rec_words": 6336,
+    "frames": 11,
+    "last_out_cycle": 60662,
+    "timeout": false,
+    "sim_s": 0.2259054183959961
+   },
+   "csr": {
+    "0x10": 11,
+    "0x14": 3027,
+    "0x18": 7,
+    "0x1c": 6,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "proto_truncate",
+   "W": 32,
+   "H": 32,
+   "qp": 30,
+   "frames": 6,
+   "sizes": [
+    [
+     32,
+     32
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 1147,
+   "seed": 12,
+   "pv": 90,
+   "pbs": 50,
+   "prec": 50,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 73161,
+    "in_beats": 4751,
+    "out_bytes": 1147,
+    "rec_words": 2304,
+    "frames": 6,
+    "last_out_cycle": 23160,
+    "timeout": false,
+    "sim_s": 0.28836917877197266
+   },
+   "csr": {
+    "0x10": 6,
+    "0x14": 1147,
+    "0x18": 13,
+    "0x1c": 3,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "cfg_changes_qp_size",
+   "W": 64,
+   "H": 48,
+   "qp": 0,
+   "frames": 8,
+   "sizes": [
+    [
+     16,
+     16
+    ],
+    [
+     32,
+     64
+    ],
+    [
+     48,
+     32
+    ],
+    [
+     64,
+     48
+    ],
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    0,
+    10,
+    28,
+    37,
+    51
+   ],
+   "bytes": 11405,
+   "seed": 15,
+   "pv": 80,
+   "pbs": 60,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 190229,
+    "in_beats": 37632,
+    "out_bytes": 11405,
+    "rec_words": 14112,
+    "frames": 8,
+    "last_out_cycle": 140228,
+    "timeout": false,
+    "sim_s": 0.6324436664581299
+   },
+   "csr": {
+    "0x10": 8,
+    "0x14": 11405,
+    "0x18": 1,
+    "0x1c": 1,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "i4_cfg_toggle",
+   "W": 64,
+   "H": 48,
+   "qp": 28,
+   "frames": 11,
+   "sizes": [
+    [
+     16,
+     48
+    ],
+    [
+     48,
+     32
+    ],
+    [
+     64,
+     48
+    ],
+    [
+     80,
+     16
+    ],
+    [
+     96,
+     80
+    ]
+   ],
+   "qps": [
+    0,
+    12,
+    28,
+    33,
+    40
+   ],
+   "bytes": 10729,
+   "seed": 22,
+   "pv": 85,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 10,
+   "i4_mbs": 102,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 172527,
+    "in_beats": 31744,
+    "out_bytes": 10729,
+    "rec_words": 11904,
+    "frames": 11,
+    "last_out_cycle": 122526,
+    "timeout": false,
+    "sim_s": 0.36993408203125
+   },
+   "csr": {
+    "0x10": 11,
+    "0x14": 10729,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 11
+   },
+   "ok": true
+  },
+  {
+   "name": "i4_b2b_qp_sweep",
+   "W": 48,
+   "H": 32,
+   "qp": 4,
+   "frames": 30,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    4,
+    16,
+    26,
+    38,
+    48
+   ],
+   "bytes": 13420,
+   "seed": 25,
+   "pv": 92,
+   "pbs": 80,
+   "prec": 88,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 30,
+   "i4_mbs": 161,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 229128,
+    "in_beats": 46080,
+    "out_bytes": 13420,
+    "rec_words": 17280,
+    "frames": 30,
+    "last_out_cycle": 179127,
+    "timeout": false,
+    "sim_s": 0.531865119934082
+   },
+   "csr": {
+    "0x10": 30,
+    "0x14": 13420,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "i4_starve_qp20",
+   "W": 64,
+   "H": 32,
+   "qp": 20,
+   "frames": 3,
+   "sizes": [
+    [
+     64,
+     32
+    ]
+   ],
+   "qps": [
+    20
+   ],
+   "bytes": 4783,
+   "seed": 23,
+   "pv": 4,
+   "pbs": 3,
+   "prec": 5,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 3,
+   "i4_mbs": 24,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 261695,
+    "in_beats": 6144,
+    "out_bytes": 4783,
+    "rec_words": 2304,
+    "frames": 3,
+    "last_out_cycle": 211694,
+    "timeout": false,
+    "sim_s": 0.6255156993865967
+   },
+   "csr": {
+    "0x10": 3,
+    "0x14": 4783,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "crop_small_sizes",
+   "W": 16,
+   "H": 16,
+   "qp": 20,
+   "frames": 15,
+   "sizes": [
+    [
+     16,
+     16
+    ],
+    [
+     16,
+     64
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     32,
+     48
+    ],
+    [
+     48,
+     16
+    ],
+    [
+     112,
+     80
+    ]
+   ],
+   "qps": [
+    0,
+    12,
+    20,
+    24,
+    28,
+    30,
+    36,
+    51
+   ],
+   "bytes": 11427,
+   "seed": 26,
+   "pv": 85,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 6,
+   "i4_mbs": 79,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 155052,
+    "in_beats": 18103,
+    "out_bytes": 11427,
+    "rec_words": 10080,
+    "frames": 15,
+    "last_out_cycle": 105051,
+    "timeout": false,
+    "sim_s": 0.49518895149230957
+   },
+   "csr": {
+    "0x10": 15,
+    "0x14": 11427,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "crop_errors",
+   "W": 32,
+   "H": 16,
+   "qp": 26,
+   "frames": 15,
+   "sizes": [
+    [
+     16,
+     16
+    ],
+    [
+     32,
+     16
+    ],
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    22,
+    26,
+    30
+   ],
+   "bytes": 1216,
+   "seed": 27,
+   "pv": 80,
+   "pbs": 60,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 92080,
+    "in_beats": 5463,
+    "out_bytes": 1216,
+    "rec_words": 4416,
+    "frames": 15,
+    "last_out_cycle": 42079,
+    "timeout": false,
+    "sim_s": 0.2932147979736328
+   },
+   "csr": {
+    "0x10": 15,
+    "0x14": 1216,
+    "0x18": 15,
+    "0x1c": 7,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "crop_starve_odd",
+   "W": 64,
+   "H": 48,
+   "qp": 18,
+   "frames": 3,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    18
+   ],
+   "bytes": 4177,
+   "seed": 28,
+   "pv": 4,
+   "pbs": 3,
+   "prec": 5,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 3,
+   "i4_mbs": 35,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 235730,
+    "in_beats": 5145,
+    "out_bytes": 4177,
+    "rec_words": 3456,
+    "frames": 3,
+    "last_out_cycle": 185729,
+    "timeout": false,
+    "sim_s": 0.7604222297668457
+   },
+   "csr": {
+    "0x10": 3,
+    "0x14": 4177,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "rc_scene_change",
+   "W": 64,
+   "H": 48,
+   "qp": 40,
+   "frames": 20,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    40
+   ],
+   "bytes": 18449,
+   "seed": 30,
+   "pv": 70,
+   "pbs": 20,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 20,
+   "i4_mbs": 209,
+   "rc_qps": [
+    40,
+    40,
+    37,
+    34,
+    31,
+    28,
+    25,
+    22,
+    24,
+    27,
+    29,
+    31,
+    28,
+    25,
+    22,
+    20,
+    18,
+    15,
+    12,
+    12
+   ],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 327360,
+    "in_beats": 61440,
+    "out_bytes": 18449,
+    "rec_words": 23040,
+    "frames": 20,
+    "last_out_cycle": 277359,
+    "timeout": false,
+    "sim_s": 0.8613696098327637
+   },
+   "csr": {
+    "0x10": 20,
+    "0x14": 18449,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 31
+   },
+   "ok": true
+  },
+  {
+   "name": "rc_starved_tiny",
+   "W": 16,
+   "H": 16,
+   "qp": 51,
+   "frames": 18,
+   "sizes": [
+    [
+     16,
+     16
+    ]
+   ],
+   "qps": [
+    51
+   ],
+   "bytes": 1537,
+   "seed": 31,
+   "pv": 90,
+   "pbs": 2,
+   "prec": 3,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [
+    51,
+    51,
+    49,
+    47,
+    45,
+    43,
+    41,
+    39,
+    37,
+    35,
+    37,
+    39,
+    40,
+    41,
+    42,
+    43,
+    41,
+    39
+   ],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 133832,
+    "in_beats": 4608,
+    "out_bytes": 1537,
+    "rec_words": 1728,
+    "frames": 18,
+    "last_out_cycle": 83831,
+    "timeout": false,
+    "sim_s": 0.2853531837463379
+   },
+   "csr": {
+    "0x10": 18,
+    "0x14": 1537,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 23
+   },
+   "ok": true
+  },
+  {
+   "name": "rc_fast_out_crop",
+   "W": 48,
+   "H": 32,
+   "qp": 20,
+   "frames": 12,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    20
+   ],
+   "bytes": 5142,
+   "seed": 32,
+   "pv": 100,
+   "pbs": 100,
+   "prec": 100,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    23,
+    22,
+    21,
+    20,
+    20,
+    20
+   ],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 115981,
+    "in_beats": 6732,
+    "out_bytes": 5142,
+    "rec_words": 6912,
+    "frames": 12,
+    "last_out_cycle": 65980,
+    "timeout": false,
+    "sim_s": 0.5345664024353027
+   },
+   "csr": {
+    "0x10": 12,
+    "0x14": 5142,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 23
+   },
+   "ok": true
+  },
+  {
+   "name": "p_pan_gop8",
+   "W": 64,
+   "H": 48,
+   "qp": 28,
+   "frames": 10,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 356,
+   "seed": 33,
+   "pv": 85,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": false,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 8,
+   "p_skip_mbs": 33,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 628531,
+    "in_beats": 30720,
+    "out_bytes": 356,
+    "rec_words": 11520,
+    "frames": 10,
+    "last_out_cycle": 578530,
+    "timeout": false,
+    "sim_s": 1.5965662002563477
+   },
+   "csr": {
+    "0x10": 10,
+    "0x14": 356,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 35
+   },
+   "ok": true
+  },
+  {
+   "name": "p_mixed",
+   "W": 48,
+   "H": 32,
+   "qp": 22,
+   "frames": 20,
+   "sizes": [
+    [
+     32,
+     32
+    ],
+    [
+     48,
+     32
+    ],
+    [
+     176,
+     144
+    ],
+    [
+     192,
+     32
+    ]
+   ],
+   "qps": [
+    0,
+    22,
+    30,
+    36
+   ],
+   "bytes": 15889,
+   "seed": 34,
+   "pv": 80,
+   "pbs": 60,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 4,
+   "i4_mbs": 75,
+   "rc_qps": [],
+   "p_frames": 11,
+   "p_skip_mbs": 124,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 2207261,
+    "in_beats": 134340,
+    "out_bytes": 15889,
+    "rec_words": 51840,
+    "frames": 20,
+    "last_out_cycle": 2157260,
+    "timeout": false,
+    "sim_s": 5.898719549179077
+   },
+   "csr": {
+    "0x10": 20,
+    "0x14": 15889,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 39
+   },
+   "ok": true
+  },
+  {
+   "name": "p_pan_dbk_qp36",
+   "W": 96,
+   "H": 64,
+   "qp": 36,
+   "frames": 12,
+   "sizes": [
+    [
+     96,
+     64
+    ]
+   ],
+   "qps": [
+    36
+   ],
+   "bytes": 2911,
+   "seed": 36,
+   "pv": 90,
+   "pbs": 75,
+   "prec": 85,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 10,
+   "p_skip_mbs": 47,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 1474716,
+    "in_beats": 73728,
+    "out_bytes": 2911,
+    "rec_words": 27648,
+    "frames": 12,
+    "last_out_cycle": 1424715,
+    "timeout": false,
+    "sim_s": 4.082338809967041
+   },
+   "csr": {
+    "0x10": 12,
+    "0x14": 2911,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 39
+   },
+   "ok": true
+  },
+  {
+   "name": "p_starve_rc",
+   "W": 48,
+   "H": 48,
+   "qp": 30,
+   "frames": 12,
+   "sizes": [
+    [
+     48,
+     48
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 4907,
+   "seed": 35,
+   "pv": 90,
+   "pbs": 3,
+   "prec": 4,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [
+    30,
+    30,
+    27,
+    24,
+    21,
+    18,
+    15,
+    12,
+    10,
+    10,
+    13,
+    12
+   ],
+   "p_frames": 9,
+   "p_skip_mbs": 4,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 689787,
+    "in_beats": 27648,
+    "out_bytes": 4907,
+    "rec_words": 10368,
+    "frames": 12,
+    "last_out_cycle": 639786,
+    "timeout": false,
+    "sim_s": 1.754157543182373
+   },
+   "csr": {
+    "0x10": 12,
+    "0x14": 4907,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 55
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_intra_i4",
+   "W": 64,
+   "H": 48,
+   "qp": 28,
+   "frames": 8,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 5811,
+   "seed": 40,
+   "pv": 85,
+   "pbs": 60,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 8,
+   "i4_mbs": 83,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 8,
+   "cabac_zero_words": 85,
+   "stats": {
+    "cycles": 181491,
+    "in_beats": 24576,
+    "out_bytes": 5811,
+    "rec_words": 9216,
+    "frames": 8,
+    "last_out_cycle": 131490,
+    "timeout": false,
+    "sim_s": 0.6577274799346924
+   },
+   "csr": {
+    "0x10": 8,
+    "0x14": 5811,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 79
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_p_gop6",
+   "W": 64,
+   "H": 48,
+   "qp": 26,
+   "frames": 24,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    26
+   ],
+   "bytes": 2497,
+   "seed": 41,
+   "pv": 85,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 20,
+   "p_skip_mbs": 58,
+   "cabac_frames": 24,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 1484363,
+    "in_beats": 73728,
+    "out_bytes": 2497,
+    "rec_words": 27648,
+    "frames": 24,
+    "last_out_cycle": 1434362,
+    "timeout": false,
+    "sim_s": 3.945739984512329
+   },
+   "csr": {
+    "0x10": 24,
+    "0x14": 2497,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 103
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_idc_mixed",
+   "W": 48,
+   "H": 32,
+   "qp": 22,
+   "frames": 31,
+   "sizes": [
+    [
+     32,
+     32
+    ],
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    10,
+    22,
+    30,
+    37,
+    51
+   ],
+   "bytes": 8000,
+   "seed": 42,
+   "pv": 80,
+   "pbs": 50,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 6,
+   "i4_mbs": 6,
+   "rc_qps": [],
+   "p_frames": 22,
+   "p_skip_mbs": 7,
+   "cabac_frames": 28,
+   "cabac_zero_words": 259,
+   "stats": {
+    "cycles": 854369,
+    "in_beats": 39718,
+    "out_bytes": 8000,
+    "rec_words": 17088,
+    "frames": 31,
+    "last_out_cycle": 804368,
+    "timeout": false,
+    "sim_s": 2.143026828765869
+   },
+   "csr": {
+    "0x10": 31,
+    "0x14": 8000,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 359
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_qp0_pcm_zerowords",
+   "W": 32,
+   "H": 32,
+   "qp": 0,
+   "frames": 10,
+   "sizes": [
+    [
+     32,
+     16
+    ],
+    [
+     32,
+     32
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 23584,
+   "seed": 43,
+   "pv": 90,
+   "pbs": 40,
+   "prec": 60,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 2,
+   "i4_mbs": 4,
+   "rc_qps": [],
+   "p_frames": 5,
+   "p_skip_mbs": 0,
+   "cabac_frames": 10,
+   "cabac_zero_words": 1723,
+   "stats": {
+    "cycles": 311371,
+    "in_beats": 8498,
+    "out_bytes": 23584,
+    "rec_words": 3456,
+    "frames": 10,
+    "last_out_cycle": 261370,
+    "timeout": false,
+    "sim_s": 0.9672889709472656
+   },
+   "csr": {
+    "0x10": 10,
+    "0x14": 23584,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 79
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_qcif_p_i4",
+   "W": 176,
+   "H": 144,
+   "qp": 30,
+   "frames": 10,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 6107,
+   "seed": 44,
+   "pv": 90,
+   "pbs": 75,
+   "prec": 85,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 10,
+   "i4_mbs": 157,
+   "rc_qps": [],
+   "p_frames": 8,
+   "p_skip_mbs": 355,
+   "cabac_frames": 10,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 4782889,
+    "in_beats": 253440,
+    "out_bytes": 6107,
+    "rec_words": 95040,
+    "frames": 10,
+    "last_out_cycle": 4732888,
+    "timeout": false,
+    "sim_s": 12.331971883773804
+   },
+   "csr": {
+    "0x10": 10,
+    "0x14": 6107,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 111
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_rc_crop",
+   "W": 64,
+   "H": 48,
+   "qp": 30,
+   "frames": 13,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 14684,
+   "seed": 45,
+   "pv": 85,
+   "pbs": 60,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [
+    30,
+    30,
+    28,
+    26,
+    24,
+    22,
+    21,
+    20,
+    22,
+    20,
+    20,
+    19,
+    22
+   ],
+   "p_frames": 9,
+   "p_skip_mbs": 0,
+   "cabac_frames": 13,
+   "cabac_zero_words": 786,
+   "stats": {
+    "cycles": 755924,
+    "in_beats": 22295,
+    "out_bytes": 14684,
+    "rec_words": 14976,
+    "frames": 13,
+    "last_out_cycle": 705923,
+    "timeout": false,
+    "sim_s": 1.93438720703125
+   },
+   "csr": {
+    "0x10": 13,
+    "0x14": 14684,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 119
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_starve",
+   "W": 48,
+   "H": 48,
+   "qp": 24,
+   "frames": 8,
+   "sizes": [
+    [
+     48,
+     48
+    ]
+   ],
+   "qps": [
+    24
+   ],
+   "bytes": 5183,
+   "seed": 46,
+   "pv": 97,
+   "pbs": 3,
+   "prec": 4,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 8,
+   "i4_mbs": 15,
+   "rc_qps": [],
+   "p_frames": 6,
+   "p_skip_mbs": 7,
+   "cabac_frames": 8,
+   "cabac_zero_words": 130,
+   "stats": {
+    "cycles": 517655,
+    "in_beats": 18432,
+    "out_bytes": 5183,
+    "rec_words": 6912,
+    "frames": 8,
+    "last_out_cycle": 467654,
+    "timeout": false,
+    "sim_s": 1.3891935348510742
+   },
+   "csr": {
+    "0x10": 8,
+    "0x14": 5183,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 367
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_big_320x240",
+   "W": 320,
+   "H": 240,
+   "qp": 22,
+   "frames": 2,
+   "sizes": [
+    [
+     320,
+     240
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 29350,
+   "seed": 47,
+   "pv": 95,
+   "pbs": 80,
+   "prec": 90,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 2,
+   "i4_mbs": 546,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 2,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 712379,
+    "in_beats": 153600,
+    "out_bytes": 29350,
+    "rec_words": 57600,
+    "frames": 2,
+    "last_out_cycle": 662378,
+    "timeout": false,
+    "sim_s": 1.9570684432983398
+   },
+   "csr": {
+    "0x10": 2,
+    "0x14": 29350,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 79
+   },
+   "ok": true
+  },
+  {
+   "name": "slc_cavlc_i4_1row",
+   "W": 64,
+   "H": 48,
+   "qp": 28,
+   "frames": 4,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 4377,
+   "seed": 50,
+   "pv": 85,
+   "pbs": 60,
+   "prec": 75,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 4,
+   "i4_mbs": 46,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 100197,
+    "in_beats": 12288,
+    "out_bytes": 4377,
+    "rec_words": 4608,
+    "frames": 4,
+    "last_out_cycle": 50196,
+    "timeout": false,
+    "sim_s": 0.21814918518066406
+   },
+   "csr": {
+    "0x10": 4,
+    "0x14": 4377,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 527
+   },
+   "ok": true
+  },
+  {
+   "name": "slc_cab_qcif_p_2rows",
+   "W": 176,
+   "H": 144,
+   "qp": 30,
+   "frames": 7,
+   "sizes": [
+    [
+     176,
+     144
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 5997,
+   "seed": 51,
+   "pv": 90,
+   "pbs": 70,
+   "prec": 85,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 7,
+   "i4_mbs": 169,
+   "rc_qps": [],
+   "p_frames": 5,
+   "p_skip_mbs": 125,
+   "cabac_frames": 7,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 3080557,
+    "in_beats": 177408,
+    "out_bytes": 5997,
+    "rec_words": 66528,
+    "frames": 7,
+    "last_out_cycle": 3030556,
+    "timeout": false,
+    "sim_s": 7.74260950088501
+   },
+   "csr": {
+    "0x10": 7,
+    "0x14": 5997,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 1135
+   },
+   "ok": true
+  },
+  {
+   "name": "slc_mixed",
+   "W": 48,
+   "H": 64,
+   "qp": 26,
+   "frames": 17,
+   "sizes": [
+    [
+     32,
+     48
+    ],
+    [
+     48,
+     32
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     64
+    ]
+   ],
+   "qps": [
+    0,
+    22,
+    26,
+    30,
+    34
+   ],
+   "bytes": 14693,
+   "seed": 52,
+   "pv": 85,
+   "pbs": 50,
+   "prec": 70,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 2,
+   "i4_mbs": 15,
+   "rc_qps": [],
+   "p_frames": 11,
+   "p_skip_mbs": 3,
+   "cabac_frames": 12,
+   "cabac_zero_words": 903,
+   "stats": {
+    "cycles": 783129,
+    "in_beats": 39570,
+    "out_bytes": 14693,
+    "rec_words": 15552,
+    "frames": 17,
+    "last_out_cycle": 733128,
+    "timeout": false,
+    "sim_s": 2.0471529960632324
+   },
+   "csr": {
+    "0x10": 17,
+    "0x14": 14693,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 4711
+   },
+   "ok": true
+  },
+  {
+   "name": "slc_cab_starve",
+   "W": 48,
+   "H": 48,
+   "qp": 24,
+   "frames": 6,
+   "sizes": [
+    [
+     48,
+     48
+    ]
+   ],
+   "qps": [
+    24
+   ],
+   "bytes": 3056,
+   "seed": 53,
+   "pv": 97,
+   "pbs": 3,
+   "prec": 4,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 6,
+   "i4_mbs": 15,
+   "rc_qps": [],
+   "p_frames": 4,
+   "p_skip_mbs": 0,
+   "cabac_frames": 6,
+   "cabac_zero_words": 17,
+   "stats": {
+    "cycles": 382713,
+    "in_beats": 13824,
+    "out_bytes": 3056,
+    "rec_words": 5184,
+    "frames": 6,
+    "last_out_cycle": 332712,
+    "timeout": false,
+    "sim_s": 0.9582383632659912
+   },
+   "csr": {
+    "0x10": 6,
+    "0x14": 3056,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 623
+   },
+   "ok": true
+  },
+  {
+   "name": "debug_port_disabled",
+   "W": 64,
+   "H": 48,
+   "qp": 24,
+   "frames": 3,
+   "sizes": [
+    [
+     64,
+     48
+    ]
+   ],
+   "qps": [
+    24
+   ],
+   "bytes": 4546,
+   "seed": 16,
+   "pv": 85,
+   "pbs": 60,
+   "prec": 0,
+   "rec_en": false,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 86928,
+    "in_beats": 9216,
+    "out_bytes": 4546,
+    "rec_words": 0,
+    "frames": 3,
+    "last_out_cycle": 36927,
+    "timeout": false,
+    "sim_s": 0.27784085273742676
+   },
+   "csr": {
+    "0x10": 3,
+    "0x14": 4546,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 5
+   },
+   "ok": true
+  },
+  {
+   "name": "starve_rec_bs_qp0_51",
+   "W": 48,
+   "H": 32,
+   "qp": 0,
+   "frames": 5,
+   "sizes": [
+    [
+     48,
+     32
+    ]
+   ],
+   "qps": [
+    0,
+    51
+   ],
+   "bytes": 7058,
+   "seed": 19,
+   "pv": 97,
+   "pbs": 3,
+   "prec": 2,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 343018,
+    "in_beats": 7680,
+    "out_bytes": 7058,
+    "rec_words": 2880,
+    "frames": 5,
+    "last_out_cycle": 293017,
+    "timeout": false,
+    "sim_s": 0.849193811416626
+   },
+   "csr": {
+    "0x10": 5,
+    "0x14": 7058,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "starve_input_pcm",
+   "W": 32,
+   "H": 32,
+   "qp": 0,
+   "frames": 3,
+   "sizes": [
+    [
+     32,
+     32
+    ]
+   ],
+   "qps": [
+    0
+   ],
+   "bytes": 5006,
+   "seed": 20,
+   "pv": 3,
+   "pbs": 5,
+   "prec": 4,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 167930,
+    "in_beats": 3072,
+    "out_bytes": 5006,
+    "rec_words": 1152,
+    "frames": 3,
+    "last_out_cycle": 117929,
+    "timeout": false,
+    "sim_s": 0.41544222831726074
+   },
+   "csr": {
+    "0x10": 3,
+    "0x14": 5006,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "starve_rec_off",
+   "W": 64,
+   "H": 32,
+   "qp": 20,
+   "frames": 2,
+   "sizes": [
+    [
+     64,
+     32
+    ]
+   ],
+   "qps": [
+    20
+   ],
+   "bytes": 3206,
+   "seed": 21,
+   "pv": 90,
+   "pbs": 1,
+   "prec": 50,
+   "rec_en": false,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 376879,
+    "in_beats": 4096,
+    "out_bytes": 3206,
+    "rec_words": 0,
+    "frames": 2,
+    "last_out_cycle": 326878,
+    "timeout": false,
+    "sim_s": 0.9230911731719971
+   },
+   "csr": {
+    "0x10": 2,
+    "0x14": 3206,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 5
+   },
+   "ok": true
+  },
+  {
+   "name": "max_width_2048x32",
+   "W": 2048,
+   "H": 32,
+   "qp": 30,
+   "frames": 2,
+   "sizes": [
+    [
+     2048,
+     32
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 10653,
+   "seed": 17,
+   "pv": 90,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 559273,
+    "in_beats": 131072,
+    "out_bytes": 10653,
+    "rec_words": 49152,
+    "frames": 2,
+    "last_out_cycle": 509272,
+    "timeout": false,
+    "sim_s": 1.3534231185913086
+   },
+   "csr": {
+    "0x10": 2,
+    "0x14": 10653,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "tall_16x2048",
+   "W": 16,
+   "H": 2048,
+   "qp": 22,
+   "frames": 1,
+   "sizes": [
+    [
+     16,
+     2048
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 9177,
+   "seed": 18,
+   "pv": 85,
+   "pbs": 75,
+   "prec": 85,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 165557,
+    "in_beats": 32768,
+    "out_bytes": 9177,
+    "rec_words": 12288,
+    "frames": 1,
+    "last_out_cycle": 115556,
+    "timeout": false,
+    "sim_s": 0.41463804244995117
+   },
+   "csr": {
+    "0x10": 1,
+    "0x14": 9177,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "cab_max_width_2048x32",
+   "W": 2048,
+   "H": 32,
+   "qp": 30,
+   "frames": 2,
+   "sizes": [
+    [
+     2048,
+     32
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 51555,
+   "seed": 48,
+   "pv": 90,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 2,
+   "i4_mbs": 298,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 2,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 1108253,
+    "in_beats": 131072,
+    "out_bytes": 51555,
+    "rec_words": 49152,
+    "frames": 2,
+    "last_out_cycle": 1058252,
+    "timeout": false,
+    "sim_s": 3.344264268875122
+   },
+   "csr": {
+    "0x10": 2,
+    "0x14": 51555,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 79
+   },
+   "ok": true
+  },
+  {
+   "name": "big_640x480",
+   "W": 640,
+   "H": 480,
+   "qp": 28,
+   "frames": 2,
+   "sizes": [
+    [
+     640,
+     480
+    ]
+   ],
+   "qps": [
+    28
+   ],
+   "bytes": 93427,
+   "seed": 13,
+   "pv": 95,
+   "pbs": 80,
+   "prec": 90,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 2210722,
+    "in_beats": 614400,
+    "out_bytes": 93427,
+    "rec_words": 230400,
+    "frames": 2,
+    "last_out_cycle": 2160721,
+    "timeout": false,
+    "sim_s": 5.539226770401001
+   },
+   "csr": {
+    "0x10": 2,
+    "0x14": 93427,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "big_320x240_q22",
+   "W": 320,
+   "H": 240,
+   "qp": 22,
+   "frames": 3,
+   "sizes": [
+    [
+     320,
+     240
+    ]
+   ],
+   "qps": [
+    22
+   ],
+   "bytes": 46143,
+   "seed": 14,
+   "pv": 85,
+   "pbs": 70,
+   "prec": 80,
+   "rec_en": true,
+   "deblock": true,
+   "i4": false,
+   "i4_frames": 0,
+   "i4_mbs": 0,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 865686,
+    "in_beats": 230400,
+    "out_bytes": 46143,
+    "rec_words": 86400,
+    "frames": 3,
+    "last_out_cycle": 815685,
+    "timeout": false,
+    "sim_s": 2.430891752243042
+   },
+   "csr": {
+    "0x10": 3,
+    "0x14": 46143,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 7
+   },
+   "ok": true
+  },
+  {
+   "name": "crop_641x479",
+   "W": 656,
+   "H": 480,
+   "qp": 30,
+   "frames": 2,
+   "sizes": [
+    [
+     656,
+     480
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 72710,
+   "seed": 29,
+   "pv": 90,
+   "pbs": 80,
+   "prec": 85,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 2,
+   "i4_mbs": 1468,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 2866102,
+    "in_beats": 614078,
+    "out_bytes": 72710,
+    "rec_words": 236160,
+    "frames": 2,
+    "last_out_cycle": 2816101,
+    "timeout": false,
+    "sim_s": 6.533358097076416
+   },
+   "csr": {
+    "0x10": 2,
+    "0x14": 72710,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  },
+  {
+   "name": "big_320x240_i4",
+   "W": 320,
+   "H": 240,
+   "qp": 30,
+   "frames": 3,
+   "sizes": [
+    [
+     320,
+     240
+    ]
+   ],
+   "qps": [
+    30
+   ],
+   "bytes": 15415,
+   "seed": 24,
+   "pv": 90,
+   "pbs": 75,
+   "prec": 85,
+   "rec_en": true,
+   "deblock": true,
+   "i4": true,
+   "i4_frames": 3,
+   "i4_mbs": 657,
+   "rc_qps": [],
+   "p_frames": 0,
+   "p_skip_mbs": 0,
+   "cabac_frames": 0,
+   "cabac_zero_words": 0,
+   "stats": {
+    "cycles": 1022491,
+    "in_beats": 230400,
+    "out_bytes": 15415,
+    "rec_words": 86400,
+    "frames": 3,
+    "last_out_cycle": 972490,
+    "timeout": false,
+    "sim_s": 2.2049548625946045
+   },
+   "csr": {
+    "0x10": 3,
+    "0x14": 15415,
+    "0x18": 0,
+    "0x1c": 0,
+    "0x20": 0,
+    "0x24": 1211250228,
+    "0x0": 15
+   },
+   "ok": true
+  }
+ ]
+}

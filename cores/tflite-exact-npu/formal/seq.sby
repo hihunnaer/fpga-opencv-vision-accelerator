@@ -1,0 +1,21 @@
+[tasks]
+bmc
+pdr
+
+[options]
+bmc: mode bmc
+bmc: depth 30
+pdr: mode prove
+
+[engines]
+bmc: smtbmc z3
+pdr: abc pdr
+
+[script]
+read_verilog -sv -formal sequencer.sv
+read_verilog -sv -formal seq_formal.sv
+prep -flatten -top seq_formal
+
+[files]
+../rtl/sequencer.sv
+seq_formal.sv

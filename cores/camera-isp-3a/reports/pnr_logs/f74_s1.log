@@ -1,0 +1,173 @@
+# f74_s1: trimmed nextpnr-ecp5 log (utilisation + pre-route Fmax + everything after routing).
+# Full log: build/pnr/runs/f74_s1.log (not committed). exit code: 0
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:     11372/83640    13%
+Info:         logic LUTs:   7422/83640     8%
+Info:         carry LUTs:   3182/83640     3%
+Info:           RAM LUTs:    512/10455     4%
+Info:          RAMW LUTs:    256/20910     1%
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     6/  365     1%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:    30/  208    14%
+Info: 	          MULT18X18D:    20/  156    12%
+Info: 	              ALU54B:     0/   78     0%
+Info: 	             EHXPLLL:     0/    4     0%
+Info: 	             EXTREFB:     0/    2     0%
+Info: 	                DCUA:     0/    2     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  224     0%
+Info: 	            SIOLOGIC:     0/  141     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:  7158/83640     8%
+Info: 	        TRELLIS_COMB: 12124/83640    14%
+Info: 	        TRELLIS_RAMW:   128/10455     1%
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 55.79 MHz (FAIL at 74.25 MHz)
+Info: Routing complete.
+Info: Router1 time 82.12s
+Info: Checksum: 0x945735b7
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_isp.u_shadow.shadow_TRELLIS_FF_Q_34.Q
+Info:  1.9  2.5    Net u_isp.s_dpc_t[7] budget 0.000000 ns (68,11) -> (62,14)
+Info:                Sink u_isp.u_dpc.thr_lo_CCU2C_S0_1$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/shadow_regs.sv:12.26-12.32
+Info:                  rtl/isp_top.sv:205.42-211.6
+Info:  0.4  2.9  Source u_isp.u_dpc.thr_lo_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.9    Net u_isp.u_dpc.thr_lo_CCU2C_S0_4_COUT[6] budget 0.000000 ns (62,14) -> (62,14)
+Info:                Sink u_isp.u_dpc.thr_lo_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/dpc.sv:153.14-153.45
+Info:                  rtl/isp_top.sv:292.20-298.6
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.0  Source u_isp.u_dpc.thr_lo_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  3.0    Net u_isp.u_dpc.thr_lo_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (62,14) -> (62,14)
+Info:                Sink u_isp.u_dpc.thr_lo_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  3.0  Source u_isp.u_dpc.thr_lo_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  3.0    Net u_isp.u_dpc.thr_lo_CCU2C_S0_4_COUT[8] budget 0.000000 ns (62,14) -> (62,14)
+Info:                Sink u_isp.u_dpc.thr_lo_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/dpc.sv:153.14-153.45
+Info:                  rtl/isp_top.sv:292.20-298.6
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4  3.4  Source u_isp.u_dpc.thr_lo_CCU2C_S0_5$CCU2_COMB0.F
+Info:  1.4  4.8    Net u_isp.u_dpc.thr_lo[10] budget 0.000000 ns (62,14) -> (61,15)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_5$CCU2_COMB0.A
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/dpc.sv:142.24-142.30
+Info:                  rtl/isp_top.sv:292.20-298.6
+Info:  0.4  5.2  Source u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0  5.2    Net u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (61,15) -> (61,15)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0  5.2  Source u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0  5.2    Net $nextpnr_CCU2C_255$CIN budget 0.000000 ns (61,15) -> (61,15)
+Info:                Sink $nextpnr_CCU2C_255$CCU2_COMB0.FCI
+Info:  0.4  5.7  Source $nextpnr_CCU2C_255$CCU2_COMB0.F
+Info:  0.9  6.6    Net u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_B[12] budget 2.164000 ns (61,15) -> (61,15)
+Info:                Sink $nextpnr_CCU2C_255$CCU2_COMB1.A
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/dpc.sv:154.50-154.79
+Info:                  rtl/isp_top.sv:292.20-298.6
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:65.22-65.25
+Info:  0.4  7.0  Source $nextpnr_CCU2C_255$CCU2_COMB1.FCO
+Info:  0.0  7.0    Net $nextpnr_CCU2C_255$COUT budget 0.000000 ns (61,15) -> (62,15)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_4$CCU2_COMB0.FCI
+Info:  0.4  7.5  Source u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D_CCU2C_S0_4$CCU2_COMB0.F
+Info:  0.2  7.7    Net u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z_D[12] budget 2.163000 ns (62,15) -> (62,15)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/dpc.sv:154.50-154.79
+Info:                  rtl/isp_top.sv:292.20-298.6
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2  7.9  Source u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A_LUT4_Z.F
+Info:  0.0  7.9    Net u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z_A[3] budget 2.163000 ns (62,15) -> (62,15)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.2  Source u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A_LUT4_Z.F
+Info:  1.2  9.4    Net u_isp.u_dpc.out_pix_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_A[3] budget 1.298000 ns (62,15) -> (61,12)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_8_DI_PFUMX_Z_BLUT_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4  9.8  Source u_isp.u_dpc.out_pix_TRELLIS_FF_Q_8_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  1.5 11.3    Net u_isp.u_dpc.out_pix_TRELLIS_FF_Q_8_DI budget 1.297000 ns (61,12) -> (65,8)
+Info:                Sink u_isp.u_dpc.out_pix_TRELLIS_FF_Q_8.M
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/dpc.sv:167.19-167.50
+Info:                  rtl/isp_top.sv:292.20-298.6
+Info:  0.0 11.3  Setup u_isp.u_dpc.out_pix_TRELLIS_FF_Q_8.M
+Info: 4.1 ns logic, 7.1 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source rst$tr_io.O
+Info:  4.2  4.2    Net rst$TRELLIS_IO_IN budget 13.468000 ns (0,17) -> (69,16)
+Info:                Sink rst_q_TRELLIS_FF_Q.M
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:8.24-8.27
+Info:  0.0  4.2  Setup rst_q_TRELLIS_FF_Q.M
+Info: 0.0 ns logic, 4.2 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source dout_TRELLIS_FF_Q_3.Q
+Info:  5.2  5.7    Net dout[0]$TRELLIS_IO_OUT budget 12.943000 ns (101,14) -> (101,95)
+Info:                Sink dout[0]$tr_io.I
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:9.24-9.28
+Info: 0.5 ns logic, 5.2 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 88.77 MHz (PASS at 74.25 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 4.15 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 5.70 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 46 endpoint(s)
+Info:          + represents [1,46) endpoint(s)
+Info: [  2203,   2723) |+
+Info: [  2723,   3243) |+
+Info: [  3243,   3763) |*+
+Info: [  3763,   4283) |*******+
+Info: [  4283,   4803) |*****************+
+Info: [  4803,   5323) |************************+
+Info: [  5323,   5843) |*******************+
+Info: [  5843,   6363) |************+
+Info: [  6363,   6883) |***********+
+Info: [  6883,   7403) |*************+
+Info: [  7403,   7923) |****************+
+Info: [  7923,   8443) |*****************+
+Info: [  8443,   8963) |***************************+
+Info: [  8963,   9483) |*******************+
+Info: [  9483,  10003) |*************************+
+Info: [ 10003,  10523) |************************************************+
+Info: [ 10523,  11043) |************************************************************ 
+Info: [ 11043,  11563) |**************************************+
+Info: [ 11563,  12083) |****************************+
+Info: [ 12083,  12603) |*********************+
+
+Info: Program finished normally.

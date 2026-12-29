@@ -1,0 +1,554 @@
+{
+ "pass_": true,
+ "gates": [
+  {
+   "gate": "oracle versions",
+   "value": "Pillow 13.0.0 / libjpeg-turbo 3.2.0",
+   "target": "Pillow 13.0.0 / libjpeg-turbo 3.2.0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "pre-RTL golden == Pillow (gray)",
+   "value": 180,
+   "target": ">= 60, 0 mismatches",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "pre-RTL golden == Pillow (colour 4:4:4)",
+   "value": 127,
+   "target": ">= 20",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "pre-RTL golden == Pillow (random/crafted qtables)",
+   "value": 105,
+   "target": ">= 30",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "marker layout parsed from Pillow",
+   "value": true,
+   "target": "gray + 4:4:4 layout as spec",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "reciprocal quantizer exhaustive proof",
+   "value": "0 mismatches / 8356095 cases",
+   "target": "0 mismatches, |x|<=16384, Q 1..255",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "STRETCH 4:2:0 RTL SHA == Pillow default RGB save (subsampling 4:2:0)",
+   "value": "64 cases, 948/948 runs",
+   "target": ">= 40 cases, all runs",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "STRETCH 4:2:0 golden model == Pillow default RGB save (independent case set)",
+   "value": "110/110",
+   "target": "all cases",
+   "pass_": true,
+   "metric_only": true
+  },
+  {
+   "gate": "RTL SHA == golden == Pillow (gray)",
+   "value": 180,
+   "target": ">= 100",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "RTL SHA == golden == Pillow (colour)",
+   "value": 127,
+   "target": ">= 40",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "RTL SHA == golden == Pillow (random/crafted qtables)",
+   "value": 105,
+   "target": ">= 30",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "back-pressure runs (5 TREADY profiles x 3 seeds <= 640x480; 1080p 100/90/bursty)",
+   "value": "4557/4557 runs",
+   "target": "all runs byte-identical",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "1920x1080 at 100% / 90% / bursty TREADY",
+   "value": "4 cases: gray_camera_1920x1080_q75: ['100', '90', 'bursty']; gray_astronaut_1920x1080_q95: ['100', '90', 'bursty']; c444_astronaut_1920x1080_q90: ['100', '90', 'bursty']; c420_checker_1920x1080_q75: ['100', '90', 'bursty']",
+   "target": "pass",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "protocol / error injection (TLAST, sticky bits, next frame identical)",
+   "value": "16/16",
+   "target": ">= 6 scenarios pass",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "random multi-frame fuzz (MODE/size/table/error/soft-reset mixes, every good frame == Pillow)",
+   "value": "500/500 seeds x 12 segments",
+   "target": "all seeds pass",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "cocotb tap tests (DCT, quant, symbols, scan, strip, csc, top)",
+   "value": "7 tests, 100899 items, 0 mismatches",
+   "target": "0 mismatches",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "Verilator line coverage",
+   "value": "96.05%",
+   "target": ">= 95%",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "Annex-K symbol coverage (metric)",
+   "value": "DC luma 12/12; DC chroma 12/12; AC luma 158/162; AC chroma 158/162",
+   "target": "DC 12/12, AC >= 90% incl. ZRL/EOB",
+   "pass_": true,
+   "metric_only": true
+  },
+  {
+   "gate": "formal packer/stuffer (abc pdr proof + mutants)",
+   "value": "real RTL: PASS; real RTL: PASS; mutant: 0xFF not stuffed: FAIL; mutant: packer loses 8 bits: FAIL; mutant: pads with 0-bits: FAIL; mutant: flips bit 0 of every full byte: FAIL",
+   "target": "PASS by pdr",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "yosys check -assert, no latches",
+   "value": true,
+   "target": "clean",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "ECP5 core utilisation",
+   "value": "LUT4 11788, FF 7177, DP16KD 198, MULT18X18D 34",
+   "target": "inside expected ranges",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "nextpnr 50 MHz gate (3 seeds, no --timing-allow-fail)",
+   "value": "s1: 75.23 MHz rc=0, s2: 67.46 MHz rc=0, s3: 61.45 MHz rc=0",
+   "target": "rc=0 on all seeds",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "Fmax toward 74.25 MHz (report, --timing-allow-fail)",
+   "value": "max 75.23 / median 67.46 MHz",
+   "target": "reported",
+   "pass_": true,
+   "metric_only": true
+  },
+  {
+   "gate": "nextpnr gate seeds",
+   "value": 3,
+   "target": "3 seeds",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "PROG P3 RTL PROGRESSIVE == Pillow progressive=True (random back-pressure; directed; stress on the large-buffer build)",
+   "value": "120/120 frames, directed 2/2, stress 2/2",
+   "target": ">= 100, all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DRI R1-R3 RTL RESTART == Pillow restart_marker_blocks (baseline + OPTIMIZE, random back-pressure); decoder RTL reads them; directed",
+   "value": "120/120 frames, decoder 120/120, directed 5/5",
+   "target": ">= 100, all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC golden decoder == Pillow decode",
+   "value": "674/674",
+   "target": ">= 300, all",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC RTL pixels == Pillow (cases; q 1..100, gray/444/420/422, optimize, odd sizes, DRI, encoder files, crafted)",
+   "value": "674/674 cases (gray 322, 444 157, 420 157, 422 38), 8693/8693 runs",
+   "target": ">= 300 files, every run",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC measured clk/px and symbols/clk (TREADY 100%)",
+   "value": "clk/px min 1.019, symbols/clk max 0.4999",
+   "target": "reported",
+   "pass_": true,
+   "metric_only": true
+  },
+  {
+   "gate": "DEC round trip: RTL encoder -> RTL decoder == Pillow decode",
+   "value": "45/45",
+   "target": "all",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC corrupt input (truncation / bit flips): finishes, frame closes, next file exact",
+   "value": "1000/1000 seeds, hangs 0, timeouts 0",
+   "target": ">= 1000 seeds, 0 hangs",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC random input/output back-pressure",
+   "value": "405/405 runs, 5 seeds",
+   "target": ">= 5 seeds, all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC directed: bad tables, sampling, unsupported (SOF2/9, 12-bit, CMYK, 16-bit DQT, W>2048, H>65500), restart markers, truncation, soft reset; next file exact",
+   "value": "64/64 runs",
+   "target": "all",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC Verilator line coverage (rtl/dec, zero-hit points)",
+   "value": "98.06% over 1500 runs",
+   "target": ">= 95%",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC ECP5 core cells",
+   "value": "LUT4 15095, FF 10363, DP16KD 116, MULT18X18D 39",
+   "target": "reported",
+   "pass_": true,
+   "metric_only": true
+  },
+  {
+   "gate": "DEC nextpnr 50 MHz gate (3 seeds, no --timing-allow-fail)",
+   "value": "s1: 56.45 MHz rc=0, s2: 56.14 MHz rc=0, s3: 56.38 MHz rc=0",
+   "target": "rc=0 on all seeds",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "OPT G1 golden == libjpeg optimize_coding, whole file (Pillow optimize=True; gray/444/422/420, DRI, q 1..100, odd sizes)",
+   "value": "Pillow 1200/1200 (851 with DRI), OpenCV 400/400",
+   "target": ">= 1000 Pillow + >= 300 OpenCV, all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "OPT G2 golden table generator == jpeg_gen_optimal_table (C, ctypes)",
+   "value": "12000 distributions, 0 mismatches, 2866 with length > 16",
+   "target": ">= 10000, 0 mismatches",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "OPT G2 RTL table generator (Verilator) == jpeg_gen_optimal_table (C)",
+   "value": "12000 distributions, 0 mismatches, 2892 with length > 16",
+   "target": ">= 10000, 0 mismatches",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "OPT G3 RTL OPTIMIZE == Pillow optimize=True (frame streamed twice, random back-pressure); decoder RTL reads them",
+   "value": "150/150 exact, OPTIMIZE=0 150/150, decoder 150/150",
+   "target": ">= 100, all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "OPT G4 two-pass cost / gain (TREADY 100 %, photos 320x240 / 640x480)",
+   "value": "time x2.008..x2.071, table gen 2951..12715 clk, files 0.99..7.56 % smaller",
+   "target": "reported",
+   "pass_": true,
+   "metric_only": true
+  },
+  {
+   "gate": "PROG P1 golden progressive == libjpeg-turbo, whole file (Pillow progressive=True; OpenCV incl. 4:1:1 / 4:4:0 / DRI)",
+   "value": "Pillow 1200/1200, OpenCV 400/400",
+   "target": ">= 1000 + >= 300, all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "PROG P2 stress: early EOBRUN (correction bits) and EOBRUN 0x7FFF, whole file",
+   "value": "corr bits: ramp 512x512 gray q98: exact, early 4, forced 0; EOBRUN 0x7FFF: flat 77 2048x1024 gray q75: exact, early 0, forced 4; EOBRUN 0x7FFF: flat 4096x512 4:4:4 q75: exact, early 0, forced 8; corr bits: smooth 1024x768 gray q95: exact, early 0, forced 0; EOBRUN 0x7FFF: flat 2048x2048 4:2:0 q75, DRI 64: exact, early 0, forced 0",
+   "target": "all exact",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC formal (stretch): Huffman builder + lookup == Annex C decoder (<= 256 symbols; A builder, B lookup; mutants FAIL)",
+   "value": "A real RTL: PASS; B real RTL: PASS; A mutant: builder: valptr - mincode off by one: FAIL; A mutant: builder: maxcode one too large: FAIL; B mutant: lookup: longest instead of shortest match: FAIL; B mutant: lookup: prefix < maxcode instead of <=: FAIL; B mutant: lookup: HUFFVAL index off by one: FAIL",
+   "target": "real PASS, mutants FAIL",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "DEC end to end (stretch): camera -> RTL encoder (SHA == Pillow) -> RTL decoder (pixels == Pillow)",
+   "value": "24/24 frames",
+   "target": "all",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make coverage",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make data",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_cov",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_e2e",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_formal",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_golden",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_lint",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_pnr",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_robust",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_sim",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dec_synth",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make docs",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make dri_sim",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make formal",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make fuzz",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make golden",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make lint",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make opt_golden",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make opt_perf",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make opt_sim",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make opt_tgen",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make pnr",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make prog_golden",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make prog_sim",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make protocol",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make sim",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make synth",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make unit",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  },
+  {
+   "gate": "make versions",
+   "value": "rc=0",
+   "target": "rc=0",
+   "pass_": true,
+   "metric_only": false
+  }
+ ],
+ "make_steps": {
+  "coverage": 0,
+  "data": 0,
+  "dec_cov": 0,
+  "dec_e2e": 0,
+  "dec_formal": 0,
+  "dec_golden": 0,
+  "dec_lint": 0,
+  "dec_pnr": 0,
+  "dec_robust": 0,
+  "dec_sim": 0,
+  "dec_synth": 0,
+  "docs": 0,
+  "dri_sim": 0,
+  "formal": 0,
+  "fuzz": 0,
+  "golden": 0,
+  "lint": 0,
+  "opt_golden": 0,
+  "opt_perf": 0,
+  "opt_sim": 0,
+  "opt_tgen": 0,
+  "pnr": 0,
+  "prog_golden": 0,
+  "prog_sim": 0,
+  "protocol": 0,
+  "sim": 0,
+  "synth": 0,
+  "unit": 0,
+  "versions": 0
+ }
+}

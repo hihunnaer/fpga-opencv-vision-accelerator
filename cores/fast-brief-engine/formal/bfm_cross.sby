@@ -1,0 +1,59 @@
+# G3: end-to-end BMC of rtl/fbe_bfm.sv vs the two-pass crossCheck / lexicographic tie definition.
+# See bfm_cross_miter.sv. Each task: one complete transaction from reset (train set m_in <= MMAX,
+# query set n_in <= NMAX, all modes, symbolic descriptors with KB free bits). DONE_BY = the cycle by
+# which the footer must have been popped (asserted), depth > DONE_BY, so the BMC covers the whole
+# transaction for every choice of N, M, mode, ratio_en, num, den, descriptors, terminator beats.
+# Overflow: NMAX > MAX_Q / MMAX > MAX_T include q_ovf / t_ovf sets.
+# aigsmt none: a counterexample is reported as FAIL from abc (trace in engine_0/trace.aiw) without the
+# smtbmc witness replay, which takes > 20 min on this model.
+[tasks]
+q1
+q2
+l1
+l1k3
+l2
+l4
+l1g
+ovf
+stall
+symb
+ratio
+
+[options]
+mode bmc
+aigsmt none
+q1:    depth 54
+q2:    depth 55
+l1:    depth 63
+l1k3:  depth 59
+l2:    depth 64
+l4:    depth 65
+l1g:   depth 70
+ovf:   depth 62
+stall: depth 61
+symb:  depth 54
+ratio: depth 54
+
+[engines]
+abc bmc3
+
+[script]
+read -formal -DSYNTHESIS fbe_bfm_ram.sv fbe_bfm_popcnt.sv fbe_bfm.sv bfm_cross_miter.sv
+q1:    chparam -set LANES 1 -set MAX_T 4  -set MAX_Q 4 -set NMAX 2 -set MMAX 3 -set KB 2 -set DONE_BY 52 bfm_cross_miter
+q2:    chparam -set LANES 2 -set MAX_T 8  -set MAX_Q 4 -set NMAX 2 -set MMAX 3 -set KB 2 -set DONE_BY 53 bfm_cross_miter
+l1:    chparam -set LANES 1 -set MAX_T 4  -set MAX_Q 4 -set NMAX 3 -set MMAX 4 -set KB 2 -set DONE_BY 61 bfm_cross_miter
+l1k3:  chparam -set LANES 1 -set MAX_T 4  -set MAX_Q 4 -set NMAX 2 -set MMAX 4 -set KB 3 -set DONE_BY 57 bfm_cross_miter
+l2:    chparam -set LANES 2 -set MAX_T 8  -set MAX_Q 4 -set NMAX 3 -set MMAX 4 -set KB 2 -set DONE_BY 62 bfm_cross_miter
+l4:    chparam -set LANES 4 -set MAX_T 16 -set MAX_Q 4 -set NMAX 2 -set MMAX 5 -set KB 2 -set DONE_BY 63 bfm_cross_miter
+l1g:   chparam -set LANES 1 -set MAX_T 8  -set MAX_Q 4 -set NMAX 2 -set MMAX 6 -set KB 2 -set DONE_BY 68 bfm_cross_miter
+ovf:   chparam -set LANES 1 -set MAX_T 4  -set MAX_Q 2 -set NMAX 3 -set MMAX 5 -set KB 2 -set DONE_BY 60 bfm_cross_miter
+stall: chparam -set LANES 2 -set MAX_T 8  -set MAX_Q 4 -set NMAX 2 -set MMAX 3 -set KB 2 -set STALL 2 -set GAPMAX 3 -set DONE_BY 59 bfm_cross_miter
+symb:  chparam -set LANES 1 -set MAX_T 4  -set MAX_Q 4 -set NMAX 2 -set MMAX 3 -set KB 2 -set SYMBASE 1 -set DONE_BY 52 bfm_cross_miter
+ratio: chparam -set LANES 1 -set MAX_T 4  -set MAX_Q 4 -set NMAX 2 -set MMAX 3 -set KB 2 -set RATIO_SYM 1 -set DONE_BY 52 bfm_cross_miter
+prep -top bfm_cross_miter
+
+[files]
+fbe_bfm_ram.sv
+fbe_bfm_popcnt.sv
+fbe_bfm.sv
+bfm_cross_miter.sv

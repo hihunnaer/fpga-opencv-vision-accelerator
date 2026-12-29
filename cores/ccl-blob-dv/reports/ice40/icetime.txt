@@ -1,0 +1,98 @@
+// Reading input .pcf file..
+// Reading input .asc file..
+// Reading 5k chipdb file..
+// Creating timing netlist..
+
+icetime topological timing analysis report
+==========================================
+
+Report for critical path:
+-------------------------
+
+        lc40_7_16_6 (LogicCell40) [clk] -> lcout: 1.491 ns
+     1.491 ns net_28099 (u_core.u_core.lb_re_SB_LUT4_O_I1_SB_LUT4_O_I0_SB_LUT4_O_I2[1])
+        t8565 (LocalMux) I -> O: 1.099 ns
+        inmux_8_16_35525_35545 (InMux) I -> O: 0.662 ns
+        lc40_8_16_0 (LogicCell40) in1 -> carryout: 0.675 ns
+     3.928 ns t1469
+        lc40_8_16_1 (LogicCell40) carryin -> carryout: 0.278 ns
+     4.206 ns net_35549 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[2])
+        lc40_8_16_2 (LogicCell40) carryin -> carryout: 0.278 ns
+     4.484 ns net_35555 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[3])
+        lc40_8_16_3 (LogicCell40) carryin -> carryout: 0.278 ns
+     4.762 ns net_35561 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[4])
+        lc40_8_16_4 (LogicCell40) carryin -> carryout: 0.278 ns
+     5.040 ns net_35567 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[5])
+        lc40_8_16_5 (LogicCell40) carryin -> carryout: 0.278 ns
+     5.318 ns net_35573 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[6])
+        lc40_8_16_6 (LogicCell40) carryin -> carryout: 0.278 ns
+     5.596 ns net_35579 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[7])
+        lc40_8_16_7 (LogicCell40) carryin -> carryout: 0.278 ns
+     5.875 ns net_35585 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[8])
+        t1473 (ICE_CARRY_IN_MUX) carryinitin -> carryinitout: 0.556 ns
+        inmux_8_17_35629_35670 (InMux) I -> O: 0.662 ns
+        lc40_8_17_0 (LogicCell40) in3 -> lcout: 0.874 ns
+     7.967 ns net_31762 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1[9])
+        t10298 (LocalMux) I -> O: 1.099 ns
+        inmux_8_17_35642_35692 (InMux) I -> O: 0.662 ns
+        lc40_8_17_4 (LogicCell40) in1 -> lcout: 1.232 ns
+    10.960 ns net_31766 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1[2])
+        t10301 (LocalMux) I -> O: 1.099 ns
+        inmux_8_17_35662_35704 (InMux) I -> O: 0.662 ns
+        lc40_8_17_6 (LogicCell40) in1 -> lcout: 1.232 ns
+    13.954 ns net_31768 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3[0])
+        t10302 (LocalMux) I -> O: 1.099 ns
+        inmux_7_18_31940_31979 (InMux) I -> O: 0.662 ns
+        t1482 (CascadeMux) I -> O: 0.000 ns
+        lc40_7_18_3 (LogicCell40) in2 -> lcout: 1.205 ns
+    16.921 ns net_28300 (u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_I2_O[1])
+        odrv_7_18_28300_28444 (Odrv4) I -> O: 0.649 ns
+        t8659 (Span4Mux_h4) I -> O: 0.543 ns
+        t8658 (Span4Mux_v3) I -> O: 0.583 ns
+        t8657 (LocalMux) I -> O: 1.099 ns
+        inmux_2_21_13783_13805 (InMux) I -> O: 0.662 ns
+        lc40_2_21_0 (LogicCell40) in1 -> lcout: 1.232 ns
+    21.689 ns net_9654 (u_core.u_core.st_SB_DFF_Q_20_D_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_LUT4_O_I0_SB_LUT4_O_2_I0[2])
+        t5380 (LocalMux) I -> O: 1.099 ns
+        inmux_3_21_17602_17647 (InMux) I -> O: 0.662 ns
+        lc40_3_21_2 (LogicCell40) in0 -> lcout: 1.285 ns
+    24.735 ns net_13732 (u_core.u_core.st_SB_DFF_Q_20_D_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_LUT4_O_1_I0[0])
+        t5864 (LocalMux) I -> O: 1.099 ns
+        inmux_2_21_13797_13812 (InMux) I -> O: 0.662 ns
+        t357 (CascadeMux) I -> O: 0.000 ns
+        lc40_2_21_1 (LogicCell40) in2 -> lcout: 1.205 ns
+    27.702 ns net_9655 (u_core.u_core.st_SB_DFF_Q_20_D_SB_LUT4_O_I2_SB_LUT4_O_I1[1])
+        odrv_2_21_9655_9387 (Odrv4) I -> O: 0.649 ns
+        t5392 (LocalMux) I -> O: 1.099 ns
+        inmux_2_18_13425_13448 (InMux) I -> O: 0.662 ns
+        lc40_2_18_2 (LogicCell40) in1 -> lcout: 1.232 ns
+    31.344 ns net_9215 (u_core.u_core.B_SB_DFFESR_Q_D_SB_LUT4_O_1_I2[3])
+        t5315 (LocalMux) I -> O: 1.099 ns
+        inmux_2_17_13281_13336 (InMux) I -> O: 0.662 ns
+    33.105 ns net_13336 (u_core.u_core.B_SB_DFFESR_Q_D_SB_LUT4_O_1_I2[3])
+        lc40_2_17_4 (LogicCell40) in0 [setup]: 1.060 ns
+    34.165 ns net_9070 (u_core.u_core.C[3])
+
+Resolvable net names on path:
+     1.491 ns ..  3.252 ns u_core.u_core.lb_re_SB_LUT4_O_I1_SB_LUT4_O_I0_SB_LUT4_O_I2[1]
+     4.206 ns ..  4.206 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[2]
+     4.484 ns ..  4.484 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[3]
+     4.762 ns ..  4.762 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[4]
+     5.040 ns ..  5.040 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[5]
+     5.318 ns ..  5.318 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[6]
+     5.596 ns ..  5.596 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[7]
+     5.875 ns ..  7.093 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1_SB_LUT4_O_I3[8]
+     7.967 ns ..  9.729 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1_SB_LUT4_O_I1[9]
+    10.960 ns .. 12.722 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_O_I1[2]
+    13.954 ns .. 15.715 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3[0]
+    16.921 ns .. 20.457 ns u_core.u_core.veol_SB_DFFESR_Q_D_SB_LUT4_O_I3_SB_LUT4_I2_O[1]
+    21.689 ns .. 23.450 ns u_core.u_core.st_SB_DFF_Q_20_D_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_LUT4_O_I0_SB_LUT4_O_2_I0[2]
+    24.735 ns .. 26.496 ns u_core.u_core.st_SB_DFF_Q_20_D_SB_LUT4_O_I2_SB_LUT4_O_I1_SB_LUT4_O_1_I0[0]
+    27.702 ns .. 30.112 ns u_core.u_core.st_SB_DFF_Q_20_D_SB_LUT4_O_I2_SB_LUT4_O_I1[1]
+    31.344 ns .. 33.105 ns u_core.u_core.B_SB_DFFESR_Q_D_SB_LUT4_O_1_I2[3]
+                  lcout -> u_core.u_core.C[3]
+
+Total number of logic levels: 17
+Total path delay: 34.16 ns (29.27 MHz)
+
+// Checking 39.80 ns (25.12 MHz) clock constraint: PASSED.

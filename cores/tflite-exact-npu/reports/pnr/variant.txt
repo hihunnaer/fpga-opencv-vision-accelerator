@@ -1,0 +1,1 @@
+P&R variant B: rtl/sdp_ram.sv rtl/mac_array_b.sv rtl/acc_unit.sv rtl/ppu.sv rtl/vpu_alu.sv rtl/vpu_lut.sv rtl/smax_recip.sv rtl/vpu_core.sv rtl/dma_engine.sv rtl/sequencer.sv rtl/img_loader.sv rtl/result_unit.sv rtl/axil_regs.sv rtl/npu_top.sv rtl/pnr_wrapper.sv

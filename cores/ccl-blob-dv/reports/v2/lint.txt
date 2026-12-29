@@ -1,0 +1,10 @@
+lint clean (verilator -Wall: rimg_top 32x1024 ML1024, cca_link_core 3x2 ML4); sha256 of the linted files:
+85a38aa9b3a410086581bf9f747821521753a356fbb773793ff2f16b80ca72e7  rtl/sdp_ram.sv
+7b7d7f3d31286a313e2498acfe056e8569ceaaf7e85f7e240d69d50cbe004cbd  rtl/axis_skid.sv
+39abde477b15fabc27042b32ee14fb01ea19f8e6453a8737de2fc4416e70a63f  rtl/v2/rom_32x1024/rimg_ring_rom.sv
+cd06ec92e78697cb2cf1d0cc61567e357eac5c71e8411465c9a81ce776b86386  rtl/v2/rom_32x1024/rimg_az_rom.sv
+aff650aa8a2ac8e25f7a1f172a0842ec3963224f89b1cbc7943a6bf5bffb0788  rtl/v2/rom_32x1024/rimg_aup_rom.sv
+6385345277bfe53e99067094ee1bf6b9c5feb5fa1a2e53ca11b7029859c2684f  rtl/v2/rimg_fe.sv
+b41729ad739dba24fed65368fa465d9da7fb885e33f410fd5371e53c0fff033b  rtl/v2/cca_link_core.sv
+25f83672656b3d4bc8feb85493173c8048b5d56b121db0e1484f1d63b1e0aec0  rtl/v2/rimg_regs.sv
+9dd5327e099fd7031400be270fb163c2db65a24b8a18867f05f89778032e480b  rtl/v2/rimg_top.sv

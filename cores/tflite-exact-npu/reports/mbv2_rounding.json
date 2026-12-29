@@ -1,0 +1,99 @@
+{
+ "tensorflow": "2.22.0",
+ "n_images": 20,
+ "n_random": 20,
+ "adopted": {
+  "CONV_2D": 0,
+  "FULLY_CONNECTED": 1,
+  "BATCH_MATMUL": 0,
+  "MUL": 0,
+  "MEAN": 0,
+  "ADD": 0,
+  "SUB": 0,
+  "DEPTHWISE_CONV_2D": 0
+ },
+ "results": {
+  "images_mode0": {
+   "bad": {
+    "CONV_2D k3 s2": 0,
+    "DEPTHWISE_CONV_2D k3 s1": 0,
+    "CONV_2D k1 s1": 0,
+    "DEPTHWISE_CONV_2D k3 s2": 0,
+    "ADD": 0,
+    "MEAN": 0,
+    "FULLY_CONNECTED": 0
+   },
+   "elements": {
+    "CONV_2D k3 s2": 737280,
+    "DEPTHWISE_CONV_2D k3 s1": 2715840,
+    "CONV_2D k1 s1": 6268320,
+    "DEPTHWISE_CONV_2D k3 s2": 794880,
+    "ADD": 302400,
+    "MEAN": 25600,
+    "FULLY_CONNECTED": 80
+   }
+  },
+  "images_mode1": {
+   "bad": {
+    "CONV_2D k3 s2": 493,
+    "DEPTHWISE_CONV_2D k3 s1": 5869,
+    "CONV_2D k1 s1": 23166,
+    "DEPTHWISE_CONV_2D k3 s2": 1527,
+    "ADD": 0,
+    "MEAN": 5047,
+    "FULLY_CONNECTED": 0
+   },
+   "elements": {
+    "CONV_2D k3 s2": 737280,
+    "DEPTHWISE_CONV_2D k3 s1": 2715840,
+    "CONV_2D k1 s1": 6268320,
+    "DEPTHWISE_CONV_2D k3 s2": 794880,
+    "ADD": 302400,
+    "MEAN": 25600,
+    "FULLY_CONNECTED": 80
+   }
+  },
+  "random_mode0": {
+   "bad": {
+    "CONV_2D k3 s2": 0,
+    "DEPTHWISE_CONV_2D k3 s1": 0,
+    "CONV_2D k1 s1": 0,
+    "DEPTHWISE_CONV_2D k3 s2": 0,
+    "ADD": 0,
+    "MEAN": 0,
+    "FULLY_CONNECTED": 0
+   },
+   "elements": {
+    "CONV_2D k3 s2": 737280,
+    "DEPTHWISE_CONV_2D k3 s1": 2715840,
+    "CONV_2D k1 s1": 6268320,
+    "DEPTHWISE_CONV_2D k3 s2": 794880,
+    "ADD": 302400,
+    "MEAN": 25600,
+    "FULLY_CONNECTED": 80
+   }
+  },
+  "random_mode1": {
+   "bad": {
+    "CONV_2D k3 s2": 482,
+    "DEPTHWISE_CONV_2D k3 s1": 6277,
+    "CONV_2D k1 s1": 17162,
+    "DEPTHWISE_CONV_2D k3 s2": 1696,
+    "ADD": 0,
+    "MEAN": 1165,
+    "FULLY_CONNECTED": 0
+   },
+   "elements": {
+    "CONV_2D k3 s2": 737280,
+    "DEPTHWISE_CONV_2D k3 s1": 2715840,
+    "CONV_2D k1 s1": 6268320,
+    "DEPTHWISE_CONV_2D k3 s2": 794880,
+    "ADD": 302400,
+    "MEAN": 25600,
+    "FULLY_CONNECTED": 80
+   }
+  }
+ },
+ "model": "models/net_mbv2.tflite",
+ "adopted_exact": true
+}

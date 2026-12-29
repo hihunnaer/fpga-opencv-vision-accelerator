@@ -1,0 +1,102 @@
+# v2.3 proof N1: sd_nano_peak (iCE40 nano variant, serial argmax + serial 3x3 decision) equals the naive
+# contract-§3 reference -- the same harness as proof B (formal/fv_peak.sv) with `define FV_NANO (DUT
+# sd_nano_peak #(MAX_WG = 4)) and FV_HOLD (AXI source rule: the head cell is held until accepted;
+# sd_nano_peak reads the logits in place over 10 clocks). Bounded (abc bmc3), symbolic cell + tagged frame.
+#   bmc_v2e22   FV_V2 (NCH 14, WH_MAX 511 = the generated nano top), 2x2, eager, narrow logits:
+#               whole frame + footer. w/h logits are 16 free bits: the 511 clamp is checked against the
+#               reference on every value (it had no killing test before v2.3)
+#   bmc_v2e32   same, 3x2 grid (2 detections per frame possible, end-of-row decision)
+#   bmc_v1e22   NCH 12, WH_MAX 1023 (the module defaults = packet v1), 2x2
+#   bmc_v2f22   2x2, free valid/ready (valid held), 3 free classes   (slow; no result within 90 min in v2.3)
+#   bmc_v2b22   2x2, s_valid = 1, m_ready free (back-pressure on the record output), 3 free classes, depth 110
+#               mut_no_bp runs in this setting on the 3x2 grid (depth 165): a record can only be overwritten by a
+#               second detection of the same frame (S_EOF still waits), which needs >= 2 detections, i.e. not 2x2
+#   reach_k     witnesses on the 2x2 grid with free timing (FV_REACH, like proof B; EXPECTED FAIL =
+#               witness found): 1 plateau detection, 2 class tie, 3 suppressed above THRESH, 4 decided
+#               after the frame end, 5 next frame accepted while the record output is stalled
+#   mut_*       one-line mutants of sd_nano_peak (build/formal/mut/, run_formal.sh): EXPECTED FAIL
+# Eager timing: the 2x2 frame's end-of-frame record is taken at clock ~100, 3x2 at ~150 (reach_e*).
+# Every task has a solver time limit (option timeout; run_formal.sh adds an outer limit).
+[tasks]
+bmc_v2e22 bmc ve g22
+bmc_v2e32 bmc ve g32
+bmc_v1e22 bmc ne g22
+bmc_v2f22 bmc vf c3 g22 long
+reach_e22 reach vre g22
+reach_1 reach vr c3 g22
+reach_2 reach vr c3 g22
+reach_3 reach vr c3 g22
+reach_4 reach vr c3 g22
+reach_5 reach vr c3 g22
+mut_wh1023 mut ve g22
+mut_tie_earlier mut ve g22
+mut_tie_later mut ve g22
+mut_thresh_ge mut ve g22
+mut_argmax_tie mut ve g22
+mut_ofs_swap mut ve g22
+mut_ofs_clamp mut ve g22
+mut_no_row_end mut ve g22
+mut_no_bottom_nb mut ve g22
+mut_no_bp mut vb c3 g32
+bmc_v2b22 bmc vb c3 g22
+
+[options]
+aigsmt z3
+~long: timeout 5400
+long: timeout 10800
+bmc: mode bmc
+bmc_v2e22: depth 115
+bmc_v2e32: depth 165
+bmc_v1e22: depth 115
+bmc_v2f22: depth 110
+bmc_v2b22: depth 110
+reach: mode bmc
+reach: depth 160
+mut: mode bmc
+mut: depth 115
+mut_no_bp: depth 165
+
+[engines]
+bmc: abc bmc3
+reach: abc bmc3
+mut: abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_nano_peak.sv
+ne: read -formal -DFV_NANO -DFV_HOLD -DFV_NARROW -DFV_EAGER fv_peak.sv
+ve: read -formal -DFV_NANO -DFV_HOLD -DFV_NARROW -DFV_EAGER -DFV_V2 fv_peak.sv
+vf: read -formal -DFV_NANO -DFV_HOLD -DFV_NARROW -DFV_V2 fv_peak.sv
+vb: read -formal -DFV_NANO -DFV_HOLD -DFV_NARROW -DFV_V2 -DFV_VALID1 fv_peak.sv
+vr: read -formal -DFV_NANO -DFV_HOLD -DFV_NARROW -DFV_V2 -DFV_REACH fv_peak.sv
+vre: read -formal -DFV_NANO -DFV_HOLD -DFV_NARROW -DFV_EAGER -DFV_V2 -DFV_REACH fv_peak.sv
+g22: chparam -set FIX_WG 2 -set FIX_HG 2 fv_peak
+g32: chparam -set FIX_WG 3 -set FIX_HG 2 fv_peak
+c3: chparam -set NCLS 3 fv_peak
+reach_e22: chparam -set REACH 3 fv_peak
+reach_1: chparam -set REACH 1 fv_peak
+reach_2: chparam -set REACH 2 fv_peak
+reach_3: chparam -set REACH 3 fv_peak
+reach_4: chparam -set REACH 4 fv_peak
+reach_5: chparam -set REACH 5 fv_peak
+prep -top fv_peak
+flatten
+memory_map
+opt
+techmap
+opt -fast
+abc -g AND
+opt_clean
+
+[files]
+~mut: sd_nano_peak.sv ../rtl/sd_nano_peak.sv
+mut_wh1023: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_wh1023.sv
+mut_tie_earlier: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_tie_earlier.sv
+mut_tie_later: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_tie_later.sv
+mut_thresh_ge: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_thresh_ge.sv
+mut_argmax_tie: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_argmax_tie.sv
+mut_ofs_swap: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_ofs_swap.sv
+mut_ofs_clamp: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_ofs_clamp.sv
+mut_no_row_end: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_no_row_end.sv
+mut_no_bottom_nb: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_no_bottom_nb.sv
+mut_no_bp: sd_nano_peak.sv ../build/formal/mut/sd_nano_peak_no_bp.sv
+fv_peak.sv

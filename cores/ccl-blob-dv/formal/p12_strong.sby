@@ -1,0 +1,19 @@
+# P1+P2 + auxiliary strengthening invariants, MAX_LABELS=16, unbounded attempt (abc pdr).
+[options]
+mode prove
+multiclock off
+
+[engines]
+abc pdr
+
+[script]
+verilog_defines -DFORMAL -DCHECK_P1 -DCHECK_P2 -DAUX -DMIN_AREA_ZERO
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

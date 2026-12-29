@@ -1,0 +1,119 @@
+{
+ "tensorflow": "2.22.0",
+ "keras": "3.16.0",
+ "net_m": {
+  "float_acc": 0.9875,
+  "int8_ref_acc": 0.9875,
+  "epochs": 30,
+  "n_test": 2000,
+  "tflite_bytes": 14616
+ },
+ "net_w": {
+  "float_acc": 0.989,
+  "int8_ref_acc": 0.9885,
+  "epochs": 20,
+  "n_test": 2000,
+  "tflite_bytes": 12424
+ },
+ "net_mw": {
+  "float_acc": 0.9895,
+  "int8_ref_acc": 0.989,
+  "epochs": 30,
+  "n_test": 2000,
+  "tflite_bytes": 23424
+ },
+ "net_ds": {
+  "float_acc": 0.9795,
+  "int8_ref_acc": 0.981,
+  "epochs": 15,
+  "n_test": 2000,
+  "tflite_bytes": 14248
+ },
+ "net_vit": {
+  "float_acc": 0.974,
+  "int8_ref_acc": 0.9735,
+  "epochs": 40,
+  "n_test": 2000,
+  "tflite_bytes": 87480,
+  "config": {
+   "patch": 7,
+   "tokens": 16,
+   "dim": 48,
+   "blocks": 2,
+   "heads": 2,
+   "mlp_ratio": 2
+  }
+ },
+ "mbv2": {
+  "float": 0.9660000205039978,
+  "int8_ref": 0.961,
+  "params": 415332,
+  "cfg": {
+   "alpha": 0.35,
+   "hw": 96,
+   "blocks": [
+    [
+     1,
+     16,
+     1,
+     1
+    ],
+    [
+     6,
+     24,
+     2,
+     2
+    ],
+    [
+     6,
+     32,
+     3,
+     2
+    ],
+    [
+     6,
+     64,
+     4,
+     2
+    ],
+    [
+     6,
+     96,
+     3,
+     1
+    ],
+    [
+     6,
+     160,
+     3,
+     2
+    ],
+    [
+     6,
+     320,
+     1,
+     1
+    ]
+   ],
+   "last": 1280,
+   "first": 32,
+   "classes": 4,
+   "epochs": 16,
+   "seed": 21
+  }
+ },
+ "mbv3": {
+  "float": 0.9890000224113464,
+  "int8_ref": 0.989,
+  "params": 1030652,
+  "cfg": {
+   "alpha": 0.75,
+   "hw": 96,
+   "classes": 4,
+   "epochs": 12,
+   "seed": 31,
+   "lr": 0.002,
+   "batch": 32
+  }
+ }
+}

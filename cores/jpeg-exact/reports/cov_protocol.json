@@ -1,0 +1,1236 @@
+{
+ "pass_": true,
+ "scenarios": [
+  {
+   "name": "midsof_trunc_gray_64x64",
+   "size": "64x64",
+   "mode": "gray",
+   "q": 75,
+   "errors_injected": [
+    "trunc@1000"
+   ],
+   "profile": "100",
+   "seed": 1,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x800 expected bits 0x800"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x800"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x800"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=401 file=401"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    951,
+    401
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 2048,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 401,
+    "STATUS2": 2048,
+    "STATUS3": 0
+   },
+   "cycles": 15105
+  },
+  {
+   "name": "midsof_trunc_c444_17x23",
+   "size": "17x23",
+   "mode": "444",
+   "q": 90,
+   "errors_injected": [
+    "trunc@88"
+   ],
+   "profile": "50",
+   "seed": 2,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x800 expected bits 0x800"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x800"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x800"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=944 file=944"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 623 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    912,
+    944
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 2048,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 944,
+    "STATUS2": 2048,
+    "STATUS3": 0
+   },
+   "cycles": 8455
+  },
+  {
+   "name": "midsof_trunc_gray_9x1_lastpx",
+   "size": "9x1",
+   "mode": "gray",
+   "q": 50,
+   "errors_injected": [
+    "trunc@8"
+   ],
+   "profile": "bursty",
+   "seed": 3,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x800 expected bits 0x800"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x800"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x800"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=333 file=333"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    347,
+    333
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 2048,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 333,
+    "STATUS2": 2048,
+    "STATUS3": 0
+   },
+   "cycles": 5442
+  },
+  {
+   "name": "midsof_trunc_gray_17x23_10lines",
+   "size": "17x23",
+   "mode": "gray",
+   "q": 60,
+   "errors_injected": [
+    "trunc@170"
+   ],
+   "profile": "10",
+   "seed": 13,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x800 expected bits 0x800"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x800"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x800"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=391 file=391"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    476,
+    391
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 2048,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 391,
+    "STATUS2": 2048,
+    "STATUS3": 0
+   },
+   "cycles": 12550
+  },
+  {
+   "name": "short_gray_101x77",
+   "size": "101x77",
+   "mode": "gray",
+   "q": 50,
+   "errors_injected": [
+    "short@4050"
+   ],
+   "profile": "90",
+   "seed": 4,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x100 expected bits 0x100"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x100"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x100"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=1102 file=1102"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    2193,
+    1102
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 256,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 1102,
+    "STATUS2": 256,
+    "STATUS3": 0
+   },
+   "cycles": 25455
+  },
+  {
+   "name": "short_c444_33x9_lastline",
+   "size": "33x9",
+   "mode": "444",
+   "q": 75,
+   "errors_injected": [
+    "short@269"
+   ],
+   "profile": "10",
+   "seed": 5,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x100 expected bits 0x100"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x100"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x100"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=722 file=722"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 623 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    1021,
+    722
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 256,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 722,
+    "STATUS2": 256,
+    "STATUS3": 0
+   },
+   "cycles": 21377
+  },
+  {
+   "name": "short_gray_7x5_firstpx",
+   "size": "7x5",
+   "mode": "gray",
+   "q": 25,
+   "errors_injected": [
+    "short@0"
+   ],
+   "profile": "bursty",
+   "seed": 6,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x100 expected bits 0x100"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x100"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x100"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=334 file=334"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    332,
+    334
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 256,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 334,
+    "STATUS2": 256,
+    "STATUS3": 0
+   },
+   "cycles": 5423
+  },
+  {
+   "name": "long_gray_17x23",
+   "size": "17x23",
+   "mode": "gray",
+   "q": 95,
+   "errors_injected": [
+    "long@51"
+   ],
+   "profile": "100",
+   "seed": 7,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x200 expected bits 0x200"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x200"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x200"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=394 file=394"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    481,
+    394
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 512,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 394,
+    "STATUS2": 512,
+    "STATUS3": 0
+   },
+   "cycles": 6115
+  },
+  {
+   "name": "long_c444_64x64_lastpx",
+   "size": "64x64",
+   "mode": "444",
+   "q": 50,
+   "errors_injected": [
+    "long@4095"
+   ],
+   "profile": "bursty",
+   "seed": 8,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x200 expected bits 0x200"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x200"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x200"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=1225 file=1225"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 623 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    4120,
+    1225
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 512,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 1225,
+    "STATUS2": 512,
+    "STATUS3": 0
+   },
+   "cycles": 30572
+  },
+  {
+   "name": "long_gray_1x8_w1",
+   "size": "1x8",
+   "mode": "gray",
+   "q": 75,
+   "errors_injected": [
+    "long@2"
+   ],
+   "profile": "50",
+   "seed": 9,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x200 expected bits 0x200"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x200"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 2 (expected +2)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x200"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=341 file=341"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "1 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    348,
+    341
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 512,
+    "ERRORS1": 1,
+    "FRAMES1": 2,
+    "BYTES_OUT": 341,
+    "STATUS2": 512,
+    "STATUS3": 0
+   },
+   "cycles": 5701
+  },
+  {
+   "name": "nosof_gray_8x8",
+   "size": "8x8",
+   "mode": "gray",
+   "q": 75,
+   "errors_injected": [
+    "nosof@0"
+   ],
+   "profile": "100",
+   "seed": 10,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=1 expected 1"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x400 expected bits 0x400"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x400"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 1 (expected +1)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x400"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=352 file=352"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "0 error-terminated file(s), header 328 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    352
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 1024,
+    "ERRORS1": 1,
+    "FRAMES1": 1,
+    "BYTES_OUT": 352,
+    "STATUS2": 1024,
+    "STATUS3": 0
+   },
+   "cycles": 4738
+  },
+  {
+   "name": "nosof_c444_40x24",
+   "size": "40x24",
+   "mode": "444",
+   "q": 25,
+   "errors_injected": [
+    "nosof@0"
+   ],
+   "profile": "bursty",
+   "seed": 11,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=1 expected 1"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0x400 expected bits 0x400"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0x400"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 1 (expected +1)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 1 (expected +1)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0x400"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=654 file=654"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "0 error-terminated file(s), header 623 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    654
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 1024,
+    "ERRORS1": 1,
+    "FRAMES1": 1,
+    "BYTES_OUT": 654,
+    "STATUS2": 1024,
+    "STATUS3": 0
+   },
+   "cycles": 8943
+  },
+  {
+   "name": "multi_midsof_short_long_c444_16x16",
+   "size": "16x16",
+   "mode": "444",
+   "q": 85,
+   "errors_injected": [
+    "trunc@100",
+    "short@17",
+    "long@200"
+   ],
+   "profile": "90",
+   "seed": 12,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=4 expected 4"
+    },
+    "status0_clear": {
+     "ok": true,
+     "detail": "STATUS0=0x0"
+    },
+    "sticky_bits": {
+     "ok": true,
+     "detail": "STATUS1=0xB00 expected bits 0xB00"
+    },
+    "not_busy": {
+     "ok": true,
+     "detail": "STATUS1=0xB00"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0 -> 3 (expected +3)"
+    },
+    "frames_increment": {
+     "ok": true,
+     "detail": "FRAMES 0 -> 4 (expected +4)"
+    },
+    "w1c_zero_keeps": {
+     "ok": true,
+     "detail": "STATUS2=0xB00"
+    },
+    "w1c_clears": {
+     "ok": true,
+     "detail": "STATUS3=0x0"
+    },
+    "good_frame_matches_pillow": {
+     "ok": true,
+     "detail": ""
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=640 file=640"
+    },
+    "error_file_header": {
+     "ok": true,
+     "detail": "3 error-terminated file(s), header 623 B"
+    },
+    "one_tlast_per_file": {
+     "ok": true,
+     "detail": "each file closed by a single TLAST on FF D9 (harness-enforced)"
+    }
+   },
+   "files": [
+    835,
+    770,
+    1017,
+    640
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS1": 2816,
+    "ERRORS1": 3,
+    "FRAMES1": 4,
+    "BYTES_OUT": 640,
+    "STATUS2": 2816,
+    "STATUS3": 0
+   },
+   "cycles": 8690
+  },
+  {
+   "name": "badcfg_width2049_gray_17x23",
+   "size": "17x23",
+   "mode": "gray",
+   "q": 75,
+   "errors_injected": [
+    "WIDTH=2049"
+   ],
+   "profile": "bursty",
+   "seed": 21,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=1 expected 1 (bad frame refused)"
+    },
+    "badcfg_bit": {
+     "ok": true,
+     "detail": "STATUS=0x1000"
+    },
+    "no_frame_for_bad": {
+     "ok": true,
+     "detail": "FRAMES 0->0"
+    },
+    "errors_increment": {
+     "ok": true,
+     "detail": "ERRORS 0->1"
+    },
+    "all_files_match_pillow": {
+     "ok": true,
+     "detail": "1/1 files == Pillow"
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=339"
+    }
+   },
+   "files": [
+    339
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "STATUS_BAD": 4096,
+    "FRAMES_BAD": 0,
+    "STATUS1": 4096,
+    "ERRORS1": 1,
+    "FRAMES1": 1,
+    "BYTES_OUT": 339
+   },
+   "cycles": 7268
+  },
+  {
+   "name": "softreset_midframe_gray_64x64",
+   "size": "64x64",
+   "mode": "gray",
+   "q": 75,
+   "errors_injected": [
+    "soft reset mid-frame"
+   ],
+   "profile": "10",
+   "seed": 22,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "counters_cleared_by_soft_reset": {
+     "ok": true,
+     "detail": "FRAMES after reset 0, after 2nd frame 1"
+    },
+    "sticky_clear": {
+     "ok": true,
+     "detail": "STATUS1=0x0"
+    },
+    "all_files_match_pillow": {
+     "ok": true,
+     "detail": "2/2 files == Pillow"
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=401"
+    }
+   },
+   "files": [
+    401,
+    401
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "FRAMES_SR": 0,
+    "STATUS1": 0,
+    "ERRORS1": 0,
+    "FRAMES1": 1,
+    "BYTES_OUT": 401
+   },
+   "cycles": 17979
+  },
+  {
+   "name": "softreset_midframe_c444_40x24",
+   "size": "40x24",
+   "mode": "444",
+   "q": 90,
+   "errors_injected": [
+    "soft reset mid-frame"
+   ],
+   "profile": "bursty",
+   "seed": 23,
+   "pass_": true,
+   "checks": {
+    "harness_protocol": {
+     "ok": true,
+     "detail": ""
+    },
+    "file_count": {
+     "ok": true,
+     "detail": "files=2 expected 2"
+    },
+    "counters_cleared_by_soft_reset": {
+     "ok": true,
+     "detail": "FRAMES after reset 0, after 2nd frame 1"
+    },
+    "sticky_clear": {
+     "ok": true,
+     "detail": "STATUS1=0x0"
+    },
+    "all_files_match_pillow": {
+     "ok": true,
+     "detail": "2/2 files == Pillow"
+    },
+    "bytes_out": {
+     "ok": true,
+     "detail": "BYTES_OUT=848"
+    }
+   },
+   "files": [
+    848,
+    848
+   ],
+   "regs": {
+    "STATUS0": 0,
+    "ERRORS0": 0,
+    "FRAMES0": 0,
+    "FRAMES_SR": 0,
+    "STATUS1": 0,
+    "ERRORS1": 0,
+    "FRAMES1": 1,
+    "BYTES_OUT": 848
+   },
+   "cycles": 13219
+  }
+ ]
+}

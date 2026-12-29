@@ -1,0 +1,35 @@
+{
+ "total": 54,
+ "killed": 47,
+ "equivalent": 7,
+ "non_equivalent": 47,
+ "score_pct": 100.0,
+ "survivors_non_equivalent": [],
+ "per_method": {
+  "directed": 44,
+  "exhaustive4x4": 31,
+  "exh_tight": 40,
+  "exh_under": 41,
+  "vl_random": 38,
+  "sva": 35
+ },
+ "only_killer": {
+  "directed": [
+   30,
+   33,
+   35,
+   46
+  ],
+  "exhaustive4x4": [],
+  "exh_tight": [
+   11
+  ],
+  "exh_under": [
+   1,
+   2
+  ],
+  "vl_random": [],
+  "sva": []
+ },
+ "reference_ok": true
+}

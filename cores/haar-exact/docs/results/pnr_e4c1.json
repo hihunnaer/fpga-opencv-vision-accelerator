@@ -1,0 +1,91 @@
+{
+ "config": "e4c1",
+ "device": "LFE5U-85F CABGA381",
+ "gate_mhz": 50.0,
+ "runs": [
+  {
+   "seed": 1,
+   "fmax_mhz": 55.48,
+   "passed": true,
+   "util": {
+    "TRELLIS_COMB": [
+     30382,
+     83640
+    ],
+    "TRELLIS_FF": [
+     20211,
+     83640
+    ],
+    "DP16KD": [
+     137,
+     208
+    ],
+    "MULT18X18D": [
+     35,
+     156
+    ],
+    "TRELLIS_IO": [
+     168,
+     365
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "fmax_mhz": 53.02,
+   "passed": true,
+   "util": {
+    "TRELLIS_COMB": [
+     30382,
+     83640
+    ],
+    "TRELLIS_FF": [
+     20211,
+     83640
+    ],
+    "DP16KD": [
+     137,
+     208
+    ],
+    "MULT18X18D": [
+     35,
+     156
+    ],
+    "TRELLIS_IO": [
+     168,
+     365
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "fmax_mhz": 51.42,
+   "passed": true,
+   "util": {
+    "TRELLIS_COMB": [
+     30382,
+     83640
+    ],
+    "TRELLIS_FF": [
+     20211,
+     83640
+    ],
+    "DP16KD": [
+     137,
+     208
+    ],
+    "MULT18X18D": [
+     35,
+     156
+    ],
+    "TRELLIS_IO": [
+     168,
+     365
+    ]
+   }
+  }
+ ],
+ "all_pass": true,
+ "fmax_min": 51.42,
+ "fmax_max": 55.48
+}

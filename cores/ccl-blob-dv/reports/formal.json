@@ -1,0 +1,290 @@
+{
+  "sha256_16": {
+    "cca_core.sv": "e0ccfd0e4cc65697",
+    "eof_scanner.sv": "d96bf51a60ccb1bb",
+    "sdp_ram.sv": "85a38aa9b3a41008",
+    "ccl_formal.sv": "95853daec42533b4"
+  },
+  "results": [
+    {
+      "task": "p1_order",
+      "group": "P1",
+      "checks": "MT writes in the pixel phase link downwards (wd<=wa, wd!=0); scanner MT writes only clear; tracked label l (anyconst): allocated => 1<=MT[l]<=l; next_label in 1..MAX_LABELS",
+      "mode": "prove",
+      "engine": "abc pdr",
+      "depth_cfg": null,
+      "env": "-DFORMAL -DCHECK_P1 -DMIN_AREA_ZERO",
+      "status": "UNKNOWN (budget)",
+      "time_s": 900,
+      "depth": 25,
+      "detail": "inconclusive (budget): PDR working on frame 26, no convergence, no counterexample => no violation within 25 steps from reset (BMC-equivalent bound 25)",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "p12_strong",
+      "group": "P1+P2",
+      "checks": "P1 + P2 together plus auxiliary invariants (find unit f_cur<=f_orig, f_q==MT[f_cur], speculative-chase read consistency, union registers, legal FSM encoding)",
+      "mode": "prove",
+      "engine": "abc pdr",
+      "depth_cfg": null,
+      "env": "-DFORMAL -DCHECK_P1 -DCHECK_P2 -DAUX -DMIN_AREA_ZERO",
+      "status": "UNKNOWN (budget)",
+      "time_s": 900,
+      "depth": 24,
+      "detail": "inconclusive (budget): PDR working on frame 25, no convergence, no counterexample => no violation within 24 steps from reset (BMC-equivalent bound 24)",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "p12_ml4",
+      "group": "P1+P2 (ML=4)",
+      "checks": "as p12_strong with MAX_LABELS=4: overflow reachable",
+      "mode": "prove",
+      "engine": "abc pdr",
+      "depth_cfg": null,
+      "env": "-DFORMAL -DML=4 -DCHECK_P1 -DCHECK_P2 -DAUX -DMIN_AREA_ZERO",
+      "status": "UNKNOWN (budget)",
+      "time_s": 900,
+      "depth": 41,
+      "detail": "inconclusive (budget): PDR working on frame 42, no convergence, no counterexample => no violation within 41 steps from reset (BMC-equivalent bound 41)",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "p2_ftroot",
+      "group": "P2",
+      "checks": "FT writes in the pixel phase hit roots (tracked label, same-cycle MT write respected) and allocated labels; window regs allocated and roots (tracked); union links root below root",
+      "mode": "prove",
+      "engine": "abc pdr",
+      "depth_cfg": null,
+      "env": "-DFORMAL -DCHECK_P2 -DMIN_AREA_ZERO",
+      "status": "NOT RUN",
+      "time_s": null,
+      "depth": null,
+      "detail": "",
+      "trace": null
+    },
+    {
+      "task": "p4_stream_pdr",
+      "group": "P4",
+      "checks": "all P4 assertions, fully free environment (frames <=4x4, bubbles, aborts, back-pressure, MIN_AREA free)",
+      "mode": "prove",
+      "engine": "abc pdr",
+      "depth_cfg": null,
+      "env": "-DFORMAL -DCHECK_P4 -DWMAX=4 -DHMAX=4",
+      "status": "UNKNOWN (budget)",
+      "time_s": 900,
+      "depth": 28,
+      "detail": "inconclusive (budget): PDR working on frame 29, no convergence, no counterexample => no violation within 28 steps from reset (BMC-equivalent bound 28)",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "p34_worst",
+      "group": "P3+P4",
+      "checks": "P3 + all P4 assertions on the worst-case 4x4 frame, every r_ready back-pressure pattern, complete frame + scan + marker (needs 93 steps)",
+      "mode": "bmc",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 94,
+      "env": "-DFORMAL -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DWMAX=4 -DHMAX=4 -DFRAME_PAT=16'b1010001101001001 -DPAT_W=4 -DPAT_H=4 -DNO_ABORT",
+      "status": "PASS",
+      "time_s": 557,
+      "depth": 94,
+      "detail": "no violation in steps 0..93",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "ovf8_bmc",
+      "group": "P1-P4 (ML=8, overflow)",
+      "checks": "P1..P4 on a 6x5 frame that overflows a MAX_LABELS=8 table",
+      "mode": "bmc",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 108,
+      "env": "-DFORMAL -DML=8 -DCHECK_P1 -DCHECK_P2 -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DFRAME_PAT=30'b010101000000010101000000010101 -DPAT_W=6 -DPAT_H=5 -DNO_ABORT -DR_READY_ONE",
+      "status": "PASS",
+      "time_s": 55,
+      "depth": 108,
+      "detail": "no violation in steps 0..107",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "ovf8_cover",
+      "group": "overflow cover (ML=8)",
+      "checks": "refused allocation + marker with overflow flag",
+      "mode": "cover",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 108,
+      "env": "-DFORMAL -DML=8 -DCOVER_OVF -DFRAME_PAT=30'b010101000000010101000000010101 -DPAT_W=6 -DPAT_H=5 -DNO_ABORT -DR_READY_ONE",
+      "status": "PASS",
+      "time_s": 62,
+      "depth": 103,
+      "detail": "reached ccl_formal.sv:210 at step 83; reached ccl_formal.sv:211 at step 103",
+      "trace": [
+        "formal/work/ovf8_cover/engine_0/trace0.vcd",
+        "formal/work/ovf8_cover/engine_0/trace1.vcd"
+      ],
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      },
+      "trace_copy": [
+        "reports/formal/ovf8_cover_trace0.vcd",
+        "reports/formal/ovf8_cover_trace1.vcd"
+      ]
+    },
+    {
+      "task": "two4_bmc",
+      "group": "P1-P4 (ML=4, 2 frames)",
+      "checks": "frame 1 overflows, frame 2 (after MT/FT clear) must be exact",
+      "mode": "bmc",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 116,
+      "env": "-DFORMAL -DML=4 -DCHECK_P1 -DCHECK_P2 -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DFRAME_PAT=12'b010100000101 -DFRAME_PAT2=12'b100000100101 -DPAT_W=4 -DPAT_H=3 -DNO_ABORT -DR_READY_ONE",
+      "status": "PASS",
+      "time_s": 67,
+      "depth": 116,
+      "detail": "no violation in steps 0..115",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "two4_cover",
+      "group": "overflow + 2-frame cover (ML=4)",
+      "checks": "refused allocation, overflow marker, second marker",
+      "mode": "cover",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 116,
+      "env": "-DFORMAL -DML=4 -DCOVER_OVF -DCOVER_TWO -DMIN_AREA_ZERO -DFRAME_PAT=12'b010100000101 -DFRAME_PAT2=12'b100000100101 -DPAT_W=4 -DPAT_H=3 -DNO_ABORT -DR_READY_ONE",
+      "status": "PASS",
+      "time_s": 48,
+      "depth": 110,
+      "detail": "reached ccl_formal.sv:210 at step 35; reached ccl_formal.sv:211 at step 45; reached ccl_formal.sv:217 at step 110",
+      "trace": [
+        "formal/work/two4_cover/engine_0/trace0.vcd",
+        "formal/work/two4_cover/engine_0/trace1.vcd",
+        "formal/work/two4_cover/engine_0/trace2.vcd"
+      ],
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      },
+      "trace_copy": [
+        "reports/formal/two4_cover_trace0.vcd",
+        "reports/formal/two4_cover_trace1.vcd",
+        "reports/formal/two4_cover_trace2.vcd"
+      ]
+    },
+    {
+      "task": "c1a_cover",
+      "group": "C1",
+      "checks": "cover: find of depth 2 (MT chain 3->2->1) ending in first-hop compression, directed 6x4 frame",
+      "mode": "cover",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 90,
+      "env": "-DFORMAL -DCOVER_C1 -DC1_A -DFRAME_PAT=24'b111110111110101000100000 -DPAT_W=6 -DPAT_H=4 -DNO_ABORT -DR_READY_ONE",
+      "status": "PASS",
+      "time_s": 44,
+      "depth": 65,
+      "detail": "reached ccl_formal.sv:361 at step 65",
+      "trace": [
+        "formal/work/c1a_cover/engine_0/trace0.vcd"
+      ],
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      },
+      "trace_copy": [
+        "reports/formal/c1a_cover_trace0.vcd"
+      ]
+    },
+    {
+      "task": "c1b_pdr",
+      "group": "C1",
+      "checks": "cover as assert(!c): find of depth >=3 (MT chain l->p->q->root), symbolic frames <=6x6",
+      "mode": "prove",
+      "engine": "abc pdr",
+      "depth_cfg": null,
+      "env": "-DFORMAL -DCOVER_C1 -DCOVER_AS_ASSERT -DC1_B -DNO_ABORT -DVALID_ONE -DR_READY_ONE",
+      "status": "UNKNOWN (budget)",
+      "time_s": 600,
+      "depth": 17,
+      "detail": "inconclusive (budget): PDR working on frame 18, no convergence, no counterexample => no violation within 17 steps from reset (BMC-equivalent bound 17)",
+      "trace": null,
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      }
+    },
+    {
+      "task": "c4_worst",
+      "group": "P4 depth",
+      "checks": "cover: worst-case 4x4 frame reaches its marker; validates frame_depth.py (expect 92+1)",
+      "mode": "cover",
+      "engine": "smtbmc --nopresat --unroll z3",
+      "depth_cfg": 95,
+      "env": "-DFORMAL -DCOVER_C1 -DC4_WORST -DMIN_AREA_ZERO -DFRAME_PAT=16'b1010001101001001 -DPAT_W=4 -DPAT_H=4 -DR_READY_ONE -DNO_ABORT",
+      "status": "PASS",
+      "time_s": 78,
+      "depth": 93,
+      "detail": "reached ccl_formal.sv:361 at step 93",
+      "trace": [
+        "formal/work/c4_worst/engine_0/trace0.vcd"
+      ],
+      "src_sha256_16": {
+        "cca_core.sv": "e0ccfd0e4cc65697",
+        "ccl_formal.sv": "95853daec42533b4",
+        "eof_scanner.sv": "d96bf51a60ccb1bb",
+        "sdp_ram.sv": "85a38aa9b3a41008"
+      },
+      "trace_copy": [
+        "reports/formal/c4_worst_trace0.vcd"
+      ]
+    }
+  ]
+}

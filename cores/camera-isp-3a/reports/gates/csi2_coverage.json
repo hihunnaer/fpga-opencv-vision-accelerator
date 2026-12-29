@@ -1,0 +1,38 @@
+{
+ "gate": "csi2_coverage",
+ "passed": true,
+ "metrics": {
+  "pct": 98.71,
+  "hit": 305,
+  "total": 309,
+  "target": 95.0,
+  "runs": 1197,
+  "runs_failed": 0,
+  "per_file": {
+   "rtl/csi2_afifo.sv": 100.0,
+   "rtl/csi2_aligner.sv": 100.0,
+   "rtl/csi2_crc.sv": 100.0,
+   "rtl/csi2_ecc.sv": 100.0,
+   "rtl/csi2_gcnt.sv": 100.0,
+   "rtl/csi2_merge.sv": 100.0,
+   "rtl/csi2_packet.sv": 97.06,
+   "rtl/csi2_rx.sv": 99.11,
+   "rtl/csi2_unpack.sv": 97.22
+  },
+  "holes": {
+   "rtl/csi2_packet.sv": [
+    "232:if",
+    "243:if"
+   ],
+   "rtl/csi2_rx.sv": [
+    "377:if"
+   ],
+   "rtl/csi2_unpack.sv": [
+    "45:if"
+   ]
+  },
+  "wall_s": 118.4
+ },
+ "note": "98.71 % of the CSI-2 receiver's line-coverage points (305/309, target 95.0 %) over 1197 runs (e2e + 1000 error seeds + FIFO overflow + 119 VCX-mode runs, all passing: True)",
+ "time": "2026-12-22T13:04:35"
+}

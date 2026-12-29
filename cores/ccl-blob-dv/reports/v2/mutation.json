@@ -1,0 +1,45 @@
+{
+ "rtl_sha256": {
+  "rtl/v2/cca_link_core.sv": "b41729ad739dba24fed65368fa465d9da7fb885e33f410fd5371e53c0fff033b",
+  "rtl/v2/rimg_fe.sv": "6385345277bfe53e99067094ee1bf6b9c5feb5fa1a2e53ca11b7029859c2684f",
+  "rtl/v2/rimg_top.sv": "9dd5327e099fd7031400be270fb163c2db65a24b8a18867f05f89778032e480b",
+  "rtl/v2/rimg_regs.sv": "25f83672656b3d4bc8feb85493173c8048b5d56b121db0e1484f1d63b1e0aec0"
+ },
+ "total": 177,
+ "killed": 170,
+ "equivalent": 7,
+ "non_equivalent": 170,
+ "score_pct": 100.0,
+ "survivors_non_equivalent": [],
+ "reference_ok": true,
+ "per_column": {
+  "core_exh": 78,
+  "top_model": 170,
+  "top_golden": 148,
+  "sva": 55
+ },
+ "only_killer": {
+  "core_exh": 0,
+  "top_model": 13,
+  "top_golden": 0,
+  "sva": 0
+ },
+ "per_file": {
+  "core": {
+   "total": 89,
+   "killed": 85
+  },
+  "fe": {
+   "total": 55,
+   "killed": 52
+  },
+  "top": {
+   "total": 13,
+   "killed": 13
+  },
+  "regs": {
+   "total": 20,
+   "killed": 20
+  }
+ }
+}

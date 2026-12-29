@@ -1,0 +1,571 @@
+{
+ "mutants": {
+  "p4_lane_tie": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 914,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 10,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 10
+   }
+  },
+  "p4_newmax_ge": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 954,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 14,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 6
+   }
+  },
+  "p4_prev3": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 74,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 10,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 10
+   }
+  },
+  "p4_pad": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 8,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 2,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 18
+   }
+  },
+  "p4_window": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 1084,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 16,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 4
+   }
+  },
+  "p4_flush1": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 648,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 16,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 4
+   }
+  },
+  "t2_left_guard": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 28,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 6,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 14
+   }
+  },
+  "t2_right_guard": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 134,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 6,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 14
+   }
+  },
+  "t2_peak_left": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 690,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 8,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 12
+   }
+  },
+  "t2_better_ge": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 40,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 8,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 12
+   }
+  },
+  "t2_tlast": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 132,
+   "violations": 132,
+   "harness_failures": 8,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 8,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 12
+   }
+  },
+  "t2_found": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 690,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 8,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 12
+   }
+  },
+  "t2_credit": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "failure",
+   "runs": 20,
+   "mismatches": 2,
+   "violations": 1,
+   "harness_failures": 1,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 1,
+    "ok": 19
+   },
+   "no_assert": {
+    "detected": true,
+    "kill_type": "data",
+    "runs": 20,
+    "mismatches": 454,
+    "violations": 437,
+    "harness_failures": 1,
+    "classes": {
+     "runs": 20,
+     "clean_mismatch": 0,
+     "mismatch_with_checker": 1,
+     "checker_only": 0,
+     "aborted": 0,
+     "ok": 19
+    }
+   }
+  },
+  "p4_hs_ready": {
+   "file": "peak_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 37616,
+   "violations": 182,
+   "harness_failures": 8,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 12,
+    "mismatch_with_checker": 8,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 0
+   }
+  },
+  "h4_lane": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 1020,
+   "violations": 593,
+   "harness_failures": 16,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 16,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 4
+   }
+  },
+  "h4_gmask": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "failure",
+   "runs": 20,
+   "mismatches": 40,
+   "violations": 20,
+   "harness_failures": 20,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 20,
+    "ok": 0
+   },
+   "no_assert": {
+    "detected": true,
+    "kill_type": "data",
+    "runs": 20,
+    "mismatches": 26600,
+    "violations": 6314,
+    "harness_failures": 20,
+    "classes": {
+     "runs": 20,
+     "clean_mismatch": 0,
+     "mismatch_with_checker": 20,
+     "checker_only": 0,
+     "aborted": 0,
+     "ok": 0
+    }
+   }
+  },
+  "h4_noclear": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 9644,
+   "violations": 2440,
+   "harness_failures": 20,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 20,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 0
+   }
+  },
+  "h4_h1": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 1164,
+   "violations": 1613,
+   "harness_failures": 18,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 18,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 2
+   }
+  },
+  "h4_h2": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 669,
+   "violations": 694,
+   "harness_failures": 13,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 13,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 7
+   }
+  },
+  "h4_bank_h1": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 97,
+   "violations": 172,
+   "harness_failures": 14,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 14,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 6
+   }
+  },
+  "h4_bank_h2": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 147,
+   "violations": 242,
+   "harness_failures": 14,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 14,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 6
+   }
+  },
+  "h4_drain": {
+   "file": "hist_unit4.sv",
+   "build": "x4",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 20,
+   "mismatches": 38,
+   "violations": 19,
+   "harness_failures": 19,
+   "classes": {
+    "runs": 20,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 1,
+    "checker_only": 0,
+    "aborted": 18,
+    "ok": 1
+   }
+  },
+  "gb_first": {
+   "file": "scan_gb14.sv",
+   "build": "t2",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "failure",
+   "runs": 22,
+   "mismatches": 44,
+   "violations": 22,
+   "harness_failures": 22,
+   "classes": {
+    "runs": 22,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 22,
+    "ok": 0
+   },
+   "no_assert": {
+    "detected": false,
+    "kill_type": "survived",
+    "runs": 22,
+    "mismatches": 0,
+    "violations": 0,
+    "harness_failures": 0,
+    "classes": {
+     "runs": 22,
+     "clean_mismatch": 0,
+     "mismatch_with_checker": 0,
+     "checker_only": 0,
+     "aborted": 0,
+     "ok": 22
+    }
+   }
+  },
+  "gb_ready": {
+   "file": "scan_gb14.sv",
+   "build": "t2",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "failure",
+   "runs": 22,
+   "mismatches": 44,
+   "violations": 22,
+   "harness_failures": 22,
+   "classes": {
+    "runs": 22,
+    "clean_mismatch": 0,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 22,
+    "ok": 0
+   },
+   "no_assert": {
+    "detected": true,
+    "kill_type": "data",
+    "runs": 22,
+    "mismatches": 20872,
+    "violations": 190,
+    "harness_failures": 6,
+    "classes": {
+     "runs": 22,
+     "clean_mismatch": 16,
+     "mismatch_with_checker": 6,
+     "checker_only": 0,
+     "aborted": 0,
+     "ok": 0
+    }
+   }
+  },
+  "gb_lanes": {
+   "file": "scan_gb14.sv",
+   "build": "t2",
+   "equivalent": false,
+   "detected": true,
+   "kill_type": "data",
+   "runs": 22,
+   "mismatches": 6502,
+   "violations": 0,
+   "harness_failures": 0,
+   "classes": {
+    "runs": 22,
+    "clean_mismatch": 22,
+    "mismatch_with_checker": 0,
+    "checker_only": 0,
+    "aborted": 0,
+    "ok": 0
+   }
+  }
+ },
+ "cases": [
+  "t2_corners",
+  "t2_toggle",
+  "t2_short",
+  "t2_rand",
+  "peaks_edges",
+  "ties_flat",
+  "log2b_sweep",
+  "back_to_back",
+  "rmw_patterns",
+  "h4_hazards",
+  "coates_rand"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "killed": 25,
+ "total": 25,
+ "killed_by_data": 21,
+ "killed_by_clean_data": 13,
+ "killed_by_failure_only": 4,
+ "data_kill_without_asserts": [
+  "gb_ready",
+  "h4_gmask",
+  "t2_credit"
+ ],
+ "equivalent": []
+}

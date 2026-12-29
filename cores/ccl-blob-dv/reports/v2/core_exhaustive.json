@@ -1,0 +1,359 @@
+{
+ "geometries": {
+  "3x3 ML16": {
+   "R": 3,
+   "C": 3,
+   "ML": 16,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 92903,
+     "footers": 92903,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 92903,
+     "overflow_frames": 0,
+     "max_frame_cycles": 236,
+     "wall_s": 10.5
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 92903,
+     "footers": 92903,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 92903,
+     "overflow_frames": 0,
+     "max_frame_cycles": 185,
+     "wall_s": 10.3
+    }
+   },
+   "pass_": true
+  },
+  "4x2 ML16": {
+   "R": 4,
+   "C": 2,
+   "ML": 16,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 38713,
+     "footers": 38713,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 38713,
+     "overflow_frames": 0,
+     "max_frame_cycles": 204,
+     "wall_s": 4.2
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 38713,
+     "footers": 38713,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 38713,
+     "overflow_frames": 0,
+     "max_frame_cycles": 170,
+     "wall_s": 4.7
+    }
+   },
+   "pass_": true
+  },
+  "2x4 ML16": {
+   "R": 2,
+   "C": 4,
+   "ML": 16,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 12643,
+     "footers": 12643,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 12643,
+     "overflow_frames": 0,
+     "max_frame_cycles": 209,
+     "wall_s": 1.5
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 12643,
+     "footers": 12643,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 12643,
+     "overflow_frames": 0,
+     "max_frame_cycles": 164,
+     "wall_s": 1.5
+    }
+   },
+   "pass_": true
+  },
+  "3x2 ML8": {
+   "R": 3,
+   "C": 2,
+   "ML": 8,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 2101,
+     "footers": 2101,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 2101,
+     "overflow_frames": 0,
+     "max_frame_cycles": 158,
+     "wall_s": 0.2
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 2101,
+     "footers": 2101,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 2101,
+     "overflow_frames": 0,
+     "max_frame_cycles": 130,
+     "wall_s": 0.2
+    }
+   },
+   "pass_": true
+  },
+  "2x3 ML8": {
+   "R": 2,
+   "C": 3,
+   "ML": 8,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 1195,
+     "footers": 1195,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 1195,
+     "overflow_frames": 0,
+     "max_frame_cycles": 153,
+     "wall_s": 0.1
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 1195,
+     "footers": 1195,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 1195,
+     "overflow_frames": 0,
+     "max_frame_cycles": 127,
+     "wall_s": 0.1
+    }
+   },
+   "pass_": true
+  },
+  "2x2 ML8": {
+   "R": 2,
+   "C": 2,
+   "ML": 8,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 115,
+     "footers": 115,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 115,
+     "overflow_frames": 0,
+     "max_frame_cycles": 109,
+     "wall_s": 0.0
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 115,
+     "footers": 115,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 115,
+     "overflow_frames": 0,
+     "max_frame_cycles": 90,
+     "wall_s": 0.0
+    }
+   },
+   "pass_": true
+  },
+  "1x4 ML8": {
+   "R": 1,
+   "C": 4,
+   "ML": 8,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 47,
+     "footers": 47,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 47,
+     "overflow_frames": 0,
+     "max_frame_cycles": 113,
+     "wall_s": 0.0
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 47,
+     "footers": 47,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 47,
+     "overflow_frames": 0,
+     "max_frame_cycles": 88,
+     "wall_s": 0.0
+    }
+   },
+   "pass_": true
+  },
+  "4x1 ML8": {
+   "R": 4,
+   "C": 1,
+   "ML": 8,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 34,
+     "footers": 34,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 34,
+     "overflow_frames": 0,
+     "max_frame_cycles": 106,
+     "wall_s": 0.0
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 34,
+     "footers": 34,
+     "model_mismatches": 0,
+     "bfs_check": "partition == BFS components",
+     "bfs_mismatches": 0,
+     "partition_checked": 34,
+     "overflow_frames": 0,
+     "max_frame_cycles": 89,
+     "wall_s": 0.0
+    }
+   },
+   "pass_": true
+  },
+  "3x3 ML8": {
+   "R": 3,
+   "C": 3,
+   "ML": 8,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 92903,
+     "footers": 92903,
+     "model_mismatches": 0,
+     "bfs_check": "partition refines BFS components, dropped == footer",
+     "bfs_mismatches": 0,
+     "partition_checked": 92903,
+     "overflow_frames": 184,
+     "max_frame_cycles": 216,
+     "wall_s": 11.3
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 92903,
+     "footers": 92903,
+     "model_mismatches": 0,
+     "bfs_check": "partition refines BFS components, dropped == footer",
+     "bfs_mismatches": 0,
+     "partition_checked": 92903,
+     "overflow_frames": 184,
+     "max_frame_cycles": 165,
+     "wall_s": 11.1
+    }
+   },
+   "pass_": true
+  },
+  "3x2 ML4": {
+   "R": 3,
+   "C": 2,
+   "ML": 4,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 2101,
+     "footers": 2101,
+     "model_mismatches": 0,
+     "bfs_check": "partition refines BFS components, dropped == footer",
+     "bfs_mismatches": 0,
+     "partition_checked": 2101,
+     "overflow_frames": 516,
+     "max_frame_cycles": 130,
+     "wall_s": 0.3
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 2101,
+     "footers": 2101,
+     "model_mismatches": 0,
+     "bfs_check": "partition refines BFS components, dropped == footer",
+     "bfs_mismatches": 0,
+     "partition_checked": 2101,
+     "overflow_frames": 516,
+     "max_frame_cycles": 112,
+     "wall_s": 0.2
+    }
+   },
+   "pass_": true
+  },
+  "2x3 ML4": {
+   "R": 2,
+   "C": 3,
+   "ML": 4,
+   "runs": {
+    "random": {
+     "rc": 0,
+     "frames": 1195,
+     "footers": 1195,
+     "model_mismatches": 0,
+     "bfs_check": "partition refines BFS components, dropped == footer",
+     "bfs_mismatches": 0,
+     "partition_checked": 1195,
+     "overflow_frames": 290,
+     "max_frame_cycles": 126,
+     "wall_s": 0.1
+    },
+    "full_rate": {
+     "rc": 0,
+     "frames": 1195,
+     "footers": 1195,
+     "model_mismatches": 0,
+     "bfs_check": "partition refines BFS components, dropped == footer",
+     "bfs_mismatches": 0,
+     "partition_checked": 1195,
+     "overflow_frames": 290,
+     "max_frame_cycles": 101,
+     "wall_s": 0.1
+    }
+   },
+   "pass_": true
+  }
+ },
+ "pass_": true,
+ "wall_s": 125.7,
+ "total_frames": 243950
+}

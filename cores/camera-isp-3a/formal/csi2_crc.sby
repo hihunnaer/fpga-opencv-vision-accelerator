@@ -1,0 +1,29 @@
+# G5: parallel CRC-16 (8/16/32 bits per clock) == bit-serial definition (combinational, all inputs).
+[tasks]
+nb1
+nb2
+nb4
+
+[options]
+mode prove
+aigsmt z3
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -sv csi2_crc.sv
+read -formal csi2_crc_props.sv
+nb1: chparam -set NB 1 csi2_crc_props
+nb2: chparam -set NB 2 csi2_crc_props
+nb4: chparam -set NB 4 csi2_crc_props
+prep -top csi2_crc_props
+flatten
+techmap
+opt -fast
+aigmap
+opt_clean
+
+[files]
+../rtl/csi2_crc.sv
+csi2_crc_props.sv

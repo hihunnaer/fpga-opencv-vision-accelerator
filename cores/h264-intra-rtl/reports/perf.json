@@ -1,0 +1,164 @@
+{
+ "rows": [
+  {
+   "W": 640,
+   "H": 480,
+   "qp": 28,
+   "i4": 0,
+   "frames": 2,
+   "mbs": 2400,
+   "cycles": 2158891,
+   "cycles_per_mb": 899.5,
+   "decoded_frames": 2,
+   "bytes": 48733
+  },
+  {
+   "W": 1280,
+   "H": 720,
+   "qp": 28,
+   "i4": 0,
+   "frames": 2,
+   "mbs": 7200,
+   "cycles": 6464231,
+   "cycles_per_mb": 897.8,
+   "decoded_frames": 2,
+   "bytes": 54781
+  },
+  {
+   "W": 640,
+   "H": 480,
+   "qp": 16,
+   "i4": 0,
+   "frames": 2,
+   "mbs": 2400,
+   "cycles": 2162485,
+   "cycles_per_mb": 901.0,
+   "decoded_frames": 2,
+   "bytes": 131500
+  },
+  {
+   "W": 640,
+   "H": 480,
+   "qp": 28,
+   "i4": 1,
+   "frames": 2,
+   "mbs": 2400,
+   "cycles": 2799074,
+   "cycles_per_mb": 1166.3,
+   "decoded_frames": 2,
+   "bytes": 40356
+  },
+  {
+   "W": 1280,
+   "H": 720,
+   "qp": 28,
+   "i4": 1,
+   "frames": 2,
+   "mbs": 7200,
+   "cycles": 9690874,
+   "cycles_per_mb": 1346.0,
+   "decoded_frames": 2,
+   "bytes": 46002
+  },
+  {
+   "W": 640,
+   "H": 480,
+   "qp": 16,
+   "i4": 1,
+   "frames": 2,
+   "mbs": 2400,
+   "cycles": 2740056,
+   "cycles_per_mb": 1141.7,
+   "decoded_frames": 2,
+   "bytes": 116285
+  }
+ ],
+ "worst_cycles_per_mb": 901.0,
+ "worst_cycles_per_mb_i4": 1346.0,
+ "fmax_mhz": 50.1,
+ "p_gop8_qcif": {
+  "W": 176,
+  "H": 144,
+  "qp": 28,
+  "frames": 8,
+  "mbs": 792,
+  "cycles": 4048339,
+  "cycles_per_mb": 5111.5,
+  "decoded_frames": 8,
+  "bytes": 4992
+ },
+ "cabac_rows": [
+  {
+   "W": 320,
+   "H": 240,
+   "qp": 16,
+   "gop": 0,
+   "frames": 2,
+   "mbs": 600,
+   "cycles": 836019,
+   "cycles_per_mb": 1393.4,
+   "bins": 548403,
+   "bins_per_mb": 914.0,
+   "bins_per_clk": 0.656,
+   "decoded_frames": 2,
+   "bytes": 54960
+  },
+  {
+   "W": 320,
+   "H": 240,
+   "qp": 28,
+   "gop": 0,
+   "frames": 2,
+   "mbs": 600,
+   "cycles": 591589,
+   "cycles_per_mb": 986.0,
+   "bins": 179356,
+   "bins_per_mb": 298.9,
+   "bins_per_clk": 0.303,
+   "decoded_frames": 2,
+   "bytes": 19221
+  },
+  {
+   "W": 320,
+   "H": 240,
+   "qp": 40,
+   "gop": 0,
+   "frames": 2,
+   "mbs": 600,
+   "cycles": 659553,
+   "cycles_per_mb": 1099.3,
+   "bins": 48479,
+   "bins_per_mb": 80.8,
+   "bins_per_clk": 0.074,
+   "decoded_frames": 2,
+   "bytes": 5219
+  },
+  {
+   "W": 176,
+   "H": 144,
+   "qp": 28,
+   "gop": 8,
+   "frames": 8,
+   "mbs": 792,
+   "cycles": 4061296,
+   "cycles_per_mb": 5127.9,
+   "bins": 40226,
+   "bins_per_mb": 50.8,
+   "bins_per_clk": 0.01,
+   "decoded_frames": 8,
+   "bytes": 4278
+  }
+ ],
+ "fps_50": {
+  "720p": 15.414971019854482,
+  "1080p": 6.80072250875933,
+  "720p_i4": 10.318639590556382,
+  "1080p_i4": 4.552340995833697
+ },
+ "fps_50.1": {
+  "720p": 15.445800961894191,
+  "1080p": 6.814323953776849,
+  "720p_i4": 10.339276869737494,
+  "1080p_i4": 4.561445677825365
+ }
+}

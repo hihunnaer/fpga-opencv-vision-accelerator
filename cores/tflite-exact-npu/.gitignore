@@ -1,0 +1,55 @@
+.venv/
+build/
+data/raw/
+data/*.npz
+!data/split_mnist.npz
+dist/
+__pycache__/
+*.pyc
+sim_build/
+results.xml
+*.vcd
+*.fst
+tools/
+formal/*_bmc/
+formal/*_prove/
+formal/*_pdr/
+formal/argmax/
+wt/
+cleanroom/
+.venv
+tools
+
+# ---- added for the public repository (generated artifacts, never committed) ----
+# FPGA implementation outputs (bitstreams, nextpnr text configs, netlists); the P&R *reports* in reports/ stay
+*.bit
+*.bin
+*.svf
+*.config
+*.edif
+*.dcp
+# waveforms / simulator scratch
+*.ghw
+*.wlf
+*.lxt
+*.lxt2
+obj_dir/
+# Vivado / Vitis HLS run directories (scripts/vitis_hls, scripts/vivado are not executed here)
+*.jou
+vivado*.log
+vitis_hls.log
+.Xil/
+scripts/vitis_hls/netm_hls4ml/myproject_prj/
+# Python / editor / OS
+.venv*/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.swp
+# archives and local notes
+*.zip
+*.tgz
+*.tar.gz
+.claude/
+.env

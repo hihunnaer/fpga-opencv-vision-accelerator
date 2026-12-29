@@ -1,0 +1,136 @@
+{
+ "quality": {
+  "scenes": 50,
+  "seeds": "500..549",
+  "rtl_exact_vs_model": 50,
+  "ground_precision": 0.9909,
+  "ground_recall": 0.9945,
+  "object_recall_iou50": 0.8904,
+  "cluster_precision_iou50": 0.6985,
+  "over_segmentation_rate": 0.0806,
+  "under_segmentation_rate": 0.002,
+  "counts": {
+   "gt_objects": 794,
+   "recalled": 707,
+   "clusters": 1015,
+   "precise": 709,
+   "over": 64,
+   "under": 2,
+   "unmatched_mostly_ground": 151,
+   "unmatched_ground_at_kerb": 132,
+   "unmatched_mostly_object": 155
+  },
+  "per_class_recall": {
+   "car": {
+    "objects": 243,
+    "recalled": 197,
+    "recall": 0.811
+   },
+   "pedestrian": {
+    "objects": 148,
+    "recalled": 128,
+    "recall": 0.865
+   },
+   "pole": {
+    "objects": 162,
+    "recalled": 150,
+    "recall": 0.926
+   },
+   "tree": {
+    "objects": 165,
+    "recalled": 164,
+    "recall": 0.994
+   },
+   "wall": {
+    "objects": 76,
+    "recalled": 68,
+    "recall": 0.895
+   }
+  },
+  "n_min": 8,
+  "ground_gate_pass": true
+ },
+ "fixed_vs_float": {
+  "flips": {
+   "left": {
+    "obst_pairs": 94650,
+    "obst_flips": 2,
+    "obst_fixed_only": 0,
+    "obst_float_only": 2,
+    "valid_pairs": 920960,
+    "valid_flips": 211,
+    "exact_vs_float": 0,
+    "obst_flips_single_a_up": 0,
+    "obst_changed_vs_single_a_up": 0
+   },
+   "up": {
+    "obst_pairs": 105256,
+    "obst_flips": 6,
+    "obst_fixed_only": 2,
+    "obst_float_only": 4,
+    "valid_pairs": 967654,
+    "valid_flips": 8,
+    "exact_vs_float": 0,
+    "obst_flips_single_a_up": 20,
+    "obst_changed_vs_single_a_up": 14
+   },
+   "wrap": {
+    "obst_pairs": 217,
+    "obst_flips": 0,
+    "obst_fixed_only": 0,
+    "obst_float_only": 0,
+    "valid_pairs": 899,
+    "valid_flips": 0,
+    "exact_vs_float": 0,
+    "obst_flips_single_a_up": 0,
+    "obst_changed_vs_single_a_up": 0
+   }
+  },
+  "frames_where_float_links_change_object_count": 1,
+  "object_count_difference_total": 1,
+  "constants": {
+   "theta_deg": 10.0,
+   "a_left": 3257,
+   "b_left": 2889,
+   "a_up": 2989,
+   "b_up": 2889,
+   "up_ring": 1,
+   "a_up_per_ring": [
+    2980,
+    2981,
+    2982,
+    2983,
+    2983,
+    2984,
+    2985,
+    2986,
+    2986,
+    2987,
+    2987,
+    2988,
+    2988,
+    2988,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2989,
+    2988,
+    2988,
+    2988,
+    2987,
+    2987,
+    2986
+   ]
+  },
+  "float_reference": "atan2 test with psi_left = 40/31 deg and, for up / wrap, the exact per-ring inter-beam angle; obst_flips_single_a_up = flips of the v2.0 single-A_UP test"
+ },
+ "wall_s": 33.3
+}

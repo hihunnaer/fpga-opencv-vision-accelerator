@@ -1,0 +1,63 @@
+{
+ "tensorflow": "2.22.0",
+ "keras": "3.16.0",
+ "config": {
+  "dim": 32,
+  "heads": 2,
+  "blocks": 2,
+  "mlp_ratio": 2,
+  "patch": 7,
+  "tokens": 16
+ },
+ "results": [
+  {
+   "variant": "ln",
+   "float_acc": 0.917,
+   "convert_ok": true,
+   "n_ops": 113,
+   "op_histogram": {
+    "CONV_2D": 1,
+    "RESHAPE": 9,
+    "ADD": 11,
+    "MEAN": 16,
+    "SUB": 10,
+    "DEQUANTIZE": 5,
+    "SQUARE": 5,
+    "QUANTIZE": 5,
+    "SQUARED_DIFFERENCE": 5,
+    "RSQRT": 5,
+    "MUL": 12,
+    "FULLY_CONNECTED": 13,
+    "TRANSPOSE": 8,
+    "BATCH_MATMUL": 4,
+    "SOFTMAX": 2,
+    "GELU": 2
+   },
+   "float_ops": [
+    "DEQUANTIZE",
+    "SQUARE",
+    "QUANTIZE",
+    "DEQUANTIZE",
+    "SQUARE",
+    "QUANTIZE",
+    "DEQUANTIZE",
+    "SQUARE",
+    "QUANTIZE",
+    "DEQUANTIZE",
+    "SQUARE",
+    "QUANTIZE",
+    "DEQUANTIZE",
+    "SQUARE",
+    "QUANTIZE"
+   ],
+   "custom_or_flex": [],
+   "tensor_types": [
+    0,
+    2,
+    9
+   ],
+   "ref_ok": true,
+   "int8_ref_acc": 0.914
+  }
+ ]
+}

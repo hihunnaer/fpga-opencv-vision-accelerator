@@ -1,0 +1,13 @@
+{
+ "images": 400,
+ "blobs": 51774,
+ "mismatching_images": 0,
+ "order_mismatch_vs_v1": 0,
+ "label_count_mismatch": 0,
+ "labels_rle": 62031,
+ "labels_v1": 66984,
+ "odd_width_images": 195,
+ "cycle_model_inconsistent": 0,
+ "fails": [],
+ "pass": true
+}

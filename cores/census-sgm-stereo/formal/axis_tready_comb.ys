@@ -1,0 +1,24 @@
+# (b) s_axis_tready must not depend combinationally on s_axis_tvalid (AXI4-Stream:
+# a slave may wait for TVALID before TREADY, but this design promises TREADY is a
+# registered-state decode, which is what the upstream skid/flow logic relies on).
+# The netlist is flattened, memories are mapped to FFs (so a synchronous read port
+# is a register), all FF types are unmapped to plain $dff, and the combinational
+# input cone of s_axis_tready (traversal stops at $dff) must not contain s_axis_tvalid.
+read_verilog -sv -I../rtl ../rtl/sdp_ram.sv ../rtl/sdp_banked.sv ../rtl/min_tree.sv ../rtl/argmin_tree.sv ../rtl/cost_unit.sv ../rtl/path_h.sv ../rtl/path_diag.sv ../rtl/post_wta.sv ../rtl/sgm_core.sv ../rtl/census5x5.sv ../rtl/median3x3.sv ../rtl/axil_regs.sv ../rtl/frame_guard.sv ../rtl/sgm_top.sv
+chparam -set D 4 -set PATHS 4 -set AW 5 sgm_top
+prep -top sgm_top
+flatten
+memory_map
+opt -fast
+dffunmap
+opt_clean
+cd sgm_top
+# positive control: the cone of the internal handshake `u_guard.fire` must reach s_axis_tvalid
+select -assert-any w:u_guard.fire %ci*:-$dff w:s_axis_tvalid %i
+# positive control: the cone of s_axis_tready is not empty (reaches cnt, enable, state)
+select -assert-any w:s_axis_tready %ci*:-$dff w:cnt %i
+# the property
+select -assert-none w:s_axis_tready %ci*:-$dff w:s_axis_tvalid %i
+select -assert-none w:s_axis_tready %ci*:-$dff w:m_axis_tready %i
+# and the same for m_axis_tvalid (registered decode of the skid count)
+select -assert-none w:m_axis_tvalid %ci*:-$dff w:m_axis_tready %i

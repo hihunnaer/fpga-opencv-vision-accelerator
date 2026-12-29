@@ -1,0 +1,156 @@
+{
+ "model": "model/streamdet_int.npz",
+ "n_scenes": 200,
+ "n_scenes_variantB": 40,
+ "onnxruntime": "1.29.0",
+ "onnx": "1.23.2",
+ "opset": 13,
+ "layers": {
+  "L1": {
+   "acc_mismatch": 0,
+   "acc_elems": 26214400,
+   "accB_mismatch": 0,
+   "accB_elems": 5242880,
+   "pool_mismatch": 0,
+   "pool_elems": 6553600,
+   "pool_cv2_mismatch": 0,
+   "requant_py_mismatch": 0,
+   "requant_frac_mismatch": 0,
+   "requant_checked": 2000,
+   "acc_absmax": 3799
+  },
+  "L2": {
+   "acc_mismatch": 0,
+   "acc_elems": 13107200,
+   "accB_mismatch": 0,
+   "accB_elems": 2621440,
+   "pool_mismatch": 0,
+   "pool_elems": 3276800,
+   "pool_cv2_mismatch": 0,
+   "requant_py_mismatch": 0,
+   "requant_frac_mismatch": 0,
+   "requant_checked": 2000,
+   "acc_absmax": 23000
+  },
+  "L3": {
+   "acc_mismatch": 0,
+   "acc_elems": 6553600,
+   "accB_mismatch": 0,
+   "accB_elems": 1310720,
+   "pool_mismatch": 0,
+   "pool_elems": 1638400,
+   "pool_cv2_mismatch": 0,
+   "requant_py_mismatch": 0,
+   "requant_frac_mismatch": 0,
+   "requant_checked": 2000,
+   "acc_absmax": 18881
+  },
+  "L4": {
+   "acc_mismatch": 0,
+   "acc_elems": 1638400,
+   "accB_mismatch": 0,
+   "accB_elems": 327680,
+   "pool_mismatch": 0,
+   "pool_elems": 0,
+   "pool_cv2_mismatch": 0,
+   "requant_py_mismatch": 0,
+   "requant_frac_mismatch": 0,
+   "requant_checked": 2000,
+   "acc_absmax": 19694
+  },
+  "L5": {
+   "acc_mismatch": 0,
+   "acc_elems": 716800,
+   "accB_mismatch": 0,
+   "accB_elems": 143360,
+   "pool_mismatch": 0,
+   "pool_elems": 0,
+   "pool_cv2_mismatch": 0,
+   "requant_py_mismatch": 0,
+   "requant_frac_mismatch": 0,
+   "requant_checked": 2000,
+   "acc_absmax": 7212
+  }
+ },
+ "requant_synthetic": {
+  "checked": 20000,
+  "mismatch": 0
+ },
+ "negative_control": {
+  "description": "w3[5,3,1,1] changed by 1 LSB in the golden model only; ONNX keeps the true weight",
+  "mismatches_detected": 1024,
+  "detected": true
+ },
+ "onnx_requant": {
+  "layers": {
+   "L1": {
+    "act_mismatch": 0,
+    "act_elems": 26214400,
+    "pool_mismatch": 0,
+    "pool_elems": 6553600,
+    "act_saturated_hi": 2305,
+    "act_clamped_lo": 4985002,
+    "synth_mismatch": 0,
+    "synth_checked": 48552,
+    "synth_exact_ties": 100
+   },
+   "L2": {
+    "act_mismatch": 0,
+    "act_elems": 13107200,
+    "pool_mismatch": 0,
+    "pool_elems": 3276800,
+    "act_saturated_hi": 1150,
+    "act_clamped_lo": 9330653,
+    "synth_mismatch": 0,
+    "synth_checked": 97104,
+    "synth_exact_ties": 148
+   },
+   "L3": {
+    "act_mismatch": 0,
+    "act_elems": 6553600,
+    "pool_mismatch": 0,
+    "pool_elems": 1638400,
+    "act_saturated_hi": 752,
+    "act_clamped_lo": 3935816,
+    "synth_mismatch": 0,
+    "synth_checked": 194208,
+    "synth_exact_ties": 221
+   },
+   "L4": {
+    "act_mismatch": 0,
+    "act_elems": 1638400,
+    "pool_mismatch": 0,
+    "pool_elems": 0,
+    "act_saturated_hi": 354,
+    "act_clamped_lo": 267022,
+    "synth_mismatch": 0,
+    "synth_checked": 194208,
+    "synth_exact_ties": 107
+   },
+   "L5": {
+    "act_mismatch": 0,
+    "act_elems": 716800,
+    "pool_mismatch": 0,
+    "pool_elems": 0,
+    "act_saturated_hi": 0,
+    "act_clamped_lo": 0,
+    "synth_mismatch": 0,
+    "synth_checked": 84966,
+    "synth_exact_ties": 417
+   }
+  },
+  "end_to_end": {
+   "scenes": 200,
+   "head_mismatch": 0,
+   "head_elems": 716800
+  },
+  "negative_control": {
+   "description": "golden M0 of L2 channel 3 lowered by 64, ONNX keeps the true value",
+   "mismatches_detected": 130,
+   "detected": true
+  },
+  "total_mismatches": 0
+ },
+ "total_mismatches": 0,
+ "passed": true
+}

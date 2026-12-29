@@ -1,0 +1,14 @@
+{
+  "gray_vs_cv2_colours": 2000000,
+  "gray_vs_cv2_mismatch": 0,
+  "median_vs_cv2_mismatch": 0,
+  "census_r2_equals_census5": true,
+  "census7_golden_vs_naive_frames": 20,
+  "census7_golden_vs_naive_mismatch": 0,
+  "stretch_golden_vs_naive_frames": 30,
+  "stretch_golden_vs_naive_mismatch": 0,
+  "golden_vs_naive_frames": 50,
+  "golden_vs_naive_mismatch": 0,
+  "golden_vs_naive_pixels_compared_raw": 10270,
+  "golden_vs_naive_distinct_disparities": 16
+}

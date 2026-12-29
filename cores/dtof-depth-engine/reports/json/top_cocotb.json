@@ -1,0 +1,57 @@
+{
+ "block": "dtof_top",
+ "simulator": "icarus",
+ "LOG2B_P": 6,
+ "FOURIER_P": 0,
+ "passed": 9,
+ "failed": 0,
+ "sim_assert_errors": 0,
+ "tests": [
+  {
+   "name": "test_reset_and_ids",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_axil_write_orders",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_random_full_speed",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_random_gaps_stalls",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_coates_random",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_shadow_timing",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_counters_and_backpressure",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_error_flags",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_debug_hist_and_edges",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  }
+ ],
+ "wall_s": 2.5
+}

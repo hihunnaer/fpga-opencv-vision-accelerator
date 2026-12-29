@@ -1,0 +1,1 @@
+Superseded: scripts/v2_ppa.sh no longer runs a separate 100 MHz P&R (it reproduced the 75 MHz placement and Fmax on every seed); the 100 MHz target is judged from reports/v2/pnr/gate_75MHz_seed3.log. This file is kept only because the flow never deletes files.

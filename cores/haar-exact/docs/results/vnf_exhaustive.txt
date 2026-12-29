@@ -1,0 +1,9 @@
+DIFF nf=274349613 ref=0x387d39c6 hw=0x387d39c5 (ref-hw=1 ulp)
+checked 946174400 nf values in [23425601,969600000]; hw != (float)(1/sqrt(double)) at 1 values; sampled rounding failures 0
+DIFF nf=1097398452 ref=0x37fd39c6 hw=0x37fd39c5 (ref-hw=1 ulp)
+DIFF nf=1433373338 ref=0x37dd91d4 hw=0x37dd91d3 (ref-hw=1 ulp)
+DIFF nf=1715443077 ref=0x37ca8928 hw=0x37ca8929 (ref-hw=-1 ulp)
+checked 946200000 nf values in [969600001,1915800000]; hw != (float)(1/sqrt(double)) at 3 values; sampled rounding failures 0
+checked 946200000 nf values in [1915800001,2862000000]; hw != (float)(1/sqrt(double)) at 0 values; sampled rounding failures 0
+DIFF nf=3288334385 ref=0x37924924 hw=0x37924925 (ref-hw=-1 ulp)
+checked 946124100 nf values in [2862000001,3808124100]; hw != (float)(1/sqrt(double)) at 1 values; sampled rounding failures 0

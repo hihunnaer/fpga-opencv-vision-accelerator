@@ -1,0 +1,690 @@
+{
+ "summary": {
+  "name": "rect_full",
+  "jobs": 9,
+  "passed": 9,
+  "frames": 69,
+  "pixels_checked": 538743,
+  "pixel_mismatches": 0,
+  "framing_errors": 0,
+  "axis_violations": 0,
+  "shadow_reads": 5007032,
+  "shadow_violations": 0,
+  "profiles": [
+   "bursty30_validfull",
+   "bursty50",
+   "full",
+   "rand30",
+   "rand70",
+   "rand95"
+  ],
+  "cycles": 1600434,
+  "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+  "wall_s": 1.9,
+  "all_pass": true,
+  "D": 16,
+  "reference": "golden sgm(cv2.remap)"
+ },
+ "runs": [
+  {
+   "tag": "rect_full_ii1_0",
+   "seed": 970279068,
+   "profile": "full",
+   "wall_s": 0.04,
+   "rc": 0,
+   "cycles": 38233,
+   "in_beats": 28286,
+   "out_beats": 28286,
+   "expect_out": 28286,
+   "axis_violations": 0,
+   "ready_cycles": 38233,
+   "valid_cycles": 29838,
+   "in_stall_cycles": 1552,
+   "valid_pct": 100,
+   "ready_mode": 2,
+   "ready_pct": 100,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 227792,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 28286,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 28286,
+   "pass": true,
+   "frames": 7,
+   "maps": [
+    [
+     "camera",
+     0,
+     0
+    ],
+    [
+     "noise",
+     11,
+     1
+    ],
+    [
+     "tight",
+     14,
+     17
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     29,
+     0
+    ],
+    [
+     "far",
+     29,
+     0
+    ]
+   ],
+   "full_window_frames": 1,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii1_1",
+   "seed": 334976893,
+   "profile": "rand70",
+   "wall_s": 0.15,
+   "rc": 0,
+   "cycles": 188742,
+   "in_beats": 99478,
+   "out_beats": 99478,
+   "expect_out": 99478,
+   "axis_violations": 0,
+   "ready_cycles": 132004,
+   "valid_cycles": 116247,
+   "in_stall_cycles": 16769,
+   "valid_pct": 70,
+   "ready_mode": 0,
+   "ready_pct": 70,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 973438,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 99478,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 99478,
+   "pass": true,
+   "frames": 8,
+   "maps": [
+    [
+     "noise",
+     14,
+     10
+    ],
+    [
+     "noise",
+     14,
+     10
+    ],
+    [
+     "tight",
+     13,
+     5
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     20,
+     0
+    ],
+    [
+     "camera",
+     1,
+     1
+    ],
+    [
+     "camera",
+     1,
+     1
+    ]
+   ],
+   "full_window_frames": 0,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii1_2",
+   "seed": 1033849523,
+   "profile": "bursty50",
+   "wall_s": 0.06,
+   "rc": 0,
+   "cycles": 90537,
+   "in_beats": 24878,
+   "out_beats": 24878,
+   "expect_out": 24878,
+   "axis_violations": 0,
+   "ready_cycles": 43608,
+   "valid_cycles": 46590,
+   "in_stall_cycles": 21712,
+   "valid_pct": 50,
+   "ready_mode": 1,
+   "ready_pct": 50,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 241071,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 24878,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 24878,
+   "pass": true,
+   "frames": 5,
+   "maps": [
+    [
+     "tight",
+     24,
+     7
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     0,
+     0
+    ],
+    [
+     "camera",
+     0,
+     5
+    ],
+    [
+     "noise",
+     4,
+     20
+    ]
+   ],
+   "full_window_frames": 1,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii1_3",
+   "seed": 698268430,
+   "profile": "rand30",
+   "wall_s": 0.23,
+   "rc": 0,
+   "cycles": 256008,
+   "in_beats": 47863,
+   "out_beats": 47863,
+   "expect_out": 47863,
+   "axis_violations": 0,
+   "ready_cycles": 77132,
+   "valid_cycles": 121901,
+   "in_stall_cycles": 74038,
+   "valid_pct": 30,
+   "ready_mode": 0,
+   "ready_pct": 30,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 469007,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 47863,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 47863,
+   "pass": true,
+   "frames": 7,
+   "maps": [
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     8,
+     13
+    ],
+    [
+     "far",
+     8,
+     13
+    ],
+    [
+     "camera",
+     2,
+     2
+    ],
+    [
+     "noise",
+     11,
+     5
+    ],
+    [
+     "tight",
+     24,
+     7
+    ],
+    [
+     "tight",
+     24,
+     7
+    ]
+   ],
+   "full_window_frames": 2,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii1_4",
+   "seed": 1317074924,
+   "profile": "bursty30_validfull",
+   "wall_s": 0.15,
+   "rc": 0,
+   "cycles": 243255,
+   "in_beats": 64804,
+   "out_beats": 64804,
+   "expect_out": 64804,
+   "axis_violations": 0,
+   "ready_cycles": 74363,
+   "valid_cycles": 168590,
+   "in_stall_cycles": 103786,
+   "valid_pct": 100,
+   "ready_mode": 1,
+   "ready_pct": 30,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 641713,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 64804,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 64804,
+   "pass": true,
+   "frames": 8,
+   "maps": [
+    [
+     "far",
+     2,
+     17
+    ],
+    [
+     "camera",
+     0,
+     4
+    ],
+    [
+     "camera",
+     0,
+     4
+    ],
+    [
+     "noise",
+     7,
+     18
+    ],
+    [
+     "noise",
+     7,
+     18
+    ],
+    [
+     "tight",
+     6,
+     25
+    ],
+    [
+     "tight",
+     6,
+     25
+    ],
+    [
+     "camera",
+     2,
+     4
+    ]
+   ],
+   "full_window_frames": 2,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii1_5",
+   "seed": 885968424,
+   "profile": "rand95",
+   "wall_s": 0.16,
+   "rc": 0,
+   "cycles": 95189,
+   "in_beats": 57358,
+   "out_beats": 57358,
+   "expect_out": 57358,
+   "axis_violations": 0,
+   "ready_cycles": 90443,
+   "valid_cycles": 78748,
+   "in_stall_cycles": 21390,
+   "valid_pct": 90,
+   "ready_mode": 0,
+   "ready_pct": 95,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 543211,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 57358,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 57358,
+   "pass": true,
+   "frames": 9,
+   "maps": [
+    [
+     "camera",
+     3,
+     1
+    ],
+    [
+     "noise",
+     27,
+     0
+    ],
+    [
+     "noise",
+     27,
+     0
+    ],
+    [
+     "tight",
+     13,
+     18
+    ],
+    [
+     "tight",
+     13,
+     18
+    ],
+    [
+     "camera",
+     4,
+     3
+    ],
+    [
+     "camera",
+     4,
+     3
+    ],
+    [
+     "noise",
+     15,
+     0
+    ],
+    [
+     "noise",
+     15,
+     0
+    ]
+   ],
+   "full_window_frames": 2,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii2_0",
+   "seed": 1527207855,
+   "profile": "full",
+   "wall_s": 0.18,
+   "rc": 0,
+   "cycles": 110847,
+   "in_beats": 40888,
+   "out_beats": 40888,
+   "expect_out": 40888,
+   "axis_violations": 0,
+   "ready_cycles": 110847,
+   "valid_cycles": 87714,
+   "in_stall_cycles": 46826,
+   "valid_pct": 100,
+   "ready_mode": 2,
+   "ready_pct": 100,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 382784,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 40888,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 40888,
+   "pass": true,
+   "frames": 9,
+   "maps": [
+    [
+     "camera",
+     0,
+     0
+    ],
+    [
+     "camera",
+     0,
+     0
+    ],
+    [
+     "noise",
+     0,
+     0
+    ],
+    [
+     "noise",
+     0,
+     0
+    ],
+    [
+     "tight",
+     20,
+     11
+    ],
+    [
+     "tight",
+     20,
+     11
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     1,
+     11
+    ],
+    [
+     "far",
+     1,
+     11
+    ]
+   ],
+   "full_window_frames": 2,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii2_1",
+   "seed": 1072425566,
+   "profile": "rand70",
+   "wall_s": 0.56,
+   "rc": 0,
+   "cycles": 341398,
+   "in_beats": 123174,
+   "out_beats": 123174,
+   "expect_out": 123174,
+   "axis_violations": 0,
+   "ready_cycles": 238816,
+   "valid_cycles": 197987,
+   "in_stall_cycles": 74813,
+   "valid_pct": 70,
+   "ready_mode": 0,
+   "ready_pct": 70,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 1005108,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 123174,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 123174,
+   "pass": true,
+   "frames": 8,
+   "maps": [
+    [
+     "noise",
+     4,
+     22
+    ],
+    [
+     "noise",
+     4,
+     22
+    ],
+    [
+     "tight",
+     16,
+     7
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     1,
+     3
+    ],
+    [
+     "far",
+     1,
+     3
+    ],
+    [
+     "camera",
+     3,
+     2
+    ],
+    [
+     "camera",
+     3,
+     2
+    ]
+   ],
+   "full_window_frames": 0,
+   "status_clean": true
+  },
+  {
+   "tag": "rect_full_ii2_2",
+   "seed": 926992199,
+   "profile": "bursty50",
+   "wall_s": 0.35,
+   "rc": 0,
+   "cycles": 236225,
+   "in_beats": 52014,
+   "out_beats": 52014,
+   "expect_out": 52014,
+   "axis_violations": 0,
+   "ready_cycles": 117247,
+   "valid_cycles": 139985,
+   "in_stall_cycles": 87971,
+   "valid_pct": 50,
+   "ready_mode": 1,
+   "ready_pct": 50,
+   "reads": [
+    "R 0x108 0x00000000"
+   ],
+   "shadow_reads": 522908,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 52014,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 52014,
+   "pass": true,
+   "frames": 8,
+   "maps": [
+    [
+     "tight",
+     23,
+     8
+    ],
+    [
+     "identity",
+     0,
+     1
+    ],
+    [
+     "far",
+     2,
+     3
+    ],
+    [
+     "far",
+     2,
+     3
+    ],
+    [
+     "camera",
+     4,
+     4
+    ],
+    [
+     "camera",
+     4,
+     4
+    ],
+    [
+     "noise",
+     17,
+     5
+    ],
+    [
+     "noise",
+     17,
+     5
+    ]
+   ],
+   "full_window_frames": 1,
+   "status_clean": true
+  }
+ ]
+}

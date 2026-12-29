@@ -1,0 +1,67 @@
+{
+ "frames": 400,
+ "frames_ok": 381,
+ "frames_aborted": 19,
+ "markers": 400,
+ "mismatches": 0,
+ "reg_checks": 1022,
+ "reg_mismatches": 0,
+ "reg_unchecked": 1,
+ "stall_mismatches": 0,
+ "blobs_checked": 6892,
+ "opencv_checks": 365,
+ "opencv_mismatches": 0,
+ "stray_beats": 15,
+ "first_errors": [],
+ "test": "ConstrainedTest",
+ "strategy": "constrained",
+ "seed": 1,
+ "wall_s": 79.3,
+ "sim_cycles": 1317283,
+ "cycles_per_s": 16603,
+ "m_axis_stability_errors": 0,
+ "m_axis_stall_beats": 50852,
+ "coverage_pct": 98.63,
+ "coverage_items": {
+  "ccl.frame.blobs": 100.0,
+  "ccl.frame.merges_row_max": 100.0,
+  "ccl.frame.chain_depth": 100.0,
+  "ccl.frame.label_occupancy": 100.0,
+  "ccl.frame.border": 100.0,
+  "ccl.frame.backpressure": 100.0,
+  "ccl.frame.size": 100.0,
+  "ccl.frame.depth_x_bp": 100.0,
+  "ccl.cfg.mode": 100.0,
+  "ccl.framing.kind": 100.0,
+  "ccl.regs.access": 93.75
+ },
+ "aborted_frame_stalls": [
+  {
+   "stall": 0,
+   "frame": 20,
+   "status": "early_eol",
+   "prefix": 142,
+   "bounds": null
+  },
+  {
+   "stall": 990,
+   "frame": 27,
+   "status": "late_eol",
+   "prefix": 2529,
+   "bounds": [
+    968,
+    1048
+   ]
+  },
+  {
+   "stall": 24,
+   "frame": 109,
+   "status": "late_eol",
+   "prefix": 426,
+   "bounds": [
+    20,
+    24
+   ]
+  }
+ ]
+}

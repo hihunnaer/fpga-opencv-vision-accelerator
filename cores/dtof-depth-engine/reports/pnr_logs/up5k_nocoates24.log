@@ -1,0 +1,327 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     1504 LCs used as LUT4 only
+Info:      859 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:     1108 LCs used as DFF only
+Info: Packing carries..
+Info:      137 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:      112 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 1996)
+Info: promoting rst$SB_IO_IN [reset] (fanout 773)
+Info: promoting u_dut.g_peak1.u_peak.fe_busy_SB_DFFESR_Q_R[1] [reset] (fanout 96)
+Info: promoting u_dut.g_peak1.u_peak.newmax [reset] (fanout 27)
+Info: promoting u_dut.g_peak1.u_peak.newmax_SB_LUT4_O_I1[2] [reset] (fanout 27)
+Info: promoting u_dut.g_peak1.u_peak.done5 [cen] (fanout 123)
+Info: promoting u_dut.g_hist1.u_hist.sc_last_SB_LUT4_I3_O_SB_LUT4_I2_O [cen] (fanout 121)
+Info: promoting u_dut.nonempty_q_SB_LUT4_I1_I2_SB_LUT4_I2_O[0] [cen] (fanout 114)
+Info: Constraining chains...
+Info:       48 LCs used to legalise carry chains.
+Info: Checksum: 0x656bd788
+
+Info: Annotating ports with timing budgets for target frequency 24.00 MHz
+Info: Checksum: 0x13e5837c
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:  3547/ 5280    67%
+Info: 	        ICESTORM_RAM:    11/   30    36%
+Info: 	               SB_IO:     4/   96     4%
+Info: 	               SB_GB:     8/    8   100%
+Info: 	        ICESTORM_PLL:     0/    1     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+Info: 	        ICESTORM_DSP:     7/    8    87%
+Info: 	      ICESTORM_HFOSC:     0/    1     0%
+Info: 	      ICESTORM_LFOSC:     0/    1     0%
+Info: 	              SB_I2C:     0/    2     0%
+Info: 	              SB_SPI:     0/    2     0%
+Info: 	              IO_I3C:     0/    2     0%
+Info: 	         SB_LEDDA_IP:     0/    1     0%
+Info: 	         SB_RGBA_DRV:     0/    1     0%
+Info: 	      ICESTORM_SPRAM:     0/    4     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 2706 cells, random placement wirelen = 85373.
+Info:     at initial placer iter 0, wirelen = 1348
+Info:     at initial placer iter 1, wirelen = 1464
+Info:     at initial placer iter 2, wirelen = 1434
+Info:     at initial placer iter 3, wirelen = 1460
+Info: Running main analytical placer, max placement attempts per cell = 1599366.
+Info:     at iteration #1, type ALL: wirelen solved = 1435, spread = 29470, legal = 37357; time = 0.11s
+Info:     at iteration #2, type ALL: wirelen solved = 1833, spread = 29778, legal = 38786; time = 0.18s
+Info:     at iteration #3, type ALL: wirelen solved = 2484, spread = 23153, legal = 34969; time = 0.12s
+Info:     at iteration #4, type ALL: wirelen solved = 3627, spread = 19767, legal = 29692; time = 0.11s
+Info:     at iteration #5, type ALL: wirelen solved = 4259, spread = 18575, legal = 26223; time = 0.10s
+Info:     at iteration #6, type ALL: wirelen solved = 4710, spread = 18119, legal = 28151; time = 0.10s
+Info:     at iteration #7, type ALL: wirelen solved = 4708, spread = 17515, legal = 28131; time = 0.11s
+Info:     at iteration #8, type ALL: wirelen solved = 5276, spread = 17576, legal = 28590; time = 0.12s
+Info:     at iteration #9, type ALL: wirelen solved = 5360, spread = 17587, legal = 29800; time = 0.10s
+Info:     at iteration #10, type ALL: wirelen solved = 5611, spread = 18142, legal = 25583; time = 0.09s
+Info:     at iteration #11, type ALL: wirelen solved = 5798, spread = 16604, legal = 28276; time = 0.12s
+Info:     at iteration #12, type ALL: wirelen solved = 6078, spread = 16822, legal = 27212; time = 0.26s
+Info:     at iteration #13, type ALL: wirelen solved = 6073, spread = 16345, legal = 26637; time = 0.12s
+Info:     at iteration #14, type ALL: wirelen solved = 6390, spread = 16417, legal = 28152; time = 0.12s
+Info:     at iteration #15, type ALL: wirelen solved = 6777, spread = 16122, legal = 26741; time = 0.12s
+Info: HeAP Placer Time: 2.45s
+Info:   of which solving equations: 0.95s
+Info:   of which spreading cells: 0.10s
+Info:   of which strict legalisation: 0.98s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1232, wirelen = 25583
+Info:   at iteration #5: temp = 0.000000, timing cost = 776, wirelen = 19586
+Info:   at iteration #10: temp = 0.000000, timing cost = 746, wirelen = 18044
+Info:   at iteration #15: temp = 0.000000, timing cost = 715, wirelen = 17377
+Info:   at iteration #20: temp = 0.000000, timing cost = 701, wirelen = 16943
+Info:   at iteration #20: temp = 0.000000, timing cost = 693, wirelen = 16983 
+Info: SA placement time 2.31s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 27.47 MHz (PASS at 24.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 21.21 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 6.00 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 19 endpoint(s)
+Info:          + represents [1,19) endpoint(s)
+Info: [  5269,   6927) |+
+Info: [  6927,   8585) |+
+Info: [  8585,  10243) |**+
+Info: [ 10243,  11901) |*********+
+Info: [ 11901,  13559) |*********+
+Info: [ 13559,  15217) |**********+
+Info: [ 15217,  16875) |**********+
+Info: [ 16875,  18533) |******+
+Info: [ 18533,  20191) |*****+
+Info: [ 20191,  21849) |********+
+Info: [ 21849,  23507) |***********+
+Info: [ 23507,  25165) |***************+
+Info: [ 25165,  26823) |***********************+
+Info: [ 26823,  28481) |*****************************************+
+Info: [ 28481,  30139) |***************************+
+Info: [ 30139,  31797) |****************************+
+Info: [ 31797,  33455) |**************************+
+Info: [ 33455,  35113) |********************+
+Info: [ 35113,  36771) |************************************************************ 
+Info: [ 36771,  38429) |************************************************+
+Info: Checksum: 0xc675918e
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 10611 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       75        924 |   75   924 |      9703|       0.52       0.52|
+Info:       2000 |      244       1733 |  169   809 |      8931|       0.21       0.73|
+Info:       3000 |      463       2467 |  219   734 |      8217|       0.24       0.96|
+Info:       4000 |      807       3085 |  344   618 |      7660|       0.33       1.29|
+Info:       5000 |     1150       3685 |  343   600 |      7125|       0.31       1.60|
+Info:       6000 |     1512       4279 |  362   594 |      6623|       0.27       1.87|
+Info:       7000 |     1855       4909 |  343   630 |      6077|       0.27       2.14|
+Info:       8000 |     2176       5458 |  321   549 |      5481|       0.27       2.41|
+Info:       9000 |     2576       5977 |  400   519 |      5049|       0.41       2.82|
+Info:      10000 |     3029       6398 |  453   421 |      4644|       0.44       3.26|
+Info:      11000 |     3460       6849 |  431   451 |      4199|       0.37       3.63|
+Info:      12000 |     4053       7256 |  593   407 |      4008|       0.43       4.07|
+Info:      13000 |     4472       7836 |  419   580 |      3535|       0.35       4.42|
+Info:      14000 |     4926       8382 |  454   546 |      3143|       0.39       4.81|
+Info:      15000 |     5370       8922 |  444   540 |      2749|       0.45       5.26|
+Info:      16000 |     5861       9431 |  491   509 |      2408|       0.61       5.86|
+Info:      17000 |     6346       9946 |  485   515 |      2069|       0.57       6.43|
+Info:      18000 |     6809      10469 |  463   523 |      1677|       0.51       6.94|
+Info:      19000 |     7136      11132 |  327   663 |      1071|       0.42       7.36|
+Info:      20000 |     7369      11899 |  233   767 |       390|       0.77       8.13|
+Info:      20758 |     7647      12380 |  278   481 |         0|       0.58       8.71|
+Info: Routing complete.
+Info: Router1 time 8.71s
+Info: Checksum: 0x1a016ac3
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  1.4  1.4  Source u_dut.g_peak1.u_peak.used_q_SB_DFFSR_Q_D_SB_LUT4_O_3_LC.O
+Info:  1.8  3.2    Net u_dut.g_peak1.u_peak.used_q[0] budget 0.000000 ns (9,16) -> (9,16)
+Info:                Sink u_dut.g_peak1.u_peak.fe_busy_SB_LUT4_I3_I0_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:56.24-56.30
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:  1.3  4.4  Source u_dut.g_peak1.u_peak.fe_busy_SB_LUT4_I3_I0_SB_LUT4_O_LC.O
+Info:  1.8  6.2    Net u_dut.g_peak1.u_peak.fe_busy_SB_LUT4_I3_I0[0] budget 0.000000 ns (9,16) -> (8,15)
+Info:                Sink u_dut.g_peak1.u_peak.fe_busy_SB_LUT4_I3_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  1.3  7.5  Source u_dut.g_peak1.u_peak.fe_busy_SB_LUT4_I3_LC.O
+Info:  1.8  9.2    Net u_dut.g_peak1.u_peak.fe_busy_SB_LUT4_I3_O[3] budget 0.000000 ns (8,15) -> (8,16)
+Info:                Sink u_dut.g_peak1.u_peak.sc_dbg_SB_LUT4_I2_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.9 10.1  Source u_dut.g_peak1.u_peak.sc_dbg_SB_LUT4_I2_LC.O
+Info:  1.8 11.9    Net u_dut.g_peak1.u_peak.sc_dbg_SB_LUT4_I2_O[2] budget 0.000000 ns (8,16) -> (9,15)
+Info:                Sink u_dut.g_peak1.u_peak.sc_dbg_SB_LUT4_I2_O_SB_LUT4_I3_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.9 12.8  Source u_dut.g_peak1.u_peak.sc_dbg_SB_LUT4_I2_O_SB_LUT4_I3_LC.O
+Info:  6.0 18.7    Net u_dut.g_peak1.u_peak.sc_dbg_SB_LUT4_I2_O_SB_LUT4_I3_O[1] budget 0.000000 ns (9,15) -> (22,2)
+Info:                Sink u_dut.g_peak1.u_peak.first_fire_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.9 19.6  Source u_dut.g_peak1.u_peak.first_fire_SB_LUT4_O_LC.O
+Info:  1.8 21.4    Net u_dut.g_peak1.u_peak.fe_busy_SB_DFFESR_Q_R[1] budget 0.000000 ns (22,2) -> (22,1)
+Info:                Sink u_dut.g_peak1.u_peak.j_new_SB_LUT4_O_7_LC.I0
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:57.59-57.69
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:  1.3 22.7  Source u_dut.g_peak1.u_peak.j_new_SB_LUT4_O_7_LC.O
+Info:  1.8 24.4    Net u_dut.g_peak1.u_peak.j_new[2] budget 0.000000 ns (22,1) -> (21,1)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_I1_SB_LUT4_O_8_LC.I3
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:55.23-55.28
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:  0.9 25.3  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_I1_SB_LUT4_O_8_LC.O
+Info:  1.8 27.0    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[0] budget 0.000000 ns (21,1) -> (21,2)
+Info:                Sink $nextpnr_ICESTORM_LC_32.I1
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:49.21-49.23
+Info:  0.7 27.7  Source $nextpnr_ICESTORM_LC_32.COUT
+Info:  0.0 27.7    Net $nextpnr_ICESTORM_LC_32$O budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_6$CARRY.CIN
+Info:  0.3 28.0  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_6$CARRY.COUT
+Info:  0.0 28.0    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[1] budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_5$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 28.3  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_5$CARRY.COUT
+Info:  0.0 28.3    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[2] budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_4$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 28.6  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_4$CARRY.COUT
+Info:  0.0 28.6    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[3] budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_3$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 28.8  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_3$CARRY.COUT
+Info:  0.0 28.8    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[4] budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_2$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 29.1  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_2$CARRY.COUT
+Info:  0.0 29.1    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[5] budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_1$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 29.4  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO_1$CARRY.COUT
+Info:  0.0 29.4    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[6] budget 0.000000 ns (21,2) -> (21,2)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 29.7  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.COUT
+Info:  0.6 30.2    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[7] budget 0.560000 ns (21,2) -> (21,3)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/peak_unit.sv:134.26-134.41
+Info:                  rtl/dtof_top.sv:286.78-295.8
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 30.5  Source u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1_SB_CARRY_CO$CARRY.COUT
+Info:  0.7 31.2    Net $nextpnr_ICESTORM_LC_33$I3 budget 0.660000 ns (21,3) -> (21,3)
+Info:                Sink $nextpnr_ICESTORM_LC_33.I3
+Info:  0.9 32.0  Source $nextpnr_ICESTORM_LC_33.O
+Info:  4.4 36.4    Net u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_I1[8] budget 27.974001 ns (21,3) -> (22,17)
+Info:                Sink u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  1.2 37.6  Setup u_dut.g_peak1.u_peak.v0_SB_DFFSR_Q_D_SB_LUT4_O_LC.I1
+Info: 13.7 ns logic, 23.9 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.0  0.0  Source rst$sb_io.D_IN_0
+Info:  6.8  6.8    Net rst$SB_IO_IN budget 12.785000 ns (18,0) -> (22,25)
+Info:                Sink u_dut.g_peak1.u_peak.u_ofifo.mem.0.0_RADDR_SB_LUT4_O_1_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  1.2  8.0  Source u_dut.g_peak1.u_peak.u_ofifo.mem.0.0_RADDR_SB_LUT4_O_1_LC.O
+Info:  3.1 11.1    Net u_dut.g_peak1.u_peak.u_ofifo.mem.0.0_RADDR[0] budget 7.027000 ns (22,25) -> (21,22)
+Info:                Sink u_dut.g_peak1.u_peak.u_ofifo.mem.0.0_RADDR_1_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  1.3 12.4  Source u_dut.g_peak1.u_peak.u_ofifo.mem.0.0_RADDR_1_SB_LUT4_O_LC.O
+Info:  1.8 14.1    Net u_dut.g_peak1.u_peak.u_ofifo.mem.0.0_RADDR_1[3] budget 7.027000 ns (21,22) -> (22,22)
+Info:                Sink u_dut.g_peak1.u_peak.u_ofifo.push_SB_LUT4_I2_1_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.8 14.9  Setup u_dut.g_peak1.u_peak.u_ofifo.push_SB_LUT4_I2_1_LC.I3
+Info: 3.3 ns logic, 11.6 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info: curr total
+Info:  1.4  1.4  Source led0_SB_DFFSR_Q_D_SB_LUT4_O_LC.O
+Info:  5.0  6.4    Net led0$SB_IO_OUT budget 40.276001 ns (24,17) -> (24,0)
+Info:                Sink led0$sb_io.D_OUT_0
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:18.16-18.20
+Info: 1.4 ns logic, 5.0 ns routing
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 26.62 MHz (PASS at 24.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 14.94 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 6.39 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 22 endpoint(s)
+Info:          + represents [1,22) endpoint(s)
+Info: [  4093,   5810) |+
+Info: [  5810,   7527) |+
+Info: [  7527,   9244) |+
+Info: [  9244,  10961) |**+
+Info: [ 10961,  12678) |***+
+Info: [ 12678,  14395) |********+
+Info: [ 14395,  16112) |***********+
+Info: [ 16112,  17829) |********+
+Info: [ 17829,  19546) |****+
+Info: [ 19546,  21263) |***********+
+Info: [ 21263,  22980) |*******+
+Info: [ 22980,  24697) |*********+
+Info: [ 24697,  26414) |***********+
+Info: [ 26414,  28131) |***************+
+Info: [ 28131,  29848) |*************************+
+Info: [ 29848,  31565) |************************+
+Info: [ 31565,  33282) |************************************************************ 
+Info: [ 33282,  34999) |*******************+
+Info: [ 34999,  36716) |*************************************************+
+Info: [ 36716,  38433) |*******************************************+
+1 warning, 0 errors
+
+Info: Program finished normally.

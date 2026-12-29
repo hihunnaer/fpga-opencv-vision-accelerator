@@ -1,0 +1,94 @@
+{
+ "gate": "csi2_formal",
+ "passed": true,
+ "metrics": {
+  "proofs": {
+   "csi2_ecc": {
+    "status": "PASS",
+    "seconds": 399.3
+   },
+   "csi2_ecc_vcx": {
+    "status": "PASS",
+    "seconds": 305.4
+   },
+   "csi2_crc_nb1": {
+    "status": "PASS",
+    "seconds": 1.6
+   },
+   "csi2_crc_nb2": {
+    "status": "PASS",
+    "seconds": 3.3
+   },
+   "csi2_crc_nb4": {
+    "status": "PASS",
+    "seconds": 12.5
+   },
+   "csi2_aligner": {
+    "status": "PASS",
+    "seconds": 3.8
+   },
+   "csi2_afifo_prove": {
+    "status": "PASS",
+    "seconds": 3.5
+   },
+   "csi2_afifo_bmc": {
+    "status": "PASS",
+    "seconds": 5.8
+   }
+  },
+  "mutants": {
+   "ecc_equation": {
+    "status": "FAIL",
+    "seconds": 3.2,
+    "killed": true
+   },
+   "ecc_ecc_bit": {
+    "status": "FAIL",
+    "seconds": 3.0,
+    "killed": true
+   },
+   "vcx_columns": {
+    "status": "FAIL",
+    "seconds": 3.1,
+    "killed": true
+   },
+   "vcx_leak": {
+    "status": "FAIL",
+    "seconds": 3.0,
+    "killed": true
+   },
+   "crc_poly": {
+    "status": "FAIL",
+    "seconds": 7.3,
+    "killed": true
+   },
+   "crc_count": {
+    "status": "FAIL",
+    "seconds": 2.8,
+    "killed": true
+   },
+   "aligner_sync": {
+    "status": "FAIL",
+    "seconds": 0.7,
+    "killed": true
+   },
+   "aligner_offset": {
+    "status": "FAIL",
+    "seconds": 0.6,
+    "killed": true
+   },
+   "afifo_full_never": {
+    "status": "FAIL",
+    "seconds": 1.0,
+    "killed": true
+   },
+   "afifo_binary_ptr": {
+    "status": "FAIL",
+    "seconds": 0.9,
+    "killed": true
+   }
+  }
+ },
+ "note": "8/8 proofs PASS (ECC SEC-DED all headers, VCX mode as built with INFERRED D24 / D25 columns (wire format UNVERIFIED), CRC 8/16/32-bit == serial, aligner every bit phase, async FIFO two free clocks); 10/10 mutants killed",
+ "time": "2026-12-22T13:11:28"
+}

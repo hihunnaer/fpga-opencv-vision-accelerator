@@ -1,0 +1,161 @@
+===== bmc: PASS (71 s)
+SBY  7:45:12 [ccl_blob_bmc] engine_0: 19 + : Var =   57611. Cla =   185625. Conf =  14766. Learn =  10794.    0 MB  15 MB     2.99 sec
+SBY  7:45:13 [ccl_blob_bmc] engine_0: 20 + : Var =   61275. Cla =   198166. Conf =  18710. Learn =  12463.    0 MB  16 MB     4.00 sec
+SBY  7:45:15 [ccl_blob_bmc] engine_0: 21 + : Var =   64939. Cla =   210707. Conf =  23294. Learn =  14404.    0 MB  16 MB     5.31 sec
+SBY  7:45:17 [ccl_blob_bmc] engine_0: 22 + : Var =   68603. Cla =   223248. Conf =  28476. Learn =  16632.    0 MB  18 MB     6.90 sec
+SBY  7:45:20 [ccl_blob_bmc] engine_0: 23 + : Var =   72267. Cla =   235789. Conf =  35822. Learn =  20760.    0 MB  19 MB     9.40 sec
+SBY  7:45:25 [ccl_blob_bmc] engine_0: 24 + : Var =   75931. Cla =   248330. Conf =  43539. Learn =  20534.    0 MB  19 MB    12.15 sec
+SBY  7:45:29 [ccl_blob_bmc] engine_0: 25 + : Var =   79595. Cla =   260871. Conf =  52325. Learn =  25130.    0 MB  21 MB    15.00 sec
+SBY  7:45:33 [ccl_blob_bmc] engine_0: 26 + : Var =   83259. Cla =   273412. Conf =  60006. Learn =  27838.    0 MB  22 MB    17.57 sec
+SBY  7:45:40 [ccl_blob_bmc] engine_0: 27 + : Var =   86923. Cla =   285953. Conf =  72996. Learn =  30685.    1 MB  23 MB    22.47 sec
+SBY  7:45:49 [ccl_blob_bmc] engine_0: 28 + : Var =   90587. Cla =   298494. Conf =  87348. Learn =  32641.    1 MB  26 MB    28.44 sec
+SBY  7:45:57 [ccl_blob_bmc] engine_0: 29 + : Var =   94251. Cla =   311035. Conf = 103714. Learn =  35523.    1 MB  28 MB    36.26 sec
+SBY  7:46:06 [ccl_blob_bmc] engine_0: 30 + : Var =   97915. Cla =   323576. Conf = 122991. Learn =  40979.    1 MB  28 MB    44.85 sec
+SBY  7:46:14 [ccl_blob_bmc] engine_0: 31 + : Var =  101579. Cla =   336117. Conf = 143462. Learn =  42553.    1 MB  34 MB    53.49 sec
+SBY  7:46:14 [ccl_blob_bmc] engine_0: Runtime:  CNF = 0.1 sec (0.2 %)  UNSAT = 53.4 sec (99.8 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY  7:46:14 [ccl_blob_bmc] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 20  Vars = 101579  Used = 87566 (86.20 %)
+SBY  7:46:14 [ccl_blob_bmc] engine_0: Buffs = 9592. Dups = 0.   Hash hits = 1562.  Hash misses = 79523.  UniProps = 0.
+SBY  7:46:15 [ccl_blob_bmc] engine_0: No output asserted in 32 frames. Resource limit reached (conf limit 0). Time =    53.50 sec
+SBY  7:46:15 [ccl_blob_bmc] engine_0: Counter-example is not available.
+SBY  7:46:15 [ccl_blob_bmc] engine_0: finished (returncode=0)
+SBY  7:46:15 [ccl_blob_bmc] engine_0: Status returned by engine: PASS
+SBY  7:46:15 [ccl_blob_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:10 (70)
+SBY  7:46:15 [ccl_blob_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:55 (55)
+SBY  7:46:15 [ccl_blob_bmc] summary: engine_0 (abc bmc3) returned PASS
+SBY  7:46:15 [ccl_blob_bmc] summary: engine_0 did not produce any traces
+SBY  7:46:15 [ccl_blob_bmc] DONE (PASS, rc=0)
+
+===== bmc_ovf: PASS (48 s)
+SBY  7:45:11 [ccl_blob_bmc_ovf] engine_0: 19 + : Var =   54388. Cla =   187000. Conf =  12264. Learn =  10197.    0 MB  15 MB     2.69 sec
+SBY  7:45:13 [ccl_blob_bmc_ovf] engine_0: 20 + : Var =   57838. Cla =   198963. Conf =  16024. Learn =  11924.    0 MB  16 MB     3.88 sec
+SBY  7:45:15 [ccl_blob_bmc_ovf] engine_0: 21 + : Var =   61288. Cla =   210926. Conf =  20213. Learn =  13655.    0 MB  16 MB     5.10 sec
+SBY  7:45:17 [ccl_blob_bmc_ovf] engine_0: 22 + : Var =   64738. Cla =   222889. Conf =  24166. Learn =  14884.    0 MB  17 MB     6.25 sec
+SBY  7:45:20 [ccl_blob_bmc_ovf] engine_0: 23 + : Var =   68188. Cla =   234852. Conf =  28721. Learn =  16405.    0 MB  19 MB     7.92 sec
+SBY  7:45:22 [ccl_blob_bmc_ovf] engine_0: 24 + : Var =   71638. Cla =   246815. Conf =  33591. Learn =  17698.    0 MB  19 MB     9.74 sec
+SBY  7:45:25 [ccl_blob_bmc_ovf] engine_0: 25 + : Var =   75088. Cla =   258778. Conf =  38999. Learn =  19500.    0 MB  19 MB    11.61 sec
+SBY  7:45:29 [ccl_blob_bmc_ovf] engine_0: 26 + : Var =   78538. Cla =   270741. Conf =  45795. Learn =  22403.    0 MB  20 MB    14.29 sec
+SBY  7:45:33 [ccl_blob_bmc_ovf] engine_0: 27 + : Var =   81988. Cla =   282704. Conf =  53010. Learn =  25289.    0 MB  22 MB    16.99 sec
+SBY  7:45:37 [ccl_blob_bmc_ovf] engine_0: 28 + : Var =   85438. Cla =   294667. Conf =  59011. Learn =  26471.    0 MB  22 MB    19.57 sec
+SBY  7:45:41 [ccl_blob_bmc_ovf] engine_0: 29 + : Var =   88888. Cla =   306630. Conf =  66357. Learn =  28758.    1 MB  24 MB    22.54 sec
+SBY  7:45:46 [ccl_blob_bmc_ovf] engine_0: 30 + : Var =   92338. Cla =   318593. Conf =  73955. Learn =  31144.    1 MB  25 MB    25.78 sec
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: 31 + : Var =   95788. Cla =   330556. Conf =  83506. Learn =  35104.    1 MB  26 MB    30.74 sec
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: Runtime:  CNF = 0.1 sec (0.3 %)  UNSAT = 30.6 sec (99.6 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 13  Vars = 95788  Used = 82760 (86.40 %)
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: Buffs = 8664. Dups = 0.   Hash hits = 1562.  Hash misses = 76017.  UniProps = 0.
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: No output asserted in 32 frames. Resource limit reached (conf limit 0). Time =    30.75 sec
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: Counter-example is not available.
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: finished (returncode=0)
+SBY  7:45:52 [ccl_blob_bmc_ovf] engine_0: Status returned by engine: PASS
+SBY  7:45:52 [ccl_blob_bmc_ovf] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:48 (48)
+SBY  7:45:52 [ccl_blob_bmc_ovf] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:33 (33)
+SBY  7:45:52 [ccl_blob_bmc_ovf] summary: engine_0 (abc bmc3) returned PASS
+SBY  7:45:52 [ccl_blob_bmc_ovf] summary: engine_0 did not produce any traces
+SBY  7:45:52 [ccl_blob_bmc_ovf] DONE (PASS, rc=0)
+
+===== cover: PASS (70 s)
+SBY  7:45:20 [ccl_blob_cover] engine_0: ##   0:00:15  Checking cover reachability in step 16..
+SBY  7:45:24 [ccl_blob_cover] engine_0: ##   0:00:19  Checking cover reachability in step 17..
+SBY  7:45:28 [ccl_blob_cover] engine_0: ##   0:00:23  Checking cover reachability in step 18..
+SBY  7:45:35 [ccl_blob_cover] engine_0: ##   0:00:30  Checking cover reachability in step 19..
+SBY  7:45:46 [ccl_blob_cover] engine_0: ##   0:00:40  Checking cover reachability in step 20..
+SBY  7:45:54 [ccl_blob_cover] engine_0: ##   0:00:49  Checking cover reachability in step 21..
+SBY  7:46:03 [ccl_blob_cover] engine_0: ##   0:00:58  Checking cover reachability in step 22..
+SBY  7:46:13 [ccl_blob_cover] engine_0: ##   0:01:08  Reached cover statement at ccl_blob_fv.sv:115.10-120.59 ($cover$ccl_blob_fv.sv:115$650) in step 22.
+SBY  7:46:13 [ccl_blob_cover] engine_0: ##   0:01:08  Writing trace to VCD file: engine_0/trace2.vcd
+SBY  7:46:13 [ccl_blob_cover] engine_0: ##   0:01:08  Writing trace to Verilog testbench: engine_0/trace2_tb.v
+SBY  7:46:13 [ccl_blob_cover] engine_0: ##   0:01:08  Writing trace to constraints file: engine_0/trace2.smtc
+SBY  7:46:13 [ccl_blob_cover] engine_0: ##   0:01:08  Writing trace to Yosys witness file: engine_0/trace2.yw
+SBY  7:46:13 [ccl_blob_cover] engine_0: ##   0:01:08  Status: passed
+SBY  7:46:13 [ccl_blob_cover] engine_0: finished (returncode=0)
+SBY  7:46:13 [ccl_blob_cover] engine_0: Status returned by engine: pass
+SBY  7:46:13 [ccl_blob_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:09 (69)
+SBY  7:46:13 [ccl_blob_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:53 (53)
+SBY  7:46:13 [ccl_blob_cover] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  7:46:13 [ccl_blob_cover] summary: cover trace: ccl_blob_cover/engine_0/trace0.vcd
+SBY  7:46:13 [ccl_blob_cover] summary:   reached cover statement ccl_blob_fv.$cover$ccl_blob_fv.sv:120$651 at ccl_blob_fv.sv:120.60-121.57 in step 9
+SBY  7:46:13 [ccl_blob_cover] summary: cover trace: ccl_blob_cover/engine_0/trace1.vcd
+SBY  7:46:13 [ccl_blob_cover] summary:   reached cover statement ccl_blob_fv.$cover$ccl_blob_fv.sv:121$652 at ccl_blob_fv.sv:121.58-122.74 in step 12
+SBY  7:46:13 [ccl_blob_cover] summary: cover trace: ccl_blob_cover/engine_0/trace2.vcd
+SBY  7:46:13 [ccl_blob_cover] summary:   reached cover statement ccl_blob_fv.$cover$ccl_blob_fv.sv:115$650 at ccl_blob_fv.sv:115.10-120.59 in step 22
+SBY  7:46:13 [ccl_blob_cover] DONE (PASS, rc=0)
+
+===== cover_ovf: PASS (44 s)
+SBY  7:45:07 [ccl_blob_cover_ovf] engine_0: ##   0:00:02  Checking cover reachability in step 11..
+SBY  7:45:08 [ccl_blob_cover_ovf] engine_0: ##   0:00:03  Checking cover reachability in step 12..
+SBY  7:45:09 [ccl_blob_cover_ovf] engine_0: ##   0:00:04  Checking cover reachability in step 13..
+SBY  7:45:10 [ccl_blob_cover_ovf] engine_0: ##   0:00:05  Checking cover reachability in step 14..
+SBY  7:45:13 [ccl_blob_cover_ovf] engine_0: ##   0:00:08  Checking cover reachability in step 15..
+SBY  7:45:17 [ccl_blob_cover_ovf] engine_0: ##   0:00:12  Checking cover reachability in step 16..
+SBY  7:45:22 [ccl_blob_cover_ovf] engine_0: ##   0:00:17  Checking cover reachability in step 17..
+SBY  7:45:28 [ccl_blob_cover_ovf] engine_0: ##   0:00:23  Checking cover reachability in step 18..
+SBY  7:45:36 [ccl_blob_cover_ovf] engine_0: ##   0:00:31  Checking cover reachability in step 19..
+SBY  7:45:47 [ccl_blob_cover_ovf] engine_0: ##   0:00:42  Reached cover statement at ccl_blob_fv.sv:117.58-118.74 ($cover$ccl_blob_fv.sv:117$634) in step 19.
+SBY  7:45:47 [ccl_blob_cover_ovf] engine_0: ##   0:00:42  Reached cover statement at ccl_blob_fv.sv:115.10-117.57 ($cover$ccl_blob_fv.sv:115$633) in step 19.
+SBY  7:45:47 [ccl_blob_cover_ovf] engine_0: ##   0:00:42  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  7:45:47 [ccl_blob_cover_ovf] engine_0: ##   0:00:42  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  7:45:47 [ccl_blob_cover_ovf] engine_0: ##   0:00:42  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  7:45:47 [ccl_blob_cover_ovf] engine_0: ##   0:00:42  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  7:45:48 [ccl_blob_cover_ovf] engine_0: ##   0:00:43  Status: passed
+SBY  7:45:48 [ccl_blob_cover_ovf] engine_0: finished (returncode=0)
+SBY  7:45:48 [ccl_blob_cover_ovf] engine_0: Status returned by engine: pass
+SBY  7:45:48 [ccl_blob_cover_ovf] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:44 (44)
+SBY  7:45:48 [ccl_blob_cover_ovf] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:28 (28)
+SBY  7:45:48 [ccl_blob_cover_ovf] summary: engine_0 (smtbmc --unroll z3) returned pass
+SBY  7:45:48 [ccl_blob_cover_ovf] summary: cover trace: ccl_blob_cover_ovf/engine_0/trace0.vcd
+SBY  7:45:48 [ccl_blob_cover_ovf] summary:   reached cover statement ccl_blob_fv.$cover$ccl_blob_fv.sv:115$633 at ccl_blob_fv.sv:115.10-117.57 in step 19
+SBY  7:45:48 [ccl_blob_cover_ovf] summary:   reached cover statement ccl_blob_fv.$cover$ccl_blob_fv.sv:117$634 at ccl_blob_fv.sv:117.58-118.74 in step 19
+SBY  7:45:48 [ccl_blob_cover_ovf] DONE (PASS, rc=0)
+
+===== reach_union: WITNESS (50 s)
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Runtime:  CNF = 0.1 sec (0.3 %)  UNSAT = 30.9 sec (98.9 %)  SAT = 0.2 sec (0.7 %)  UNDEC = 0.0 sec (0.0 %)
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 14  Vars = 94334  Used = 94334 (100.00 %)
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Buffs = 8971. Dups = 0.   Hash hits = 1452.  Hash misses = 73806.  UniProps = 0.
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Output 12 of miter "model/design_aiger" was asserted in frame 29. Time =    31.22 sec
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: finished (returncode=0)
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Status returned by engine: FAIL
+SBY  7:45:53 [ccl_blob_reach_union] smt2: starting process "cd ccl_blob_reach_union/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Engine did not produce a counter example.
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: starting process "cd ccl_blob_reach_union; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw"
+SBY  7:45:53 [ccl_blob_reach_union] smt2: finished (returncode=0)
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: Converted 30 time steps.
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: finished (returncode=0)
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: starting process "cd ccl_blob_reach_union; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2"
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: ##   0:00:00  Solver: yices
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: ##   0:00:00  SMT Solver 'yices-smt2' not found in path.
+SBY  7:45:53 [ccl_blob_reach_union] engine_0: finished (returncode=1)
+SBY  7:45:53 [ccl_blob_reach_union] ERROR: engine_0: Could not determine aigsmt status.
+SBY  7:45:53 [ccl_blob_reach_union] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:49 (49)
+SBY  7:45:53 [ccl_blob_reach_union] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:33 (33)
+SBY  7:45:53 [ccl_blob_reach_union] summary: engine_0 (abc bmc3) returned FAIL
+SBY  7:45:53 [ccl_blob_reach_union] summary: engine_0 did not produce any traces
+SBY  7:45:53 [ccl_blob_reach_union] DONE (ERROR, rc=16)
+SBY  7:45:53 The following tasks failed: ['reach_union']
+
+===== prove: PASS (218 s)
+SBY  7:48:36 [ccl_blob_prove] engine_0: 80 : ... 25 3 15 7 22 20 7 3 14 10 13 14 10 20 42 37 53 66 33 5301       0   295    192.27 sec
+SBY  7:48:39 [ccl_blob_prove] engine_0: 81 : ... 15 7 22 20 7 3 14 10 26 27 21 34 62 72 101 133 111 110 5445    28   295    195.44 sec
+SBY  7:48:41 [ccl_blob_prove] engine_0: 82 : ... 8 18 18 25 3 15 7 22 20 5 2 11 5 5 0 0 0 0 0 0 0 0 0 0 5639     0   295    197.91 sec
+SBY  7:48:41 [ccl_blob_prove] engine_0: Invariant F[72] : 5639 clauses with 291 flops (out of 316) (cex = 0, ave = 34.04)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Verification of invariant with 5639 clauses was successful.  Time =     0.20 sec
+SBY  7:48:41 [ccl_blob_prove] engine_0: Block =  268  Oblig = 78575  Clause = 50161  Call =1609104 (sat=63.9%)  Cex =   0  Start =5319
+SBY  7:48:41 [ccl_blob_prove] engine_0: SAT solving =   149.72 sec ( 75.57 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: unsat     =    24.85 sec ( 12.54 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: sat       =   124.87 sec ( 63.03 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Generalize  =    68.67 sec ( 34.66 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Push clause =   106.08 sec ( 53.54 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Ternary sim =     3.16 sec (  1.60 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Containment =     2.42 sec (  1.22 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: CNF compute =    14.19 sec (  7.16 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: TOTAL       =   198.12 sec (100.00 %)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Property proved.  Time =   198.19 sec
+SBY  7:48:41 [ccl_blob_prove] engine_0: Counter-example is not available.
+SBY  7:48:41 [ccl_blob_prove] engine_0: finished (returncode=0)
+SBY  7:48:41 [ccl_blob_prove] engine_0: Status returned by engine: PASS
+SBY  7:48:41 [ccl_blob_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:03:37 (217)
+SBY  7:48:41 [ccl_blob_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:03:20 (200)
+SBY  7:48:41 [ccl_blob_prove] summary: engine_0 (abc pdr) returned PASS
+SBY  7:48:41 [ccl_blob_prove] summary: engine_0 did not produce any traces
+SBY  7:48:41 [ccl_blob_prove] DONE (PASS, rc=0)

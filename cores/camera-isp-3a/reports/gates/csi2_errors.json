@@ -1,0 +1,40 @@
+{
+ "gate": "csi2_errors",
+ "passed": true,
+ "metrics": {
+  "seeds": 1000,
+  "passed": 1000,
+  "injected": {
+   "wc": 250,
+   "trunc": 346,
+   "hdr1": 657,
+   "hdr2": 332,
+   "payload": 245,
+   "vc": 328,
+   "dt": 218
+  },
+  "expected_counters_total": {
+   "packets": 22039,
+   "ecc_corr": 656,
+   "ecc_bad": 331,
+   "crc_err": 265,
+   "unknown_dt": 218,
+   "wc_err": 210,
+   "truncated": 225,
+   "frames": 2878,
+   "vc_skip": 326,
+   "fifo_ovf": 0,
+   "line_err": 747,
+   "emb": 2862
+  },
+  "emb_lines": 2997,
+  "errors_in_emb_packets": 313,
+  "emb_captures_checked": 666,
+  "timeouts": 0,
+  "recovery_checked": 1000,
+  "failed": [],
+  "wall_s": 43.5
+ },
+ "note": "error injection: 1000/1000 seeds; receiver stream, counters and embedded-data window == reference, 0 watchdog timeouts, last clean frame through the ISP bit-exact on 1000; injected {'wc': 250, 'trunc': 346, 'hdr1': 657, 'hdr2': 332, 'payload': 245, 'vc': 328, 'dt': 218}; 2997 embedded-data lines, 313 of the errors hit them",
+ "time": "2026-12-22T13:00:40"
+}

@@ -1,0 +1,611 @@
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:     25099/83640    30%
+Info:         logic LUTs:  15739/83640    18%
+Info:         carry LUTs:   8688/83640    10%
+Info:           RAM LUTs:    448/10455     4%
+Info:          RAMW LUTs:    224/20910     1%
+
+Info:      Total DFFs:     22026/83640    26%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     10416 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0x3a09eec2
+
+Info: Annotating ports with timing budgets for target frequency 75.00 MHz
+Info: Checksum: 0xbf9fe93c
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     4/  365     1%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:    24/  208    11%
+Info: 	          MULT18X18D:    56/  156    35%
+Info: 	              ALU54B:     0/   78     0%
+Info: 	             EHXPLLL:     0/    4     0%
+Info: 	             EXTREFB:     0/    2     0%
+Info: 	                DCUA:     0/    2     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  224     0%
+Info: 	            SIOLOGIC:     0/  141     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF: 22026/83640    26%
+Info: 	        TRELLIS_COMB: 26797/83640    32%
+Info: 	        TRELLIS_RAMW:   112/10455     1%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 25687 cells, random placement wirelen = 3258200.
+Info:     at initial placer iter 0, wirelen = 9908
+Info:     at initial placer iter 1, wirelen = 8841
+Info:     at initial placer iter 2, wirelen = 8419
+Info:     at initial placer iter 3, wirelen = 9340
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type ALL: wirelen solved = 8850, spread = 720722, legal = 790413; time = 9.10s
+Info:     at iteration #2, type ALL: wirelen solved = 51890, spread = 389981, legal = 431102; time = 4.02s
+Info:     at iteration #3, type ALL: wirelen solved = 78210, spread = 273563, legal = 311469; time = 3.16s
+Info:     at iteration #4, type ALL: wirelen solved = 80378, spread = 252245, legal = 290332; time = 3.47s
+Info:     at iteration #5, type ALL: wirelen solved = 82995, spread = 230313, legal = 272911; time = 3.96s
+Info:     at iteration #6, type ALL: wirelen solved = 84217, spread = 220219, legal = 261689; time = 4.44s
+Info:     at iteration #7, type ALL: wirelen solved = 86664, spread = 217882, legal = 258135; time = 3.40s
+Info:     at iteration #8, type ALL: wirelen solved = 88922, spread = 212171, legal = 252505; time = 4.29s
+Info:     at iteration #9, type ALL: wirelen solved = 90311, spread = 207292, legal = 244790; time = 3.01s
+Info:     at iteration #10, type ALL: wirelen solved = 92518, spread = 208437, legal = 244963; time = 4.61s
+Info:     at iteration #11, type ALL: wirelen solved = 94366, spread = 209581, legal = 245476; time = 3.37s
+Info:     at iteration #12, type ALL: wirelen solved = 96384, spread = 204151, legal = 236125; time = 3.94s
+Info:     at iteration #13, type ALL: wirelen solved = 97850, spread = 200255, legal = 235173; time = 94.06s
+Info:     at iteration #14, type ALL: wirelen solved = 99508, spread = 197950, legal = 233010; time = 1.80s
+Info:     at iteration #15, type ALL: wirelen solved = 101483, spread = 198863, legal = 236653; time = 2.08s
+Info:     at iteration #16, type ALL: wirelen solved = 103167, spread = 198422, legal = 228234; time = 2.87s
+Info:     at iteration #17, type ALL: wirelen solved = 104196, spread = 194470, legal = 229294; time = 2.09s
+Info:     at iteration #18, type ALL: wirelen solved = 106037, spread = 198191, legal = 225286; time = 1.96s
+Info:     at iteration #19, type ALL: wirelen solved = 108504, spread = 193594, legal = 224979; time = 3.12s
+Info:     at iteration #20, type ALL: wirelen solved = 109142, spread = 211758, legal = 238470; time = 2.76s
+Info:     at iteration #21, type ALL: wirelen solved = 111014, spread = 211592, legal = 236660; time = 2.27s
+Info:     at iteration #22, type ALL: wirelen solved = 112649, spread = 209587, legal = 241872; time = 2.19s
+Info:     at iteration #23, type ALL: wirelen solved = 113987, spread = 209138, legal = 238277; time = 2.26s
+Info:     at iteration #24, type ALL: wirelen solved = 115383, spread = 213556, legal = 239515; time = 1.82s
+Info: HeAP Placer Time: 200.04s
+Info:   of which solving equations: 56.85s
+Info:   of which spreading cells: 13.13s
+Info:   of which strict legalisation: 106.34s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1646, wirelen = 224979
+Info:   at iteration #5: temp = 0.000000, timing cost = 500, wirelen = 201179
+Info:   at iteration #10: temp = 0.000000, timing cost = 1220, wirelen = 194505
+Info:   at iteration #15: temp = 0.000000, timing cost = 1152, wirelen = 190057
+Info:   at iteration #20: temp = 0.000000, timing cost = 1061, wirelen = 188744
+Info:   at iteration #25: temp = 0.000000, timing cost = 1041, wirelen = 188124
+Info:   at iteration #29: temp = 0.000000, timing cost = 956, wirelen = 187959 
+Info: SA placement time 161.50s
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 38.55 MHz (FAIL at 75.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 16.02 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 7.97 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 146 endpoint(s)
+Info:          + represents [1,146) endpoint(s)
+Info: [-12604, -11345) |+
+Info: [-11345, -10086) |+
+Info: [-10086,  -8827) |+
+Info: [ -8827,  -7568) |+
+Info: [ -7568,  -6309) |+
+Info: [ -6309,  -5050) |*+
+Info: [ -5050,  -3791) |**+
+Info: [ -3791,  -2532) |*****+
+Info: [ -2532,  -1273) |*********+
+Info: [ -1273,    -14) |****************+
+Info: [   -14,   1245) |*********************+
+Info: [  1245,   2504) |*****************************+
+Info: [  2504,   3763) |*********************************+
+Info: [  3763,   5022) |**********************************+
+Info: [  5022,   6281) |***********************+
+Info: [  6281,   7540) |********************+
+Info: [  7540,   8799) |*********************+
+Info: [  8799,  10058) |*****************************+
+Info: [ 10058,  11317) |**********************************+
+Info: [ 11317,  12576) |************************************************************ 
+Info: Checksum: 0x91250172
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 119292 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      115        884 |  115   884 |    118509|       2.46       2.46|
+Info:       2000 |      318       1681 |  203   797 |    117802|       0.33       2.79|
+Info:       3000 |      475       2524 |  157   843 |    117029|       0.34       3.14|
+Info:       4000 |      635       3364 |  160   840 |    116310|       0.29       3.42|
+Info:       5000 |      773       4226 |  138   862 |    115584|       0.27       3.69|
+Info:       6000 |      942       5057 |  169   831 |    115218|       0.25       3.94|
+Info:       7000 |     1073       5926 |  131   869 |    114716|       0.30       4.24|
+Info:       8000 |     1281       6718 |  208   792 |    114147|       0.33       4.57|
+Info:       9000 |     1417       7582 |  136   864 |    113531|       0.28       4.85|
+Info:      10000 |     1619       8380 |  202   798 |    113093|       0.25       5.10|
+Info:      11000 |     1807       9192 |  188   812 |    112547|       0.26       5.36|
+Info:      12000 |     2029       9970 |  222   778 |    112123|       0.26       5.62|
+Info:      13000 |     2228      10771 |  199   801 |    111533|       0.26       5.88|
+Info:      14000 |     2414      11585 |  186   814 |    111098|       0.27       6.15|
+Info:      15000 |     2536      12463 |  122   878 |    110576|       0.22       6.36|
+Info:      16000 |     2736      13263 |  200   800 |    109978|       0.31       6.67|
+Info:      17000 |     2943      14056 |  207   793 |    109418|       0.27       6.95|
+Info:      18000 |     3138      14861 |  195   805 |    108910|       0.30       7.24|
+Info:      19000 |     3346      15653 |  208   792 |    108418|       0.28       7.52|
+Info:      20000 |     3528      16471 |  182   818 |    107809|       0.28       7.80|
+Info:      21000 |     3731      17268 |  203   797 |    107266|       0.27       8.07|
+Info:      22000 |     3909      18090 |  178   822 |    106586|       0.25       8.33|
+Info:      23000 |     4067      18932 |  158   842 |    106018|       0.24       8.57|
+Info:      24000 |     4274      19725 |  207   793 |    105463|       0.33       8.90|
+Info:      25000 |     4472      20527 |  198   802 |    104949|       0.25       9.15|
+Info:      26000 |     4689      21310 |  217   783 |    104432|       0.28       9.43|
+Info:      27000 |     4899      22100 |  210   790 |    103859|       0.26       9.68|
+Info:      28000 |     5080      22919 |  181   819 |    103217|       0.24       9.92|
+Info:      29000 |     5264      23735 |  184   816 |    102565|       0.26      10.18|
+Info:      30000 |     5475      24524 |  211   789 |    102008|       0.30      10.48|
+Info:      31000 |     5695      25304 |  220   780 |    101553|       0.26      10.74|
+Info:      32000 |     5918      26081 |  223   777 |    100923|       0.26      11.01|
+Info:      33000 |     6127      26872 |  209   791 |    100334|       0.31      11.32|
+Info:      34000 |     6279      27720 |  152   848 |     99693|       0.25      11.57|
+Info:      35000 |     6465      28534 |  186   814 |     99047|       0.27      11.84|
+Info:      36000 |     6649      29350 |  184   816 |     98460|       0.26      12.10|
+Info:      37000 |     6829      30170 |  180   820 |     97899|       0.27      12.37|
+Info:      38000 |     7010      30989 |  181   819 |     97241|       0.32      12.69|
+Info:      39000 |     7187      31812 |  177   823 |     96738|       0.27      12.96|
+Info:      40000 |     7343      32656 |  156   844 |     96188|       0.28      13.24|
+Info:      41000 |     7552      33447 |  209   791 |     95565|       0.28      13.52|
+Info:      42000 |     7790      34209 |  238   762 |     94991|       0.29      13.81|
+Info:      43000 |     8064      34935 |  274   726 |     94352|       0.26      14.07|
+Info:      44000 |     8247      35752 |  183   817 |     93663|       0.30      14.37|
+Info:      45000 |     8452      36547 |  205   795 |     93040|       0.26      14.63|
+Info:      46000 |     8641      37358 |  189   811 |     92345|       0.27      14.90|
+Info:      47000 |     8853      38146 |  212   788 |     91657|       0.27      15.17|
+Info:      48000 |     9047      38952 |  194   806 |     91071|       0.29      15.45|
+Info:      49000 |     9252      39742 |  205   790 |     90495|       0.29      15.75|
+Info:      50000 |     9446      40548 |  194   806 |     89888|       0.27      16.02|
+Info:      51000 |     9624      41345 |  178   797 |     89135|       0.30      16.32|
+Info:      52000 |     9824      42118 |  200   773 |     88620|       0.31      16.63|
+Info:      53000 |    10030      42898 |  206   780 |     87911|       0.29      16.92|
+Info:      54000 |    10204      43700 |  174   802 |     87203|       0.28      17.19|
+Info:      55000 |    10391      44490 |  187   790 |     86437|       0.27      17.47|
+Info:      56000 |    10610      45248 |  219   758 |     85755|       0.30      17.76|
+Info:      57000 |    10802      46040 |  192   792 |     84992|       0.33      18.09|
+Info:      58000 |    10998      46828 |  196   788 |     84300|       0.33      18.43|
+Info:      59000 |    11161      47654 |  163   826 |     83539|       0.32      18.75|
+Info:      60000 |    11372      48424 |  211   770 |     82815|       0.32      19.07|
+Info:      61000 |    11529      49233 |  157   809 |     82035|       0.31      19.38|
+Info:      62000 |    11743      49987 |  214   754 |     81472|       0.36      19.74|
+Info:      63000 |    11969      50726 |  226   739 |     80848|       0.33      20.07|
+Info:      64000 |    12134      51508 |  165   782 |     80095|       0.34      20.40|
+Info:      65000 |    12320      52268 |  186   760 |     79328|       0.36      20.76|
+Info:      66000 |    12492      53055 |  172   787 |     78742|       0.46      21.22|
+Info:      67000 |    12672      53833 |  180   778 |     77974|       0.43      21.65|
+Info:      68000 |    12906      54563 |  234   730 |     77296|       0.41      22.06|
+Info:      69000 |    13086      55338 |  180   775 |     76613|       0.35      22.41|
+Info:      70000 |    13280      56126 |  194   788 |     76002|       0.39      22.80|
+Info:      71000 |    13466      56915 |  186   789 |     75317|       0.35      23.15|
+Info:      72000 |    13663      57670 |  197   755 |     74789|       0.39      23.54|
+Info:      73000 |    13887      58397 |  224   727 |     74157|       0.37      23.91|
+Info:      74000 |    14120      59123 |  233   726 |     73456|       0.35      24.26|
+Info:      75000 |    14360      59845 |  240   722 |     72822|       0.44      24.71|
+Info:      76000 |    14601      60578 |  241   733 |     72145|       0.41      25.11|
+Info:      77000 |    14851      61285 |  250   707 |     71481|       0.38      25.50|
+Info:      78000 |    15049      62028 |  198   743 |     70768|       0.34      25.84|
+Info:      79000 |    15261      62798 |  212   770 |     70111|       0.45      26.29|
+Info:      80000 |    15498      63523 |  237   725 |     69491|       0.37      26.67|
+Info:      81000 |    15680      64316 |  182   793 |     68817|       0.43      27.09|
+Info:      82000 |    15854      65078 |  174   762 |     68027|       0.50      27.60|
+Info:      83000 |    16041      65854 |  187   776 |     67259|       0.37      27.97|
+Info:      84000 |    16248      66616 |  207   762 |     66651|       0.46      28.43|
+Info:      85000 |    16482      67367 |  234   751 |     65999|       0.41      28.84|
+Info:      86000 |    16675      68138 |  193   771 |     65262|       0.37      29.21|
+Info:      87000 |    16871      68907 |  196   769 |     64527|       0.36      29.57|
+Info:      88000 |    17057      69661 |  186   754 |     63758|       0.35      29.93|
+Info:      89000 |    17286      70421 |  229   760 |     63233|       0.46      30.39|
+Info:      90000 |    17499      71162 |  213   741 |     62534|       0.43      30.82|
+Info:      91000 |    17697      71922 |  198   760 |     61785|       0.37      31.19|
+Info:      92000 |    17928      72636 |  231   714 |     61218|       0.42      31.62|
+Info:      93000 |    18109      73371 |  181   735 |     60449|       0.33      31.94|
+Info:      94000 |    18373      74070 |  264   699 |     59962|       0.45      32.39|
+Info:      95000 |    18630      74800 |  257   730 |     59379|       0.44      32.83|
+Info:      96000 |    18841      75552 |  211   752 |     58653|       0.42      33.25|
+Info:      97000 |    19012      76292 |  171   740 |     57883|       0.40      33.65|
+Info:      98000 |    19206      77030 |  194   738 |     57159|       0.41      34.07|
+Info:      99000 |    19366      77792 |  160   762 |     56354|       0.43      34.50|
+Info:     100000 |    19604      78514 |  238   722 |     55785|       0.60      35.10|
+Info:     101000 |    19833      79258 |  229   744 |     55193|       0.54      35.64|
+Info:     102000 |    20040      79971 |  207   713 |     54466|       0.52      36.15|
+Info:     103000 |    20236      80730 |  196   759 |     53755|       0.43      36.58|
+Info:     104000 |    20478      81432 |  242   702 |     53065|       0.45      37.03|
+Info:     105000 |    20734      82127 |  256   695 |     52468|       0.51      37.54|
+Info:     106000 |    21006      82833 |  272   706 |     51881|       0.57      38.11|
+Info:     107000 |    21225      83544 |  219   711 |     51136|       0.43      38.54|
+Info:     108000 |    21491      84243 |  266   699 |     50494|       0.47      39.01|
+Info:     109000 |    21749      84898 |  258   655 |     49832|       0.44      39.45|
+Info:     110000 |    22002      85598 |  253   700 |     49201|       0.44      39.89|
+Info:     111000 |    22259      86284 |  257   686 |     48536|       0.45      40.34|
+Info:     112000 |    22621      86899 |  362   615 |     48158|       0.49      40.83|
+Info:     113000 |    22933      87544 |  312   645 |     47562|       0.40      41.23|
+Info:     114000 |    23265      88172 |  332   628 |     47065|       0.42      41.65|
+Info:     115000 |    23553      88812 |  288   640 |     46665|       0.46      42.11|
+Info:     116000 |    23898      89430 |  345   618 |     46355|       0.57      42.68|
+Info:     117000 |    24176      90075 |  278   645 |     45757|       0.40      43.08|
+Info:     118000 |    24443      90721 |  267   646 |     45105|       0.40      43.48|
+Info:     119000 |    24742      91385 |  299   664 |     44734|       0.47      43.96|
+Info:     120000 |    25083      92037 |  341   652 |     44212|       0.45      44.41|
+Info:     121000 |    25348      92662 |  265   625 |     43548|       0.42      44.83|
+Info:     122000 |    25606      93327 |  258   665 |     42878|       0.45      45.28|
+Info:     123000 |    25897      93939 |  291   612 |     42247|       0.40      45.67|
+Info:     124000 |    26124      94634 |  227   695 |     41537|       0.44      46.11|
+Info:     125000 |    26474      95284 |  350   650 |     41108|       0.69      46.81|
+Info:     126000 |    26759      95920 |  285   636 |     40516|       0.60      47.40|
+Info:     127000 |    26966      96558 |  207   638 |     39800|       0.47      47.87|
+Info:     128000 |    27221      97203 |  255   645 |     39128|       0.46      48.33|
+Info:     129000 |    27458      97864 |  237   661 |     38447|       0.49      48.82|
+Info:     130000 |    27775      98440 |  317   576 |     37967|       0.55      49.36|
+Info:     131000 |    28092      99063 |  317   623 |     37508|       0.61      49.98|
+Info:     132000 |    28433      99708 |  341   645 |     36955|       0.52      50.50|
+Info:     133000 |    28624     100363 |  191   655 |     36199|       0.44      50.94|
+Info:     134000 |    28921     100992 |  297   629 |     35658|       0.56      51.50|
+Info:     135000 |    29255     101574 |  334   582 |     35167|       0.48      51.97|
+Info:     136000 |    29492     102232 |  237   658 |     34565|       0.49      52.46|
+Info:     137000 |    29797     102905 |  305   673 |     34044|       0.66      53.12|
+Info:     138000 |    30170     103526 |  373   621 |     33696|       0.63      53.76|
+Info:     139000 |    30434     104205 |  264   679 |     33206|       0.46      54.22|
+Info:     140000 |    30758     104841 |  324   636 |     32722|       0.52      54.74|
+Info:     141000 |    31041     105495 |  283   654 |     32112|       0.49      55.23|
+Info:     142000 |    31297     106201 |  256   706 |     31508|       0.49      55.72|
+Info:     143000 |    31534     106834 |  237   633 |     30851|       0.45      56.17|
+Info:     144000 |    31835     107491 |  301   657 |     30236|       0.48      56.65|
+Info:     145000 |    32138     108106 |  303   615 |     29644|       0.49      57.13|
+Info:     146000 |    32435     108763 |  297   657 |     29116|       0.52      57.66|
+Info:     147000 |    32746     109368 |  311   605 |     28591|       0.51      58.16|
+Info:     148000 |    33003     110086 |  257   718 |     27962|       0.48      58.65|
+Info:     149000 |    33421     110668 |  418   582 |     27664|       0.74      59.39|
+Info:     150000 |    33850     111239 |  429   571 |     27332|       0.71      60.09|
+Info:     151000 |    34206     111842 |  356   603 |     26835|       0.58      60.67|
+Info:     152000 |    34553     112485 |  347   643 |     26344|       0.59      61.26|
+Info:     153000 |    34949     113081 |  396   596 |     25923|       0.72      61.98|
+Info:     154000 |    35174     113822 |  225   741 |     25219|       0.67      62.65|
+Info:     155000 |    35578     114418 |  404   596 |     24753|       0.60      63.25|
+Info:     156000 |    35738     114944 |  160   526 |     23960|       0.42      63.67|
+Info:     157000 |    35798     115552 |   60   608 |     23027|       0.48      64.15|
+Info:     158000 |    36157     116193 |  359   641 |     22612|       0.74      64.89|
+Info:     159000 |    36592     116758 |  435   565 |     22269|       0.79      65.68|
+Info:     160000 |    37050     117300 |  458   542 |     21946|       0.85      66.53|
+Info:     161000 |    37346     118004 |  296   704 |     21410|       0.63      67.15|
+Info:     162000 |    37609     118741 |  263   737 |     20749|       0.51      67.67|
+Info:     163000 |    37771     119579 |  162   838 |     20002|       0.54      68.21|
+Info:     164000 |    38106     120242 |  335   663 |     19472|       0.61      68.83|
+Info:     165000 |    38403     120945 |  297   703 |     18968|       0.64      69.47|
+Info:     166000 |    38494     121774 |   91   829 |     18099|       0.45      69.91|
+Info:     167000 |    38864     122404 |  370   630 |     17732|       0.75      70.67|
+Info:     168000 |    39276     122992 |  412   588 |     17418|       0.75      71.41|
+Info:     169000 |    39680     123588 |  404   596 |     17057|       0.85      72.26|
+Info:     170000 |    40115     124153 |  435   565 |     16728|       0.92      73.19|
+Info:     171000 |    40571     124697 |  456   544 |     16460|       1.40      74.59|
+Info:     172000 |    40722     125546 |  151   849 |     15651|       0.58      75.17|
+Info:     173000 |    40987     126281 |  265   735 |     14976|       0.61      75.78|
+Info:     174000 |    41348     126920 |  361   639 |     14499|       0.75      76.53|
+Info:     175000 |    41748     127520 |  400   600 |     14108|       0.73      77.26|
+Info:     176000 |    42148     128120 |  400   600 |     13692|       0.74      78.01|
+Info:     177000 |    42528     128740 |  380   620 |     13239|       0.80      78.81|
+Info:     178000 |    42968     129300 |  440   560 |     12972|       0.81      79.61|
+Info:     179000 |    43441     129827 |  473   527 |     12795|       0.75      80.36|
+Info:     180000 |    43934     130334 |  493   507 |     12526|       0.81      81.18|
+Info:     181000 |    44234     131020 |  300   686 |     11918|       0.53      81.70|
+Info:     182000 |    44549     131670 |  315   650 |     11579|       0.68      82.38|
+Info:     183000 |    44849     132327 |  300   657 |     11244|       0.72      83.10|
+Info:     184000 |    45252     132905 |  403   578 |     11024|       0.83      83.94|
+Info:     185000 |    45527     133576 |  275   671 |     10494|       0.80      84.74|
+Info:     186000 |    45807     134244 |  280   668 |      9896|       0.90      85.63|
+Info:     187000 |    46163     134843 |  356   599 |      9629|       0.72      86.36|
+Info:     188000 |    46476     135482 |  313   639 |      9164|       0.77      87.13|
+Info:     189000 |    46809     136098 |  333   616 |      8797|       0.77      87.90|
+Info:     190000 |    47163     136692 |  354   594 |      8404|       0.74      88.64|
+Info:     191000 |    47468     137337 |  305   645 |      7995|       0.73      89.37|
+Info:     192000 |    47894     137896 |  426   559 |      7783|       0.76      90.13|
+Info:     193000 |    48258     138506 |  364   610 |      7743|       0.66      90.79|
+Info:     194000 |    48622     139120 |  364   614 |      7451|       0.68      91.47|
+Info:     195000 |    48979     139725 |  357   605 |      6984|       0.75      92.21|
+Info:     196000 |    49285     140369 |  306   644 |      6571|       0.76      92.97|
+Info:     197000 |    49602     140999 |  317   630 |      6124|       1.00      93.97|
+Info:     198000 |    49942     141614 |  340   615 |      6128|       0.79      94.76|
+Info:     199000 |    50337     142210 |  395   596 |      5919|       0.79      95.55|
+Info:     200000 |    50721     142782 |  384   572 |      5562|       0.74      96.29|
+Info:     201000 |    51079     143386 |  358   604 |      5272|       0.79      97.08|
+Info:     202000 |    51477     143962 |  398   576 |      4967|       0.82      97.90|
+Info:     203000 |    51929     144487 |  452   525 |      4750|       0.71      98.61|
+Info:     204000 |    52373     145035 |  444   548 |      4817|       0.76      99.37|
+Info:     205000 |    52804     145583 |  431   548 |      4454|       0.79     100.16|
+Info:     206000 |    53197     146152 |  393   569 |      4176|       0.86     101.01|
+Info:     207000 |    53570     146758 |  373   606 |      4169|       0.96     101.98|
+Info:     208000 |    54005     147311 |  435   553 |      3978|       0.96     102.94|
+Info:     209000 |    54432     147856 |  427   545 |      3766|       1.41     104.35|
+Info:     210000 |    54881     148375 |  449   519 |      3437|       1.07     105.41|
+Info:     211000 |    55332     148906 |  451   531 |      3104|       1.22     106.64|
+Info:     212000 |    55828     149395 |  496   489 |      2918|       1.24     107.88|
+Info:     213000 |    56302     149901 |  474   506 |      2678|       1.89     109.77|
+Info:     214000 |    56748     150445 |  446   544 |      2457|       1.38     111.14|
+Info:     215000 |    57184     151005 |  436   560 |      2380|       1.62     112.76|
+Info:     216000 |    57616     151555 |  432   550 |      2142|       1.51     114.27|
+Info:     217000 |    58027     152134 |  411   579 |      2085|       1.44     115.71|
+Info:     218000 |    58475     152684 |  448   550 |      2079|       1.97     117.67|
+Info:     219000 |    58974     153179 |  499   495 |      1989|       2.38     120.05|
+Info:     220000 |    59447     153698 |  473   519 |      1927|       2.48     122.53|
+Info:     221000 |    59901     154225 |  454   527 |      1704|       2.74     125.27|
+Info:     222000 |    60366     154750 |  465   525 |      1574|       1.70     126.97|
+Info:     223000 |    60858     155252 |  492   502 |      1663|       2.58     129.54|
+Info:     224000 |    61330     155780 |  472   528 |      1594|       2.30     131.85|
+Info:     225000 |    61794     156315 |  464   535 |      1500|       2.19     134.03|
+Info:     226000 |    62272     156824 |  478   509 |      1358|       2.57     136.60|
+Info:     227000 |    62766     157326 |  494   502 |      1267|       1.47     138.07|
+Info:     228000 |    63251     157835 |  485   509 |      1155|       2.18     140.26|
+Info:     229000 |    63787     158294 |  536   459 |      1086|       2.71     142.97|
+Info:     230000 |    64290     158787 |  503   493 |       991|       2.54     145.50|
+Info:     231000 |    64703     159365 |  413   578 |       911|       2.04     147.54|
+Info:     232000 |    65195     159870 |  492   505 |       842|       3.96     151.50|
+Info:     233000 |    65735     160325 |  540   455 |       775|       4.35     155.85|
+Info:     234000 |    66288     160771 |  553   446 |      1052|       4.68     160.52|
+Info:     235000 |    66864     161195 |  576   424 |       925|       4.07     164.60|
+Info:     236000 |    67413     161646 |  549   451 |       835|       5.63     170.23|
+Info:     237000 |    67964     162095 |  551   449 |      1418|       5.31     175.53|
+Info:     238000 |    68484     162575 |  520   480 |      1277|       3.69     179.22|
+Info:     239000 |    69041     163018 |  557   443 |      1132|       4.70     183.92|
+Info:     240000 |    69586     163473 |  545   455 |      1016|       5.38     189.30|
+Info:     241000 |    70063     163996 |  477   523 |      2010|       3.07     192.37|
+Info:     242000 |    70474     164585 |  411   589 |      1771|       1.13     193.50|
+Info:     243000 |    70817     165242 |  343   657 |      1395|       1.56     195.06|
+Info:     244000 |    71213     165846 |  396   604 |      1054|       6.56     201.62|
+Info:     245000 |    71733     166326 |  520   480 |      1052|       5.52     207.13|
+Info:     246000 |    72295     166764 |  562   438 |      1094|       5.15     212.29|
+Info:     247000 |    72840     167219 |  545   455 |       966|       6.45     218.73|
+Info:     248000 |    73391     167666 |  551   447 |       900|      11.99     230.72|
+Info:     249000 |    73943     168113 |  552   447 |      1007|       6.75     237.47|
+Info:     250000 |    74446     168610 |  503   497 |       965|       2.18     239.65|
+Info:     251000 |    75016     169040 |  570   430 |       896|       8.90     248.55|
+Info:     252000 |    75512     169544 |  496   504 |       870|       6.47     255.02|
+Info:     253000 |    76093     169960 |  581   416 |       793|      14.43     269.45|
+Info:     254000 |    76561     170491 |  468   531 |       764|       7.94     277.39|
+Info:     255000 |    77154     170895 |  593   404 |       739|       9.48     286.87|
+Info:     256000 |    77722     171327 |  568   432 |       686|       8.73     295.60|
+Info:     257000 |    78250     171796 |  528   469 |       658|       6.27     301.87|
+Info:     258000 |    78796     172250 |  546   454 |       625|       3.90     305.76|
+Info:     259000 |    79421     172625 |  625   375 |       636|      11.89     317.65|
+Info:     260000 |    79966     173079 |  545   454 |       643|       7.68     325.33|
+Info:     261000 |    80467     173578 |  501   499 |       583|      12.56     337.89|
+Info:     262000 |    81016     174029 |  549   451 |       491|      12.88     350.77|
+Info:     263000 |    81608     174434 |  592   405 |       428|      16.22     366.99|
+Info:     264000 |    82179     174858 |  571   424 |       345|      20.79     387.78|
+Info:     265000 |    82735     175302 |  556   444 |       447|       9.17     396.95|
+Info:     266000 |    83280     175757 |  545   455 |       423|      13.09     410.03|
+Info:     267000 |    83807     176230 |  527   473 |       426|      17.35     427.39|
+Info:     268000 |    84386     176651 |  579   421 |       462|      17.79     445.18|
+Info:     269000 |    84869     177168 |  483   517 |       338|      13.40     458.58|
+Info:     270000 |    85398     177637 |  529   469 |       355|      18.43     477.00|
+Info:     271000 |    85927     178108 |  529   471 |       300|      12.03     489.03|
+Info:     272000 |    86544     178491 |  617   383 |       304|      22.78     511.82|
+Info:     273000 |    87116     178918 |  572   427 |       170|      33.06     544.88|
+Info:     274000 |    87491     179542 |  375   624 |       838|       1.17     546.05|
+Info:     275000 |    87854     180179 |  363   637 |       476|       1.12     547.17|
+Info:     276000 |    88372     180661 |  518   482 |       308|      13.61     560.78|
+Info:     277000 |    88944     181089 |  572   428 |       229|      19.82     580.61|
+Info:     278000 |    89429     181604 |  485   515 |       196|      27.29     607.90|
+Info:     279000 |    90037     181995 |  608   391 |       187|      65.78     673.68|
+Info:     280000 |    90619     182413 |  582   418 |       150|      59.13     732.81|
+Info:     281000 |    91200     182830 |  581   417 |        95|      79.21     812.01|
+Info:     282000 |    91840     183190 |  640   360 |        80|     112.82     924.84|
+Info:     283000 |    92410     183619 |  570   429 |        60|      18.42     943.26|
+Info:     284000 |    93064     183964 |  654   345 |        78|      66.33    1009.59|
+Info:     285000 |    93718     184310 |  654   346 |        74|      76.36    1085.95|
+Info:     286000 |    94357     184671 |  639   361 |       296|      75.31    1161.25|
+Info:     287000 |    94859     185167 |  502   496 |        31|     108.68    1269.93|
+Info:     287862 |    95403     185485 |  544   318 |         0|      32.97    1302.90|
+Info: Routing complete.
+Info: Router1 time 1302.90s
+Info: Checksum: 0xeedb90a5
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_dut.g_lane[0].u_lane.g_peak1.u_peak.u_ofifo.rp_TRELLIS_FF_Q_DI_LUT4_B_Z_TRELLIS_FF_DI_Q_TRELLIS_FF_Q.Q
+Info:  1.4  1.9    Net u_dut.g_lane[0].u_lane.g_peak1.u_peak.u_ofifo.rp_TRELLIS_FF_Q_DI_LUT4_B_Z_TRELLIS_FF_DI_Q[1] budget 0.295000 ns (90,44) -> (91,42)
+Info:                Sink u_dut.g_lane[0].u_lane.g_peak1.u_peak.u_ofifo.mem.0.2$DPRAM_COMB1.B
+Info:  0.2  2.2  Source u_dut.g_lane[0].u_lane.g_peak1.u_peak.u_ofifo.mem.0.2$DPRAM_COMB1.F
+Info:  0.9  3.0    Net d_data[9] budget 0.295000 ns (91,42) -> (91,43)
+Info:                Sink u_dut.g_lane[0].u_lane.g_peak1.u_peak.m_depth_tuser_LUT4_D_A_LUT4_Z.B
+Info:                Defined in:
+Info:                  rtl/pnr_flash_wrapper.sv:119.74-132.4
+Info:                  rtl/dtof_flash_top.sv:54.34-54.52
+Info:  0.2  3.3  Source u_dut.g_lane[0].u_lane.g_peak1.u_peak.m_depth_tuser_LUT4_D_A_LUT4_Z.F
+Info:  1.8  5.1    Net u_dut.g_lane[0].u_lane.g_peak1.u_peak.m_depth_tuser_LUT4_D_A[0] budget 0.294000 ns (91,43) -> (93,50)
+Info:                Sink u_dut.g_lane[0].u_lane.g_peak1.u_peak.m_depth_tuser_LUT4_D.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.3  Source u_dut.g_lane[0].u_lane.g_peak1.u_peak.m_depth_tuser_LUT4_D.F
+Info:  0.8  6.1    Net u_dut.g_lane[0].u_lane.g_peak1.u_peak.m_depth_tuser_LUT4_D_Z[0] budget 0.368000 ns (93,50) -> (94,50)
+Info:                Sink u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4  6.5  Source u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0  6.5    Net u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D0 budget 0.000000 ns (94,50) -> (94,50)
+Info:                Sink u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.50-157.52
+Info:  0.2  6.7  Source u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.0  6.7    Net u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0 budget 0.000000 ns (94,50) -> (94,50)
+Info:                Sink u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.66-157.68
+Info:  0.2  7.0  Source u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.0  8.0    Net u_dut.g_lane[1].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z[0] budget 0.367000 ns (94,50) -> (94,56)
+Info:                Sink u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.3  Source u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  8.3    Net u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT budget 0.367000 ns (94,56) -> (94,56)
+Info:                Sink u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.46-157.48
+Info:  0.2  8.4  Source u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0  8.4    Net u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1 budget 0.000000 ns (94,56) -> (94,56)
+Info:                Sink u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:  0.2  8.7  Source u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.0  8.7    Net u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1 budget 0.000000 ns (94,56) -> (94,56)
+Info:                Sink u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:  0.2  8.9  Source u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.4 10.3    Net u_dut.g_lane[2].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z[0] budget 0.441000 ns (94,56) -> (113,56)
+Info:                Sink u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.6  Source u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0 10.6    Net u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_ALUT budget 0.441000 ns (113,56) -> (113,56)
+Info:                Sink u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.46-157.48
+Info:  0.2 10.7  Source u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 10.7    Net u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1 budget 0.000000 ns (113,56) -> (113,56)
+Info:                Sink u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:  0.2 11.0  Source u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.0 11.0    Net u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z budget 0.000000 ns (113,56) -> (113,56)
+Info:                Sink u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:  0.2 11.2  Source u_dut.g_lane[3].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.9 12.2    Net u_dut.g_lane[4].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z[0] budget 0.514000 ns (113,56) -> (114,56)
+Info:                Sink u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.4  Source u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0 12.4    Net u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT budget 0.514000 ns (114,56) -> (114,56)
+Info:                Sink u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.46-157.48
+Info:  0.2 12.6  Source u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 12.6    Net u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1 budget 0.000000 ns (114,56) -> (114,56)
+Info:                Sink u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.62-157.64
+Info:  0.2 12.8  Source u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.0 12.8    Net u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1 budget 0.000000 ns (114,56) -> (114,56)
+Info:                Sink u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.70-157.72
+Info:  0.2 13.1  Source u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.0 14.1    Net u_dut.g_lane[5].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z[0] budget 0.588000 ns (114,56) -> (114,57)
+Info:                Sink u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 14.3  Source u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0 14.3    Net u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT budget 0.587000 ns (114,57) -> (114,57)
+Info:                Sink u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.30-157.32
+Info:  0.2 14.5  Source u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 14.5    Net u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1 budget 0.000000 ns (114,57) -> (114,57)
+Info:                Sink u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.54-157.56
+Info:  0.2 14.7  Source u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.0 14.7    Net u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D0 budget 0.000000 ns (114,57) -> (114,57)
+Info:                Sink u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:157.66-157.68
+Info:  0.2 15.0  Source u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.6 15.6    Net u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z[0] budget 0.661000 ns (114,57) -> (114,59)
+Info:                Sink u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z_LUT4_A.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 15.8  Source u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z_LUT4_A.F
+Info:  0.0 15.8    Net u_dut.g_lane[7].u_lane.g_peak1.u_peak.m_depth_tuser_PFUMX_C0_ALUT budget 0.661000 ns (114,59) -> (114,59)
+Info:                Sink u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z_LUT4_A_1.F1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:133.22-133.24
+Info:  0.2 16.0  Source u_dut.g_lane[6].u_lane.g_peak1.u_peak.m_depth_tuser_L6MUX21_SD_Z_LUT4_A_1.OFX
+Info:  0.4 16.4    Net acc0_TRELLIS_FF_Q_6_DI budget 0.661000 ns (114,59) -> (114,59)
+Info:                Sink acc0_TRELLIS_FF_Q_6.M
+Info:                Defined in:
+Info:                  rtl/pnr_flash_wrapper.sv:150.39-150.67
+Info:  0.0 16.4  Setup acc0_TRELLIS_FF_Q_6.M
+Info: 6.1 ns logic, 10.3 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source rst$tr_io.O
+Info:  9.2  9.2    Net rst$TRELLIS_IO_IN budget 12.909000 ns (126,62) -> (77,2)
+Info:                Sink g_src[0].plen_TRELLIS_FF_Q_4.LSR
+Info:                Defined in:
+Info:                  rtl/pnr_flash_wrapper.sv:119.74-132.4
+Info:                  rtl/dtof_flash_top.sv:28.34-28.37
+Info:  0.4  9.6  Setup g_src[0].plen_TRELLIS_FF_Q_4.LSR
+Info: 0.4 ns logic, 9.2 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source led1_TRELLIS_FF_Q.Q
+Info:  3.5  4.0    Net led1$TRELLIS_IO_OUT budget 12.808000 ns (54,17) -> (0,17)
+Info:                Sink led1$tr_io.I
+Info:                Defined in:
+Info:                  rtl/pnr_flash_wrapper.sv:14.16-14.20
+Info: 0.5 ns logic, 3.5 ns routing
+
+Warning: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 61.06 MHz (FAIL at 75.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 9.63 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 4.03 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 127 endpoint(s)
+Info:          + represents [1,127) endpoint(s)
+Info: [ -3044,  -2271) |+
+Info: [ -2271,  -1498) |+
+Info: [ -1498,   -725) |+
+Info: [  -725,     48) |+
+Info: [    48,    821) |*+
+Info: [   821,   1594) |**+
+Info: [  1594,   2367) |*****+
+Info: [  2367,   3140) |*******+
+Info: [  3140,   3913) |*************+
+Info: [  3913,   4686) |*********************+
+Info: [  4686,   5459) |******************************+
+Info: [  5459,   6232) |*************************************+
+Info: [  6232,   7005) |***********************************+
+Info: [  7005,   7778) |************************+
+Info: [  7778,   8551) |**********************+
+Info: [  8551,   9324) |****************************+
+Info: [  9324,  10097) |**********************************+
+Info: [ 10097,  10870) |******************************+
+Info: [ 10870,  11643) |******************************************+
+Info: [ 11643,  12416) |************************************************************ 
+1 warning, 0 errors
+
+Info: Program finished normally.

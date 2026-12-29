@@ -1,0 +1,666 @@
+{
+ "cases": 110,
+ "matches": 110,
+ "rows": [
+  {
+   "case": "c420_astronaut_1x1_q1",
+   "golden": "48d5d6300725138959380d5baaf14060ed86b035fbc62f128e270e3cf1e5de46",
+   "pillow": "48d5d6300725138959380d5baaf14060ed86b035fbc62f128e270e3cf1e5de46",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_1x1_q30",
+   "golden": "157d4cf26834467419357e6ff34af3da42cdfdf3ca2d37daacb89a1d818f280d",
+   "pillow": "157d4cf26834467419357e6ff34af3da42cdfdf3ca2d37daacb89a1d818f280d",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_1x1_q75",
+   "golden": "65f1fd03ed2fc7687b83d69e247c062d6a178c92d3aec93da3441bf87cad7aaa",
+   "pillow": "65f1fd03ed2fc7687b83d69e247c062d6a178c92d3aec93da3441bf87cad7aaa",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_1x1_rq",
+   "golden": "0b1821ebae0033c867edb00f27618aed585d1cc0382fc577cd48b357c65ecbfc",
+   "pillow": "0b1821ebae0033c867edb00f27618aed585d1cc0382fc577cd48b357c65ecbfc",
+   "match": true
+  },
+  {
+   "case": "c420_china_1x1_q100",
+   "golden": "f191c1323b97e3eca274a91f6f6042a4b4b88ea769b1c924ca878201c7694bac",
+   "pillow": "f191c1323b97e3eca274a91f6f6042a4b4b88ea769b1c924ca878201c7694bac",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_2x2_q1",
+   "golden": "823426bdde8279ac53e907eab7b2bbbf8841e8af9be38f6f51d9cd8509a0f521",
+   "pillow": "823426bdde8279ac53e907eab7b2bbbf8841e8af9be38f6f51d9cd8509a0f521",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_2x2_q30",
+   "golden": "82843c364b2de68a16c95a7464130ac0f35c46df0a74ae676440a44fd8b426bb",
+   "pillow": "82843c364b2de68a16c95a7464130ac0f35c46df0a74ae676440a44fd8b426bb",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_2x2_rq",
+   "golden": "d0953611ac2a9685dfca4e39230bed5e1b04c9c8347ac5c0ac27ec5d47f601d9",
+   "pillow": "d0953611ac2a9685dfca4e39230bed5e1b04c9c8347ac5c0ac27ec5d47f601d9",
+   "match": true
+  },
+  {
+   "case": "c420_china_2x2_q95",
+   "golden": "4a2fef293f5d006b6a02e825a5169cf3e993132fdab3b005f3a10f1a8e5e7ff0",
+   "pillow": "4a2fef293f5d006b6a02e825a5169cf3e993132fdab3b005f3a10f1a8e5e7ff0",
+   "match": true
+  },
+  {
+   "case": "c420_flower_2x2_q100",
+   "golden": "0acabb0dd97ffad2842249f8b06966509409fd18fd454a6727439b9239be2543",
+   "pillow": "0acabb0dd97ffad2842249f8b06966509409fd18fd454a6727439b9239be2543",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_7x5_q1",
+   "golden": "7e3b8b51167ebd1ad1abfe4979e26cf1189323bdfc21208a53d960cb2e80b3dd",
+   "pillow": "7e3b8b51167ebd1ad1abfe4979e26cf1189323bdfc21208a53d960cb2e80b3dd",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_7x5_rq",
+   "golden": "c7aa343837e7f899180e68fb9416efb664bbe0777db0c2fc89db4abb27513608",
+   "pillow": "c7aa343837e7f899180e68fb9416efb664bbe0777db0c2fc89db4abb27513608",
+   "match": true
+  },
+  {
+   "case": "c420_china_7x5_q75",
+   "golden": "c7a3acff3bb8ceb63a8419c522001cb12d1ce28d2b803c2a0513343c8565c3c2",
+   "pillow": "c7a3acff3bb8ceb63a8419c522001cb12d1ce28d2b803c2a0513343c8565c3c2",
+   "match": true
+  },
+  {
+   "case": "c420_flower_7x5_q95",
+   "golden": "2ad9fc8b281526d589470700eb2cdda0b63ccf04916e69531b011dc0b287be6b",
+   "pillow": "2ad9fc8b281526d589470700eb2cdda0b63ccf04916e69531b011dc0b287be6b",
+   "match": true
+  },
+  {
+   "case": "c420_noise_7x5_q100",
+   "golden": "4a2cc8e141e09ee03125542a88c2d79b405c47a9e91f48bdf80ce565d07ce3cf",
+   "pillow": "4a2cc8e141e09ee03125542a88c2d79b405c47a9e91f48bdf80ce565d07ce3cf",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_8x8_rq",
+   "golden": "47a89d80d53e10dd39e0beca479eece7306c6400dc88957a5d36435cadf6292c",
+   "pillow": "47a89d80d53e10dd39e0beca479eece7306c6400dc88957a5d36435cadf6292c",
+   "match": true
+  },
+  {
+   "case": "c420_china_8x8_q30",
+   "golden": "57ce1dc86cd5bc4bb7a5f62e59763d59de8fc7acc3d36649ce470db3bf995c44",
+   "pillow": "57ce1dc86cd5bc4bb7a5f62e59763d59de8fc7acc3d36649ce470db3bf995c44",
+   "match": true
+  },
+  {
+   "case": "c420_flower_8x8_q75",
+   "golden": "e3c8b41e5d10e6eae21d684f5e864afb6ca371b39d25ffc9b5f28dfa19037194",
+   "pillow": "e3c8b41e5d10e6eae21d684f5e864afb6ca371b39d25ffc9b5f28dfa19037194",
+   "match": true
+  },
+  {
+   "case": "c420_noise_8x8_q95",
+   "golden": "fc1337e234ecd421beca692603e845d2074e0007e7a13d67202e3a48c0ff308f",
+   "pillow": "fc1337e234ecd421beca692603e845d2074e0007e7a13d67202e3a48c0ff308f",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_8x8_rq",
+   "golden": "93558c6579dc4a7b616731c257ca7b662bf6103d9031dd2c6d7658b86954b487",
+   "pillow": "93558c6579dc4a7b616731c257ca7b662bf6103d9031dd2c6d7658b86954b487",
+   "match": true
+  },
+  {
+   "case": "c420_china_9x1_q1",
+   "golden": "0a4709d0e16f9e9aa8952f67cfd77556e011a7ba3694d38fb026b15294960605",
+   "pillow": "0a4709d0e16f9e9aa8952f67cfd77556e011a7ba3694d38fb026b15294960605",
+   "match": true
+  },
+  {
+   "case": "c420_flower_9x1_q30",
+   "golden": "02e1eeb5d9a78695fc0cf41f06685db3d4f4a9f78f2b7e3ec46541a181e614a2",
+   "pillow": "02e1eeb5d9a78695fc0cf41f06685db3d4f4a9f78f2b7e3ec46541a181e614a2",
+   "match": true
+  },
+  {
+   "case": "c420_noise_9x1_q75",
+   "golden": "d9f28a3aa294ae9604352ea7a75f1f2b95c3d044b248bce940d71a08e574503c",
+   "pillow": "d9f28a3aa294ae9604352ea7a75f1f2b95c3d044b248bce940d71a08e574503c",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_9x1_rq",
+   "golden": "845da25d13e508ad57218226f0fbbb16c7a83b785805156c7a84d79b190fe7ae",
+   "pillow": "845da25d13e508ad57218226f0fbbb16c7a83b785805156c7a84d79b190fe7ae",
+   "match": true
+  },
+  {
+   "case": "c420_checker_9x1_q100",
+   "golden": "692bab5ec7ed263fe5d2c2b02372c40c8b6cd34ab925eed40bd698eb95df2827",
+   "pillow": "692bab5ec7ed263fe5d2c2b02372c40c8b6cd34ab925eed40bd698eb95df2827",
+   "match": true
+  },
+  {
+   "case": "c420_flower_15x17_q1",
+   "golden": "b425d1de76bde715bbfc76c6def6005c16cc5bd444df470a63d5e17be3f3a5d6",
+   "pillow": "b425d1de76bde715bbfc76c6def6005c16cc5bd444df470a63d5e17be3f3a5d6",
+   "match": true
+  },
+  {
+   "case": "c420_noise_15x17_q30",
+   "golden": "11369a8534b54ac78d340d2d4983cfd1acb2f21b2f5d6918d33692c92dab9365",
+   "pillow": "11369a8534b54ac78d340d2d4983cfd1acb2f21b2f5d6918d33692c92dab9365",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_15x17_rq",
+   "golden": "d49ad497a4f662044d33ca9d8c8047911870c766dd6faf91f5c2210ffb212638",
+   "pillow": "d49ad497a4f662044d33ca9d8c8047911870c766dd6faf91f5c2210ffb212638",
+   "match": true
+  },
+  {
+   "case": "c420_checker_15x17_q95",
+   "golden": "ea4f5b8ca4962acbd5c06ffe4f66a1db1d3f0461e9910ea1b328103604fa8282",
+   "pillow": "ea4f5b8ca4962acbd5c06ffe4f66a1db1d3f0461e9910ea1b328103604fa8282",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_15x17_q100",
+   "golden": "91ea585efe12c42b352ae62fada8fd2451fcf125eb0795384667c3309e16883f",
+   "pillow": "91ea585efe12c42b352ae62fada8fd2451fcf125eb0795384667c3309e16883f",
+   "match": true
+  },
+  {
+   "case": "c420_noise_16x16_q1",
+   "golden": "d31b6dc2f8ba1d70dba3dcd775779bd92084e9e2c6f246f21c44a3eefcb96ada",
+   "pillow": "d31b6dc2f8ba1d70dba3dcd775779bd92084e9e2c6f246f21c44a3eefcb96ada",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_16x16_rq",
+   "golden": "cc00a7a592fa31c69de7187bada05d6c1b7d855a8eafedfd51d1fe8368f19bec",
+   "pillow": "cc00a7a592fa31c69de7187bada05d6c1b7d855a8eafedfd51d1fe8368f19bec",
+   "match": true
+  },
+  {
+   "case": "c420_checker_16x16_q75",
+   "golden": "fd47e691946dd58b5dd9cb0256019b1d9b17834332a5832b7d435d3ef05d1994",
+   "pillow": "fd47e691946dd58b5dd9cb0256019b1d9b17834332a5832b7d435d3ef05d1994",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_16x16_q95",
+   "golden": "fa7257551061e395064b63fef628efbeddeaa2de1ffb4e9705e3d2e0e3aeb9c4",
+   "pillow": "fa7257551061e395064b63fef628efbeddeaa2de1ffb4e9705e3d2e0e3aeb9c4",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_16x16_q100",
+   "golden": "c6dc3e15cae122f316ac8156f3628549b0e74794e2f10206712650ab1a594787",
+   "pillow": "c6dc3e15cae122f316ac8156f3628549b0e74794e2f10206712650ab1a594787",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_17x23_rq",
+   "golden": "adbfb2c98240b5982f0c1aacbac6d525431c1a0176f0ad683057ffec4609bb46",
+   "pillow": "adbfb2c98240b5982f0c1aacbac6d525431c1a0176f0ad683057ffec4609bb46",
+   "match": true
+  },
+  {
+   "case": "c420_checker_17x23_q30",
+   "golden": "06a8a79672a883d14028fb4d6f2dfcfee935442e07f9acde7b1e6ca0609c7ca8",
+   "pillow": "06a8a79672a883d14028fb4d6f2dfcfee935442e07f9acde7b1e6ca0609c7ca8",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_17x23_q75",
+   "golden": "a3bca2d6a1a621f362ca45decb6e45f11f9280aacc24ab2ad35c2cc6259e6939",
+   "pillow": "a3bca2d6a1a621f362ca45decb6e45f11f9280aacc24ab2ad35c2cc6259e6939",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_17x23_q95",
+   "golden": "95b61085ddd308eb2cf214907619e9ada9110559991a83425878bc7ae14fb791",
+   "pillow": "95b61085ddd308eb2cf214907619e9ada9110559991a83425878bc7ae14fb791",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_17x23_rq",
+   "golden": "112b7ce195d7aa6e43accbe43bc300db82051c31d6c731afefdbaa87467ac717",
+   "pillow": "112b7ce195d7aa6e43accbe43bc300db82051c31d6c731afefdbaa87467ac717",
+   "match": true
+  },
+  {
+   "case": "c420_checker_31x33_q1",
+   "golden": "e8ae3de54f621bf28578b7471b1677dfe6b52ca18645934e7d23a7e8733d9e85",
+   "pillow": "e8ae3de54f621bf28578b7471b1677dfe6b52ca18645934e7d23a7e8733d9e85",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_31x33_q30",
+   "golden": "1f1b0d8c77bb4cef8af3ac30b4defe4a25750d4422b1f148b46b40c332ad4c3f",
+   "pillow": "1f1b0d8c77bb4cef8af3ac30b4defe4a25750d4422b1f148b46b40c332ad4c3f",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_31x33_q75",
+   "golden": "29065c82a87c1008bfbf199e8c2464043a735bb263f9b9ffb43600e579cfd6d5",
+   "pillow": "29065c82a87c1008bfbf199e8c2464043a735bb263f9b9ffb43600e579cfd6d5",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_31x33_rq",
+   "golden": "83cc8bece512335370560ed38be7e6c70729cf08bd51b7e93ed12c94ae23f012",
+   "pillow": "83cc8bece512335370560ed38be7e6c70729cf08bd51b7e93ed12c94ae23f012",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_31x33_q100",
+   "golden": "d5e71d279318db404e9b249d873517e0d265359ae339784659b07b7abc02a508",
+   "pillow": "d5e71d279318db404e9b249d873517e0d265359ae339784659b07b7abc02a508",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_33x9_q1",
+   "golden": "39b47fd1526b14f036301ba2bec059891ea954185007afb7f00905ef6d55733d",
+   "pillow": "39b47fd1526b14f036301ba2bec059891ea954185007afb7f00905ef6d55733d",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_33x9_q30",
+   "golden": "b197c29f8b4c765c90288aa3c0e08db0cde44c01f4b62d2bc2d10b72dfc9adde",
+   "pillow": "b197c29f8b4c765c90288aa3c0e08db0cde44c01f4b62d2bc2d10b72dfc9adde",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_33x9_rq",
+   "golden": "94e30bae16699d6b00c1304f4b1fd6aee8bc35883b37992107b1fd29b1f1f7f3",
+   "pillow": "94e30bae16699d6b00c1304f4b1fd6aee8bc35883b37992107b1fd29b1f1f7f3",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_33x9_q95",
+   "golden": "40f8fd4c27954ab6415e5862241391cdbc23732b78948d4a09dc229409dfe9ca",
+   "pillow": "40f8fd4c27954ab6415e5862241391cdbc23732b78948d4a09dc229409dfe9ca",
+   "match": true
+  },
+  {
+   "case": "c420_china_33x9_q100",
+   "golden": "d32a482d45f6d4fdae478ee5aa4e0890ab3dc25548faa23ec1e90c9a1353472b",
+   "pillow": "d32a482d45f6d4fdae478ee5aa4e0890ab3dc25548faa23ec1e90c9a1353472b",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_64x64_q1",
+   "golden": "0909bbc556c7f904bf0849f290ca409457c213334b79d57929721c1a19e208a3",
+   "pillow": "0909bbc556c7f904bf0849f290ca409457c213334b79d57929721c1a19e208a3",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_64x64_rq",
+   "golden": "4aca8a4daa978b66938e6302544293c03452bad7f1c05522cb40afb858b1961b",
+   "pillow": "4aca8a4daa978b66938e6302544293c03452bad7f1c05522cb40afb858b1961b",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_64x64_q75",
+   "golden": "fb58f1a03ac5398a3e6e47d337117a5c432c27ce2c127084d38116e6423786f4",
+   "pillow": "fb58f1a03ac5398a3e6e47d337117a5c432c27ce2c127084d38116e6423786f4",
+   "match": true
+  },
+  {
+   "case": "c420_china_64x64_q95",
+   "golden": "5cbca5282eaffa5d033aad9fe028672ba8f10f1bb373e2f332dabcc52aaabbcd",
+   "pillow": "5cbca5282eaffa5d033aad9fe028672ba8f10f1bb373e2f332dabcc52aaabbcd",
+   "match": true
+  },
+  {
+   "case": "c420_flower_64x64_q100",
+   "golden": "51366c729c0f201cb7e4825764bb0caa8f8b62f6d93f220cc1f03686c363603a",
+   "pillow": "51366c729c0f201cb7e4825764bb0caa8f8b62f6d93f220cc1f03686c363603a",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_101x77_rq",
+   "golden": "ef6e95954b507ffc6c2298bfc6c034bacbd6f2ffa313b7c5128de2844c8c0cf3",
+   "pillow": "ef6e95954b507ffc6c2298bfc6c034bacbd6f2ffa313b7c5128de2844c8c0cf3",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_101x77_q30",
+   "golden": "aebaf3d5d0b6bebac1590062fe210f97c7b63feee52574b1577424af24816888",
+   "pillow": "aebaf3d5d0b6bebac1590062fe210f97c7b63feee52574b1577424af24816888",
+   "match": true
+  },
+  {
+   "case": "c420_china_101x77_q75",
+   "golden": "7d33bfd08d647cb948be3f117ca211cd302b30cb5007bc81f3f802362fb2a9d2",
+   "pillow": "7d33bfd08d647cb948be3f117ca211cd302b30cb5007bc81f3f802362fb2a9d2",
+   "match": true
+  },
+  {
+   "case": "c420_flower_101x77_q95",
+   "golden": "d38f4f0f205f802b895de35b8bef9639e89fded793bd5de6da1e94051e9e249c",
+   "pillow": "d38f4f0f205f802b895de35b8bef9639e89fded793bd5de6da1e94051e9e249c",
+   "match": true
+  },
+  {
+   "case": "c420_noise_101x77_rq",
+   "golden": "d95574b83f2bb77b11815de294eb5a4ac1a69787ea54eb4e0bc6bdd4c04a21ed",
+   "pillow": "d95574b83f2bb77b11815de294eb5a4ac1a69787ea54eb4e0bc6bdd4c04a21ed",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_250x3_q1",
+   "golden": "34ddb95daff393bbd8efe4c69ffdb6a5c8cc2f68225325aaa6f73fbd73d3ad80",
+   "pillow": "34ddb95daff393bbd8efe4c69ffdb6a5c8cc2f68225325aaa6f73fbd73d3ad80",
+   "match": true
+  },
+  {
+   "case": "c420_china_250x3_q30",
+   "golden": "0e58a078ba99cab26e3e891e8fbe36ceb1a886f3777099d8bedfa164eb209dd2",
+   "pillow": "0e58a078ba99cab26e3e891e8fbe36ceb1a886f3777099d8bedfa164eb209dd2",
+   "match": true
+  },
+  {
+   "case": "c420_flower_250x3_q75",
+   "golden": "7ccd991cd672067fd6c040f211a5fad413fb9613126eeb2162d86918ce252086",
+   "pillow": "7ccd991cd672067fd6c040f211a5fad413fb9613126eeb2162d86918ce252086",
+   "match": true
+  },
+  {
+   "case": "c420_noise_250x3_rq",
+   "golden": "d1c0a741e85cd993ccadf826539b379b851334a6a862041fa792c8e2075ead0f",
+   "pillow": "d1c0a741e85cd993ccadf826539b379b851334a6a862041fa792c8e2075ead0f",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_250x3_q100",
+   "golden": "d3b2d45fd235f0254f2ee5d1945124ee27f866fe69c47607ed1a8795a3e3bc01",
+   "pillow": "d3b2d45fd235f0254f2ee5d1945124ee27f866fe69c47607ed1a8795a3e3bc01",
+   "match": true
+  },
+  {
+   "case": "c420_china_3x250_q1",
+   "golden": "3625c737d92a31b2aab0acfa23f0499a46658ef91c84fd130230df13b9758184",
+   "pillow": "3625c737d92a31b2aab0acfa23f0499a46658ef91c84fd130230df13b9758184",
+   "match": true
+  },
+  {
+   "case": "c420_flower_3x250_q30",
+   "golden": "73e23c1717fff1ada9a23a5f535fdf43255faefebf5eb516b6823687d5481453",
+   "pillow": "73e23c1717fff1ada9a23a5f535fdf43255faefebf5eb516b6823687d5481453",
+   "match": true
+  },
+  {
+   "case": "c420_noise_3x250_rq",
+   "golden": "8ad94860357b74fb676459d4709ead7cbe2c9ac168f72f1658e553ba797b76ee",
+   "pillow": "8ad94860357b74fb676459d4709ead7cbe2c9ac168f72f1658e553ba797b76ee",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_3x250_q95",
+   "golden": "ba0cea90c48394cce7b45cb9a54c893fd5381bd3d9c9ec35f7025a971b135d41",
+   "pillow": "ba0cea90c48394cce7b45cb9a54c893fd5381bd3d9c9ec35f7025a971b135d41",
+   "match": true
+  },
+  {
+   "case": "c420_checker_3x250_q100",
+   "golden": "1874754f3dab172cf33fd22efda1c599c241881a1f9393fe5eb558b3cf544e7e",
+   "pillow": "1874754f3dab172cf33fd22efda1c599c241881a1f9393fe5eb558b3cf544e7e",
+   "match": true
+  },
+  {
+   "case": "c420_flower_512x512_q1",
+   "golden": "145b70eada61988d7986cfc702618f31ecea7cf7f586ebda990f786463bee284",
+   "pillow": "145b70eada61988d7986cfc702618f31ecea7cf7f586ebda990f786463bee284",
+   "match": true
+  },
+  {
+   "case": "c420_noise_512x512_rq",
+   "golden": "2634331848caf0949fac9cc4388795e0d113747c036f13e60b4236b6f94d35be",
+   "pillow": "2634331848caf0949fac9cc4388795e0d113747c036f13e60b4236b6f94d35be",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_512x512_q75",
+   "golden": "d6445c208333072c8d56e5f48d2214e5210bc9ea493fc41d164448d84acdbafa",
+   "pillow": "d6445c208333072c8d56e5f48d2214e5210bc9ea493fc41d164448d84acdbafa",
+   "match": true
+  },
+  {
+   "case": "c420_checker_512x512_q95",
+   "golden": "55813a1d49a4b8cca05badc233b12360c4601a1b0565732c447c439064e08126",
+   "pillow": "55813a1d49a4b8cca05badc233b12360c4601a1b0565732c447c439064e08126",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_512x512_q100",
+   "golden": "43ea603c3b43517bced0364d7101a23dd7fc83e79a0faf5b2da57423298b7b33",
+   "pillow": "43ea603c3b43517bced0364d7101a23dd7fc83e79a0faf5b2da57423298b7b33",
+   "match": true
+  },
+  {
+   "case": "c420_noise_640x427_rq",
+   "golden": "5765f9d93e5523b18b0b0f886856b1454cf9f6d9f8dc1f79e3e9363c066dd614",
+   "pillow": "5765f9d93e5523b18b0b0f886856b1454cf9f6d9f8dc1f79e3e9363c066dd614",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_640x427_q30",
+   "golden": "7470ed41544c82578865ac39217245d23e4bb76fbf8919fbe005c20f5767c12c",
+   "pillow": "7470ed41544c82578865ac39217245d23e4bb76fbf8919fbe005c20f5767c12c",
+   "match": true
+  },
+  {
+   "case": "c420_checker_640x427_q75",
+   "golden": "41e777a93b12aa88efd9a07637d94b6a1b9334ed7edf1ac6547a1f990ca616a5",
+   "pillow": "41e777a93b12aa88efd9a07637d94b6a1b9334ed7edf1ac6547a1f990ca616a5",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_640x427_q95",
+   "golden": "017bcd9818e7da577ff3070f40f4ed2306bcfc078c7f1ada60a72b03e6c48c05",
+   "pillow": "017bcd9818e7da577ff3070f40f4ed2306bcfc078c7f1ada60a72b03e6c48c05",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_640x427_rq",
+   "golden": "7a0a1a578203c2065bf827fb6f5e27281789e9cab339162908e57f9c25738989",
+   "pillow": "7a0a1a578203c2065bf827fb6f5e27281789e9cab339162908e57f9c25738989",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_124x155_q26",
+   "golden": "4accb80e2e51570577f98e2a08ad148eb6e39529b30de878e45e27f3aac794a2",
+   "pillow": "4accb80e2e51570577f98e2a08ad148eb6e39529b30de878e45e27f3aac794a2",
+   "match": true
+  },
+  {
+   "case": "c420_checker_25x189_q4",
+   "golden": "2c6eb1ae3eed35d13471d5df41aadd3d19d1923c84431f276590b7dd7f452599",
+   "pillow": "2c6eb1ae3eed35d13471d5df41aadd3d19d1923c84431f276590b7dd7f452599",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_175x197_q95",
+   "golden": "578aad79f47b5d571f70a4882f6d89c525b8e6849a07a43cd797e4f1f0604400",
+   "pillow": "578aad79f47b5d571f70a4882f6d89c525b8e6849a07a43cd797e4f1f0604400",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_3x82_rq",
+   "golden": "552f9245257bc8f26d9f9cad32471dbbe86f91ee59f95684777458402f268c94",
+   "pillow": "552f9245257bc8f26d9f9cad32471dbbe86f91ee59f95684777458402f268c94",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_77x129_q22",
+   "golden": "7064e933468cb7b02c67667c483beb2e23ff7cb4da17027940171ef86d2ac544",
+   "pillow": "7064e933468cb7b02c67667c483beb2e23ff7cb4da17027940171ef86d2ac544",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_128x150_q67",
+   "golden": "c83dce57a7b04803ac20d55bdfe0c2d7802f47763f37258a7ce997e1b9e30099",
+   "pillow": "c83dce57a7b04803ac20d55bdfe0c2d7802f47763f37258a7ce997e1b9e30099",
+   "match": true
+  },
+  {
+   "case": "c420_china_125x4_q52",
+   "golden": "acd06480a8968d29bda530389a5f80d6b52d91494f8ab395fd76fe014c400345",
+   "pillow": "acd06480a8968d29bda530389a5f80d6b52d91494f8ab395fd76fe014c400345",
+   "match": true
+  },
+  {
+   "case": "c420_flower_123x100_rq",
+   "golden": "680868ba7f5867236ef1853189fd1c8683f170822e831acef1f9ee35f4092125",
+   "pillow": "680868ba7f5867236ef1853189fd1c8683f170822e831acef1f9ee35f4092125",
+   "match": true
+  },
+  {
+   "case": "c420_noise_35x123_q26",
+   "golden": "8bb43ded7f51f8bdcc90aaa4242ebd0d1271d81766725070b61f9ade6273e8c6",
+   "pillow": "8bb43ded7f51f8bdcc90aaa4242ebd0d1271d81766725070b61f9ade6273e8c6",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_45x19_q62",
+   "golden": "023c6c81fe59c186d22f84a880853c55647c6eff2725c7942ddc80f01cf26a8d",
+   "pillow": "023c6c81fe59c186d22f84a880853c55647c6eff2725c7942ddc80f01cf26a8d",
+   "match": true
+  },
+  {
+   "case": "c420_checker_105x71_q53",
+   "golden": "3cb85690f79d09d09486f13af2de19f002102add8b0f471d37deb79138ce2e6c",
+   "pillow": "3cb85690f79d09d09486f13af2de19f002102add8b0f471d37deb79138ce2e6c",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_178x179_rq",
+   "golden": "c129064a0cfbe9372634b01e00dce5100043f46553b1f0c41abcbbbb1a747cd2",
+   "pillow": "c129064a0cfbe9372634b01e00dce5100043f46553b1f0c41abcbbbb1a747cd2",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_17x46_q76",
+   "golden": "17ca32a618d4e0b131f129b45e5a8e980288fe1c26e765a710eef9778116bc6c",
+   "pillow": "17ca32a618d4e0b131f129b45e5a8e980288fe1c26e765a710eef9778116bc6c",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_44x142_q42",
+   "golden": "d6679c9ece7533ebec3db729098ae2aed0f9a66c2b9a835965024f21e7bda0ab",
+   "pillow": "d6679c9ece7533ebec3db729098ae2aed0f9a66c2b9a835965024f21e7bda0ab",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_160x40_q7",
+   "golden": "dda935ba003fb67b85a1d1e9f5d5c5ea55a26606ab64e938837a2b7d1e325f5a",
+   "pillow": "dda935ba003fb67b85a1d1e9f5d5c5ea55a26606ab64e938837a2b7d1e325f5a",
+   "match": true
+  },
+  {
+   "case": "c420_china_120x88_rq",
+   "golden": "7e2ec6a7c4e9a42ba295d8272ce8f155c5847bb9b4f0e289bb8d9babdf997a56",
+   "pillow": "7e2ec6a7c4e9a42ba295d8272ce8f155c5847bb9b4f0e289bb8d9babdf997a56",
+   "match": true
+  },
+  {
+   "case": "c420_flower_149x189_q81",
+   "golden": "559c3f38c5d30e448e75273e4c822cd5e25af0f025f2841c53805d27ac30340a",
+   "pillow": "559c3f38c5d30e448e75273e4c822cd5e25af0f025f2841c53805d27ac30340a",
+   "match": true
+  },
+  {
+   "case": "c420_noise_43x117_q38",
+   "golden": "b2a28712b2e9185336151f8ca710ed8649abe1b87f3631b7f8b3b033e8617251",
+   "pillow": "b2a28712b2e9185336151f8ca710ed8649abe1b87f3631b7f8b3b033e8617251",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_72x21_q55",
+   "golden": "14b4ae5cf87d596d302814d5d850a8174126f40e2c351ecea87fd9539e2757dd",
+   "pillow": "14b4ae5cf87d596d302814d5d850a8174126f40e2c351ecea87fd9539e2757dd",
+   "match": true
+  },
+  {
+   "case": "c420_checker_145x155_rq",
+   "golden": "62c46fc68c0496c579aba6ff7d4c5ac2337537cc8c94224afc4bc3bbbfde78b7",
+   "pillow": "62c46fc68c0496c579aba6ff7d4c5ac2337537cc8c94224afc4bc3bbbfde78b7",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_160x197_q10",
+   "golden": "c2dcfa7726661ef3ad901f8f18d6931d79fb3c98ea9f0baedef4e256c3e444d2",
+   "pillow": "c2dcfa7726661ef3ad901f8f18d6931d79fb3c98ea9f0baedef4e256c3e444d2",
+   "match": true
+  },
+  {
+   "case": "c420_coffee_24x83_q1",
+   "golden": "7488c19b94149ef8ac3449b7c51a6b0b79a69061121bc3f1899332ec67b9f898",
+   "pillow": "7488c19b94149ef8ac3449b7c51a6b0b79a69061121bc3f1899332ec67b9f898",
+   "match": true
+  },
+  {
+   "case": "c420_chelsea_165x113_q30",
+   "golden": "6d264b42036cad76b36b456913307d3a5f40ecbdc93f8cb6f9cf273dc366a161",
+   "pillow": "6d264b42036cad76b36b456913307d3a5f40ecbdc93f8cb6f9cf273dc366a161",
+   "match": true
+  },
+  {
+   "case": "c420_rocket_87x10_rq",
+   "golden": "2bbad3789b3764ee7b047961e759a3db616a5de982a03bc4eca0baf23951f93a",
+   "pillow": "2bbad3789b3764ee7b047961e759a3db616a5de982a03bc4eca0baf23951f93a",
+   "match": true
+  },
+  {
+   "case": "c420_china_84x175_q48",
+   "golden": "c6bdf4a3e3fe6dc8b1a0f74372747af5b32c5720728693b322acba9d6ac6bb87",
+   "pillow": "c6bdf4a3e3fe6dc8b1a0f74372747af5b32c5720728693b322acba9d6ac6bb87",
+   "match": true
+  },
+  {
+   "case": "c420_flower_105x14_q81",
+   "golden": "c0cc8a9c77794dae294d3e7480f006baabec0efb9c3a3c14e22bb5f3d7b9fe02",
+   "pillow": "c0cc8a9c77794dae294d3e7480f006baabec0efb9c3a3c14e22bb5f3d7b9fe02",
+   "match": true
+  },
+  {
+   "case": "c420_noise_94x48_q84",
+   "golden": "97df99ba474481f84241b46b6a685bf71436dd5b84736e8e2163e116d1f570fd",
+   "pillow": "97df99ba474481f84241b46b6a685bf71436dd5b84736e8e2163e116d1f570fd",
+   "match": true
+  },
+  {
+   "case": "c420_ramp_59x65_rq",
+   "golden": "0e9d396593df70ca48daf2210ee6cb7ae2f2c335cb4a0313de0fff0011431d99",
+   "pillow": "0e9d396593df70ca48daf2210ee6cb7ae2f2c335cb4a0313de0fff0011431d99",
+   "match": true
+  },
+  {
+   "case": "c420_checker_179x153_q69",
+   "golden": "2c304e9f279611b85bd4fc7f47cadf3459c3df92979a3f89c76ae2c2e744024b",
+   "pillow": "2c304e9f279611b85bd4fc7f47cadf3459c3df92979a3f89c76ae2c2e744024b",
+   "match": true
+  },
+  {
+   "case": "c420_astronaut_175x62_q89",
+   "golden": "86751c122b37f9492ed148d201c92d60f5554851c0c1fa6f3abd22a6e66d54b6",
+   "pillow": "86751c122b37f9492ed148d201c92d60f5554851c0c1fa6f3abd22a6e66d54b6",
+   "match": true
+  }
+ ]
+}

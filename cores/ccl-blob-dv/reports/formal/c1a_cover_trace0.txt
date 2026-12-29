@@ -1,0 +1,73 @@
+frame 0: partial, W=6 H=4  ('#'=fg, '.'=bg, '?'=not yet accepted)
+  .....#
+  ...#.#
+  .#####
+  .?????
+
+step   0: st=SWAIT rst
+step   1: st=PIX   accept px(0,0)=0
+step   2: st=PIX   accept px(1,0)=0
+step   3: st=PIX   accept px(2,0)=0
+step   4: st=PIX   accept px(3,0)=0
+step   5: st=PIX   accept px(4,0)=0
+step   6: st=PIX   accept px(5,0)=1 MT[1]<=1
+step   7: st=FL1  
+step   8: st=FL2  
+step   9: st=FL3  
+step  10: st=PR0  
+step  11: st=PR1  
+step  12: st=PR2  
+step  13: st=PR3  
+step  14: st=PIX   accept px(0,1)=0
+step  15: st=PIX   accept px(1,1)=0
+step  16: st=PIX   accept px(2,1)=0
+step  17: st=PIX   accept px(3,1)=1 MT[2]<=2
+step  18: st=FRD  
+step  19: st=FCH1 
+step  20: st=FCHK  find cur=1 q=1 dep=0 orig=1
+step  21: st=PIX   accept px(4,1)=0
+step  22: st=FL1  
+step  23: st=FL2  
+step  24: st=FL3  
+step  25: st=PIX   accept px(5,1)=1
+step  26: st=FL1  
+step  27: st=FL2  
+step  28: st=FL3  
+step  29: st=PR0  
+step  30: st=PR1  
+step  31: st=PR2  
+step  32: st=PR3  
+step  33: st=PIX   accept px(0,2)=0
+step  34: st=PIX   accept px(1,2)=1 MT[3]<=3
+step  35: st=FRD  
+step  36: st=FCH1 
+step  37: st=FCHK  find cur=2 q=2 dep=0 orig=2
+step  38: st=PIX   accept px(2,2)=1
+step  39: st=UN1   MT[3]<=2 union hi=3 lo=2
+step  40: st=UN2  
+step  41: st=UN3  
+step  42: st=UN4  
+step  43: st=PIX   accept px(3,2)=1
+step  44: st=FRD  
+step  45: st=FCH1 
+step  46: st=FCHK  find cur=1 q=1 dep=0 orig=1
+step  47: st=PIX   accept px(4,2)=1
+step  48: st=UN1   MT[2]<=1 union hi=2 lo=1
+step  49: st=UN2  
+step  50: st=UN3  
+step  51: st=UN4  
+step  52: st=PIX   accept px(5,2)=1
+step  53: st=FL1  
+step  54: st=FL2  
+step  55: st=FL3  
+step  56: st=PR0  
+step  57: st=PR1  
+step  58: st=PR2  
+step  59: st=PR3  
+step  60: st=FRD  
+step  61: st=FCH1 
+step  62: st=FCHK  find cur=3 q=2 dep=0 orig=3
+step  63: st=FCHK  find cur=2 q=1 dep=1 orig=3
+step  64: st=FCHK  MT[3]<=1 find cur=1 q=1 dep=2 orig=3
+step  65: st=PIX   accept px(0,3)=0
+step  66: st=PIX   accept px(0,3)=0

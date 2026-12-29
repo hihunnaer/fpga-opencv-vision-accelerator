@@ -1,0 +1,26 @@
+# Two consecutive frames, MAX_LABELS=4: frame 1 overflows (4 isolated pixels), frame 2 must be fully correct
+# after the scanner cleared MT/FT (P3 area conservation on frame 2: areas 3+1).
+#   frame 1: #.#. / .... / #.#.     frame 2: #.#. / .#.. / ...#
+# P1-P4 asserted, depth 116 (frame-2 marker ~ step 112).
+[options]
+mode bmc
+depth 116
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DML=4 -DCHECK_P1 -DCHECK_P2 -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DFRAME_PAT=12'b010100000101 -DFRAME_PAT2=12'b100000100101 -DPAT_W=4 -DPAT_H=3 -DNO_ABORT -DR_READY_ONE
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

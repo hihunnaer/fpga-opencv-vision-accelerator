@@ -1,0 +1,66 @@
+qp  0 black     32x32  idc 0 i4 0 dbk 1: 8 pictures, CABAC   1298 bytes, CAVLC   1278 bytes, zero words 0  OK
+qp  0 noise     48x32  idc 1 i4 1 dbk 1: 8 pictures, CABAC  46472 bytes, CAVLC  32088 bytes, zero words 5224  OK
+qp  0 pan       64x48  idc 2 i4 0 dbk 0: 8 pictures, CABAC   7195 bytes, CAVLC   7332 bytes, zero words 0  OK
+qp  0 fastpan   64x48  idc 0 i4 1 dbk 1: 8 pictures, CABAC   7962 bytes, CAVLC   7297 bytes, zero words 126  OK
+qp  0 moving    33x17  idc 1 i4 0 dbk 1: 8 pictures, CABAC   4767 bytes, CAVLC   6538 bytes, zero words 70  OK
+qp  0 flash     32x32  idc 2 i4 1 dbk 0: 8 pictures, CABAC  11206 bytes, CAVLC  11182 bytes, zero words 0  OK
+qp  0 extreme   48x48  idc 0 i4 0 dbk 1: 8 pictures, CABAC   8924 bytes, CAVLC   8912 bytes, zero words 0  OK
+qp  0 grad      40x30  idc 1 i4 1 dbk 1: 8 pictures, CABAC   2448 bytes, CAVLC   3006 bytes, zero words 24  OK
+qp  0 photo:astronaut  96x64  idc 2 i4 0 dbk 0: 8 pictures, CABAC  16934 bytes, CAVLC  14393 bytes, zero words 950  OK
+qp  0 photo:camera  80x48  idc 0 i4 1 dbk 1: 8 pictures, CABAC   4644 bytes, CAVLC   4314 bytes, zero words 74  OK
+qp 10 black     32x32  idc 1 i4 0 dbk 1: 8 pictures, CABAC    168 bytes, CAVLC    150 bytes, zero words 0  OK
+qp 10 noise     48x32  idc 2 i4 1 dbk 1: 8 pictures, CABAC  35947 bytes, CAVLC  23921 bytes, zero words 4513  OK
+qp 10 pan       64x48  idc 0 i4 0 dbk 0: 8 pictures, CABAC   3153 bytes, CAVLC   3123 bytes, zero words 0  OK
+qp 10 fastpan   64x48  idc 1 i4 1 dbk 1: 8 pictures, CABAC   4983 bytes, CAVLC   4784 bytes, zero words 0  OK
+qp 10 moving    33x17  idc 2 i4 0 dbk 1: 8 pictures, CABAC   2995 bytes, CAVLC   4365 bytes, zero words 0  OK
+qp 10 flash     32x32  idc 0 i4 1 dbk 0: 8 pictures, CABAC   1376 bytes, CAVLC   2082 bytes, zero words 12  OK
+qp 10 extreme   48x48  idc 1 i4 0 dbk 1: 8 pictures, CABAC   1274 bytes, CAVLC   1512 bytes, zero words 0  OK
+qp 10 grad      40x30  idc 2 i4 1 dbk 1: 8 pictures, CABAC   1464 bytes, CAVLC   1870 bytes, zero words 0  OK
+qp 10 photo:astronaut  96x64  idc 0 i4 0 dbk 0: 8 pictures, CABAC  10074 bytes, CAVLC   9515 bytes, zero words 288  OK
+qp 10 photo:camera  80x48  idc 1 i4 1 dbk 1: 8 pictures, CABAC   2814 bytes, CAVLC   2651 bytes, zero words 0  OK
+qp 22 black     32x32  idc 2 i4 0 dbk 1: 8 pictures, CABAC    158 bytes, CAVLC    143 bytes, zero words 0  OK
+qp 22 noise     48x32  idc 0 i4 1 dbk 1: 8 pictures, CABAC  17686 bytes, CAVLC  15048 bytes, zero words 1178  OK
+qp 22 pan       64x48  idc 1 i4 0 dbk 0: 8 pictures, CABAC    803 bytes, CAVLC    798 bytes, zero words 0  OK
+qp 22 fastpan   64x48  idc 2 i4 1 dbk 1: 8 pictures, CABAC   2158 bytes, CAVLC   2076 bytes, zero words 0  OK
+qp 22 moving    33x17  idc 0 i4 0 dbk 1: 8 pictures, CABAC   1656 bytes, CAVLC   2288 bytes, zero words 0  OK
+qp 22 flash     32x32  idc 1 i4 1 dbk 0: 8 pictures, CABAC   1214 bytes, CAVLC   2081 bytes, zero words 30  OK
+qp 22 extreme   48x48  idc 2 i4 0 dbk 1: 8 pictures, CABAC    712 bytes, CAVLC    900 bytes, zero words 0  OK
+qp 22 grad      40x30  idc 0 i4 1 dbk 1: 8 pictures, CABAC    696 bytes, CAVLC    816 bytes, zero words 0  OK
+qp 22 photo:astronaut  96x64  idc 1 i4 0 dbk 0: 8 pictures, CABAC   4242 bytes, CAVLC   4370 bytes, zero words 0  OK
+qp 22 photo:camera  80x48  idc 2 i4 1 dbk 1: 8 pictures, CABAC   1160 bytes, CAVLC   1124 bytes, zero words 0  OK
+qp 28 black     32x32  idc 0 i4 0 dbk 1: 8 pictures, CABAC    147 bytes, CAVLC    142 bytes, zero words 0  OK
+qp 28 noise     48x32  idc 1 i4 1 dbk 1: 8 pictures, CABAC  11424 bytes, CAVLC  11769 bytes, zero words 0  OK
+qp 28 pan       64x48  idc 2 i4 0 dbk 0: 8 pictures, CABAC    481 bytes, CAVLC    484 bytes, zero words 0  OK
+qp 28 fastpan   64x48  idc 0 i4 1 dbk 1: 8 pictures, CABAC   1319 bytes, CAVLC   1316 bytes, zero words 0  OK
+qp 28 moving    33x17  idc 1 i4 0 dbk 1: 8 pictures, CABAC   1180 bytes, CAVLC   1521 bytes, zero words 0  OK
+qp 28 flash     32x32  idc 2 i4 1 dbk 0: 8 pictures, CABAC   1119 bytes, CAVLC   2074 bytes, zero words 42  OK
+qp 28 extreme   48x48  idc 0 i4 0 dbk 1: 8 pictures, CABAC    519 bytes, CAVLC    647 bytes, zero words 0  OK
+qp 28 grad      40x30  idc 1 i4 1 dbk 1: 8 pictures, CABAC    507 bytes, CAVLC    547 bytes, zero words 0  OK
+qp 28 photo:astronaut  96x64  idc 2 i4 0 dbk 0: 8 pictures, CABAC   2729 bytes, CAVLC   2856 bytes, zero words 0  OK
+qp 28 photo:camera  80x48  idc 0 i4 1 dbk 1: 8 pictures, CABAC    745 bytes, CAVLC    748 bytes, zero words 0  OK
+qp 37 black     32x32  idc 1 i4 1 dbk 1: 8 pictures, CABAC    178 bytes, CAVLC    172 bytes, zero words 0  OK
+qp 37 noise     48x32  idc 2 i4 0 dbk 1: 8 pictures, CABAC   7792 bytes, CAVLC   7881 bytes, zero words 0  OK
+qp 37 pan       64x48  idc 0 i4 1 dbk 0: 8 pictures, CABAC    303 bytes, CAVLC    312 bytes, zero words 0  OK
+qp 37 fastpan   64x48  idc 1 i4 0 dbk 1: 8 pictures, CABAC    748 bytes, CAVLC    751 bytes, zero words 0  OK
+qp 37 moving    33x17  idc 2 i4 1 dbk 1: 8 pictures, CABAC    704 bytes, CAVLC    862 bytes, zero words 0  OK
+qp 37 flash     32x32  idc 0 i4 0 dbk 0: 8 pictures, CABAC    982 bytes, CAVLC   2089 bytes, zero words 60  OK
+qp 37 extreme   48x48  idc 1 i4 1 dbk 1: 8 pictures, CABAC    406 bytes, CAVLC    542 bytes, zero words 0  OK
+qp 37 grad      40x30  idc 2 i4 0 dbk 1: 8 pictures, CABAC    306 bytes, CAVLC    343 bytes, zero words 0  OK
+qp 37 photo:astronaut  96x64  idc 0 i4 1 dbk 0: 8 pictures, CABAC   1114 bytes, CAVLC   1144 bytes, zero words 0  OK
+qp 37 photo:camera  80x48  idc 1 i4 0 dbk 1: 8 pictures, CABAC    584 bytes, CAVLC    604 bytes, zero words 0  OK
+qp 51 black     32x32  idc 2 i4 1 dbk 1: 8 pictures, CABAC    160 bytes, CAVLC    164 bytes, zero words 0  OK
+qp 51 noise     48x32  idc 0 i4 0 dbk 1: 8 pictures, CABAC   2491 bytes, CAVLC   2304 bytes, zero words 0  OK
+qp 51 pan       64x48  idc 1 i4 1 dbk 0: 8 pictures, CABAC    193 bytes, CAVLC    200 bytes, zero words 0  OK
+qp 51 fastpan   64x48  idc 2 i4 0 dbk 1: 8 pictures, CABAC    251 bytes, CAVLC    266 bytes, zero words 0  OK
+qp 51 moving    33x17  idc 0 i4 1 dbk 1: 8 pictures, CABAC    396 bytes, CAVLC    457 bytes, zero words 0  OK
+qp 51 flash     32x32  idc 1 i4 0 dbk 0: 8 pictures, CABAC    604 bytes, CAVLC    986 bytes, zero words 0  OK
+qp 51 extreme   48x48  idc 2 i4 1 dbk 1: 8 pictures, CABAC    374 bytes, CAVLC    468 bytes, zero words 0  OK
+qp 51 grad      40x30  idc 0 i4 0 dbk 1: 8 pictures, CABAC    239 bytes, CAVLC    239 bytes, zero words 0  OK
+qp 51 photo:astronaut  96x64  idc 1 i4 1 dbk 0: 8 pictures, CABAC    326 bytes, CAVLC    361 bytes, zero words 0  OK
+qp 51 photo:camera  80x48  idc 2 i4 0 dbk 1: 8 pictures, CABAC    238 bytes, CAVLC    252 bytes, zero words 0  OK
+
+G1 golden CABAC vs FFmpeg: 480 pictures (120 I, 360 P), 0 mismatches; CABAC decode == CAVLC decode for every picture
+MB kinds: {'I16': 704, 'I4': 448, 'P16': 1752, 'PCM': 48, 'SKIP': 1752}
+bytes: CABAC 245142, CAVLC 222458 (CABAC incl. 12591 cabac_zero_words); max bitsOutstanding 40
+G3: 238 reachable contexts, missing MPS or LPS: none; unreachable contexts used: none
+G1+G3 PASS

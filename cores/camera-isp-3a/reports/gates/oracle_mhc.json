@@ -1,0 +1,17 @@
+{
+ "gate": "oracle_mhc",
+ "passed": true,
+ "metrics": {
+  "samples": 14923140,
+  "ties": 768972,
+  "nontie_mm": 0,
+  "max_own": 1,
+  "max_cd": 0.5,
+  "cd_within": 14923140,
+  "real_frames": 4,
+  "synthetic_only": false,
+  "cd_frac_within_1": 1.0
+ },
+ "note": "0 non-tie mismatches, 768972 ties, colour_demosaicing max diff 0.500, 4 real crops",
+ "time": "2026-12-22T12:06:19"
+}

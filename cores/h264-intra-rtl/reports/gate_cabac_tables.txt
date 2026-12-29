@@ -1,0 +1,14 @@
+libavcodec-d61378e8.so.63.1.102: init tables at ['0xf4b280', '0xf4ba80', '0xf4c280', '0xf4ca80']
+  idc0  0xf4b280: 398 ctxIdx compared, 0 differ
+  idc1  0xf4ba80: 398 ctxIdx compared, 0 differ
+  idc2  0xf4c280: 398 ctxIdx compared, 0 differ
+  I     0xf4ca80: 349 ctxIdx compared, 0 differ
+libx264-d6533a8d.so.165: init tables at ['0x1ecb80', '0x1ed380', '0x1edb80', '0x1ee380']
+  idc0  0x1ecb80: 398 ctxIdx compared, 0 differ
+  idc1  0x1ed380: 398 ctxIdx compared, 0 differ
+  idc2  0x1edb80: 398 ctxIdx compared, 0 differ
+  I     0x1ee380: 349 ctxIdx compared, 0 differ
+rangeTabLPS: first 4 rows at ['0x12f0bc0', '0x12f66a0', '0x1305040'] in libx265, full 64x4 table equal at ['0x12f0bc0', '0x12f66a0', '0x1305040']
+transIdx (Table 9-45): FFmpeg mlps_state form (pStateIdx 0..62) found in libavcodec at ['0xf0ade2']; x265 transition form (pStateIdx 0..62) found in libx265 at ['0x12e2a00', '0x12f9c40', '0x13085e0']
+init values compared: 3086 (m, n) pairs
+G2 PASS

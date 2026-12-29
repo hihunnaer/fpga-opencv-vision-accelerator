@@ -1,0 +1,410 @@
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      6835/83640     8%
+Info:         logic LUTs:   4493/83640     5%
+Info:         carry LUTs:   2204/83640     2%
+Info:           RAM LUTs:     92/10455     0%
+Info:          RAMW LUTs:     46/20910     0%
+
+Info:      Total DFFs:      4789/83640     5%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     2572 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0x94172a5c
+
+Info: Annotating ports with timing budgets for target frequency 75.00 MHz
+Info: Checksum: 0xf9b63167
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     4/  365     1%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:    12/  208     5%
+Info: 	          MULT18X18D:    12/  156     7%
+Info: 	              ALU54B:     0/   78     0%
+Info: 	             EHXPLLL:     0/    4     0%
+Info: 	             EXTREFB:     0/    2     0%
+Info: 	                DCUA:     0/    2     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  224     0%
+Info: 	            SIOLOGIC:     0/  141     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:  4789/83640     5%
+Info: 	        TRELLIS_COMB:  7253/83640     8%
+Info: 	        TRELLIS_RAMW:    23/10455     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 6375 cells, random placement wirelen = 844946.
+Info:     at initial placer iter 0, wirelen = 3356
+Info:     at initial placer iter 1, wirelen = 2550
+Info:     at initial placer iter 2, wirelen = 2438
+Info:     at initial placer iter 3, wirelen = 2521
+Info: Running main analytical placer, max placement attempts per cell = 18283104.
+Info:     at iteration #1, type ALL: wirelen solved = 2465, spread = 100970, legal = 106725; time = 0.33s
+Info:     at iteration #2, type ALL: wirelen solved = 8074, spread = 64003, legal = 69766; time = 0.36s
+Info:     at iteration #3, type ALL: wirelen solved = 11748, spread = 50248, legal = 57795; time = 0.29s
+Info:     at iteration #4, type ALL: wirelen solved = 12816, spread = 46787, legal = 55559; time = 0.35s
+Info:     at iteration #5, type ALL: wirelen solved = 14607, spread = 47798, legal = 55766; time = 0.33s
+Info:     at iteration #6, type ALL: wirelen solved = 15414, spread = 46645, legal = 54029; time = 0.27s
+Info:     at iteration #7, type ALL: wirelen solved = 16502, spread = 44527, legal = 53610; time = 0.32s
+Info:     at iteration #8, type ALL: wirelen solved = 17234, spread = 43634, legal = 52230; time = 0.30s
+Info:     at iteration #9, type ALL: wirelen solved = 17545, spread = 43718, legal = 52800; time = 0.39s
+Info:     at iteration #10, type ALL: wirelen solved = 17974, spread = 43775, legal = 51204; time = 0.33s
+Info:     at iteration #11, type ALL: wirelen solved = 19043, spread = 42002, legal = 50812; time = 0.27s
+Info:     at iteration #12, type ALL: wirelen solved = 19616, spread = 41588, legal = 48062; time = 0.27s
+Info:     at iteration #13, type ALL: wirelen solved = 19755, spread = 41223, legal = 48819; time = 0.34s
+Info:     at iteration #14, type ALL: wirelen solved = 19674, spread = 35423, legal = 46217; time = 0.39s
+Info:     at iteration #15, type ALL: wirelen solved = 20252, spread = 42063, legal = 49495; time = 0.41s
+Info:     at iteration #16, type ALL: wirelen solved = 20854, spread = 40071, legal = 48207; time = 0.42s
+Info:     at iteration #17, type ALL: wirelen solved = 20799, spread = 42958, legal = 48250; time = 0.34s
+Info:     at iteration #18, type ALL: wirelen solved = 21178, spread = 40370, legal = 48110; time = 0.37s
+Info:     at iteration #19, type ALL: wirelen solved = 21262, spread = 38619, legal = 47584; time = 0.21s
+Info: HeAP Placer Time: 9.34s
+Info:   of which solving equations: 5.96s
+Info:   of which spreading cells: 0.78s
+Info:   of which strict legalisation: 0.47s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1141, wirelen = 46217
+Info:   at iteration #5: temp = 0.000000, timing cost = 977, wirelen = 37991
+Info:   at iteration #10: temp = 0.000000, timing cost = 1161, wirelen = 36398
+Info:   at iteration #15: temp = 0.000000, timing cost = 1059, wirelen = 35554
+Info:   at iteration #20: temp = 0.000000, timing cost = 990, wirelen = 34633
+Info:   at iteration #25: temp = 0.000000, timing cost = 1082, wirelen = 34441
+Info:   at iteration #30: temp = 0.000000, timing cost = 972, wirelen = 34378
+Info:   at iteration #31: temp = 0.000000, timing cost = 1105, wirelen = 34361 
+Info: SA placement time 33.93s
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 76.32 MHz (PASS at 75.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 21.65 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 3.88 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 21 endpoint(s)
+Info:          + represents [1,21) endpoint(s)
+Info: [ -8319,  -7274) |+
+Info: [ -7274,  -6229) |*+
+Info: [ -6229,  -5184) |****+
+Info: [ -5184,  -4139) |***********+
+Info: [ -4139,  -3094) |*********************+
+Info: [ -3094,  -2049) |********************+
+Info: [ -2049,  -1004) |*********+
+Info: [ -1004,     41) |+
+Info: [    41,   1086) |+
+Info: [  1086,   2131) |*****+
+Info: [  2131,   3176) |***********************+
+Info: [  3176,   4221) |************************************+
+Info: [  4221,   5266) |************************************************************ 
+Info: [  5266,   6311) |************************************************+
+Info: [  6311,   7356) |***********************************************+
+Info: [  7356,   8401) |***************************************+
+Info: [  8401,   9446) |************************************+
+Info: [  9446,  10491) |******************************************+
+Info: [ 10491,  11536) |***************************************************+
+Info: [ 11536,  12581) |**********************************************************+
+Info: Checksum: 0xcb5748e9
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 29593 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      157        842 |  157   842 |     28787|       0.72       0.72|
+Info:       2000 |      356       1643 |  199   801 |     28042|       0.23       0.95|
+Info:       3000 |      508       2491 |  152   848 |     27282|       0.20       1.15|
+Info:       4000 |      703       3296 |  195   805 |     26582|       0.16       1.32|
+Info:       5000 |      905       4094 |  202   798 |     25808|       0.21       1.52|
+Info:       6000 |     1133       4866 |  228   772 |     25103|       0.19       1.72|
+Info:       7000 |     1354       5645 |  221   779 |     24426|       0.16       1.87|
+Info:       8000 |     1552       6447 |  198   802 |     23664|       0.16       2.03|
+Info:       9000 |     1767       7232 |  215   785 |     23017|       0.14       2.18|
+Info:      10000 |     2001       7998 |  234   766 |     22275|       0.18       2.36|
+Info:      11000 |     2236       8763 |  235   765 |     21585|       0.17       2.53|
+Info:      12000 |     2571       9428 |  335   665 |     21007|       0.19       2.72|
+Info:      13000 |     2854      10145 |  283   717 |     20345|       0.21       2.93|
+Info:      14000 |     3201      10792 |  347   647 |     19793|       0.23       3.16|
+Info:      15000 |     3529      11457 |  328   665 |     19211|       0.21       3.36|
+Info:      16000 |     3804      12147 |  275   690 |     18558|       0.20       3.56|
+Info:      17000 |     4088      12834 |  284   687 |     17930|       0.20       3.76|
+Info:      18000 |     4382      13489 |  294   655 |     17292|       0.25       4.01|
+Info:      19000 |     4667      14153 |  285   664 |     16645|       0.20       4.21|
+Info:      20000 |     4935      14805 |  268   652 |     16067|       0.22       4.43|
+Info:      21000 |     5246      15465 |  311   660 |     15453|       0.18       4.61|
+Info:      22000 |     5547      16113 |  301   648 |     14817|       0.20       4.80|
+Info:      23000 |     5831      16741 |  284   628 |     14181|       0.18       4.98|
+Info:      24000 |     6104      17427 |  273   686 |     13529|       0.20       5.18|
+Info:      25000 |     6422      18051 |  318   624 |     13066|       0.19       5.38|
+Info:      26000 |     6669      18696 |  247   645 |     12382|       0.17       5.55|
+Info:      27000 |     6925      19310 |  256   614 |     11682|       0.19       5.74|
+Info:      28000 |     7247      19925 |  322   615 |     11081|       0.22       5.96|
+Info:      29000 |     7492      20620 |  245   695 |     10388|       0.15       6.11|
+Info:      30000 |     7772      21305 |  280   685 |      9741|       0.19       6.30|
+Info:      31000 |     8104      21936 |  332   631 |      9133|       0.19       6.49|
+Info:      32000 |     8401      22603 |  297   667 |      8608|       0.23       6.73|
+Info:      33000 |     8760      23188 |  359   585 |      8069|       0.22       6.95|
+Info:      34000 |     9123      23780 |  363   592 |      7562|       0.24       7.19|
+Info:      35000 |     9432      24410 |  309   630 |      6946|       0.28       7.46|
+Info:      36000 |     9802      24976 |  370   566 |      6436|       0.26       7.72|
+Info:      37000 |    10181      25555 |  379   579 |      5938|       0.26       7.98|
+Info:      38000 |    10567      26139 |  386   584 |      5430|       0.26       8.25|
+Info:      39000 |    10930      26760 |  363   621 |      4906|       0.27       8.52|
+Info:      40000 |    11319      27286 |  389   526 |      4379|       0.21       8.73|
+Info:      41000 |    11590      28002 |  271   716 |      3748|       0.23       8.95|
+Info:      42000 |    11961      28621 |  371   619 |      3227|       0.21       9.16|
+Info:      43000 |    12324      29258 |  363   637 |      2721|       0.27       9.43|
+Info:      44000 |    12597      29952 |  273   694 |      2083|       0.23       9.66|
+Info:      45000 |    12774      30672 |  177   720 |      1321|       0.23       9.89|
+Info:      46000 |    12941      31422 |  167   750 |       655|       0.24      10.13|
+Info:      46944 |    13111      32123 |  170   701 |         0|       0.31      10.44|
+Info: Routing complete.
+Info: Router1 time 10.44s
+Info: Checksum: 0xeb26027f
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_dut.g_fourier.u_fourier.dd_q_TRELLIS_FF_Q_41.Q
+Info:  1.4  1.9    Net u_dut.g_fourier.u_fourier.dd_q[3] budget 0.000000 ns (99,12) -> (99,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_11$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:284.23-284.27
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:  0.4  2.4  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_11$CCU2_COMB1.FCO
+Info:  0.0  2.4    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[2] budget 0.000000 ns (99,8) -> (99,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.5  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  2.5    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (99,8) -> (99,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  2.5  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  2.5    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[4] budget 0.000000 ns (99,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.5  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.5    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_1$CCU2_FCI_INT budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  2.5  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.5    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[6] budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.6  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  2.6    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  2.6  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  2.6    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[8] budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_21$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.7  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_21$CCU2_COMB0.FCO
+Info:  0.0  2.7    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_21$CCU2_FCI_INT budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_21$CCU2_COMB1.FCI
+Info:  0.0  2.7  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_21$CCU2_COMB1.FCO
+Info:  0.0  2.7    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[10] budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_20$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.7  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_20$CCU2_COMB0.FCO
+Info:  0.0  2.7    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_20$CCU2_FCI_INT budget 0.000000 ns (100,8) -> (100,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_20$CCU2_COMB1.FCI
+Info:  0.0  2.7  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_20$CCU2_COMB1.FCO
+Info:  0.0  2.7    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[12] budget 0.000000 ns (100,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_19$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.8  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_19$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_19$CCU2_FCI_INT budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_19$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_19$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[14] budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_18$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.9  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_18$CCU2_COMB0.FCO
+Info:  0.0  2.9    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_18$CCU2_FCI_INT budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_18$CCU2_COMB1.FCI
+Info:  0.0  2.9  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_18$CCU2_COMB1.FCO
+Info:  0.0  2.9    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[16] budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_17$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.9  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_17$CCU2_COMB0.FCO
+Info:  0.0  2.9    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_17$CCU2_FCI_INT budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_17$CCU2_COMB1.FCI
+Info:  0.0  2.9  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_17$CCU2_COMB1.FCO
+Info:  0.0  2.9    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[18] budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_16$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.0  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_16$CCU2_COMB0.FCO
+Info:  0.0  3.0    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_16$CCU2_FCI_INT budget 0.000000 ns (101,8) -> (101,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_16$CCU2_COMB1.FCI
+Info:  0.0  3.0  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_16$CCU2_COMB1.FCO
+Info:  0.0  3.0    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_3_COUT[20] budget 0.000000 ns (101,8) -> (102,8)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_15$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4  3.5  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D_CCU2C_S0_15$CCU2_COMB0.F
+Info:  1.2  4.7    Net u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_D[22] budget 0.000000 ns (102,8) -> (102,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_20.C
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:310.33-310.38
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2  4.9  Source u_dut.g_fourier.u_fourier.dd_a_LUT4_Z_20.F
+Info:  1.1  6.0    Net u_dut.g_fourier.u_fourier.dd_a[22] budget 0.948000 ns (102,5) -> (101,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_D_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:113.104-126.4
+Info:                  rtl/fourier_unit.sv:286.23-286.27
+Info:                  rtl/dtof_top.sv:360.20-367.8
+Info:  0.2  6.2  Source u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_D_LUT4_Z.F
+Info:  0.6  6.8    Net u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_D[2] budget 0.948000 ns (101,5) -> (101,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.1  Source u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3.F
+Info:  1.2  8.2    Net u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1_A[0] budget 0.947000 ns (101,5) -> (105,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.5  Source u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C_LUT4_Z_1.F
+Info:  0.0  8.5    Net u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1_C[2] budget 0.947000 ns (105,5) -> (105,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.7  Source u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0_LUT4_Z_1.F
+Info:  0.9  9.6    Net u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_C0[0] budget 0.947000 ns (105,5) -> (104,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4 10.0  Source u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 10.0    Net u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D0 budget 0.000000 ns (104,5) -> (104,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:141.34-141.36
+Info:  0.2 10.2  Source u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.4 10.6    Net u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q_DI budget 2.210000 ns (104,5) -> (104,5)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q.M
+Info:  0.0 10.6  Setup u_dut.g_fourier.u_fourier.dv_big_TRELLIS_FF_Q.M
+Info: 3.9 ns logic, 6.7 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source rst$tr_io.O
+Info:  6.3  6.3    Net rst$TRELLIS_IO_IN budget 3.051000 ns (0,14) -> (104,11)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_dz_TRELLIS_FF_Q_CE_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.5  Source u_dut.g_fourier.u_fourier.dv_dz_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  1.5  8.0    Net u_dut.g_fourier.u_fourier.dv_dz_TRELLIS_FF_Q_CE[4] budget 2.773000 ns (104,11) -> (106,4)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_dz_TRELLIS_FF_Q_CE_LUT4_C.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.3  Source u_dut.g_fourier.u_fourier.dv_dz_TRELLIS_FF_Q_CE_LUT4_C.F
+Info:  1.8 10.1    Net u_dut.g_fourier.u_fourier.dv_dz_TRELLIS_FF_Q_CE_LUT4_C_Z[4] budget 2.919000 ns (106,4) -> (96,2)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_r_TRELLIS_FF_Q_48_LSR_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.3  Source u_dut.g_fourier.u_fourier.dv_r_TRELLIS_FF_Q_48_LSR_LUT4_Z.F
+Info:  0.8 11.1    Net u_dut.g_fourier.u_fourier.dv_r_TRELLIS_FF_Q_48_LSR budget 2.919000 ns (96,2) -> (98,2)
+Info:                Sink u_dut.g_fourier.u_fourier.dv_r_TRELLIS_FF_Q_48.LSR
+Info:  0.4 11.5  Setup u_dut.g_fourier.u_fourier.dv_r_TRELLIS_FF_Q_48.LSR
+Info: 1.1 ns logic, 10.4 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source led1_TRELLIS_FF_Q.Q
+Info:  2.1  2.6    Net led1$TRELLIS_IO_OUT budget 12.808000 ns (114,33) -> (126,29)
+Info:                Sink led1$tr_io.I
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:19.16-19.20
+Info: 0.5 ns logic, 2.1 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 94.29 MHz (PASS at 75.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 11.51 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 2.58 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 18 endpoint(s)
+Info:          + represents [1,18) endpoint(s)
+Info: [  1819,   2354) |+
+Info: [  2354,   2889) |*+
+Info: [  2889,   3424) |***+
+Info: [  3424,   3959) |*****+
+Info: [  3959,   4494) |*******************+
+Info: [  4494,   5029) |***********************+
+Info: [  5029,   5564) |***********************+
+Info: [  5564,   6099) |********************************************+
+Info: [  6099,   6634) |***********************************************************+
+Info: [  6634,   7169) |**************************************************+
+Info: [  7169,   7704) |****************************************+
+Info: [  7704,   8239) |***********************************************+
+Info: [  8239,   8774) |**************************************+
+Info: [  8774,   9309) |********************+
+Info: [  9309,   9844) |********************+
+Info: [  9844,  10379) |*********************************+
+Info: [ 10379,  10914) |******************************+
+Info: [ 10914,  11449) |*****************************************+
+Info: [ 11449,  11984) |************************************************************ 
+Info: [ 11984,  12519) |****************************************+
+
+Info: Program finished normally.

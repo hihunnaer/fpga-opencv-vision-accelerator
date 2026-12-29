@@ -1,0 +1,21 @@
+verilator -Wall D=16 PATHS=3: clean
+verilator -Wall D=16 PATHS=4: clean
+verilator -Wall D=32 PATHS=3: clean
+verilator -Wall D=32 PATHS=4: clean
+verilator -Wall D=64 PATHS=3: clean
+verilator -Wall D=64 PATHS=4: clean
+verilator -Wall -GII=2: clean
+verilator -Wall -GCENSUS_R=3: clean
+verilator -Wall -GCENSUS_R=3 -GD=128: clean
+verilator -Wall -GD=128: clean
+verilator -Wall -GLRU=1 -GSUBPIX=1: clean
+verilator -Wall pnr_wrapper: clean
+verilator -Wall stereo_top -GD=64: clean
+verilator -Wall stereo_top -GRECT_ONLY=1: clean
+verilator -Wall stereo_top -GRECT_ONLY=1 -GG=5: clean
+verilator -Wall stereo_top -GRECT_ONLY=1 -GLOGN=6: clean
+verilator -Wall stereo_top -GII=2: clean
+verilator -Wall pnr_wrapper_v2: clean
+yosys check -assert + no latches stereo_top RECT_ONLY: clean
+yosys check -assert + no latches D=16: clean
+yosys check -assert + no latches D=64: clean

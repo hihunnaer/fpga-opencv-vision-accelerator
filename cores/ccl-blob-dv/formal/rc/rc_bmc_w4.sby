@@ -1,0 +1,25 @@
+# R1-R5 on every frame <= 4x3 (one symbolic image per run, anyconst geometry), input always valid, free
+# r_ready back-pressure, consecutive frames. Deeper than the wall-clock budget allows (a complete 4x3 frame needs
+# ~100 steps): reported as UNKNOWN with the last step reached.
+[options]
+mode bmc
+depth 150
+timeout 1800
+vcd off
+
+[engines]
+abc bmc3
+
+[script]
+verilog_defines -DFORMAL -DCHECK_R -DFRAME_ANYCONST -DVALID_ONE -DNO_ABORT -DWMAX=4 -DHMAX=3
+read -formal sdp_ram.sv cca_core_rc.sv ccl_formal_rc.sv
+hierarchy -top ccl_formal_rc
+prep -top ccl_formal_rc
+flatten
+memory_map
+opt -fast
+
+[files]
+../../rtl/sdp_ram.sv
+../../rtl/cca_core_rc.sv
+ccl_formal_rc.sv

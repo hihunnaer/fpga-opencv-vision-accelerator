@@ -1,0 +1,17 @@
+[tasks]
+pdr
+
+[options]
+pdr: mode prove
+
+[engines]
+pdr: abc pdr
+
+[script]
+read_verilog -sv -formal result_unit.sv
+read_verilog -sv -formal res_formal.sv
+prep -top res_formal
+
+[files]
+../rtl/result_unit.sv
+res_formal.sv

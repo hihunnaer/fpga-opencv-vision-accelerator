@@ -1,0 +1,14 @@
+{
+ "census5_4path": 10.3,
+ "census5_8path": 9.18,
+ "census5_8path_maxS": 384,
+ "census7_4path_P4_24": 10.51,
+ "census7_4path_P4_24_maxL_bits": 7,
+ "census7_4path_P8_48": 10.13,
+ "census7_4path_P8_48_maxL_bits": 7,
+ "census7_cost_note": "48-bit codes: 2x census registers/line-buffer compare logic, 48-input popcount per d (vs 24), 6->7 bit L",
+ "d32_4path": 63.4,
+ "d32_4path_note": "GT reaches 59.9 px, so D=32 cannot represent the near disparities",
+ "d64_3path": 11.78,
+ "memory_8path_bits_741x500": 189696000
+}

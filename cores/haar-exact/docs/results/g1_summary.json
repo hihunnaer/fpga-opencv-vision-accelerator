@@ -1,0 +1,226 @@
+{
+ "meta": {
+  "opencv": "4.14.0",
+  "numpy": "2.5.5",
+  "python": "3.13.18",
+  "cascade_sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0",
+  "dataset_hash": "b2a7b03f794b",
+  "runtime_s": 1420.7,
+  "checks_runtime_s": {
+   "g1_resize": 19.0,
+   "g1_raw": 709.2,
+   "g1_group": 4.1,
+   "g1_e2e": 543.6,
+   "g1_grid": 9.1,
+   "g1_probe_variance": 10.3,
+   "g1_probe_stump_bits": 124.6
+  },
+  "pass": true
+ },
+ "checks": [
+  {
+   "check": "g1_resize",
+   "cases": 600,
+   "items": 661260000,
+   "mismatches": 0,
+   "neg": {
+    "INTER_LINEAR (images differing)": 590,
+    "INTER_AREA (images differing)": 590,
+    "INTER_NEAREST (images differing)": 590,
+    "cascaded (images differing)": 590
+   },
+   "notes": "items = output pixels over 17100 (image, scale) resizes; mismatching resizes: 0",
+   "runtime_s": 19.0,
+   "resizes": 17100,
+   "neg_resizes_differing": {
+    "INTER_LINEAR": 15633,
+    "INTER_AREA": 16225,
+    "INTER_NEAREST": 16225,
+    "cascaded": 15635
+   }
+  },
+  {
+   "check": "g1_raw",
+   "cases": 644,
+   "items": 30608,
+   "mismatches": 0,
+   "neg": {
+    "no clipping (images differing)": 142,
+    "x,y * double factor (images differing)": 2,
+    "win size 24 * double factor (images differing)": 0
+   },
+   "notes": "cases = 600 dataset images + 44 stress frames; items = raw windows; mismatches = images whose ordered raw list differs",
+   "runtime_s": 709.2,
+   "windows_evaluated": 182236669,
+   "stumps_evaluated": 4644625106
+  },
+  {
+   "check": "g1_group",
+   "cases": 3587,
+   "items": 134485,
+   "mismatches": 0,
+   "neg": {
+    "avg by int division (cases differing)": 2591,
+    "avg in double (cases differing)": 16,
+    "no inner-rect filter (cases differing)": 501,
+    "n2 >= max(3,n1) (cases differing)": 71,
+    "similar strict < (cases differing)": 25
+   },
+   "notes": "items = input rectangles; case kinds {'syn': 2000, 'empty': 2, 'single': 2, 'two': 1, 'ident': 1, 'raw': 1581}; output groups compared: 27162",
+   "runtime_s": 4.1,
+   "outputs": 27162
+  },
+  {
+   "check": "g1_e2e",
+   "cases": 2300,
+   "items": 23922,
+   "mismatches": 0,
+   "neg": {
+    "clip before group (default cases differing)": 42,
+    "no final clip (default cases differing)": 0,
+    "minNeighbors 2 (default cases differing)": 56
+   },
+   "notes": "644 default-parameter cases (raw from cache/recomputed) + 1656 variant cases on 60 images + tiny frames (6 scaleFactor, 17 min/max combos; 490 cases use the no-scale fallback); items = output rects compared",
+   "runtime_s": 543.6,
+   "default_cases": 644,
+   "default_mismatch": 0,
+   "variant_cases": 1656,
+   "variant_mismatch": 0,
+   "fallback_cases": 490,
+   "faces_default": 1504
+  },
+  {
+   "check": "g1_grid",
+   "cases": 301,
+   "items": 8985200,
+   "mismatches": 0,
+   "neg": {
+    "step >": 31,
+    "no stripe limit": 46,
+    "W' floor": 159
+   },
+   "notes": "items = windows compared (accept-all cascade); 22772945 grid positions, 13787745 variance-rejected; mismatches/neg = failing cases",
+   "runtime_s": 9.1,
+   "positions": 22772945
+  },
+  {
+   "check": "g1_probe_variance",
+   "cases": 1444,
+   "items": 3685890,
+   "mismatches": 0,
+   "neg": {
+    "std>=10": 4,
+    "nf>0": 719,
+    "float rule 484*vnf<0.1 (should be 0)": 0
+   },
+   "notes": "54 designed 24x24 windows with exact nf in [23425560, 23425660] (18 distinct nf = all 18 values achievable in that range: S^2 = -nf mod 484 and Q = S mod 2; nf=23425600 present: True; 724 pass), plus 1 window for each of the 1389 achievable nf in [23421600, 23429600]; + mosaic 576x5808 of all of them on flat 128: 3684447 windows compared (equal: True)",
+   "runtime_s": 10.3,
+   "achievable_missing": []
+  },
+  {
+   "check": "g1_probe_stump_bits",
+   "cases": 11,
+   "items": 3580417821,
+   "mismatches": 0,
+   "neg": {
+    "<= instead of <": 53693,
+    "value in double": 20,
+    "thr*sqrt(nf)": 20,
+    "vnf float32 math": 12,
+    "vnf unrounded (double)": 12
+   },
+   "notes": "items = stump decisions (windows x 2913 stumps, 61 groups of 48) on photo_astronaut@640x480, photo_astronaut@320x240, photo_coffee@320x240, photo_camera@320x240, photo_chelsea@320x240, photo_rocket@320x240, lowc_face_std10.1@320x240, scene_000@320x240, scene_001@320x240, scene_002@320x240, noise_blurred_1@320x240; window lists of all 61 group cascades equal to golden (rect list mismatches: 0); all stumps covered: True; decision bits = 1: 1797019455; mismatch 0 also confirms vnf = float32(1/sqrt(double nf))",
+   "runtime_s": 124.6,
+   "per_image": {
+    "photo_astronaut@640x480": {
+     "windows": 487746,
+     "decisions": 1420804098,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 715883370
+    },
+    "photo_astronaut@320x240": {
+     "windows": 110965,
+     "decisions": 323241045,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 163117806
+    },
+    "photo_coffee@320x240": {
+     "windows": 105559,
+     "decisions": 307493367,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 156492143
+    },
+    "photo_camera@320x240": {
+     "windows": 79387,
+     "decisions": 231254331,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 116706952
+    },
+    "photo_chelsea@320x240": {
+     "windows": 113732,
+     "decisions": 331301316,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 164053827
+    },
+    "photo_rocket@320x240": {
+     "windows": 38293,
+     "decisions": 111547509,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 54676495
+    },
+    "lowc_face_std10.1@320x240": {
+     "windows": 1023,
+     "decisions": 2979999,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 1524312
+    },
+    "scene_000@320x240": {
+     "windows": 111250,
+     "decisions": 324071250,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 161782509
+    },
+    "scene_001@320x240": {
+     "windows": 101246,
+     "decisions": 294929598,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 146538344
+    },
+    "scene_002@320x240": {
+     "windows": 79916,
+     "decisions": 232795308,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 116243697
+    },
+    "noise_blurred_1@320x240": {
+     "windows": 0,
+     "decisions": 0,
+     "mism": 0,
+     "rect_mism": 0,
+     "stumps": 2913,
+     "ones": 0
+    }
+   }
+  }
+ ]
+}

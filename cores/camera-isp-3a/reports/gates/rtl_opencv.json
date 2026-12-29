@@ -1,0 +1,25 @@
+{
+ "gate": "rtl_opencv",
+ "passed": true,
+ "metrics": {
+  "dem_frames": 13,
+  "dem_frames_pass": 13,
+  "dem_phases": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "dem_raw_bits": [
+   10,
+   12
+  ],
+  "ycc_pixels": 53537227,
+  "ycc_mismatch": 0,
+  "ycc_frames_runs": 284,
+  "rgb_passthrough_pixels": 1133360,
+  "rgb_passthrough_mismatch": 0
+ },
+ "note": "dbg_dem==cv2 Bayer2RGB on 13/13 frames; m_axis==cv2 RGB2YCrCb(dbg_gam) on 53537227/53537227 px",
+ "time": "2026-12-22T12:09:10"
+}

@@ -1,0 +1,1795 @@
+{
+ "boards": 100,
+ "size": "640x480",
+ "config": {
+  "thresh": 70,
+  "polarity": 0,
+  "mask_mode": 0,
+  "morph_en": 1,
+  "min_area": 8
+ },
+ "rtl_boxes": 535,
+ "injected": 535,
+ "detected": 535,
+ "classified_ok": 535,
+ "boards_equal_python_flow": 100,
+ "boards_equal_model_order": 100,
+ "false_alarms": 0,
+ "per_type": {
+  "missing_hole": {
+   "injected": 77,
+   "detected": 77,
+   "classified_ok": 77
+  },
+  "mouse_bite": {
+   "injected": 77,
+   "detected": 77,
+   "classified_ok": 77
+  },
+  "open_circuit": {
+   "injected": 79,
+   "detected": 79,
+   "classified_ok": 79
+  },
+  "short": {
+   "injected": 75,
+   "detected": 75,
+   "classified_ok": 75
+  },
+  "spur": {
+   "injected": 77,
+   "detected": 77,
+   "classified_ok": 77
+  },
+  "spurious_copper": {
+   "injected": 75,
+   "detected": 75,
+   "classified_ok": 75
+  },
+  "pinhole": {
+   "injected": 75,
+   "detected": 75,
+   "classified_ok": 75
+  }
+ },
+ "harness": "Verilator product build (MAX_W=1024, MAX_LABELS=4096), SVA on, gap 0.2, back-pressure 0.3",
+ "fails": [],
+ "wall_s": 25.5,
+ "boards_detail": [
+  {
+   "seed": 1,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386480,
+   "stall_cycles": 2312,
+   "labels": [
+    "mouse_bite",
+    "short",
+    "spur",
+    "missing_hole",
+    "open_circuit"
+   ]
+  },
+  {
+   "seed": 2,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386063,
+   "stall_cycles": 2294,
+   "labels": [
+    "spurious_copper",
+    "open_circuit",
+    "short",
+    "spur",
+    "mouse_bite",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 3,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386919,
+   "stall_cycles": 2288,
+   "labels": [
+    "short",
+    "spurious_copper",
+    "open_circuit",
+    "spur",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 4,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386937,
+   "stall_cycles": 2282,
+   "labels": [
+    "missing_hole",
+    "short",
+    "spur",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 5,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386201,
+   "stall_cycles": 2096,
+   "labels": [
+    "spur",
+    "mouse_bite",
+    "spurious_copper",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 6,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386041,
+   "stall_cycles": 2078,
+   "labels": [
+    "open_circuit",
+    "spurious_copper",
+    "mouse_bite",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 7,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386571,
+   "stall_cycles": 2042,
+   "labels": [
+    "mouse_bite",
+    "missing_hole",
+    "open_circuit",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 8,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386967,
+   "stall_cycles": 2258,
+   "labels": [
+    "missing_hole",
+    "short",
+    "spur",
+    "open_circuit",
+    "mouse_bite"
+   ]
+  },
+  {
+   "seed": 9,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386796,
+   "stall_cycles": 2312,
+   "labels": [
+    "mouse_bite",
+    "spur",
+    "short",
+    "open_circuit",
+    "missing_hole",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 10,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386859,
+   "stall_cycles": 2336,
+   "labels": [
+    "short",
+    "spurious_copper",
+    "spur",
+    "open_circuit",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 11,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386801,
+   "stall_cycles": 2324,
+   "labels": [
+    "missing_hole",
+    "spur",
+    "short",
+    "mouse_bite",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 12,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386237,
+   "stall_cycles": 2150,
+   "labels": [
+    "spurious_copper",
+    "open_circuit",
+    "mouse_bite",
+    "spur",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 13,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386811,
+   "stall_cycles": 2066,
+   "labels": [
+    "mouse_bite",
+    "missing_hole",
+    "open_circuit",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 14,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387193,
+   "stall_cycles": 2054,
+   "labels": [
+    "open_circuit",
+    "mouse_bite",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 15,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386809,
+   "stall_cycles": 2384,
+   "labels": [
+    "missing_hole",
+    "open_circuit",
+    "spur",
+    "spurious_copper",
+    "mouse_bite",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 16,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386958,
+   "stall_cycles": 2288,
+   "labels": [
+    "mouse_bite",
+    "spurious_copper",
+    "open_circuit",
+    "short",
+    "spur",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 17,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386427,
+   "stall_cycles": 2390,
+   "labels": [
+    "short",
+    "missing_hole",
+    "open_circuit",
+    "spur",
+    "mouse_bite",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 18,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386614,
+   "stall_cycles": 2330,
+   "labels": [
+    "short",
+    "spur",
+    "mouse_bite",
+    "missing_hole",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 19,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386194,
+   "stall_cycles": 2168,
+   "labels": [
+    "spur",
+    "spurious_copper",
+    "mouse_bite",
+    "open_circuit",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 20,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386451,
+   "stall_cycles": 2066,
+   "labels": [
+    "missing_hole",
+    "mouse_bite",
+    "pinhole",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 21,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386411,
+   "stall_cycles": 2054,
+   "labels": [
+    "open_circuit",
+    "mouse_bite",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 22,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386620,
+   "stall_cycles": 2306,
+   "labels": [
+    "open_circuit",
+    "spurious_copper",
+    "mouse_bite",
+    "missing_hole",
+    "short",
+    "spur"
+   ]
+  },
+  {
+   "seed": 23,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386042,
+   "stall_cycles": 2264,
+   "labels": [
+    "open_circuit",
+    "short",
+    "mouse_bite",
+    "spur"
+   ]
+  },
+  {
+   "seed": 24,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386237,
+   "stall_cycles": 2270,
+   "labels": [
+    "open_circuit",
+    "spur",
+    "short",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 25,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386940,
+   "stall_cycles": 2288,
+   "labels": [
+    "mouse_bite",
+    "spur",
+    "spurious_copper",
+    "missing_hole",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 26,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386784,
+   "stall_cycles": 2162,
+   "labels": [
+    "spur",
+    "open_circuit",
+    "mouse_bite",
+    "missing_hole",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 27,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386646,
+   "stall_cycles": 2042,
+   "labels": [
+    "missing_hole",
+    "mouse_bite",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 28,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386899,
+   "stall_cycles": 2204,
+   "labels": [
+    "mouse_bite",
+    "short",
+    "open_circuit",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 29,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386862,
+   "stall_cycles": 2198,
+   "labels": [
+    "mouse_bite",
+    "missing_hole",
+    "short",
+    "open_circuit"
+   ]
+  },
+  {
+   "seed": 30,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386286,
+   "stall_cycles": 2222,
+   "labels": [
+    "short",
+    "open_circuit",
+    "spur",
+    "mouse_bite"
+   ]
+  },
+  {
+   "seed": 31,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386197,
+   "stall_cycles": 2312,
+   "labels": [
+    "short",
+    "spur",
+    "open_circuit",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 32,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386845,
+   "stall_cycles": 2288,
+   "labels": [
+    "short",
+    "spur",
+    "missing_hole",
+    "spurious_copper",
+    "mouse_bite",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 33,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386441,
+   "stall_cycles": 2294,
+   "labels": [
+    "open_circuit",
+    "mouse_bite",
+    "spurious_copper",
+    "spur",
+    "short",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 34,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386773,
+   "stall_cycles": 2366,
+   "labels": [
+    "mouse_bite",
+    "missing_hole",
+    "open_circuit",
+    "spur",
+    "short",
+    "pinhole",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 35,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386601,
+   "stall_cycles": 2270,
+   "labels": [
+    "missing_hole",
+    "mouse_bite",
+    "short",
+    "open_circuit",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 36,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386547,
+   "stall_cycles": 2354,
+   "labels": [
+    "short",
+    "open_circuit",
+    "mouse_bite",
+    "missing_hole",
+    "spur",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 37,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386656,
+   "stall_cycles": 2270,
+   "labels": [
+    "short",
+    "mouse_bite",
+    "open_circuit",
+    "spur"
+   ]
+  },
+  {
+   "seed": 38,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386845,
+   "stall_cycles": 2276,
+   "labels": [
+    "spurious_copper",
+    "missing_hole",
+    "short",
+    "open_circuit",
+    "spur",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 39,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386552,
+   "stall_cycles": 2246,
+   "labels": [
+    "short",
+    "spur",
+    "missing_hole",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 40,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386807,
+   "stall_cycles": 2108,
+   "labels": [
+    "spurious_copper",
+    "spur",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 41,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 385930,
+   "stall_cycles": 2276,
+   "labels": [
+    "spurious_copper",
+    "mouse_bite",
+    "short",
+    "missing_hole",
+    "open_circuit",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 42,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386940,
+   "stall_cycles": 2318,
+   "labels": [
+    "spur",
+    "missing_hole",
+    "open_circuit",
+    "mouse_bite",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 43,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386477,
+   "stall_cycles": 2300,
+   "labels": [
+    "open_circuit",
+    "short",
+    "spur",
+    "mouse_bite",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 44,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386221,
+   "stall_cycles": 2228,
+   "labels": [
+    "short",
+    "mouse_bite",
+    "open_circuit",
+    "spur"
+   ]
+  },
+  {
+   "seed": 45,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386488,
+   "stall_cycles": 2342,
+   "labels": [
+    "spur",
+    "short",
+    "spurious_copper",
+    "open_circuit",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 46,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386665,
+   "stall_cycles": 2282,
+   "labels": [
+    "spur",
+    "mouse_bite",
+    "spurious_copper",
+    "short",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 47,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386604,
+   "stall_cycles": 2078,
+   "labels": [
+    "missing_hole",
+    "spur",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 48,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386087,
+   "stall_cycles": 2362,
+   "labels": [
+    "missing_hole",
+    "open_circuit",
+    "spur",
+    "mouse_bite",
+    "short",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 49,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386296,
+   "stall_cycles": 2048,
+   "labels": [
+    "open_circuit",
+    "mouse_bite",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 50,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386622,
+   "stall_cycles": 2324,
+   "labels": [
+    "short",
+    "spurious_copper",
+    "open_circuit",
+    "missing_hole",
+    "mouse_bite",
+    "spur"
+   ]
+  },
+  {
+   "seed": 51,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387156,
+   "stall_cycles": 2354,
+   "labels": [
+    "short",
+    "mouse_bite",
+    "open_circuit",
+    "spur",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 52,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386690,
+   "stall_cycles": 2324,
+   "labels": [
+    "open_circuit",
+    "spur",
+    "short",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 53,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387148,
+   "stall_cycles": 2282,
+   "labels": [
+    "spur",
+    "missing_hole",
+    "short",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 54,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386916,
+   "stall_cycles": 2324,
+   "labels": [
+    "open_circuit",
+    "spur",
+    "mouse_bite",
+    "short",
+    "spurious_copper",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 55,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386274,
+   "stall_cycles": 2360,
+   "labels": [
+    "spurious_copper",
+    "open_circuit",
+    "mouse_bite",
+    "spur",
+    "short",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 56,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386931,
+   "stall_cycles": 2252,
+   "labels": [
+    "spur",
+    "open_circuit",
+    "short",
+    "missing_hole",
+    "mouse_bite",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 57,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386677,
+   "stall_cycles": 2342,
+   "labels": [
+    "spur",
+    "missing_hole",
+    "mouse_bite",
+    "short",
+    "spurious_copper",
+    "open_circuit",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 58,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386541,
+   "stall_cycles": 2282,
+   "labels": [
+    "mouse_bite",
+    "open_circuit",
+    "spur",
+    "short",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 59,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387236,
+   "stall_cycles": 2234,
+   "labels": [
+    "spurious_copper",
+    "short",
+    "spur",
+    "open_circuit"
+   ]
+  },
+  {
+   "seed": 60,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387310,
+   "stall_cycles": 2282,
+   "labels": [
+    "short",
+    "spur",
+    "pinhole",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 61,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386577,
+   "stall_cycles": 2108,
+   "labels": [
+    "spurious_copper",
+    "spur",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 62,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386655,
+   "stall_cycles": 2090,
+   "labels": [
+    "open_circuit",
+    "spurious_copper",
+    "missing_hole",
+    "mouse_bite",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 63,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386316,
+   "stall_cycles": 2036,
+   "labels": [
+    "open_circuit",
+    "missing_hole",
+    "mouse_bite",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 64,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386429,
+   "stall_cycles": 2180,
+   "labels": [
+    "short",
+    "mouse_bite",
+    "open_circuit",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 65,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386026,
+   "stall_cycles": 2264,
+   "labels": [
+    "open_circuit",
+    "short",
+    "spur",
+    "mouse_bite"
+   ]
+  },
+  {
+   "seed": 66,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386323,
+   "stall_cycles": 2276,
+   "labels": [
+    "open_circuit",
+    "spurious_copper",
+    "short",
+    "spur"
+   ]
+  },
+  {
+   "seed": 67,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386758,
+   "stall_cycles": 2348,
+   "labels": [
+    "open_circuit",
+    "spur",
+    "spurious_copper",
+    "mouse_bite",
+    "missing_hole",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 68,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386358,
+   "stall_cycles": 2378,
+   "labels": [
+    "short",
+    "spur",
+    "open_circuit",
+    "mouse_bite",
+    "pinhole",
+    "spurious_copper",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 69,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386610,
+   "stall_cycles": 2090,
+   "labels": [
+    "mouse_bite",
+    "missing_hole",
+    "open_circuit",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 70,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386377,
+   "stall_cycles": 2042,
+   "labels": [
+    "mouse_bite",
+    "open_circuit",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 71,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386718,
+   "stall_cycles": 2378,
+   "labels": [
+    "open_circuit",
+    "spur",
+    "missing_hole",
+    "short",
+    "spurious_copper",
+    "mouse_bite"
+   ]
+  },
+  {
+   "seed": 72,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386655,
+   "stall_cycles": 2366,
+   "labels": [
+    "missing_hole",
+    "short",
+    "open_circuit",
+    "mouse_bite",
+    "spurious_copper",
+    "spur",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 73,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387100,
+   "stall_cycles": 2360,
+   "labels": [
+    "short",
+    "mouse_bite",
+    "spurious_copper",
+    "open_circuit",
+    "spur",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 74,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386627,
+   "stall_cycles": 2240,
+   "labels": [
+    "short",
+    "spur",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 75,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386310,
+   "stall_cycles": 2144,
+   "labels": [
+    "mouse_bite",
+    "spurious_copper",
+    "spur",
+    "open_circuit",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 76,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386688,
+   "stall_cycles": 2336,
+   "labels": [
+    "open_circuit",
+    "mouse_bite",
+    "short",
+    "spur",
+    "spurious_copper",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 77,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386909,
+   "stall_cycles": 2252,
+   "labels": [
+    "mouse_bite",
+    "short",
+    "open_circuit",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 78,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386722,
+   "stall_cycles": 2336,
+   "labels": [
+    "spur",
+    "short",
+    "missing_hole",
+    "open_circuit",
+    "mouse_bite",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 79,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386877,
+   "stall_cycles": 2318,
+   "labels": [
+    "short",
+    "mouse_bite",
+    "open_circuit",
+    "spur",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 80,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386574,
+   "stall_cycles": 2252,
+   "labels": [
+    "spurious_copper",
+    "spur",
+    "short",
+    "open_circuit"
+   ]
+  },
+  {
+   "seed": 81,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386900,
+   "stall_cycles": 2270,
+   "labels": [
+    "short",
+    "spur",
+    "pinhole",
+    "missing_hole",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 82,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386989,
+   "stall_cycles": 2102,
+   "labels": [
+    "spur",
+    "missing_hole",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 83,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386495,
+   "stall_cycles": 2324,
+   "labels": [
+    "open_circuit",
+    "spurious_copper",
+    "spur",
+    "short",
+    "missing_hole",
+    "mouse_bite",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 84,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 385796,
+   "stall_cycles": 2036,
+   "labels": [
+    "missing_hole",
+    "mouse_bite",
+    "open_circuit",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 85,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386876,
+   "stall_cycles": 2318,
+   "labels": [
+    "open_circuit",
+    "mouse_bite",
+    "short",
+    "spur",
+    "spurious_copper",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 86,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386955,
+   "stall_cycles": 2366,
+   "labels": [
+    "missing_hole",
+    "spur",
+    "mouse_bite",
+    "spurious_copper",
+    "open_circuit",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 87,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386341,
+   "stall_cycles": 2306,
+   "labels": [
+    "spur",
+    "short",
+    "open_circuit",
+    "spurious_copper"
+   ]
+  },
+  {
+   "seed": 88,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 385990,
+   "stall_cycles": 2228,
+   "labels": [
+    "short",
+    "spurious_copper",
+    "spur",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 89,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387741,
+   "stall_cycles": 2126,
+   "labels": [
+    "spurious_copper",
+    "spur",
+    "mouse_bite",
+    "pinhole",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 90,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386884,
+   "stall_cycles": 2306,
+   "labels": [
+    "short",
+    "open_circuit",
+    "mouse_bite",
+    "spurious_copper",
+    "missing_hole",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 91,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386698,
+   "stall_cycles": 2048,
+   "labels": [
+    "missing_hole",
+    "open_circuit",
+    "mouse_bite",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 92,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387453,
+   "stall_cycles": 2306,
+   "labels": [
+    "spur",
+    "open_circuit",
+    "short",
+    "mouse_bite",
+    "spurious_copper",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 93,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386791,
+   "stall_cycles": 2324,
+   "labels": [
+    "spurious_copper",
+    "mouse_bite",
+    "open_circuit",
+    "spur",
+    "short"
+   ]
+  },
+  {
+   "seed": 94,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386821,
+   "stall_cycles": 2330,
+   "labels": [
+    "mouse_bite",
+    "spurious_copper",
+    "spur",
+    "missing_hole",
+    "open_circuit",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 95,
+   "defects": 7,
+   "rtl_boxes": 7,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387512,
+   "stall_cycles": 2294,
+   "labels": [
+    "missing_hole",
+    "open_circuit",
+    "spur",
+    "mouse_bite",
+    "short",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 96,
+   "defects": 4,
+   "rtl_boxes": 4,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386581,
+   "stall_cycles": 2104,
+   "labels": [
+    "spur",
+    "pinhole",
+    "spurious_copper",
+    "missing_hole"
+   ]
+  },
+  {
+   "seed": 97,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 387017,
+   "stall_cycles": 2312,
+   "labels": [
+    "mouse_bite",
+    "missing_hole",
+    "open_circuit",
+    "short",
+    "spurious_copper",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 98,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386090,
+   "stall_cycles": 2228,
+   "labels": [
+    "open_circuit",
+    "missing_hole",
+    "mouse_bite",
+    "short",
+    "pinhole"
+   ]
+  },
+  {
+   "seed": 99,
+   "defects": 5,
+   "rtl_boxes": 5,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386880,
+   "stall_cycles": 2276,
+   "labels": [
+    "spur",
+    "short",
+    "mouse_bite",
+    "missing_hole",
+    "open_circuit"
+   ]
+  },
+  {
+   "seed": 100,
+   "defects": 6,
+   "rtl_boxes": 6,
+   "equal_python_flow": true,
+   "equal_model_order": true,
+   "false_alarms": 0,
+   "cycles": 386647,
+   "stall_cycles": 2336,
+   "labels": [
+    "short",
+    "spurious_copper",
+    "mouse_bite",
+    "spur",
+    "open_circuit",
+    "pinhole"
+   ]
+  }
+ ]
+}

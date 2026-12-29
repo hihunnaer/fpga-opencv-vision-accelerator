@@ -1,0 +1,216 @@
+{
+ "gate": "golden vs FFmpeg oracle",
+ "mode": "quick",
+ "passed": true,
+ "checks": {
+  "frames>=300": true,
+  "all_jobs_ran": true,
+  "zero_mismatch": true,
+  "range_ok_all_mbs": true,
+  "level_reparse_ok": true,
+  "required_qps_covered": true,
+  "sizes_16x16_and_640x480": true,
+  "all_images_covered": true
+ },
+ "wall_s": 3.2,
+ "workers": 4,
+ "totals": {
+  "streams": 36,
+  "frames": 386,
+  "mbs": 6300,
+  "pcm": 355,
+  "deblock_frames": 182,
+  "range_bad": 0,
+  "plane_zero_res": 109,
+  "bytes": 904922,
+  "cpu_enc_s": 12.2,
+  "cpu_dec_s": 0.2
+ },
+ "frames_by_size": {
+  "176x144": 24,
+  "640x480": 2,
+  "48x32": 156,
+  "48x48": 48,
+  "16x16": 156
+ },
+ "frames_by_qp": {
+  "0": 66,
+  "10": 65,
+  "22": 65,
+  "28": 66,
+  "36": 62,
+  "51": 62
+ },
+ "images": [
+  "astronaut",
+  "brick",
+  "camera",
+  "checker1",
+  "checker16",
+  "checker1_bw",
+  "checker4",
+  "chelsea",
+  "china",
+  "coffee",
+  "flat0",
+  "flat128",
+  "flat255",
+  "flat_color",
+  "flower",
+  "grad_diag",
+  "grad_h",
+  "grad_v",
+  "grass",
+  "gravel",
+  "noise",
+  "noise_mixed",
+  "noise_yuv",
+  "page",
+  "rocket",
+  "text"
+ ],
+ "luma_mode_hist": {
+  "DC": 1970,
+  "H": 1430,
+  "Plane": 729,
+  "V": 1816
+ },
+ "chroma_mode_hist": {
+  "DC": 4148,
+  "H": 661,
+  "V": 625,
+  "Plane": 511
+ },
+ "cbp_hist(luma15,chroma)": {
+  "15,2": 1947,
+  "15,1": 63,
+  "15,0": 2049,
+  "0,0": 1462,
+  "0,1": 181,
+  "0,2": 243
+ },
+ "forced_mode_subtest": {
+  "frames": 48,
+  "mbs": 417,
+  "forced_mode_used": 232,
+  "combo_LV_CDC": 3,
+  "combo_LV_CH": 3,
+  "combo_LV_CV": 3,
+  "combo_LV_CPlane": 3,
+  "combo_LH_CDC": 3,
+  "combo_LH_CH": 3,
+  "combo_LH_CV": 3,
+  "combo_LDC_CDC": 3,
+  "combo_LH_CPlane": 3,
+  "combo_LDC_CH": 3,
+  "combo_LDC_CV": 3,
+  "combo_LPlane_CDC": 3,
+  "combo_LPlane_CH": 3,
+  "combo_LDC_CPlane": 3,
+  "combo_LPlane_CV": 3,
+  "combo_LPlane_CPlane": 3
+ },
+ "cavlc_coverage": {
+  "coeff_token": {
+   "0<=nC<2": {
+    "hit": 62,
+    "possible": 62,
+    "hit_total<=15": 58,
+    "possible_total<=15": 58,
+    "missing": []
+   },
+   "2<=nC<4": {
+    "hit": 62,
+    "possible": 62,
+    "hit_total<=15": 58,
+    "possible_total<=15": 58,
+    "missing": []
+   },
+   "4<=nC<8": {
+    "hit": 62,
+    "possible": 62,
+    "hit_total<=15": 58,
+    "possible_total<=15": 58,
+    "missing": []
+   },
+   "8<=nC": {
+    "hit": 62,
+    "possible": 62,
+    "hit_total<=15": 58,
+    "possible_total<=15": 58,
+    "missing": []
+   },
+   "nC=-1 (chroma DC)": {
+    "hit": 14,
+    "possible": 14,
+    "hit_total<=15": 14,
+    "possible_total<=15": 14,
+    "missing": []
+   }
+  },
+  "total_zeros": {
+   "hit": 135,
+   "possible": 135,
+   "missing": []
+  },
+  "chroma_dc_total_zeros": {
+   "hit": 9,
+   "possible": 9,
+   "missing": []
+  },
+  "run_before": {
+   "hit": 42,
+   "possible": 42,
+   "missing": []
+  },
+  "level_prefix_hist": {
+   "0": 247010,
+   "1": 152992,
+   "2": 84985,
+   "3": 49276,
+   "4": 29885,
+   "5": 20207,
+   "6": 13507,
+   "7": 10050,
+   "8": 7443,
+   "9": 5976,
+   "10": 4859,
+   "11": 4370,
+   "12": 3221,
+   "13": 3235,
+   "14": 3821,
+   "15": 41299
+  },
+  "level_prefix14_escape_sl0": 1452,
+  "level_prefix15_escape_sl0": 3616,
+  "level_prefix15_escape_sl>0": 37683,
+  "level_prefix15_by_suffix_len": {
+   "0": 3616,
+   "1": 12659,
+   "2": 12915,
+   "3": 7601,
+   "4": 3390,
+   "5": 451,
+   "6": 667
+  },
+  "suffix_len_hist": {
+   "0": 32492,
+   "1": 154489,
+   "2": 143394,
+   "3": 109218,
+   "4": 85777,
+   "5": 66195,
+   "6": 90571
+  },
+  "level_decode_errors": 0,
+  "blocks": {
+   "luma_dc": 5945,
+   "ac": 82464,
+   "chroma_dc": 4868
+  }
+ },
+ "ffmpeg": {
+  "pyav": "19.0.2"
+ },
+ "first_failure": null
+}

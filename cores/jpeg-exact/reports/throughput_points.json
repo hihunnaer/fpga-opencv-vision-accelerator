@@ -1,0 +1,1212 @@
+[
+{
+"content": "astronaut",
+"color": false,
+"samples": 4096,
+"cps": 1.166748046875,
+"bps": 0.162109375,
+"stall": 0.0,
+"name": "gray_astronaut_64x64_q1",
+"sub": null
+},
+{
+"content": "coffee",
+"color": false,
+"samples": 4096,
+"cps": 1.16650390625,
+"bps": 0.22265625,
+"stall": 0.0,
+"name": "gray_coffee_64x64_q5",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 4096,
+"cps": 1.17431640625,
+"bps": 1.5234375,
+"stall": 0.00244140625,
+"name": "gray_noise_64x64_q10",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 4096,
+"cps": 1.166748046875,
+"bps": 1.78125,
+"stall": 0.0,
+"name": "gray_checker_64x64_q25",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 4096,
+"cps": 1.16650390625,
+"bps": 0.10546875,
+"stall": 0.0,
+"name": "gray_camera_64x64_q50",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 4096,
+"cps": 1.16650390625,
+"bps": 0.314453125,
+"stall": 0.0,
+"name": "gray_moon_64x64_q75",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 4096,
+"cps": 1.1669921875,
+"bps": 2.9453125,
+"stall": 0.0,
+"name": "gray_coins_64x64_q90",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 4096,
+"cps": 1.166748046875,
+"bps": 3.720703125,
+"stall": 0.0,
+"name": "gray_text_64x64_q95",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 4096,
+"cps": 1.3095703125,
+"bps": 8.322265625,
+"stall": 0.0,
+"name": "gray_page_64x64_q100",
+"sub": null
+},
+{
+"content": "coffee",
+"color": false,
+"samples": 7777,
+"cps": 1.1957052848141958,
+"bps": 0.1543011444001543,
+"stall": 0.024688183104024687,
+"name": "gray_coffee_101x77_q1",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 7777,
+"cps": 1.2086922978012087,
+"bps": 1.2128069949852127,
+"stall": 0.03381766748103382,
+"name": "gray_noise_101x77_q5",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 7777,
+"cps": 1.2095923878102095,
+"bps": 1.5604989070335604,
+"stall": 0.034460588916034464,
+"name": "gray_checker_101x77_q10",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 7777,
+"cps": 1.1957052848141958,
+"bps": 0.395010929664395,
+"stall": 0.024688183104024687,
+"name": "gray_camera_101x77_q25",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 7777,
+"cps": 1.1955767005271956,
+"bps": 0.3158030088723158,
+"stall": 0.024688183104024687,
+"name": "gray_moon_101x77_q50",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 7777,
+"cps": 1.1955767005271956,
+"bps": 1.8207535039218208,
+"stall": 0.024688183104024687,
+"name": "gray_coins_101x77_q75",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 7777,
+"cps": 1.1966053748231966,
+"bps": 2.1725601131541725,
+"stall": 0.024688183104024687,
+"name": "gray_text_101x77_q90",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 7777,
+"cps": 1.1955767005271956,
+"bps": 5.863443487205863,
+"stall": 0.024688183104024687,
+"name": "gray_page_101x77_q95",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 7777,
+"cps": 1.195962453388196,
+"bps": 5.513694226565514,
+"stall": 0.024688183104024687,
+"name": "gray_astronaut_101x77_q100",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 262144,
+"cps": 1.0342330932617188,
+"bps": 1.025146484375,
+"stall": 0.0173492431640625,
+"name": "gray_noise_512x512_q1",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 262144,
+"cps": 1.0475273132324219,
+"bps": 1.25,
+"stall": 0.030178070068359375,
+"name": "gray_checker_512x512_q5",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 262144,
+"cps": 1.0162773132324219,
+"bps": 0.21868896484375,
+"stall": 0.0,
+"name": "gray_camera_512x512_q10",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 262144,
+"cps": 1.0162773132324219,
+"bps": 0.16949462890625,
+"stall": 0.0,
+"name": "gray_moon_512x512_q25",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 262144,
+"cps": 1.0165061950683594,
+"bps": 0.996734619140625,
+"stall": 0.000164031982421875,
+"name": "gray_coins_512x512_q50",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 262144,
+"cps": 1.0165443420410156,
+"bps": 1.123992919921875,
+"stall": 0.000194549560546875,
+"name": "gray_text_512x512_q75",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 262144,
+"cps": 1.016326904296875,
+"bps": 2.571197509765625,
+"stall": 0.0,
+"name": "gray_page_512x512_q90",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 262144,
+"cps": 1.0170249938964844,
+"bps": 2.583404541015625,
+"stall": 0.000682830810546875,
+"name": "gray_astronaut_512x512_q95",
+"sub": null
+},
+{
+"content": "coffee",
+"color": false,
+"samples": 262144,
+"cps": 1.0162887573242188,
+"bps": 5.204864501953125,
+"stall": 0.0,
+"name": "gray_coffee_512x512_q100",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 307200,
+"cps": 1.0484733072916668,
+"bps": 1.25,
+"stall": 0.030126953125,
+"name": "gray_checker_640x480_q1",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 307200,
+"cps": 1.0172233072916668,
+"bps": 0.13986979166666666,
+"stall": 0.0,
+"name": "gray_camera_640x480_q5",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 307200,
+"cps": 1.0172233072916668,
+"bps": 0.115390625,
+"stall": 0.0,
+"name": "gray_moon_640x480_q10",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 307200,
+"cps": 1.01728515625,
+"bps": 0.6006770833333334,
+"stall": 3.2552083333333335e-06,
+"name": "gray_coins_640x480_q25",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 307200,
+"cps": 1.0172265625,
+"bps": 0.7172395833333334,
+"stall": 0.0,
+"name": "gray_text_640x480_q50",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 307200,
+"cps": 1.0172786458333334,
+"bps": 1.7284114583333334,
+"stall": 3.2552083333333335e-06,
+"name": "gray_page_640x480_q75",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 307200,
+"cps": 1.0173307291666667,
+"bps": 1.691953125,
+"stall": 5.208333333333334e-05,
+"name": "gray_astronaut_640x480_q90",
+"sub": null
+},
+{
+"content": "coffee",
+"color": false,
+"samples": 307200,
+"cps": 1.0175423177083334,
+"bps": 3.0118229166666666,
+"stall": 0.0002571614583333333,
+"name": "gray_coffee_640x480_q95",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 307200,
+"cps": 1.5964680989583333,
+"bps": 12.633984375,
+"stall": 0.5566829427083333,
+"name": "gray_noise_640x480_q100",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 4096,
+"cps": 1.7490234375,
+"bps": 12.66015625,
+"stall": 0.193359375,
+"name": "gray_noise_64x64_q100",
+"sub": null
+},
+{
+"content": "flat0",
+"color": false,
+"samples": 307200,
+"cps": 1.0172233072916668,
+"bps": 0.09385416666666667,
+"stall": 0.0,
+"name": "gray_flat0_640x480_q100",
+"sub": null
+},
+{
+"content": "flat255",
+"color": false,
+"samples": 307200,
+"cps": 1.0172200520833334,
+"bps": 0.09377604166666667,
+"stall": 0.0,
+"name": "gray_flat255_640x480_q1",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 16384,
+"cps": 2.0103759765625,
+"bps": 1.38818359375,
+"stall": 0.0,
+"name": "gray_camera_2048x8_q75",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 16384,
+"cps": 1.0142822265625,
+"bps": 0.24169921875,
+"stall": 0.0,
+"name": "gray_moon_8x2048_q50",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 77056,
+"cps": 1.072674418604651,
+"bps": 1.5963455149501662,
+"stall": 0.00046719269102990036,
+"name": "gray_text_448x172_q85",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 73344,
+"cps": 1.0494928010471205,
+"bps": 1.3889616055846423,
+"stall": 0.0,
+"name": "gray_page_384x191_q60",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 116352,
+"cps": 1.0313273514851484,
+"bps": 0.7698707370737073,
+"stall": 8.594609460946094e-06,
+"name": "gray_coins_384x303_q40",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 262144,
+"cps": 1.5958938598632812,
+"bps": 12.636962890625,
+"stall": 0.5577774047851562,
+"name": "gray_noise_512x512_q100",
+"sub": null
+},
+{
+"content": "rocket",
+"color": false,
+"samples": 273280,
+"cps": 1.0312719555035128,
+"bps": 0.6955503512880562,
+"stall": 0.00012807377049180329,
+"name": "gray_rocket_640x427_q75",
+"sub": null
+},
+{
+"content": "chelsea",
+"color": false,
+"samples": 135300,
+"cps": 1.0525129342202513,
+"bps": 0.5092682926829268,
+"stall": 0.010643015521064302,
+"name": "gray_chelsea_451x300_q30",
+"sub": null
+},
+{
+"content": "china",
+"color": false,
+"samples": 273280,
+"cps": 1.03113656323185,
+"bps": 3.6053571428571427,
+"stall": 3.6592505854800937e-06,
+"name": "gray_china_640x427_q95",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 85849,
+"cps": 1.0499947582383022,
+"bps": 5.555801465363603,
+"stall": 0.009784621836014397,
+"name": "gray_camera_293x293_q99",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 5928,
+"cps": 1.3162955465587045,
+"bps": 1.3859649122807018,
+"stall": 0.04048582995951417,
+"name": "gray_moon_114x52_q93",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 15456,
+"cps": 1.1042313664596273,
+"bps": 0.30745341614906835,
+"stall": 0.0,
+"name": "gray_text_96x161_q12",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 17374,
+"cps": 1.2244733509842294,
+"bps": 2.7922182571658802,
+"stall": 0.007367330493841372,
+"name": "gray_page_238x73_q79",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 22848,
+"cps": 1.0512079831932772,
+"bps": 2.5262605042016806,
+"stall": 0.0009191176470588235,
+"name": "gray_astronaut_96x238_q97",
+"sub": null
+},
+{
+"content": "coffee",
+"color": false,
+"samples": 22673,
+"cps": 1.1252150134521237,
+"bps": 0.7924844528734618,
+"stall": 0.00282274070480307,
+"name": "gray_coffee_287x79_q56",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 10164,
+"cps": 1.1911648957103502,
+"bps": 4.025974025974026,
+"stall": 0.025186934277843367,
+"name": "gray_noise_132x77_q61",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 69671,
+"cps": 1.06401515695196,
+"bps": 3.188012228904422,
+"stall": 0.010678761608129637,
+"name": "gray_checker_269x259_q65",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 40404,
+"cps": 1.101029601029601,
+"bps": 1.1311751311751312,
+"stall": 0.01782001782001782,
+"name": "gray_camera_259x156_q68",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 32768,
+"cps": 1.50518798828125,
+"bps": 6.291259765625,
+"stall": 0.0,
+"name": "gray_noise_2048x16_q90",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 18423,
+"cps": 2.67681702220051,
+"bps": 4.378439993486403,
+"stall": 0.0,
+"name": "gray_noise_2047x9_q50",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 2073600,
+"cps": 1.0078867669753087,
+"bps": 1.0314313271604938,
+"stall": 0.0003891782407407407,
+"name": "gray_camera_1920x1080_q75",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 2073600,
+"cps": 1.0082417052469135,
+"bps": 2.567824074074074,
+"stall": 0.0007238618827160494,
+"name": "gray_astronaut_1920x1080_q95",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 4096,
+"cps": 1.18408203125,
+"bps": 0.3671875,
+"stall": 0.00830078125,
+"name": "rqt_camera_64x64_rq0u",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 7777,
+"cps": 1.2044490163302044,
+"bps": 1.151086537225151,
+"stall": 0.028288543140028287,
+"name": "rqt_coins_101x77_rq2u",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 12288,
+"cps": 1.1099446614583333,
+"bps": 0.5234375,
+"stall": 0.009847005208333334,
+"name": "rqt_text_128x96_rq3u",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 4096,
+"cps": 1.16650390625,
+"bps": 4.109375,
+"stall": 0.0,
+"name": "rqt_astronaut_64x64_rq5s",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 7777,
+"cps": 1.1957052848141958,
+"bps": 3.442972868715443,
+"stall": 0.024688183104024687,
+"name": "rqt_noise_101x77_rq7u",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 12288,
+"cps": 1.1128743489583333,
+"bps": 2.15625,
+"stall": 0.011311848958333334,
+"name": "rqt_checker_128x96_rq8u",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 4096,
+"cps": 1.16650390625,
+"bps": 0.263671875,
+"stall": 0.0,
+"name": "rqt_moon_64x64_rq10u",
+"sub": null
+},
+{
+"content": "text",
+"color": false,
+"samples": 7777,
+"cps": 1.2097209720972097,
+"bps": 0.8980326604088981,
+"stall": 0.03407483605503407,
+"name": "rqt_text_101x77_rq12u",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 12288,
+"cps": 1.0989583333333333,
+"bps": 0.9303385416666666,
+"stall": 0.0004069010416666667,
+"name": "rqt_page_128x96_rq13u",
+"sub": null
+},
+{
+"content": "coffee",
+"color": false,
+"samples": 4096,
+"cps": 1.171875,
+"bps": 0.67578125,
+"stall": 0.0,
+"name": "rqt_coffee_64x64_rq15u",
+"sub": null
+},
+{
+"content": "checker",
+"color": false,
+"samples": 7777,
+"cps": 1.2062491963482063,
+"bps": 6.618490420470619,
+"stall": 0.024688183104024687,
+"name": "rqt_checker_101x77_rq17s",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 12288,
+"cps": 1.114501953125,
+"bps": 0.6419270833333334,
+"stall": 0.0126953125,
+"name": "rqt_camera_128x96_rq18u",
+"sub": null
+},
+{
+"content": "coins",
+"color": false,
+"samples": 4096,
+"cps": 1.176513671875,
+"bps": 0.93359375,
+"stall": 0.00341796875,
+"name": "rqt_coins_64x64_rq20u",
+"sub": null
+},
+{
+"content": "page",
+"color": false,
+"samples": 7777,
+"cps": 1.198919891989199,
+"bps": 1.473061591873473,
+"stall": 0.024945351678024946,
+"name": "rqt_page_101x77_rq22u",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": false,
+"samples": 12288,
+"cps": 1.10302734375,
+"bps": 2.4915364583333335,
+"stall": 0.003987630208333333,
+"name": "rqt_astronaut_128x96_rq23s",
+"sub": null
+},
+{
+"content": "noise",
+"color": false,
+"samples": 4096,
+"cps": 1.166748046875,
+"bps": 2.75,
+"stall": 0.0,
+"name": "rqt_noise_64x64_rq25u",
+"sub": null
+},
+{
+"content": "camera",
+"color": false,
+"samples": 7777,
+"cps": 1.2157644335862157,
+"bps": 1.2683554069692684,
+"stall": 0.0387038703870387,
+"name": "rqt_camera_101x77_rq27u",
+"sub": null
+},
+{
+"content": "moon",
+"color": false,
+"samples": 12288,
+"cps": 1.1149088541666667,
+"bps": 0.6204427083333334,
+"stall": 0.013264973958333334,
+"name": "rqt_moon_128x96_rq28u",
+"sub": null
+},
+{
+"content": "flower",
+"color": true,
+"samples": 12288,
+"cps": 1.0556640625,
+"bps": 4.709635416666667,
+"stall": 0.5,
+"name": "c444_flower_64x64_q100",
+"sub": null
+},
+{
+"content": "noise",
+"color": true,
+"samples": 12288,
+"cps": 1.0645345052083333,
+"bps": 0.2513020833333333,
+"stall": 0.5052083333333334,
+"name": "c444_noise_64x64_q1",
+"sub": null
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 12288,
+"cps": 1.0555013020833333,
+"bps": 0.14713541666666666,
+"stall": 0.5,
+"name": "c444_ramp_64x64_q10",
+"sub": null
+},
+{
+"content": "noise",
+"color": true,
+"samples": 23331,
+"cps": 1.122883716943123,
+"bps": 1.2556684239852556,
+"stall": 0.5875016073035875,
+"name": "c444_noise_101x77_q25",
+"sub": null
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 23331,
+"cps": 1.1117397454031117,
+"bps": 0.2688268826882688,
+"stall": 0.5788007372165788,
+"name": "c444_ramp_101x77_q50",
+"sub": null
+},
+{
+"content": "checker",
+"color": true,
+"samples": 23331,
+"cps": 1.1117826068321117,
+"bps": 2.4345291672024345,
+"stall": 0.5788007372165788,
+"name": "c444_checker_101x77_q75",
+"sub": null
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 786432,
+"cps": 1.0054244995117188,
+"bps": 0.24308268229166666,
+"stall": 0.6458333333333334,
+"name": "c444_ramp_512x512_q90",
+"sub": null
+},
+{
+"content": "checker",
+"color": true,
+"samples": 786432,
+"cps": 1.0054295857747395,
+"bps": 3.8437601725260415,
+"stall": 0.6458333333333334,
+"name": "c444_checker_512x512_q95",
+"sub": null
+},
+{
+"content": "flat",
+"color": true,
+"samples": 786432,
+"cps": 1.0054244995117188,
+"bps": 0.07297770182291667,
+"stall": 0.6458333333333334,
+"name": "c444_flat_rand_512x512_q100",
+"sub": null
+},
+{
+"content": "checker",
+"color": true,
+"samples": 921600,
+"cps": 1.0474077690972223,
+"bps": 1.03125,
+"stall": 0.6846929253472223,
+"name": "c444_checker_640x480_q1",
+"sub": null
+},
+{
+"content": "flat",
+"color": true,
+"samples": 921600,
+"cps": 1.005740017361111,
+"bps": 0.07292534722222223,
+"stall": 0.6444444444444445,
+"name": "c444_flat_rand_640x480_q10",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": true,
+"samples": 921600,
+"cps": 1.0057476128472222,
+"bps": 0.22325520833333334,
+"stall": 0.6444444444444445,
+"name": "c444_astronaut_640x480_q25",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": true,
+"samples": 12288,
+"cps": 1.0680338541666667,
+"bps": 0.3307291666666667,
+"stall": 0.506103515625,
+"name": "c444rqt_astronaut_64x64_rq0",
+"sub": null
+},
+{
+"content": "chelsea",
+"color": true,
+"samples": 23331,
+"cps": 1.123012301230123,
+"bps": 0.5184518451845185,
+"stall": 0.5873301615875873,
+"name": "c444rqt_chelsea_101x77_rq2",
+"sub": null
+},
+{
+"content": "flower",
+"color": true,
+"samples": 12288,
+"cps": 1.0609537760416667,
+"bps": 0.3352864583333333,
+"stall": 0.5023600260416666,
+"name": "c444rqt_flower_64x64_rq5",
+"sub": null
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 23331,
+"cps": 1.111868329690112,
+"bps": 0.09532381809609533,
+"stall": 0.5788007372165788,
+"name": "c444rqt_ramp_101x77_rq7",
+"sub": null
+},
+{
+"content": "noise",
+"color": true,
+"samples": 12288,
+"cps": 1.4315592447916667,
+"bps": 11.0078125,
+"stall": 0.7151692708333334,
+"name": "c444_noise_64x64_q100",
+"sub": null
+},
+{
+"content": "china",
+"color": true,
+"samples": 819840,
+"cps": 1.018353581186573,
+"bps": 1.009465261514442,
+"stall": 0.6496584699453551,
+"name": "c444_china_640x427_q85",
+"sub": null
+},
+{
+"content": "astronaut",
+"color": true,
+"samples": 6220800,
+"cps": 1.0026218492798353,
+"bps": 0.8542065329218107,
+"stall": 0.6569110082304527,
+"name": "c444_astronaut_1920x1080_q90",
+"sub": null
+},
+{
+"content": "noise",
+"color": true,
+"samples": 98304,
+"cps": 1.1684061686197917,
+"bps": 3.34619140625,
+"stall": 0.0,
+"name": "c444_noise_2048x16_q75",
+"sub": null
+},
+{
+"content": "coffee",
+"color": true,
+"samples": 6144,
+"cps": 1.6943359375,
+"bps": 0.1328125,
+"stall": 0.4166666666666667,
+"name": "c420_coffee_64x64_q5",
+"sub": "420"
+},
+{
+"content": "chelsea",
+"color": true,
+"samples": 6144,
+"cps": 1.6943359375,
+"bps": 0.6588541666666666,
+"stall": 0.4166666666666667,
+"name": "c420_chelsea_64x64_q50",
+"sub": "420"
+},
+{
+"content": "rocket",
+"color": true,
+"samples": 6144,
+"cps": 1.6943359375,
+"bps": 0.6822916666666666,
+"stall": 0.4166666666666667,
+"name": "c420_rocket_64x64_q90",
+"sub": "420"
+},
+{
+"content": "chelsea",
+"color": true,
+"samples": 11665,
+"cps": 1.881354479211316,
+"bps": 0.12961851693099014,
+"stall": 0.6213459065580798,
+"name": "c420_chelsea_101x77_q5",
+"sub": "420"
+},
+{
+"content": "rocket",
+"color": true,
+"samples": 11665,
+"cps": 1.8814402057436777,
+"bps": 0.36485212173167597,
+"stall": 0.6213459065580798,
+"name": "c420_rocket_101x77_q50",
+"sub": "420"
+},
+{
+"content": "china",
+"color": true,
+"samples": 11665,
+"cps": 1.881354479211316,
+"bps": 3.630690098585512,
+"stall": 0.6213459065580798,
+"name": "c420_china_101x77_q90",
+"sub": "420"
+},
+{
+"content": "flower",
+"color": true,
+"samples": 393216,
+"cps": 1.5212656656901042,
+"bps": 0.11928304036458333,
+"stall": 0.78125,
+"name": "c420_flower_512x512_q5",
+"sub": "420"
+},
+{
+"content": "noise",
+"color": true,
+"samples": 393216,
+"cps": 1.5212758382161458,
+"bps": 2.1872762044270835,
+"stall": 0.78125,
+"name": "c420_noise_512x512_q50",
+"sub": "420"
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 393216,
+"cps": 1.5212656656901042,
+"bps": 0.2774861653645833,
+"stall": 0.78125,
+"name": "c420_ramp_512x512_q90",
+"sub": "420"
+},
+{
+"content": "noise",
+"color": true,
+"samples": 409920,
+"cps": 1.5429596018735363,
+"bps": 0.34523809523809523,
+"stall": 0.78064012490242,
+"name": "c420_noise_640x427_q5",
+"sub": "420"
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 409920,
+"cps": 1.5429596018735363,
+"bps": 0.17107728337236533,
+"stall": 0.78064012490242,
+"name": "c420_ramp_640x427_q50",
+"sub": "420"
+},
+{
+"content": "checker",
+"color": true,
+"samples": 409920,
+"cps": 1.5429596018735363,
+"bps": 1.7986143637782983,
+"stall": 0.78064012490242,
+"name": "c420_checker_640x427_q90",
+"sub": "420"
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 49152,
+"cps": 2.1701456705729165,
+"bps": 0.20296223958333334,
+"stall": 0.0,
+"name": "c420_ramp_2048x16_q5",
+"sub": "420"
+},
+{
+"content": "checker",
+"color": true,
+"samples": 49152,
+"cps": 2.1701253255208335,
+"bps": 0.7291666666666666,
+"stall": 0.0,
+"name": "c420_checker_2048x16_q50",
+"sub": "420"
+},
+{
+"content": "astronaut",
+"color": true,
+"samples": 49152,
+"cps": 2.1701253255208335,
+"bps": 0.9095052083333334,
+"stall": 0.0,
+"name": "c420_astronaut_2048x16_q90",
+"sub": "420"
+},
+{
+"content": "checker",
+"color": true,
+"samples": 3110400,
+"cps": 1.521042309670782,
+"bps": 1.0006198559670783,
+"stall": 0.8148148148148148,
+"name": "c420_checker_1920x1080_q75",
+"sub": "420"
+},
+{
+"content": "astronaut",
+"color": true,
+"samples": 6144,
+"cps": 1.6944986979166667,
+"bps": 0.4622395833333333,
+"stall": 0.4166666666666667,
+"name": "c420rqt_astronaut_64x64_rq0",
+"sub": "420"
+},
+{
+"content": "chelsea",
+"color": true,
+"samples": 11665,
+"cps": 1.881354479211316,
+"bps": 0.8558936990998715,
+"stall": 0.6213459065580798,
+"name": "c420rqt_chelsea_101x77_rq2",
+"sub": "420"
+},
+{
+"content": "flower",
+"color": true,
+"samples": 6144,
+"cps": 1.6943359375,
+"bps": 0.578125,
+"stall": 0.4166666666666667,
+"name": "c420rqt_flower_64x64_rq5",
+"sub": "420"
+},
+{
+"content": "ramp",
+"color": true,
+"samples": 11665,
+"cps": 1.881354479211316,
+"bps": 0.18859837119588513,
+"stall": 0.6213459065580798,
+"name": "c420rqt_ramp_101x77_rq7",
+"sub": "420"
+},
+{
+"content": "noise",
+"color": true,
+"samples": 6144,
+"cps": 1.6974283854166667,
+"bps": 10.555989583333334,
+"stall": 0.4166666666666667,
+"name": "c420_noise_64x64_q100",
+"sub": "420"
+},
+{
+"content": "blockdc",
+"color": true,
+"samples": 7680,
+"cps": 1.85546875,
+"bps": 0.596875,
+"stall": 0.0,
+"name": "c420_blockdc_160x32_dc1",
+"sub": "420"
+}
+]

@@ -1,0 +1,106 @@
+{
+ "total_pixels": 637824,
+ "mismatches": 0,
+ "violations": 0,
+ "harness_failures": 0,
+ "runs": 246,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "throughput_unblocked": 0,
+ "stall_nonfirst_total": 0,
+ "config": {
+  "data_manifest": "build/coates/manifest.json",
+  "manifest_sha256": "26db8533aaa69dcb8661cb2c5a732e455b82e2780ab2e1bff2a1c1ffe18dd33a",
+  "manifest_coates": true,
+  "build_coates_p": [
+   1
+  ],
+  "build_fourier_p": [
+   0
+  ],
+  "manifest_fourier": false,
+  "directed_names": [],
+  "directed_manifest_fourier_p": null,
+  "params_readback": [
+   68106
+  ],
+  "ctrl_readback": [
+   1
+  ],
+  "runs_with_config": 246,
+  "coates_runs": 246,
+  "ctrl_readback_1": 246,
+  "shots_readback_ok": 246,
+  "coates_cases": 82,
+  "exp_hash_ok": 82,
+  "expected_generated_with": "golden/dtof_ref.py run(), regs + CTRL=1, SHOTS=shots at every frame",
+  "build_bpc_p": [
+   1
+  ],
+  "build_top2_p": [
+   0
+  ],
+  "directed_manifest_top2_p": null,
+  "directed_manifest_coates_p": null,
+  "second_words_total": 0,
+  "pixel_period_by_set": {
+   "headline": 1027.0,
+   "emerge": 1027.0,
+   "crlb": 1027.0,
+   "pileup": 1027.0
+  }
+ },
+ "ready_low_midpixel_total": 0,
+ "pixel_period_l10_median": 1027.0,
+ "pixel_period_l10_max": 1028.0,
+ "sets": {
+  "headline": {
+   "cases": 60,
+   "runs": 180,
+   "pixels": 552960,
+   "mismatches": 0,
+   "hist_beats": 184320,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 605559763
+  },
+  "emerge": {
+   "cases": 5,
+   "runs": 15,
+   "pixels": 46080,
+   "mismatches": 0,
+   "hist_beats": 15360,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 48349703
+  },
+  "crlb": {
+   "cases": 16,
+   "runs": 48,
+   "pixels": 36864,
+   "mismatches": 0,
+   "hist_beats": 49152,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 39896882
+  },
+  "pileup": {
+   "cases": 1,
+   "runs": 3,
+   "pixels": 1920,
+   "mismatches": 0,
+   "hist_beats": 3072,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 2216883
+  }
+ },
+ "pass": true
+}

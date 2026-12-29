@@ -1,0 +1,544 @@
+test -x .venv/bin/python || (python3 -m venv .venv && .venv/bin/pip install -q --upgrade pip && \
+  .venv/bin/pip install -q tensorflow-cpu==2.22.0 keras==3.16.0 numpy==2.5.5 scikit-learn==1.9.1 matplotlib==3.11.2 \
+    imageio cocotb==2.1.0 cocotb-test yowasp-yosys==0.71.* )
+rm -f build/*_rtl_result.json build/*_rtl_out.bin build/bp_seed*.json build/regress_a.log build/unit.log build/lint.ok
+rm -f build/oneshot*_rtl_result.json build/zoo/*/rtl_result.json build/zoo/*/prog_rtl_out.bin build/zoo/zoo.json
+rm -rf reports/coverage reports/coverage_b build/formal.ok
+rm -f reports/summary.json reports/synth_util.txt reports/synth_util_b.txt reports/model_zoo.json reports/tflite_selfcheck.json
+rm -f reports/pnr/pnr.json build/pnr/npu.bit build/prog_*/tiled_check.json reports/xc7z020_estimate.md
+rm -f build/mbv2_rnd_seed*.json build/prog_mbv2*/rtl_out.bin reports/mbv2_perf.json reports/mbv2_rounding.json
+rm -f build/mbv3_rnd_seed*.json build/prog_mbv3*/rtl_out.bin reports/mbv3_perf.json reports/mbv3_ops.json reports/mbv3_health.json
+=== make data ===
+mkdir -p data/raw && cd data/raw && (npm pack mnist@1.1.0 >/dev/null 2>&1 || \
+  curl -sSL -o mnist-1.1.0.tgz https://registry.npmjs.org/mnist/-/mnist-1.1.0.tgz) && tar xzf mnist-1.1.0.tgz
+mkdir -p build
+.venv/bin/python scripts/prepare_data.py
+MNIST ok: 8000 2000 [200, 225, 198, 206, 196, 173, 203, 214, 189, 196]
+wafer ok: (7900, 28, 28) (2000, 28, 28) [218, 217, 234, 206, 220, 213, 219, 233, 240]
+shapes ok: (4000, 96, 96, 3) (1000, 96, 96, 3) [244, 281, 242, 233] 628964b404bcba6c
+=== make golden ===
+mkdir -p build
+.venv/bin/python scripts/prepare_data.py
+MNIST ok: 8000 2000 [200, 225, 198, 206, 196, 173, 203, 214, 189, 196]
+wafer ok: (7900, 28, 28) (2000, 28, 28) [218, 217, 234, 206, 220, 213, 219, 233, 240]
+shapes ok: (4000, 96, 96, 3) (1000, 96, 96, 3) [244, 281, 242, 233] 628964b404bcba6c
+.venv/bin/python golden/tflite_selfcheck.py m w mw ds vit mbv2 mbv3 2>&1 | grep -v -i -E "warning|litert|migration|TF 2.20" | tail -n 4
+.venv/bin/python golden/rounding_ablation.py > /dev/null 2>&1
+.venv/bin/python golden/add_rounding.py 2>&1 | grep -E "^ADD double"
+.venv/bin/python golden/vit_rounding.py 50 200 2>&1 | grep -E "^ADOPTED"
+.venv/bin/python golden/mbv2_rounding.py 2>&1 | grep -E "^ADOPTED EXACT"
+.venv/bin/python golden/mbv3_health.py 100 2>&1 | grep -E "^MBV3_HEALTH PASS"
+.venv/bin/python golden/mbv3_ops.py 1000 2>&1 | grep -E "^MBV3_OPS EXACT"
+  "ref_acc": 0.989,
+  "ties": 2
+ }
+}
+ADD double/single [0, 1] DW double/single [0, 98]
+ADOPTED EXACT
+ADOPTED EXACT
+MBV3_HEALTH PASS
+MBV3_OPS EXACT
+=== make compile ===
+mkdir -p build
+.venv/bin/python scripts/prepare_data.py
+MNIST ok: 8000 2000 [200, 225, 198, 206, 196, 173, 203, 214, 189, 196]
+wafer ok: (7900, 28, 28) (2000, 28, 28) [218, 217, 234, 206, 220, 213, 219, 233, 240]
+shapes ok: (4000, 96, 96, 3) (1000, 96, 96, 3) [244, 281, 242, 233] 628964b404bcba6c
+.venv/bin/python -m compiler.build_program models/net_m.tflite data/mnist.npz build/prog_m_b --readback 50
+.venv/bin/python -m compiler.build_program models/net_w.tflite data/wafer.npz build/prog_w_b --readback 50
+.venv/bin/python -m compiler.build_program models/net_mw.tflite data/mnist.npz build/prog_mw_b --readback 10
+.venv/bin/python -m compiler.build_program models/net_ds.tflite data/mnist.npz build/prog_ds_b --readback 50
+.venv/bin/python -m compiler.build_vit models/net_vit.tflite data/mnist.npz build/prog_vit_b --readback 50 2>&1 | tail -n 1
+.venv/bin/python tb/gen_oneshot.py build/oneshot_b 240 1
+.venv/bin/python tb/gen_vit_oneshot.py build/vit_oneshot_b 40 2000
+.venv/bin/python tb/vit_compile_review.py 2>&1 | grep -E "^VIT_COMPILE_REVIEW PASS"
+make --no-print-directory compile-mbv2
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486852.222894    3740 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486853.419486    3740 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"n_images": 2000, "tiled_vs_intref_logit_mismatch": 0, "inter_layers_checked": 300, "inter_mismatch": 0, "intref_acc": 0.9875, "wsram_words": 1312, "psram_entries": 72}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486881.899504    3771 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486883.048823    3771 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"n_images": 2000, "tiled_vs_intref_logit_mismatch": 0, "inter_layers_checked": 200, "inter_mismatch": 0, "intref_acc": 0.9885, "wsram_words": 1728, "psram_entries": 40}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486904.522053    3838 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486905.961957    3838 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"n_images": 2000, "tiled_vs_intref_logit_mismatch": 0, "inter_layers_checked": 60, "inter_mismatch": 0, "intref_acc": 0.989, "wsram_words": 2336, "psram_entries": 96}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486953.614077    3887 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796486954.878082    3887 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+{"n_images": 2000, "tiled_vs_intref_logit_mismatch": 0, "inter_layers_checked": 300, "inter_mismatch": 0, "intref_acc": 0.981, "wsram_words": 1776, "psram_entries": 80}
+{"n_images": 2000, "tiled_vs_intref_logit_mismatch": 0, "inter_images": 50, "inter_tensors": 4150, "inter_elements": 2476000, "inter_mismatch": 0, "intref_acc": 0.9735, "layers": 79, "total_cycles": 27625, "wsram_words": 5136, "psram_entries": 1131, "lut_slots": 14}
+generated 400 tests: CONV 120 POOL 60 FC 60 CONV_PACKED 40 DW 40 PW 40 ADD 40; tiled executor == int_ref on all
+vit oneshot: 320 tests in build/vit_oneshot_b
+VIT_COMPILE_REVIEW PASS
+.venv/bin/python tb/mbv2_compile_review.py 2>&1 | grep -E "^MBV2_COMPILE_REVIEW PASS"
+.venv/bin/python -m compiler.build_mbv2 models/net_mbv2.tflite data/shapes.npz build/prog_mbv2_b --readback 50 2>&1 | grep -E '^\{'
+.venv/bin/python -m compiler.build_mbv2 models/net_mbv2_v1.tflite data/shapes.npz build/prog_mbv2v1_b --n 200 --hw 64 --readback 10 2>&1 | grep -E '^\{'
+.venv/bin/python -m compiler.build_mbv2 models/net_mbv2_v3.tflite data/shapes.npz build/prog_mbv2v3_b --n 200 --hw 48 --readback 10 2>&1 | grep -E '^\{'
+.venv/bin/python -m compiler.build_mbv2 models/net_mbv2.tflite data/shapes.npz build/prog_mbv2nodb_b --n 20 --tiled 5 --lazy 2 --readback 2 --nodb 2>&1 | grep -E '^\{'
+.venv/bin/python -m compiler.build_mbv2 models/net_mbv2.tflite data/shapes.npz build/prog_mbv2slow_b --n 20 --tiled 5 --lazy 2 --readback 2 --lat 100 --ival 2 2>&1 | grep -E '^\{'
+.venv/bin/python -m compiler.build_mbv2 models/net_mbv3.tflite data/shapes.npz build/prog_mbv3_b --n 200 --tiled 20 --lazy 10 --readback 50 2>&1 | grep -E '^\{'
+MBV2_COMPILE_REVIEW PASS
+{"n_images": 1000, "tiled_images": 20, "lazy_images": 10, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 17095920, "lazy_max_outstanding": 5, "descriptors": 598, "dma_commands": 441, "total_cycles": 584508, "intref_acc": 0.961, "tensors": 64, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.961}
+{"n_images": 200, "tiled_images": 20, "lazy_images": 10, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 5921280, "lazy_max_outstanding": 5, "descriptors": 230, "dma_commands": 174, "total_cycles": 262941, "intref_acc": 0.28, "tensors": 32, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.28}
+{"n_images": 200, "tiled_images": 20, "lazy_images": 10, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3010560, "lazy_max_outstanding": 5, "descriptors": 276, "dma_commands": 217, "total_cycles": 101448, "intref_acc": 0.28, "tensors": 50, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.28}
+{"n_images": 20, "tiled_images": 5, "lazy_images": 2, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3989048, "lazy_max_outstanding": 4, "descriptors": 405, "dma_commands": 312, "total_cycles": 668879, "intref_acc": 0.9, "tensors": 64, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.9}
+{"n_images": 20, "tiled_images": 5, "lazy_images": 2, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3989048, "lazy_max_outstanding": 5, "descriptors": 598, "dma_commands": 441, "total_cycles": 868499, "intref_acc": 0.9, "tensors": 64, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.9}
+{"n_images": 200, "tiled_images": 20, "lazy_images": 10, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 13641840, "lazy_max_outstanding": 5, "descriptors": 691, "dma_commands": 510, "total_cycles": 684990, "intref_acc": 0.99, "tensors": 107, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.99}
+=== make unit-log ===
+mkdir -p build
+make --no-print-directory -f mk/rtl.mk unit 2>&1 | tee build/unit.log
+cd <repo>/tb/cocotb && <repo>/.venv/bin/python -m pytest -q -p no:cacheprovider test_runner.py
+......                                                                   [100%]
+6 passed in 108.52s (0:01:48)
+=== make sim ===
+mkdir -p <repo>/build/verilator_b/obj
+verilator --cc --exe --build -O3 --x-assign fast --x-initial fast -Wno-fatal -j 4 -CFLAGS "-O2 -std=c++17" --top-module npu_top -DNPU_ARRAY_VARIANT=1  --Mdir <repo>/build/verilator_b/obj -o <repo>/build/verilator_b/npu_sim <repo>/rtl/sdp_ram.sv <repo>/rtl/mac_array_b.sv <repo>/rtl/acc_unit.sv <repo>/rtl/ppu.sv <repo>/rtl/vpu_alu.sv <repo>/rtl/vpu_lut.sv <repo>/rtl/smax_recip.sv <repo>/rtl/vpu_core.sv <repo>/rtl/dma_engine.sv <repo>/rtl/sequencer.sv <repo>/rtl/img_loader.sv <repo>/rtl/result_unit.sv <repo>/rtl/axil_regs.sv <repo>/rtl/npu_top.sv <repo>/tb/verilator/npu_sim.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -Os -c -o npu_sim.o <repo>/tb/verilator/npu_sim.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -x c++-header Vnpu_top__pch.h -o Vnpu_top__pch.h.fast.gch
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -x c++-header Vnpu_top__pch.h -o Vnpu_top__pch.h.slow.gch
+echo "" > Vnpu_top__ALL.verilator_deplist.tmp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top.o Vnpu_top.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top___024root__DepSet_h25a2ece3__0.o Vnpu_top___024root__DepSet_h25a2ece3__0.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top___024root__DepSet_h4b25088a__0.o Vnpu_top___024root__DepSet_h4b25088a__0.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top___024root__DepSet_h4b25088a__1.o Vnpu_top___024root__DepSet_h4b25088a__1.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top__ConstPool_0.o Vnpu_top__ConstPool_0.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top___024root__Slow.o Vnpu_top___024root__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top___024root__DepSet_h25a2ece3__0__Slow.o Vnpu_top___024root__DepSet_h25a2ece3__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top___024root__DepSet_h4b25088a__0__Slow.o Vnpu_top___024root__DepSet_h4b25088a__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top__Syms.o Vnpu_top__Syms.cpp
+Archive ar -rcs Vnpu_top__ALL.a Vnpu_top.o Vnpu_top___024root__DepSet_h25a2ece3__0.o Vnpu_top___024root__DepSet_h4b25088a__0.o Vnpu_top___024root__DepSet_h4b25088a__1.o Vnpu_top__ConstPool_0.o Vnpu_top___024root__Slow.o Vnpu_top___024root__DepSet_h25a2ece3__0__Slow.o Vnpu_top___024root__DepSet_h4b25088a__0__Slow.o Vnpu_top__Syms.o
+g++     npu_sim.o verilated.o verilated_threads.o Vnpu_top__ALL.a    -pthread -lpthread -latomic   -o <repo>/build/verilator_b/npu_sim
+rm Vnpu_top__ALL.verilator_deplist.tmp
+.venv/bin/python <repo>/tb/verilator/gen_big_oneshot.py <repo>/build/oneshot_big_b
+generated 9 large one-shot tests in <repo>/build/oneshot_big_b
+<repo>/build/verilator_b/npu_sim --variant B --oneshot-tests <repo>/build/oneshot_b --seed 1 --result-json <repo>/build/oneshot_b_rtl_result.json
+<repo>/build/verilator_b/npu_sim --variant B --oneshot-tests <repo>/build/oneshot_big_b --seed 1 --result-json <repo>/build/oneshot_big_b_rtl_result.json
+test -d <repo>/build/vit_oneshot_b || .venv/bin/python <repo>/tb/gen_vit_oneshot.py <repo>/build/vit_oneshot_b 40 2000
+<repo>/build/verilator_b/npu_sim --variant B --vit-oneshot-tests <repo>/build/vit_oneshot_b --seed 1 --result-json <repo>/build/vit_oneshot_b_rtl_result.json
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+ONESHOT tests=400 data_fail=0 perf_fail=0 invalid_skipped=0 perf_model_missing=0
+RESULT PASS
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+ONESHOT tests=9 data_fail=0 perf_fail=0 invalid_skipped=0 perf_model_missing=0
+RESULT PASS
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+VIT_ONESHOT tests=320 data_fail=0 perf_fail=0 perf_model_missing=0
+RESULT PASS
+<repo>/build/verilator_b/npu_sim --variant B --prog <repo>/build/prog_m_b --prog2 <repo>/build/prog_w_b --prog3 <repo>/build/prog_ds_b --prog4 <repo>/build/prog_vit_b --seed 2 --gap-pct 60 --stall-pct 60 --max-images 500 --result-json <repo>/build/bp_seed2_b.json --quiet
+<repo>/build/verilator_b/npu_sim --variant B --prog <repo>/build/prog_m_b --prog2 <repo>/build/prog_w_b --prog3 <repo>/build/prog_ds_b --prog4 <repo>/build/prog_vit_b --seed 3 --burst-stall 5000 --max-images 300 --result-json <repo>/build/bp_seed3_b.json --quiet
+<repo>/build/verilator_b/npu_sim --variant B --prog <repo>/build/prog_m_b --prog2 <repo>/build/prog_w_b --prog3 <repo>/build/prog_ds_b --prog4 <repo>/build/prog_vit_b --mbv2 <repo>/build/prog_mbv2_b --mbv2-readback 50 --mbv3 <repo>/build/prog_mbv3_b --mbv3-readback 50 --seed 1 --readback 50 --dump-pe <repo>/build/pe_dump_b.txt
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+PROG prog_m_b images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=10879 sim_cycles/s=585866 perf_compared=35 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w_b images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=8039 sim_cycles/s=597030 perf_compared=25 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds_b images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=12111 sim_cycles/s=593512 perf_compared=35 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit_b images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=27625 sim_cycles/s=588380 perf_compared=395 perf_model_missing=0 readback_missing=0 stall_violations=0
+RESULT PASS
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+PROG prog_m_b images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=10879 sim_cycles/s=719677 perf_compared=21 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w_b images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=8039 sim_cycles/s=763759 perf_compared=15 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds_b images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=12111 sim_cycles/s=720546 perf_compared=21 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit_b images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=27625 sim_cycles/s=699357 perf_compared=237 perf_model_missing=0 readback_missing=0 stall_violations=0
+BURST_STALL max=5000 bursts=4438 stalled_cycles_with_next_image_offered=7686898
+RESULT PASS
+[prog_m_b] IMG_COUNT=2373
+[prog_w_b] IMG_COUNT=4573
+[prog_ds_b] IMG_COUNT=6873
+[prog_vit_b] IMG_COUNT=12173
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+PROG prog_m_b images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=300 readback_mm=0 cycles_per_inf=10879 sim_cycles/s=559038 perf_compared=140 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w_b images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=200 readback_mm=0 cycles_per_inf=8039 sim_cycles/s=556378 perf_compared=100 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds_b images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=300 readback_mm=0 cycles_per_inf=12111 sim_cycles/s=597215 perf_compared=140 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit_b images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=3300 readback_mm=0 cycles_per_inf=27625 sim_cycles/s=539810 perf_compared=1580 perf_model_missing=0 readback_missing=0 stall_violations=0
+MBV2 images=1000 class_mm=0 logit_mm=0 tensors=64000 tensor_hash_mm=0 readback_tensors=3200 readback_mm=0 perf_checks=10 perf_mm=0 perf_compared=5980 cycles_per_inf=584508 model=584508 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=588414
+MBV3 images=200 class_mm=0 logit_mm=0 tensors=21400 tensor_hash_mm=0 readback_tensors=5350 readback_mm=0 perf_checks=2 perf_mm=0 perf_compared=1382 cycles_per_inf=684990 model=684990 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=572066
+RESULT PASS
+<repo>/build/verilator_b/npu_sim --variant B --prog build/prog_mw_b --seed 5 --readback 10 --quiet | grep -E "^PROG|RESULT"
+PROG prog_mw_b images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=60 readback_mm=0 cycles_per_inf=27846 sim_cycles/s=600460 perf_compared=140 perf_model_missing=0 readback_missing=0 stall_violations=0
+RESULT PASS
+for s in 11 12 13 14 15; do <repo>/build/verilator_b/npu_sim --variant B --quiet --mbv2 build/prog_mbv2_b --mbv2-max 60 --seed $s --dram-rnd-lat 40 --dram-gap-pct 20 \
+  --gap-pct 60 --stall-pct 60 --result-json build/mbv2_rnd_seed${s}_b.json | grep -E "^MBV2|RESULT"; done
+<repo>/build/verilator_b/npu_sim --variant B --quiet --mbv2 build/prog_mbv2v1_b --mbv2-readback 10 --seed 4 --result-json build/mbv2v1_b_rtl_result.json | grep -E "^MBV2|RESULT"
+<repo>/build/verilator_b/npu_sim --variant B --quiet --mbv2 build/prog_mbv2v3_b --mbv2-readback 10 --seed 5 --result-json build/mbv2v3_b_rtl_result.json | grep -E "^MBV2|RESULT"
+<repo>/build/verilator_b/npu_sim --variant B --quiet --mbv2 build/prog_mbv2nodb_b --mbv2-readback 2 --seed 6 --result-json build/mbv2nodb_b_rtl_result.json | grep -E "^MBV2|RESULT"
+<repo>/build/verilator_b/npu_sim --variant B --quiet --mbv2 build/prog_mbv2slow_b --mbv2-readback 2 --dram-lat 100 --dram-ival 2 --seed 7 --result-json build/mbv2slow_b_rtl_result.json | grep -E "^MBV2|RESULT"
+for s in 21 22 23 24 25; do <repo>/build/verilator_b/npu_sim --variant B --quiet --mbv3 build/prog_mbv3_b --mbv3-max 20 --seed ${s} --dram-rnd-lat 40 --dram-gap-pct 20 \
+  --gap-pct 60 --stall-pct 60 --result-json build/mbv3_rnd_seed${s}_b.json | grep -E "^MBV3|RESULT"; done
+MBV2 images=60 class_mm=0 logit_mm=0 tensors=3840 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=609184
+RESULT PASS
+MBV2 images=60 class_mm=0 logit_mm=0 tensors=3840 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=578028
+RESULT PASS
+MBV2 images=60 class_mm=0 logit_mm=0 tensors=3840 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=589613
+RESULT PASS
+MBV2 images=60 class_mm=0 logit_mm=0 tensors=3840 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=555520
+RESULT PASS
+MBV2 images=60 class_mm=0 logit_mm=0 tensors=3840 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=550767
+RESULT PASS
+MBV2 images=200 class_mm=0 logit_mm=0 tensors=6400 tensor_hash_mm=0 readback_tensors=320 readback_mm=0 perf_checks=2 perf_mm=0 perf_compared=460 cycles_per_inf=262941 model=262941 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=558636
+RESULT PASS
+MBV2 images=200 class_mm=0 logit_mm=0 tensors=10000 tensor_hash_mm=0 readback_tensors=500 readback_mm=0 perf_checks=2 perf_mm=0 perf_compared=552 cycles_per_inf=101448 model=101448 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=590587
+RESULT PASS
+MBV2 images=20 class_mm=0 logit_mm=0 tensors=1280 tensor_hash_mm=0 readback_tensors=128 readback_mm=0 perf_checks=1 perf_mm=0 perf_compared=405 cycles_per_inf=668879 model=668879 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=615634
+RESULT PASS
+MBV2 images=20 class_mm=0 logit_mm=0 tensors=1280 tensor_hash_mm=0 readback_tensors=128 readback_mm=0 perf_checks=1 perf_mm=0 perf_compared=598 cycles_per_inf=868499 model=868499 dram_lat=100 ival=2 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=626124
+RESULT PASS
+MBV3 images=20 class_mm=0 logit_mm=0 tensors=2140 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=611469
+RESULT PASS
+MBV3 images=20 class_mm=0 logit_mm=0 tensors=2140 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=597395
+RESULT PASS
+MBV3 images=20 class_mm=0 logit_mm=0 tensors=2140 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=609457
+RESULT PASS
+MBV3 images=20 class_mm=0 logit_mm=0 tensors=2140 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=575378
+RESULT PASS
+MBV3 images=20 class_mm=0 logit_mm=0 tensors=2140 tensor_hash_mm=0 readback_tensors=0 readback_mm=0 perf_checks=0 perf_mm=0 perf_compared=0 cycles_per_inf=0 model=0 dram_lat=20 ival=1 rnd_lat=40 gap_pct=20 dram_errors=0 sim_cycles/s=614422
+RESULT PASS
+.venv/bin/python golden/model_zoo.py 20 2>&1 | grep -E "^zoo:"
+.venv/bin/python scripts/zoo_rtl.py
+zoo: 20 models, 3 refused, golden mismatches 0
+zoo_102 PASS in 16x9 conv19s pool conv21s fc8 rtl_vs_ref=0
+zoo_103 PASS in 18x13 conv8v fc6 tiny-w rtl_vs_ref=0
+zoo_104 PASS in 22x25 conv23v pool conv6s fc13 rtl_vs_ref=0
+zoo_105 PASS in 12x20 conv32v pool conv9s conv7s pool fc15r fc10 rtl_vs_ref=0
+zoo_106 PASS in 18x28 conv2v pool conv8s pool fc8r fc12 tiny-w rtl_vs_ref=0
+zoo_107 PASS in 8x20 conv16s conv14s pool conv3s pool fc6 tiny-w rtl_vs_ref=0
+zoo_108 PASS in 6x25 conv21v pool conv27s pool conv3s fc12 rtl_vs_ref=0
+zoo_110 PASS in 19x27 conv17s pool conv8v pool fc15 tiny-w rtl_vs_ref=0
+zoo_111 PASS in 16x9 conv6s pool conv23s conv4s pool fc17r fc7 rtl_vs_ref=0
+zoo_112 PASS in 10x8 conv28s pool conv4s conv16s pool fc3 rtl_vs_ref=0
+zoo_113 PASS in 12x7 conv5v pool conv1s pool conv32s fc6 rtl_vs_ref=0
+zoo_114 PASS in 9x22 conv5s conv12s pool conv21s fc14r fc4 tiny-w rtl_vs_ref=0
+zoo_116 PASS in 11x9 conv29s conv4s pool fc10 rtl_vs_ref=0
+zoo_117 PASS in 9x26 conv6s pool fc3 rtl_vs_ref=0
+zoo_118 PASS in 14x27 conv31v pool conv2s pool fc2 rtl_vs_ref=0
+zoo_119 PASS in 15x27 conv24s pool conv8s pool fc4r fc11 rtl_vs_ref=0
+zoo_120 PASS in 13x25 conv2v pool fc7 rtl_vs_ref=0
+zoo_121 PASS in 12x20 conv10s pool conv29s pool fc13 tiny-w rtl_vs_ref=0
+zoo_122 PASS in 25x24 conv6s pool fc4 rtl_vs_ref=0
+zoo_123 PASS in 6x21 conv2v pool conv12s fc27r fc13 rtl_vs_ref=0
+ZOO ALL PASS
+=== make regress-a ===
+NPU_VARIANT=A .venv/bin/python -m compiler.build_program models/net_m.tflite data/mnist.npz build/prog_m --readback 50 > /dev/null
+NPU_VARIANT=A .venv/bin/python -m compiler.build_program models/net_w.tflite data/wafer.npz build/prog_w --readback 50 > /dev/null
+NPU_VARIANT=A .venv/bin/python -m compiler.build_program models/net_ds.tflite data/mnist.npz build/prog_ds --readback 50 > /dev/null
+NPU_VARIANT=A .venv/bin/python -m compiler.build_vit models/net_vit.tflite data/mnist.npz build/prog_vit --readback 50 > /dev/null 2>&1
+NPU_VARIANT=A .venv/bin/python tb/gen_oneshot.py build/oneshot 240 1
+NPU_VARIANT=A .venv/bin/python tb/gen_vit_oneshot.py build/vit_oneshot 40 2000
+NPU_VARIANT=A .venv/bin/python -m compiler.build_mbv2 models/net_mbv2.tflite data/shapes.npz build/prog_mbv2 --n 50 --tiled 5 --lazy 2 --readback 50 2>&1 | grep -E '^\{'
+NPU_VARIANT=A .venv/bin/python -m compiler.build_mbv2 models/net_mbv3.tflite data/shapes.npz build/prog_mbv3 --n 50 --tiled 5 --lazy 2 --readback 50 2>&1 | grep -E '^\{'
+make --no-print-directory -f mk/rtl.mk VARIANT=A sim-oneshot sim-prog 2>&1 | grep -E "^PROG|^MBV2|^MBV3|^ONESHOT|^VIT_ONESHOT|^RESULT|REGTEST" | tee build/regress_a.log
+grep -q "RESULT PASS" build/regress_a.log && ! grep -q "RESULT FAIL" build/regress_a.log
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796489995.770189    5682 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796489996.840182    5682 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490018.841368    5694 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490019.899221    5694 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490037.350129    5704 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796490038.428030    5704 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+generated 400 tests: CONV 120 POOL 60 FC 60 CONV_PACKED 40 DW 40 PW 40 ADD 40; tiled executor == int_ref on all
+vit oneshot: 320 tests in build/vit_oneshot
+{"n_images": 50, "tiled_images": 5, "lazy_images": 2, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3989048, "lazy_max_outstanding": 5, "descriptors": 598, "dma_commands": 441, "total_cycles": 570068, "intref_acc": 0.88, "tensors": 64, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.88}
+{"n_images": 50, "tiled_images": 5, "lazy_images": 2, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3183096, "lazy_max_outstanding": 5, "descriptors": 691, "dma_commands": 510, "total_cycles": 670818, "intref_acc": 0.98, "tensors": 107, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.98}
+# resumed: worker restart stopped make all in regress-a after data golden compile unit-log sim passed; overlay of review commit abb2654 (files: Makefile STATUS.md compiler/build_mbv2.py compiler/mbv2_compile.py docs/bug_log.md golden/lut_ops_stretch.py rtl/npu_top.sv rtl/vpu_core.sv scripts/summary.py)
+=== make golden ===
+mkdir -p build
+.venv/bin/python scripts/prepare_data.py
+MNIST ok: 8000 2000 [200, 225, 198, 206, 196, 173, 203, 214, 189, 196]
+wafer ok: (7900, 28, 28) (2000, 28, 28) [218, 217, 234, 206, 220, 213, 219, 233, 240]
+shapes ok: (4000, 96, 96, 3) (1000, 96, 96, 3) [244, 281, 242, 233] 628964b404bcba6c
+.venv/bin/python golden/tflite_selfcheck.py m w mw ds vit mbv2 mbv3 2>&1 | grep -v -i -E "warning|litert|migration|TF 2.20" | tail -n 4
+.venv/bin/python golden/rounding_ablation.py > /dev/null 2>&1
+.venv/bin/python golden/add_rounding.py 2>&1 | grep -E "^ADD double"
+.venv/bin/python golden/vit_rounding.py 50 200 2>&1 | grep -E "^ADOPTED"
+.venv/bin/python golden/mbv2_rounding.py 2>&1 | grep -E "^ADOPTED EXACT"
+.venv/bin/python golden/mbv3_health.py 100 2>&1 | grep -E "^MBV3_HEALTH PASS"
+.venv/bin/python golden/mbv3_ops.py 1000 2>&1 | grep -E "^MBV3_OPS EXACT"
+.venv/bin/python golden/lut_ops_stretch.py 1000 2>&1 | grep -E "^LUT_OPS_STRETCH EXACT"
+  "ref_acc": 0.989,
+  "ties": 2
+ }
+}
+ADD double/single [0, 1] DW double/single [0, 98]
+ADOPTED EXACT
+ADOPTED EXACT
+MBV3_HEALTH PASS
+MBV3_OPS EXACT
+LUT_OPS_STRETCH EXACT
+=== make regress-a ===
+NPU_VARIANT=A .venv/bin/python -m compiler.build_program models/net_m.tflite data/mnist.npz build/prog_m --readback 50 > /dev/null
+NPU_VARIANT=A .venv/bin/python -m compiler.build_program models/net_w.tflite data/wafer.npz build/prog_w --readback 50 > /dev/null
+NPU_VARIANT=A .venv/bin/python -m compiler.build_program models/net_ds.tflite data/mnist.npz build/prog_ds --readback 50 > /dev/null
+NPU_VARIANT=A .venv/bin/python -m compiler.build_vit models/net_vit.tflite data/mnist.npz build/prog_vit --readback 50 > /dev/null 2>&1
+NPU_VARIANT=A .venv/bin/python tb/gen_oneshot.py build/oneshot 240 1
+NPU_VARIANT=A .venv/bin/python tb/gen_vit_oneshot.py build/vit_oneshot 40 2000
+NPU_VARIANT=A .venv/bin/python -m compiler.build_mbv2 models/net_mbv2.tflite data/shapes.npz build/prog_mbv2 --n 50 --tiled 5 --lazy 2 --readback 50 2>&1 | grep -E '^\{'
+NPU_VARIANT=A .venv/bin/python -m compiler.build_mbv2 models/net_mbv3.tflite data/shapes.npz build/prog_mbv3 --n 50 --tiled 5 --lazy 2 --readback 50 2>&1 | grep -E '^\{'
+make --no-print-directory -f mk/rtl.mk VARIANT=A sim-oneshot sim-prog 2>&1 | grep -E "^PROG|^MBV2|^MBV3|^ONESHOT|^VIT_ONESHOT|^RESULT|REGTEST" | tee build/regress_a.log
+grep -q "RESULT PASS" build/regress_a.log && ! grep -q "RESULT FAIL" build/regress_a.log
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796562946.083814     681 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796562947.050081     681 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796562962.359340     690 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796562963.353753     690 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796562976.123292     701 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796562977.113744     701 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+generated 400 tests: CONV 120 POOL 60 FC 60 CONV_PACKED 40 DW 40 PW 40 ADD 40; tiled executor == int_ref on all
+vit oneshot: 320 tests in build/vit_oneshot
+{"n_images": 50, "tiled_images": 5, "lazy_images": 2, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3989048, "lazy_max_outstanding": 5, "descriptors": 598, "dma_commands": 441, "total_cycles": 570068, "intref_acc": 0.88, "tensors": 64, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.88}
+{"n_images": 50, "tiled_images": 5, "lazy_images": 2, "tiled_mismatch": 0, "lazy_mismatch": 0, "tensor_elements": 3183096, "lazy_max_outstanding": 5, "descriptors": 691, "dma_commands": 510, "total_cycles": 670818, "intref_acc": 0.98, "tensors": 107, "intref_vs_ref_logit_mismatch": 0, "ref_acc": 0.98}
+REGTEST PASS (0 failures)
+ONESHOT tests=400 data_fail=0 perf_fail=0 invalid_skipped=0 perf_model_missing=0
+RESULT PASS
+REGTEST PASS (0 failures)
+ONESHOT tests=9 data_fail=0 perf_fail=0 invalid_skipped=0 perf_model_missing=0
+RESULT PASS
+REGTEST PASS (0 failures)
+VIT_ONESHOT tests=320 data_fail=0 perf_fail=0 perf_model_missing=0
+RESULT PASS
+REGTEST PASS (0 failures)
+PROG prog_m images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=10771 sim_cycles/s=1604504 perf_compared=35 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=7979 sim_cycles/s=1581656 perf_compared=25 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=12015 sim_cycles/s=1609062 perf_compared=35 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit images=500 class_mm=0 logit_mm=0 perf_checks=5 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=26281 sim_cycles/s=1570052 perf_compared=395 perf_model_missing=0 readback_missing=0 stall_violations=0
+RESULT PASS
+REGTEST PASS (0 failures)
+PROG prog_m images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=10771 sim_cycles/s=2008004 perf_compared=21 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=7979 sim_cycles/s=2025482 perf_compared=15 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=12015 sim_cycles/s=2015914 perf_compared=21 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit images=300 class_mm=0 logit_mm=0 perf_checks=3 perf_mm=0 readback_layers=0 readback_mm=0 cycles_per_inf=26281 sim_cycles/s=1829316 perf_compared=237 perf_model_missing=0 readback_missing=0 stall_violations=0
+RESULT PASS
+REGTEST PASS (0 failures)
+PROG prog_m images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=300 readback_mm=0 cycles_per_inf=10771 sim_cycles/s=1593305 perf_compared=140 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=200 readback_mm=0 cycles_per_inf=7979 sim_cycles/s=1616383 perf_compared=100 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=300 readback_mm=0 cycles_per_inf=12015 sim_cycles/s=1619883 perf_compared=140 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit images=2000 class_mm=0 logit_mm=0 perf_checks=20 perf_mm=0 readback_layers=3300 readback_mm=0 cycles_per_inf=26281 sim_cycles/s=1549311 perf_compared=1580 perf_model_missing=0 readback_missing=0 stall_violations=0
+MBV2 images=50 class_mm=0 logit_mm=0 tensors=3200 tensor_hash_mm=0 readback_tensors=3200 readback_mm=0 perf_checks=1 perf_mm=0 perf_compared=598 cycles_per_inf=570068 model=570068 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=1626376
+MBV3 images=50 class_mm=0 logit_mm=0 tensors=5350 tensor_hash_mm=0 readback_tensors=5350 readback_mm=0 perf_checks=1 perf_mm=0 perf_compared=691 cycles_per_inf=670818 model=670818 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=1601254
+RESULT PASS
+=== make lint-ok ===
+rm -f build/lint.ok
+make --no-print-directory -f mk/rtl.mk lint && touch build/lint.ok
+verilator --lint-only -Wall -sv -DNPU_ARRAY_VARIANT=1 <repo>/rtl/sdp_ram.sv <repo>/rtl/mac_array_b.sv <repo>/rtl/acc_unit.sv <repo>/rtl/ppu.sv <repo>/rtl/vpu_alu.sv <repo>/rtl/vpu_lut.sv <repo>/rtl/smax_recip.sv <repo>/rtl/vpu_core.sv <repo>/rtl/dma_engine.sv <repo>/rtl/sequencer.sv <repo>/rtl/img_loader.sv <repo>/rtl/result_unit.sv <repo>/rtl/axil_regs.sv <repo>/rtl/npu_top.sv --top-module npu_top
+verilator --lint-only -Wall -sv -DNPU_ARRAY_VARIANT=1 <repo>/rtl/sdp_ram.sv <repo>/rtl/mac_array_b.sv <repo>/rtl/acc_unit.sv <repo>/rtl/ppu.sv <repo>/rtl/vpu_alu.sv <repo>/rtl/vpu_lut.sv <repo>/rtl/smax_recip.sv <repo>/rtl/vpu_core.sv <repo>/rtl/dma_engine.sv <repo>/rtl/sequencer.sv <repo>/rtl/img_loader.sv <repo>/rtl/result_unit.sv <repo>/rtl/axil_regs.sv <repo>/rtl/npu_top.sv <repo>/rtl/pnr_wrapper.sv --top-module pnr_wrapper
+LINT CLEAN
+=== make synth ===
+mkdir -p <repo>/reports
+cd <repo> && yosys -l reports/synth_ecp5_b.log -p 'read_verilog -sv -DNPU_ARRAY_VARIANT=1 <repo>/rtl/sdp_ram.sv <repo>/rtl/mac_array_b.sv <repo>/rtl/acc_unit.sv <repo>/rtl/ppu.sv <repo>/rtl/vpu_alu.sv <repo>/rtl/vpu_lut.sv <repo>/rtl/smax_recip.sv <repo>/rtl/vpu_core.sv <repo>/rtl/dma_engine.sv <repo>/rtl/sequencer.sv <repo>/rtl/img_loader.sv <repo>/rtl/result_unit.sv <repo>/rtl/axil_regs.sv <repo>/rtl/npu_top.sv; synth_ecp5 -top npu_top; check -assert; stat' > /dev/null
+.venv/bin/python <repo>/tb/verilator/synth_summary.py <repo>/reports/synth_ecp5_b.log | tee <repo>/reports/synth_util_b.txt
+ECP5 utilization (yosys synth_ecp5, <repo>/reports/synth_ecp5_b.log)
+  MULT18X18D       131
+  DP16KD           137
+  TRELLIS_DPR16X4  46
+  LUT4             18181
+  CCU2C            4840
+  TRELLIS_FF       20157
+  PFUMX            2679
+  L6MUX21          206
+  total cells      46377
+  latches          0
+  check problems   0
+=== make coverage ===
+mkdir -p <repo>/build/verilator_b/obj_cov
+verilator --cc --exe --build -O3 --x-assign fast --x-initial fast -Wno-fatal -j 4 -CFLAGS "-O2 -std=c++17" --top-module npu_top -DNPU_ARRAY_VARIANT=1  --coverage-line --Mdir <repo>/build/verilator_b/obj_cov -o <repo>/build/verilator_b/npu_sim_cov <repo>/rtl/sdp_ram.sv <repo>/rtl/mac_array_b.sv <repo>/rtl/acc_unit.sv <repo>/rtl/ppu.sv <repo>/rtl/vpu_alu.sv <repo>/rtl/vpu_lut.sv <repo>/rtl/smax_recip.sv <repo>/rtl/vpu_core.sv <repo>/rtl/dma_engine.sv <repo>/rtl/sequencer.sv <repo>/rtl/img_loader.sv <repo>/rtl/result_unit.sv <repo>/rtl/axil_regs.sv <repo>/rtl/npu_top.sv <repo>/tb/verilator/npu_sim.cpp
+g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -Os -c -o npu_sim.o <repo>/tb/verilator/npu_sim.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -c -o verilated.o /usr/share/verilator/include/verilated.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -c -o verilated_cov.o /usr/share/verilator/include/verilated_cov.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -c -o verilated_threads.o /usr/share/verilator/include/verilated_threads.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -x c++-header Vnpu_top__pch.h -o Vnpu_top__pch.h.fast.gch
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -x c++-header Vnpu_top__pch.h -o Vnpu_top__pch.h.slow.gch
+echo "" > Vnpu_top__ALL.verilator_deplist.tmp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top.o Vnpu_top.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top___024root__DepSet_h25a2ece3__0.o Vnpu_top___024root__DepSet_h25a2ece3__0.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top___024root__DepSet_h25a2ece3__1.o Vnpu_top___024root__DepSet_h25a2ece3__1.cpp
+g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.fast -c -o Vnpu_top___024root__DepSet_h4b25088a__0.o Vnpu_top___024root__DepSet_h4b25088a__0.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top___024root__Slow.o Vnpu_top___024root__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top___024root__DepSet_h25a2ece3__0__Slow.o Vnpu_top___024root__DepSet_h25a2ece3__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top___024root__DepSet_h4b25088a__0__Slow.o Vnpu_top___024root__DepSet_h4b25088a__0__Slow.cpp
+g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=1 -DVM_SC=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable     -O2 -std=c++17   -include Vnpu_top__pch.h.slow -c -o Vnpu_top__Syms.o Vnpu_top__Syms.cpp
+Archive ar -rcs Vnpu_top__ALL.a Vnpu_top.o Vnpu_top___024root__DepSet_h25a2ece3__0.o Vnpu_top___024root__DepSet_h25a2ece3__1.o Vnpu_top___024root__DepSet_h4b25088a__0.o Vnpu_top___024root__Slow.o Vnpu_top___024root__DepSet_h25a2ece3__0__Slow.o Vnpu_top___024root__DepSet_h4b25088a__0__Slow.o Vnpu_top__Syms.o
+g++     npu_sim.o verilated.o verilated_cov.o verilated_threads.o Vnpu_top__ALL.a    -pthread -lpthread -latomic   -o <repo>/build/verilator_b/npu_sim_cov
+rm Vnpu_top__ALL.verilator_deplist.tmp
+rm -f <repo>/build/verilator_b/cov_*.dat
+<repo>/build/verilator_b/npu_sim_cov --variant B --oneshot-tests <repo>/build/oneshot_big_b --seed 4 --coverage <repo>/build/verilator_b/cov_big.dat --result-json <repo>/build/verilator_b/cov_big.json
+<repo>/build/verilator_b/npu_sim_cov --variant B --oneshot-tests <repo>/build/oneshot_b --seed 2 --coverage <repo>/build/verilator_b/cov_oneshot.dat --result-json <repo>/build/verilator_b/cov_oneshot.json
+<repo>/build/verilator_b/npu_sim_cov --variant B --prog <repo>/build/prog_m_b --prog2 <repo>/build/prog_w_b --prog3 <repo>/build/prog_ds_b --prog4 <repo>/build/prog_vit_b --mbv2 <repo>/build/prog_mbv2_b --mbv2-max 3 --mbv2-readback 1 --mbv3 <repo>/build/prog_mbv3_b --mbv3-max 2 --mbv3-readback 1 --seed 3 --readback 2 --max-images 30 --coverage <repo>/build/verilator_b/cov_prog.dat --result-json <repo>/build/verilator_b/cov_prog.json
+mkdir -p <repo>/reports/coverage_b
+verilator_coverage --write <repo>/reports/coverage_b/merged.dat <repo>/build/verilator_b/cov_*.dat
+rm -rf <repo>/reports/coverage_b/annotated
+verilator_coverage --annotate <repo>/reports/coverage_b/annotated --annotate-all --annotate-min 1 <repo>/reports/coverage_b/merged.dat | tee <repo>/reports/coverage_b/summary.txt
+.venv/bin/python <repo>/tb/verilator/cov_summary.py <repo>/reports/coverage_b/annotated | tee -a <repo>/reports/coverage_b/summary.txt
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+ONESHOT tests=9 data_fail=0 perf_fail=0 invalid_skipped=0 perf_model_missing=0
+RESULT PASS
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+ONESHOT tests=400 data_fail=0 perf_fail=0 invalid_skipped=0 perf_model_missing=0
+RESULT PASS
+[prog_m_b] IMG_COUNT=115
+[prog_w_b] IMG_COUNT=153
+[prog_ds_b] IMG_COUNT=195
+[prog_vit_b] IMG_COUNT=357
+PACKED_TAP_TESTS cases=73 failures=0
+REGTEST PASS (0 failures)
+PROG prog_m_b images=30 class_mm=0 logit_mm=0 perf_checks=1 perf_mm=0 readback_layers=12 readback_mm=0 cycles_per_inf=10879 sim_cycles/s=704492 perf_compared=7 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_w_b images=30 class_mm=0 logit_mm=0 perf_checks=1 perf_mm=0 readback_layers=8 readback_mm=0 cycles_per_inf=8039 sim_cycles/s=694812 perf_compared=5 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_ds_b images=30 class_mm=0 logit_mm=0 perf_checks=1 perf_mm=0 readback_layers=12 readback_mm=0 cycles_per_inf=12111 sim_cycles/s=705639 perf_compared=7 perf_model_missing=0 readback_missing=0 stall_violations=0
+PROG prog_vit_b images=30 class_mm=0 logit_mm=0 perf_checks=1 perf_mm=0 readback_layers=132 readback_mm=0 cycles_per_inf=27625 sim_cycles/s=677195 perf_compared=79 perf_model_missing=0 readback_missing=0 stall_violations=0
+MBV2 images=3 class_mm=0 logit_mm=0 tensors=192 tensor_hash_mm=0 readback_tensors=64 readback_mm=0 perf_checks=1 perf_mm=0 perf_compared=598 cycles_per_inf=584508 model=584508 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=648690
+MBV3 images=2 class_mm=0 logit_mm=0 tensors=214 tensor_hash_mm=0 readback_tensors=107 readback_mm=0 perf_checks=1 perf_mm=0 perf_compared=691 cycles_per_inf=684990 model=684990 dram_lat=20 ival=1 rnd_lat=0 gap_pct=0 dram_errors=0 sim_cycles/s=631413
+RESULT PASS
+Total coverage (1186/1194) 99.00%
+See lines with '%00' in <repo>/reports/coverage_b/annotated
+per-file line coverage (rtl/):
+  acc_unit.sv              9/    9  100.00%
+  axil_regs.sv            86/   87   98.85%
+  dma_engine.sv           64/   65   98.46%
+  img_loader.sv           96/   96  100.00%
+  mac_array_b.sv          40/   40  100.00%
+  npu_top.sv             136/  136  100.00%
+  ppu.sv                  45/   45  100.00%
+  result_unit.sv          26/   28   92.86%
+  sdp_ram.sv               4/    4  100.00%
+  sequencer.sv           475/  476   99.79%
+  smax_recip.sv           41/   43   95.35%
+  vpu_alu.sv              29/   29  100.00%
+  vpu_core.sv            129/  130   99.23%
+  vpu_lut.sv               6/    6  100.00%
+  TOTAL                 1186/ 1194   99.33%
+=== make formal ===
+rm -f build/formal.ok
+(cd <repo>/formal && for f in axil.sby res.sby argmax.sby; do <repo>/tools/sby/bin/sby -f $f > /dev/null || exit 1; done)
+for f in axil.sby res.sby argmax.sby; do grep -h "DONE" <repo>/formal/${f%.sby}*/logfile.txt; done | tee <repo>/reports/formal.txt
+! grep -qv "PASS" <repo>/reports/formal.txt && touch <repo>/build/formal.ok
+SBY 13:23:25 [axil_bmc] DONE (PASS, rc=0)
+SBY 13:23:19 [axil_prove] DONE (PASS, rc=0)
+SBY 13:23:27 [res_pdr] DONE (PASS, rc=0)
+SBY 13:24:27 [argmax] DONE (PASS, rc=0)
+=== make pnr ===
+scripts/pnr.sh
+Warning: Replacing memory \sd with list of registers. See rtl/vpu_alu.sv:49
+Warning: Replacing memory \csum with list of registers. See rtl/vpu_core.sv:316
+Warning: Replacing memory \er12_r with list of registers. See rtl/vpu_core.sv:204
+Warning: Replacing memory \er12 with list of registers. See rtl/vpu_core.sv:186
+Warning: Replacing memory \lacc with list of registers. See rtl/vpu_core.sv:117
+Warning: Replacing memory \mval with list of registers. See rtl/vpu_core.sv:111
+Warning: Replacing memory \mlane with list of registers. See rtl/vpu_core.sv:93, rtl/vpu_core.sv:92
+Warning: Replacing memory \pside_d with list of registers. See rtl/npu_top.sv:598
+Warning: Replacing memory \side_d with list of registers. See rtl/npu_top.sv:519
+Warning: Replacing memory \e with list of registers. See rtl/vpu_core.sv:0
+{"gate_pass": true, "fmax_gate_median": 53.78, "fmax_target_max": 56.56, "fmax_target_median": 53.78, "util": {"TRELLIS_COMB": [29852, 83640], "TRELLIS_FF": [20320, 83640], "MULT18X18D": [131, 156], "DP16KD": [137, 208], "TRELLIS_IO": [6, 365]}}
+=== make xilinx ===
+.venv/bin/python scripts/xilinx_estimate.py
+{'LUT': 14785, 'FF': 10832, 'DSP48E1': 131, 'RAMB36': 61, 'RAMB18': 15}
+=== make docs ===
+.venv/bin/python scripts/figures.py
+.venv/bin/python scripts/mbv2_perf.py build/prog_mbv2_b 2>&1 | grep -E '^\{'
+.venv/bin/python scripts/mbv2_perf.py build/prog_mbv3_b models/net_mbv3.tflite mbv3 2>&1 | grep -E '^\{'
+.venv/bin/python scripts/mbv3_compare.py build/prog_mbv2_b build/prog_mbv3_b
+.venv/bin/python scripts/vit_figure.py > /dev/null
+figures written to <repo>/docs/img
+{"total_cycles": 584508, "macs": 10659248, "util": 0.28494178009539645, "dram_rd_bytes": 1395880, "dram_wr_bytes": 542216, "fmax_mhz": 53.14, "inf_per_s": 90.91406789984055, "dram_lat": 20, "dram_ival": 1, "n_desc": 598, "n_dma": 441, "bottleneck_layers": [1, 0, 4, 61, 7], "db_off_cycles": 668879, "db_speedup": 1.1443453297474115, "stall_cycles": 160890, "tag": "mbv2", "se_blocks": 0, "se_cycles": 0, "se_dram_bytes": 0, "hswish_cycles": 0, "hswish_dram_bytes": 0}
+.venv/bin/python scripts/figures.py
+.venv/bin/python scripts/mbv2_perf.py build/prog_mbv2_b 2>&1 | grep -E '^\{'
+.venv/bin/python scripts/mbv2_perf.py build/prog_mbv3_b models/net_mbv3.tflite mbv3 2>&1 | grep -E '^\{'
+.venv/bin/python scripts/mbv3_compare.py build/prog_mbv2_b build/prog_mbv3_b
+.venv/bin/python scripts/vit_figure.py > /dev/null
+figures written to <repo>/docs/img
+{"total_cycles": 584508, "macs": 10659248, "util": 0.28494178009539645, "dram_rd_bytes": 1395880, "dram_wr_bytes": 542216, "fmax_mhz": 53.14, "inf_per_s": 90.91406789984055, "dram_lat": 20, "dram_ival": 1, "n_desc": 598, "n_dma": 441, "bottleneck_layers": [1, 0, 4, 61, 7], "db_off_cycles": 668879, "db_speedup": 1.1443453297474115, "stall_cycles": 160890, "tag": "mbv2", "se_blocks": 0, "se_cycles": 0, "se_dram_bytes": 0, "hswish_cycles": 0, "hswish_dram_bytes": 0}
+{"total_cycles": 684990, "macs": 8375600, "util": 0.19105205915414825, "dram_rd_bytes": 2069400, "dram_wr_bytes": 427080, "fmax_mhz": 53.14, "inf_per_s": 77.57777485802713, "dram_lat": 20, "dram_ival": 1, "n_desc": 691, "n_dma": 510, "bottleneck_layers": [104, 0, 28, 39, 81], "db_off_cycles": 778481, "db_speedup": 1.1364852041635645, "stall_cycles": 236359, "tag": "mbv3", "se_blocks": 9, "se_cycles": 136037, "se_dram_bytes": 461808, "hswish_cycles": 45643, "hswish_dram_bytes": 257216}
+{"MobileNetV2-0.35": {"total": 584508, "util": 0.2849, "dram": 1938096}, "MobileNetV3-Small-0.75": {"total": 684990, "util": 0.1911, "dram": 2496480}}
+.venv/bin/python scripts/summary.py
+PASS  intref_eq_tflite_ref_m
+PASS  intref_eq_tflite_ref_w
+PASS  intref_eq_tflite_ref_ds
+PASS  intref_eq_tflite_ref_vit
+PASS  tiled_exec_eq_intref_m
+PASS  tiled_exec_eq_intref_w
+PASS  tiled_exec_eq_intref_ds
+PASS  tiled_exec_eq_intref_vit
+PASS  rtl_eq_intref_m
+PASS  rtl_readback_m
+PASS  rtl_perf_eq_model_m
+PASS  rtl_eq_tflite_ref_m
+PASS  accuracy_m
+PASS  rtl_eq_intref_w
+PASS  rtl_readback_w
+PASS  rtl_perf_eq_model_w
+PASS  rtl_eq_tflite_ref_w
+PASS  accuracy_w
+PASS  rtl_eq_intref_ds
+PASS  rtl_readback_ds
+PASS  rtl_perf_eq_model_ds
+PASS  netds_rtl_eq_tflite_ref
+PASS  accuracy_ds
+PASS  rtl_eq_intref_vit
+PASS  rtl_readback_vit
+PASS  rtl_perf_eq_model_vit
+PASS  rtl_eq_tflite_ref_vit
+PASS  accuracy_vit
+PASS  intref_eq_tflite_ref_mbv2
+PASS  mbv2_rounding_measured
+PASS  tiled_exec_eq_intref_mbv2
+PASS  mbv2_rtl_eq_intref_all_tensors
+PASS  mbv2_rtl_eq_tflite_ref
+PASS  mbv2_random_dram_backpressure_5_seeds
+PASS  mbv2_variant_v1
+PASS  mbv2_variant_v3
+PASS  mbv2_cycles_eq_model_nodb
+PASS  mbv2_cycles_eq_model_slow
+PASS  intref_eq_tflite_ref_mbv3
+PASS  mbv3_non_degenerate
+PASS  mbv3_new_ops_exact_1000_cases
+PASS  stretch_logistic_tanh_tables
+PASS  tiled_exec_eq_intref_mbv3
+PASS  mbv3_rtl_eq_intref_all_tensors
+PASS  mbv3_rtl_eq_tflite_ref
+PASS  mbv3_random_dram_backpressure_5_seeds
+PASS  netm_netw_cycles_unchanged
+PASS  stretch_netm_wide_rtl_eq_tflite_ref
+PASS  model_zoo_rtl_eq_tflite_ref
+PASS  backpressure_seed2
+PASS  backpressure_seed3
+PASS  rtl_result_provenance
+PASS  oneshot_random_layers
+PASS  stretch_conv1_tap_packing
+PASS  oneshot_dw_pw_add
+PASS  oneshot_vit_ops
+PASS  oneshot_large_layers
+PASS  cocotb_unit
+PASS  verilator_lint
+PASS  yosys_check_no_latches
+PASS  resource_ranges
+PASS  line_coverage_95
+PASS  pnr_50MHz_3_seeds
+PASS  ecppack_bitstream
+PASS  formal_sby
+PASS  make_all_steps
+PASS  variant_a_regression
+PASS  xc7z020_estimate
+ALL PASS
+rc=0

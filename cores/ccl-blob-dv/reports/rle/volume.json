@@ -1,0 +1,556 @@
+{
+ "frames": 10674,
+ "markers": 10679,
+ "blobs": 917404,
+ "mism_opencv": 0,
+ "mism_model": 0,
+ "stall_mismatch": 0,
+ "stall_compared": 10659,
+ "harness_fail": 0,
+ "result_read_errors": 0,
+ "uncompared": 0,
+ "extra_markers": 0,
+ "overflow_frames": 56,
+ "overflow_ok": true,
+ "after_overflow_ok": true,
+ "runcap_ok": 6,
+ "runcap": 6,
+ "malformed": 20,
+ "malformed_ok": 20,
+ "by_tag": {
+  "rand64": {
+   "frames": 9000,
+   "blobs": 800966,
+   "bad": 0
+  },
+  "gray64": {
+   "frames": 1000,
+   "blobs": 17371,
+   "bad": 0
+  },
+  "vga": {
+   "frames": 200,
+   "blobs": 4955,
+   "bad": 0
+  },
+  "skimage:coins:morph0": {
+   "frames": 1,
+   "blobs": 96,
+   "bad": 0
+  },
+  "skimage:coins:morph1": {
+   "frames": 1,
+   "blobs": 96,
+   "bad": 0
+  },
+  "skimage:coins:minarea20": {
+   "frames": 1,
+   "blobs": 26,
+   "bad": 0
+  },
+  "skimage:hubble_deep_field:morph0": {
+   "frames": 1,
+   "blobs": 1531,
+   "bad": 0
+  },
+  "skimage:hubble_deep_field:morph1": {
+   "frames": 1,
+   "blobs": 1531,
+   "bad": 0
+  },
+  "skimage:hubble_deep_field:minarea20": {
+   "frames": 1,
+   "blobs": 239,
+   "bad": 0
+  },
+  "skimage:cell:morph0": {
+   "frames": 1,
+   "blobs": 1,
+   "bad": 0
+  },
+  "skimage:cell:morph1": {
+   "frames": 1,
+   "blobs": 1,
+   "bad": 0
+  },
+  "skimage:cell:minarea20": {
+   "frames": 1,
+   "blobs": 1,
+   "bad": 0
+  },
+  "skimage:microaneurysms:morph0": {
+   "frames": 1,
+   "blobs": 14,
+   "bad": 0
+  },
+  "skimage:microaneurysms:morph1": {
+   "frames": 1,
+   "blobs": 14,
+   "bad": 0
+  },
+  "skimage:microaneurysms:minarea20": {
+   "frames": 1,
+   "blobs": 4,
+   "bad": 0
+  },
+  "skimage:page:morph0": {
+   "frames": 1,
+   "blobs": 230,
+   "bad": 0
+  },
+  "skimage:page:morph1": {
+   "frames": 1,
+   "blobs": 230,
+   "bad": 0
+  },
+  "skimage:page:minarea20": {
+   "frames": 1,
+   "blobs": 116,
+   "bad": 0
+  },
+  "skimage:text:morph0": {
+   "frames": 1,
+   "blobs": 143,
+   "bad": 0
+  },
+  "skimage:text:morph1": {
+   "frames": 1,
+   "blobs": 143,
+   "bad": 0
+  },
+  "skimage:text:minarea20": {
+   "frames": 1,
+   "blobs": 38,
+   "bad": 0
+  },
+  "pcb": {
+   "frames": 100,
+   "blobs": 429,
+   "bad": 0
+  },
+  "overflow_lattice": {
+   "frames": 1,
+   "blobs": 0,
+   "bad": 0
+  },
+  "after_overflow": {
+   "frames": 1,
+   "blobs": 11,
+   "bad": 0
+  },
+  "capacity_4095": {
+   "frames": 1,
+   "blobs": 4095,
+   "bad": 0
+  },
+  "capacity_4096_overflow": {
+   "frames": 1,
+   "blobs": 0,
+   "bad": 0
+  },
+  "deep_chain_k20": {
+   "frames": 1,
+   "blobs": 1,
+   "bad": 0
+  },
+  "deep_chain_k100": {
+   "frames": 1,
+   "blobs": 1,
+   "bad": 0
+  },
+  "deep_chain_k300": {
+   "frames": 1,
+   "blobs": 1,
+   "bad": 0
+  },
+  "malformed1": {
+   "frames": 5,
+   "blobs": 0,
+   "bad": 0
+  },
+  "after_malformed": {
+   "frames": 20,
+   "blobs": 78,
+   "bad": 0
+  },
+  "malformed2": {
+   "frames": 5,
+   "blobs": 0,
+   "bad": 0
+  },
+  "malformed3": {
+   "frames": 5,
+   "blobs": 0,
+   "bad": 0
+  },
+  "malformed4": {
+   "frames": 5,
+   "blobs": 116,
+   "bad": 0
+  },
+  "odd_width": {
+   "frames": 300,
+   "blobs": 72600,
+   "bad": 0
+  },
+  "runcap_4095_L1": {
+   "frames": 1,
+   "blobs": 4095,
+   "bad": 0
+  },
+  "runcap_4096_L1_overflow": {
+   "frames": 1,
+   "blobs": 0,
+   "bad": 0
+  },
+  "after_runcap": {
+   "frames": 3,
+   "blobs": 41,
+   "bad": 0
+  },
+  "runcap_4095_L2": {
+   "frames": 1,
+   "blobs": 4095,
+   "bad": 0
+  },
+  "runcap_4096_L2_overflow": {
+   "frames": 1,
+   "blobs": 0,
+   "bad": 0
+  },
+  "runcap_4095_L3": {
+   "frames": 1,
+   "blobs": 4095,
+   "bad": 0
+  },
+  "runcap_4096_L3_overflow": {
+   "frames": 1,
+   "blobs": 0,
+   "bad": 0
+  }
+ },
+ "throughput": {
+  "frames": 10654,
+  "compared": 10654,
+  "stall_model_mismatch": 0,
+  "span_model_mismatch": 0,
+  "harness_fail": 0,
+  "read_errors": 0,
+  "uncompared": 0,
+  "zero_stall_frames": 6102,
+  "beats": 57553295,
+  "accept_cycles": 144341081,
+  "in_stall": 86787786,
+  "pixels": 115080978,
+  "by_tag": {
+   "rand64": {
+    "frames": 9000,
+    "zero_stall": 4689,
+    "pixels": 36864000,
+    "cycles": 36246848,
+    "max_stall": 16076,
+    "px_per_clk": 1.017
+   },
+   "gray64": {
+    "frames": 1000,
+    "zero_stall": 1000,
+    "pixels": 4096000,
+    "cycles": 2048000,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "vga": {
+    "frames": 200,
+    "zero_stall": 122,
+    "pixels": 61440000,
+    "cycles": 93358365,
+    "max_stall": 1678616,
+    "px_per_clk": 0.6581
+   },
+   "skimage:coins:morph0": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 116352,
+    "cycles": 58176,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:coins:morph1": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 116352,
+    "cycles": 58176,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:coins:minarea20": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 116352,
+    "cycles": 58176,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:hubble_deep_field:morph0": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 872000,
+    "cycles": 436000,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:hubble_deep_field:morph1": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 872000,
+    "cycles": 436000,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:hubble_deep_field:minarea20": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 872000,
+    "cycles": 436000,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:cell:morph0": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 363000,
+    "cycles": 181500,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:cell:morph1": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 363000,
+    "cycles": 181500,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:cell:minarea20": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 363000,
+    "cycles": 181500,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:microaneurysms:morph0": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 10404,
+    "cycles": 5202,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:microaneurysms:morph1": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 10404,
+    "cycles": 5202,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:microaneurysms:minarea20": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 10404,
+    "cycles": 5202,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:page:morph0": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 73344,
+    "cycles": 39397,
+    "max_stall": 2725,
+    "px_per_clk": 1.8617
+   },
+   "skimage:page:morph1": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 73344,
+    "cycles": 39397,
+    "max_stall": 2725,
+    "px_per_clk": 1.8617
+   },
+   "skimage:page:minarea20": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 73344,
+    "cycles": 39397,
+    "max_stall": 2725,
+    "px_per_clk": 1.8617
+   },
+   "skimage:text:morph0": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 77056,
+    "cycles": 38528,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:text:morph1": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 77056,
+    "cycles": 38528,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "skimage:text:minarea20": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 77056,
+    "cycles": 38528,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "pcb": {
+    "frames": 100,
+    "zero_stall": 100,
+    "pixels": 1816770,
+    "cycles": 911990,
+    "max_stall": 0,
+    "px_per_clk": 1.9921
+   },
+   "overflow_lattice": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 65536,
+    "cycles": 48283,
+    "max_stall": 15515,
+    "px_per_clk": 1.3573
+   },
+   "after_overflow": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 65536,
+    "cycles": 32768,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "capacity_4095": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 16384,
+    "cycles": 11299,
+    "max_stall": 3107,
+    "px_per_clk": 1.45
+   },
+   "capacity_4096_overflow": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 16384,
+    "cycles": 11299,
+    "max_stall": 3107,
+    "px_per_clk": 1.45
+   },
+   "deep_chain_k20": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 1449,
+    "cycles": 736,
+    "max_stall": 0,
+    "px_per_clk": 1.9688
+   },
+   "deep_chain_k100": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 31209,
+    "cycles": 56536,
+    "max_stall": 40880,
+    "px_per_clk": 0.552
+   },
+   "deep_chain_k300": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 273609,
+    "cycles": 547276,
+    "max_stall": 410320,
+    "px_per_clk": 0.4999
+   },
+   "after_malformed": {
+    "frames": 20,
+    "zero_stall": 20,
+    "pixels": 5120,
+    "cycles": 2560,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "odd_width": {
+    "frames": 300,
+    "zero_stall": 147,
+    "pixels": 5578201,
+    "cycles": 8645282,
+    "max_stall": 301954,
+    "px_per_clk": 0.6452
+   },
+   "runcap_4095_L1": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 16384,
+    "cycles": 11299,
+    "max_stall": 3107,
+    "px_per_clk": 1.45
+   },
+   "runcap_4096_L1_overflow": {
+    "frames": 1,
+    "zero_stall": 0,
+    "pixels": 16384,
+    "cycles": 11299,
+    "max_stall": 3107,
+    "px_per_clk": 1.45
+   },
+   "after_runcap": {
+    "frames": 3,
+    "zero_stall": 3,
+    "pixels": 122760,
+    "cycles": 61440,
+    "max_stall": 0,
+    "px_per_clk": 1.998
+   },
+   "runcap_4095_L2": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 26624,
+    "cycles": 13312,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "runcap_4096_L2_overflow": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 26624,
+    "cycles": 13312,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "runcap_4095_L3": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 32768,
+    "cycles": 16384,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   },
+   "runcap_4096_L3_overflow": {
+    "frames": 1,
+    "zero_stall": 1,
+    "pixels": 32768,
+    "cycles": 16384,
+    "max_stall": 0,
+    "px_per_clk": 2.0
+   }
+  },
+  "px_per_clk_overall": 0.7973
+ },
+ "seconds": 3538.0,
+ "fails": [],
+ "pass": true
+}

@@ -1,0 +1,4 @@
+# Reference models and smoke tests. See scripts/setup.sh for the full toolchain.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+scikit-image==0.26.0

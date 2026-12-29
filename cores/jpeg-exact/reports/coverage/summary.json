@@ -1,0 +1,44 @@
+{
+ "line_points_hit": 2919,
+ "line_points_total": 3039,
+ "line_coverage_pct": 96.05,
+ "runs": 519,
+ "per_file": {
+  "axil_regs.sv": {
+   "covered": 54,
+   "uncovered": 9,
+   "pct": 85.7
+  },
+  "dct1d.sv": {
+   "covered": 36,
+   "uncovered": 2,
+   "pct": 94.7
+  },
+  "frame_guard.sv": {
+   "covered": 66,
+   "uncovered": 2,
+   "pct": 97.1
+  },
+  "huff_opt.sv": {
+   "covered": 195,
+   "uncovered": 16,
+   "pct": 92.4
+  },
+  "out_mux.sv": {
+   "covered": 185,
+   "uncovered": 1,
+   "pct": 99.5
+  },
+  "prog_engine.sv": {
+   "covered": 237,
+   "uncovered": 9,
+   "pct": 96.3
+  },
+  "prog_huff.sv": {
+   "covered": 15,
+   "uncovered": 2,
+   "pct": 88.2
+  }
+ },
+ "pass_": true
+}

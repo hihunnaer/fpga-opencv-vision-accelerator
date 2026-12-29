@@ -1,0 +1,19 @@
+# Pin constraints for rtl/pnr_wrapper.sv on LFE5U-85F CABGA381 (ULX3S-style pinout).
+# Only used by the PPA flow (scripts/ppa.py); the pins are arbitrary but legal.
+LOCATE COMP "clk" SITE "G2";
+IOBUF  PORT "clk" IO_TYPE=LVCMOS33;
+# no FREQUENCY constraint here: the target comes from nextpnr --freq (50 gate / 74.25 report)
+LOCATE COMP "rst" SITE "R1";
+IOBUF  PORT "rst" IO_TYPE=LVCMOS33;
+LOCATE COMP "seed" SITE "T1";
+IOBUF  PORT "seed" IO_TYPE=LVCMOS33;
+LOCATE COMP "en" SITE "R18";
+IOBUF  PORT "en" IO_TYPE=LVCMOS33;
+LOCATE COMP "sig[0]" SITE "B2";
+LOCATE COMP "sig[1]" SITE "C2";
+LOCATE COMP "sig[2]" SITE "C1";
+LOCATE COMP "sig[3]" SITE "D2";
+IOBUF  PORT "sig[0]" IO_TYPE=LVCMOS33;
+IOBUF  PORT "sig[1]" IO_TYPE=LVCMOS33;
+IOBUF  PORT "sig[2]" IO_TYPE=LVCMOS33;
+IOBUF  PORT "sig[3]" IO_TYPE=LVCMOS33;

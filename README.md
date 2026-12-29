@@ -1,86 +1,65 @@
-# Streaming Sobel for FPGA
+# FPGA Vision Accelerators
 
-[繁體中文](README.zh-TW.md) · [Test runs](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/actions/workflows/ci.yml) · [HLS reports](reports/)
+[繁體中文](README.zh-TW.md) · [Verification record](docs/verification.md) · [GitHub Actions](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/actions)
 
-A 3×3 Sobel edge detector for Vitis HLS. Run the streaming C++ kernel on a laptop, compare every output pixel with NumPy and OpenCV, or package the kernel for Vivado. The FPGA design accepts 8-bit grayscale video up to **1920×1080** through AXI4-Stream.
+**12 FPGA vision cores** spanning image capture, feature extraction, depth, inference and compression. Each design has its own RTL or HLS source, reference model, tests and build instructions. The root build checks the collection and runs an end-to-end example on a Linux host.
 
-| Synthetic input · 480×320 | Verified C++ output |
-|:---:|:---:|
-| ![Grayscale circuit board with chip leads and traces](examples/board.png) | ![Detected edges of the chip, traces and plated holes](examples/edges.png) |
+| Circuit board input | Sobel magnitude | Connected components |
+|:---:|:---:|:---:|
+| ![Synthetic gray circuit board](examples/board.png) | ![Sobel edges](examples/edges.png) | ![Component boxes and centroids](examples/blobs.png) |
 
-## Try it without an FPGA
+The example sends the Sobel C++ output into a Verilator simulation of the SystemVerilog component detector. OpenCV independently checks **153,600 pixel values and 114 component records**. The frame crosses between kernels in software. The CCL simulation exercises AXI4-Stream input gaps and back-pressure.
 
-Use Python 3.10+ and a C++17 compiler (GCC, Clang or MSVC). Run these commands in the repository root.
+## Run the example
+
+Use Linux with Python 3.10+, a C++17 compiler, GNU Make and Verilator 5. The commands below use the Ubuntu 24.04 packages. Keep the checkout path free of spaces.
 
 ```sh
-python -m venv .venv
+sudo apt-get install build-essential python3-venv verilator
+git clone https://github.com/hihunnaer/fpga-opencv-vision-accelerator.git
+cd fpga-opencv-vision-accelerator
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/build_host.py
-python python/demo.py examples/board.png build/edges.png --host build/sobel_host
-python -m pytest -q -ra tests
+make demo
 ```
 
-On Windows, use a Visual Studio Developer PowerShell, activate with `./.venv/Scripts/Activate.ps1` and pass `--host build/sobel_host.exe`. Use `--cxx` on the build script to select a compiler. Without a compiler, skip the build and omit `--host` to compare NumPy with OpenCV.
+Open `build/integration/blobs.png` and `blobs.csv` to inspect the boxes, areas and centroid sums. The default mask keeps edge values above 127 and components of at least 10 pixels. Try a different image with `python integration/sobel_ccl.py image.png --threshold 192 --min-area 5`. See [the pipeline guide](integration/) for limits, error handling and output formats.
 
-The demo reports **0 pixel mismatches** before saving the result. Substitute an 8-bit grayscale or color image. Color is converted to grayscale, alpha is ignored and frames are never resized. Output is lossless PNG or PGM. Use `--force` to replace an existing result. A mismatch reports its first coordinate and leaves the previous output intact.
+Without Verilator, run `make test` or follow the [portable C++ and Windows guide](docs/sobel.md).
 
-## Frame contract
+## Pick a core
 
-- Program width (3–1920) and height (3–1080) over AXI4-Lite before starting a frame. The core clamps register values to its supported range. The host tools reject invalid dimensions.
-- Send exactly `width × height` grayscale bytes in row-major order. The output has the same size. The one-pixel border is zero. Each interior pixel is `min(255, |Gx| + |Gy|)` using the standard 3×3 Sobel gradients.
-- The core uses the configured dimensions to count input pixels. It generates output `TUSER` on the first pixel of each frame and `TLAST` on the last pixel of **each line**. It drives `TKEEP=TSTRB=1` and `TID=TDEST=0`. Use a video-aware stream endpoint or adapt line markers for a packet DMA.
-- Two line buffers and a sliding window process the frame in `(height + 1) × (width + 1)` loop iterations, including the final row and column flush. The pipeline targets one pixel per clock during active processing.
-- The host executable accepts one raw grayscale frame on stdin and returns the raw edge map on stdout. Close stdin after the last byte. For example, `build/sobel_host 640 480 < gray.raw > edges.raw` in a POSIX shell.
+| Core | Design | Open this directory for |
+|---|---|---|
+| [Camera ISP](cores/camera-isp-3a/) | v2.6 | MIPI CSI-2, Bayer processing, automatic exposure, white balance and focus |
+| [Sobel](docs/sobel.md) | HLS | 3×3 grayscale edge detection, C++ host runner and Vivado IP export scripts |
+| [Connected components](cores/ccl-blob-dv/) | v2.1 | Streaming blob statistics, run-length engine and LiDAR range-image front end |
+| [Stereo depth](cores/census-sgm-stereo/) | v2.0 | Rectification, Census transform, semi-global matching and disparity |
+| [dToF depth](cores/dtof-depth-engine/) | v1.4 | Photon histograms, peak detection, depth and confidence |
+| [FAST + BRIEF](cores/fast-brief-engine/) | v3.0 | Multiscale keypoints, steered descriptors and Hamming-distance matching |
+| [ArUco](cores/aruco-exact/) | v2 | Marker candidate extraction and CPU decoding |
+| [Haar](cores/haar-exact/) | v1.0 | Sliding-window Haar cascade and OpenCV cross-checks |
+| [TFLite NPU](cores/tflite-exact-npu/) | v2.2 | INT8 compiler, systolic array and layer-level cycle model |
+| [StreamDet](cores/streamdet/) | Corrected head | Streaming CNN detection, quantized inference and saturation proofs |
+| [JPEG](cores/jpeg-exact/) | v4.2 | Baseline and progressive encoding, baseline decoding and byte comparisons |
+| [H.264](cores/h264-intra-rtl/) | v2.1 | I/P pictures, motion estimation, CAVLC/CABAC and FFmpeg reconstruction checks |
 
-## Verification
+## Verify or package
 
-| Check | What it covers |
+| From the repository root | Purpose |
 |---|---|
-| `python -m pytest -q -ra tests` | NumPy vs OpenCV, color conversion, invalid inputs, the C++ runner through 1080p, consecutive frame-size changes, all six AXI sidebands and Tcl stage selection |
-| `python python/golden.py` followed by `git diff --exit-code -- data` | Regeneration of the seven fixed test frames and reference PGM files |
-| `(cd data && ../build/sobel_tb)` | Standalone C++ self-check of all seven frames including missing, extra and unread pixels |
-| [Original Vitis co-simulation](reports/sobel_accel_cosim.rpt) | Verilog with xsim passed the original seven-vector run. The original bench checked pixel values, TUSER and TLAST. |
+| `make list` | Show the 14 RTL top modules and their owning cores |
+| `make test` | Check catalog links and file sets, then run the portable Sobel tests |
+| `make rtl` | Elaborate 11 isolated RTL libraries with Verilator. Select one with `python scripts/check_rtl.py jpeg-exact` |
+| `make integration` | Exercise the Sobel to CCL pipeline with several thresholds, area filters and error cases |
+| `make verify` | Run the tests, RTL checks, integration suite and default demo |
+| `make dist` | Export committed sources from Git HEAD to `dist/fpga-opencv-vision-accelerator.zip` |
 
-The [workflow](.github/workflows/ci.yml) regenerates vectors and runs pytest. Compiler-dependent tests skip if no compiler is found. Tcl tests use stub commands and require `tclsh`. The host build compiles [the same kernel](src/sobel.cpp) with `SOBEL_HOST`, a small FIFO and native integer operations for this design. It checks frame contents and stream fields. It does not model clock timing, arbitrary-width HLS arithmetic in general or AXI back-pressure.
+Install `tcl` to exercise the Sobel build-script tests. The first H.264 lint run fetches a pinned FFmpeg source file and verifies its digest. Set `FFMPEG_H264_CAVLC_C` to the matching local file for offline use. See [H.264 notices](cores/h264-intra-rtl/THIRD_PARTY_NOTICES.md).
 
-## Build the FPGA IP
+Each RTL design has a separate namespace and tool environment. Run its Makefile inside the indicated directory. Never feed the entire tree into a single compiler invocation. Haar requires OpenCV 4.14, while ArUco targets 5.1. Use separate virtual environments. Long formal, synthesis and place-and-route runs are described in the [verification record](docs/verification.md). No physical board results are claimed.
 
-Use Vitis HLS 2024.1 in a path without spaces. On Linux, source the Xilinx settings first or set `VITIS_HLS` to the executable.
+## License and provenance
 
-```sh
-bash scripts/run_hls.sh export
-```
-
-On Windows, the wrapper also sets up Python, regenerates vectors and runs pytest. Override the default installation path using `-VitisHls` if needed.
-
-```powershell
-.\scripts\run_all.ps1 -Mode export
-```
-
-| Mode | Last stage executed |
-|---|---|
-| `csim` | C simulation |
-| `synth` | HLS synthesis |
-| `cosim` | Verilog co-simulation |
-| `export` | Vivado IP packaging after successful co-simulation |
-
-Each mode includes the preceding stages. Both wrappers default to `cosim`. Direct invocation with `vitis_hls -f scripts/run_hls.tcl` defaults to `synth`. Each run resets `build/hls_prj`. The wrappers write `build/hls_run.log`. Find new reports under `build/hls_prj/sol1/{syn,sim}/report`.
-
-A successful export writes **`build/sobel_accel.zip`**. Check the exit status before using it. A failed run can leave an earlier package in place. Extract the archive, add the extracted directory to Vivado's IP repositories and connect the video streams, AXI4-Lite control, clock and reset. Use the register map generated for that build. Arm the downstream receiver before starting the source.
-
-## Hardware results and limits
-
-The [checked-in synthesis report](reports/sobel_accel_csynth.rpt) is from Vitis HLS 2024.1 targeting `xc7z020clg400-1`. These are HLS estimates from the original run.
-
-| Metric | Result |
-|---|---|
-| Estimated clock period | 6.508 ns for a 10 ns target with 2.70 ns uncertainty |
-| LUT / FF | 1,194 / 936 |
-| BRAM_18K / DSP | 2 / 1 |
-| 1920×1080 latency | 2,076,610 clocks, about 20.77 ms at 100 MHz |
-| Maximum latency in the original co-simulation | 4,983 clocks for the 80×60 frame |
-
-The hardware waits indefinitely on short input. It has no timeout or TUSER resynchronization. Randomized back-pressure, Vivado place-and-route and physical board operation remain unverified. Board-specific block designs and drivers are outside this IP package. Re-run `export` with Vitis to validate the expanded bench and generate a fresh IP archive.
-
-[MIT license](LICENSE). Xilinx headers are supplied by Vitis HLS.
+Original project code uses the [MIT license](LICENSE). Each core retains its own license and third-party notices covering models, inputs, diagrams and dependencies. See [the notices index](THIRD_PARTY_NOTICES.md). AI assistants contributed to implementation, verification and documentation.

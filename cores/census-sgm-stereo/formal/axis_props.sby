@@ -1,0 +1,80 @@
+[tasks]
+bmc_abs bmcmode
+bmc bmcmode
+prove
+tuser_strict
+cover_abs
+neg_skid
+
+[options]
+bmcmode: mode bmc
+bmc_abs: depth 64
+bmc: depth 8
+prove: mode prove
+prove: depth 4
+neg_skid: mode bmc
+neg_skid: depth 12
+tuser_strict: mode bmc
+tuser_strict: depth 6
+cover_abs: mode cover
+cover_abs: depth 16
+
+[engines]
+smtbmc z3
+
+[script]
+bmcmode: read -formal -I. sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv census5x5.sv census_win.sv median3x3.sv axil_regs.sv frame_guard.sv sgm_top.sv axis_props_wrap.sv
+prove: read -formal -I. sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv census5x5.sv census_win.sv median3x3.sv axil_regs.sv frame_guard.sv sgm_top.sv axis_props_wrap.sv
+cover_abs: read -formal -I. -DCOVER sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv census5x5.sv census_win.sv median3x3.sv axil_regs.sv frame_guard.sv sgm_top.sv axis_props_wrap.sv
+neg_skid: read -formal -I. sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv census5x5.sv census_win.sv median3x3.sv axil_regs.sv frame_guard.sv sgm_top_negskid.sv axis_props_wrap.sv
+tuser_strict: read -formal -I. -DSTRICT_TUSER sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv census5x5.sv census_win.sv median3x3.sv axil_regs.sv frame_guard.sv sgm_top.sv axis_props_wrap.sv
+prep -top axis_props_wrap
+# bmc_abs: census, SGM core and median become free outputs (sound over-approximation
+# for these control properties; lets the BMC reach output pushes / back-pressure).
+bmc_abs: cutpoint */u_cl */u_cr */u_core */u_med
+cover_abs: cutpoint */u_cl */u_cr */u_core */u_med
+neg_skid: cutpoint */u_cl */u_cr */u_core */u_med
+# prove: the datapath range asserts embedded in path_h / sgm_core are not
+# inductive on their own from an arbitrary state; they are proven by bound_h /
+# bound_s and are removed here (they stay in the BMC task, checked from reset).
+prove: chformal -remove A:src=*path_h.sv* A:src=*sgm_core.sv* %u
+tuser_strict: chformal -remove A:src=*path_h.sv* A:src=*sgm_core.sv* %u
+# bmc: the embedded datapath asserts are kept but ignored in cycle 0, where reset is
+# being applied and every unreset register still holds its arbitrary power-up value.
+bmc: chformal -assert -skip 1 A:src=*path_h.sv* A:src=*sgm_core.sv* %u
+flatten
+memory_map
+connect -set probe_cnt u_dut.cnt
+connect -set probe_push u_dut.push
+connect -set probe_push_d u_dut.push_d
+connect -set probe_e1 u_dut.e1
+connect -set probe_p1 u_dut.p1
+connect -set probe_p2 u_dut.p2
+connect -set probe_rp1 u_dut.r_p1
+connect -set probe_rp2 u_dut.r_p2
+# bit-level (AIG) netlist: z3 4.8.12 blows up parsing the word-level smt2 of the
+# full design (exponential define-fun expansion); the AIG is equivalent.
+techmap
+aigmap
+opt -fast
+opt_clean
+
+[files]
+../rtl/sgm_step.svh
+../rtl/sdp_ram.sv
+../rtl/sdp_banked.sv
+../rtl/min_tree.sv
+../rtl/argmin_tree.sv
+../rtl/cost_unit.sv
+../rtl/path_h.sv
+../rtl/path_diag.sv
+../rtl/post_wta.sv
+../rtl/sgm_core.sv
+../rtl/census5x5.sv
+../rtl/census_win.sv
+../rtl/median3x3.sv
+../rtl/axil_regs.sv
+../rtl/frame_guard.sv
+../rtl/sgm_top.sv
+axis_props_wrap.sv
+gen/sgm_top_negskid.sv

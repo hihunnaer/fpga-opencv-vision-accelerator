@@ -1,0 +1,47 @@
+{
+ "pass_": true,
+ "runs": [
+  {
+   "engine": "abc pdr (prove)",
+   "design": "real RTL",
+   "expected": "PASS",
+   "result": "PASS",
+   "seconds": 285
+  },
+  {
+   "engine": "smtbmc z3 (BMC depth 8, cross-check)",
+   "design": "real RTL",
+   "expected": "PASS",
+   "result": "PASS",
+   "seconds": 1642
+  },
+  {
+   "engine": "abc pdr (prove)",
+   "design": "mutant: 0xFF not stuffed",
+   "expected": "FAIL",
+   "result": "FAIL",
+   "seconds": 7
+  },
+  {
+   "engine": "abc pdr (prove)",
+   "design": "mutant: packer loses 8 bits",
+   "expected": "FAIL",
+   "result": "FAIL",
+   "seconds": 5
+  },
+  {
+   "engine": "abc pdr (prove)",
+   "design": "mutant: pads with 0-bits",
+   "expected": "FAIL",
+   "result": "FAIL",
+   "seconds": 2
+  },
+  {
+   "engine": "abc pdr (prove)",
+   "design": "mutant: flips bit 0 of every full byte",
+   "expected": "FAIL",
+   "result": "FAIL",
+   "seconds": 2
+  }
+ ]
+}

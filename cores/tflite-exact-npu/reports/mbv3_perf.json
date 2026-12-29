@@ -1,0 +1,184 @@
+{
+ "total_cycles": 684990,
+ "macs": 8375600,
+ "util": 0.19105205915414825,
+ "dram_rd_bytes": 2069400,
+ "dram_wr_bytes": 427080,
+ "fmax_mhz": 53.14,
+ "inf_per_s": 77.57777485802713,
+ "dram_lat": 20,
+ "dram_ival": 1,
+ "n_desc": 691,
+ "n_dma": 510,
+ "by_kind": {
+  "CONV3": {
+   "cycles": 42727,
+   "macs": 995328,
+   "stall": 215,
+   "n": 1
+  },
+  "HSWISH": {
+   "cycles": 45643,
+   "macs": 0,
+   "stall": 29142,
+   "n": 19
+  },
+  "DW3": {
+   "cycles": 51870,
+   "macs": 290304,
+   "stall": 9645,
+   "n": 3
+  },
+  "MEAN": {
+   "cycles": 38357,
+   "macs": 0,
+   "stall": 32055,
+   "n": 10
+  },
+  "PW": {
+   "cycles": 303326,
+   "macs": 6211072,
+   "stall": 96536,
+   "n": 41
+  },
+  "LUT": {
+   "cycles": 1194,
+   "macs": 0,
+   "stall": 814,
+   "n": 9
+  },
+  "SEMUL": {
+   "cycles": 33769,
+   "macs": 0,
+   "stall": 22191,
+   "n": 9
+  },
+  "ADD": {
+   "cycles": 20558,
+   "macs": 0,
+   "stall": 18116,
+   "n": 6
+  },
+  "DW5": {
+   "cycles": 146137,
+   "macs": 874800,
+   "stall": 27306,
+   "n": 8
+  },
+  "FC": {
+   "cycles": 1409,
+   "macs": 4096,
+   "stall": 339,
+   "n": 1
+  }
+ },
+ "bottleneck_layers": [
+  104,
+  0,
+  28,
+  39,
+  81
+ ],
+ "db_off_cycles": 778481,
+ "db_speedup": 1.1364852041635645,
+ "stall_cycles": 236359,
+ "sweep": [
+  {
+   "db": true,
+   "lat": 20,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 684990
+  },
+  {
+   "db": true,
+   "lat": 20,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 958621
+  },
+  {
+   "db": true,
+   "lat": 20,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1557351
+  },
+  {
+   "db": true,
+   "lat": 100,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 800674
+  },
+  {
+   "db": true,
+   "lat": 100,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 1083637
+  },
+  {
+   "db": true,
+   "lat": 100,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1689529
+  },
+  {
+   "db": false,
+   "lat": 20,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 778481
+  },
+  {
+   "db": false,
+   "lat": 20,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 1084671
+  },
+  {
+   "db": false,
+   "lat": 20,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1697051
+  },
+  {
+   "db": false,
+   "lat": 100,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 904241
+  },
+  {
+   "db": false,
+   "lat": 100,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 1210431
+  },
+  {
+   "db": false,
+   "lat": 100,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1822811
+  }
+ ],
+ "cfg": {
+  "db": true,
+  "capA": 1024,
+  "capB": 1024,
+  "wcap": 4096,
+  "pcap": 1024
+ },
+ "tag": "mbv3",
+ "se_blocks": 9,
+ "se_cycles": 136037,
+ "se_dram_bytes": 461808,
+ "hswish_cycles": 45643,
+ "hswish_dram_bytes": 257216
+}

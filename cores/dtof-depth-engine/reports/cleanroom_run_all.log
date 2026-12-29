@@ -1,0 +1,1373 @@
+rm -rf <repo>/build sim_build results.xml
+python3 -m venv <repo>/.venv && <repo>/.venv/bin/pip install -q --upgrade pip && \
+<repo>/.venv/bin/pip install -q numpy scipy matplotlib pyyaml imageio cocotb==2.1.0 cocotb-test
+mkdir -p reports build && touch build/.make_all_stamp
+{ yosys -V; iverilog -V 2>&1 | sed -n 1p; verilator --version; nextpnr-ecp5 --version 2>&1 | sed -n 1p; \
+  nextpnr-ice40 --version 2>&1 | sed -n 1p; z3 --version; <repo>/.venv/bin/python -V; \
+  <repo>/.venv/bin/python -c "import numpy,scipy,cocotb;print('numpy',numpy.__version__,'scipy',scipy.__version__,'cocotb',cocotb.__version__)"; } > reports/versions.txt
+cat reports/versions.txt
+Yosys 0.33 (git sha1 2584903a060)
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+"nextpnr-ecp5" -- Next Generation Place and Route (Version 0.6-3build5)
+"nextpnr-ice40" -- Next Generation Place and Route (Version 0.6-3build5)
+Z3 version 4.8.12 - 64 bit
+Python 3.13.18
+numpy 2.5.5 scipy 1.18.1 cocotb 2.1.0
+<repo>/.venv/bin/python golden/coates_lut.py --check rtl/coates_ln_rom.sv
+coates_lut: rtl/coates_ln_rom.sv matches the generator
+<repo>/.venv/bin/python golden/fourier_lut.py --check rtl
+fourier_lut: rtl/fourier_rom.sv matches the generator
+fourier_lut: rtl/fourier_drom.sv matches the generator
+verilator --lint-only -Wall  --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT --top-module dtof_top
+verilator --lint-only -Wall  --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT --top-module pnr_wrapper
+verilator --lint-only -Wall  --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT --top-module axil_regs
+verilator --lint-only -Wall  --top-module peak_unit
+verilator --lint-only -Wall -DSIM_ASSERT --top-module peak_unit
+verilator --lint-only -Wall  --top-module frac_div
+verilator --lint-only -Wall -DSIM_ASSERT --top-module frac_div
+verilator --lint-only -Wall  --top-module dtof_fifo
+verilator --lint-only -Wall -DSIM_ASSERT --top-module dtof_fifo
+verilator --lint-only -Wall  --top-module hist_unit
+verilator --lint-only -Wall -DSIM_ASSERT --top-module hist_unit
+verilator --lint-only -Wall  --top-module coates_unit
+verilator --lint-only -Wall -DSIM_ASSERT --top-module coates_unit
+verilator --lint-only -Wall  --top-module coates_ln_rom
+verilator --lint-only -Wall -DSIM_ASSERT --top-module coates_ln_rom
+verilator --lint-only -Wall  --top-module fourier_unit
+verilator --lint-only -Wall -DSIM_ASSERT --top-module fourier_unit
+verilator --lint-only -Wall  --top-module fourier_rom
+verilator --lint-only -Wall -DSIM_ASSERT --top-module fourier_rom
+verilator --lint-only -Wall  --top-module fourier_drom
+verilator --lint-only -Wall -DSIM_ASSERT --top-module fourier_drom
+verilator --lint-only -Wall  --top-module hist_unit4
+verilator --lint-only -Wall -DSIM_ASSERT --top-module hist_unit4
+verilator --lint-only -Wall  --top-module peak_unit4
+verilator --lint-only -Wall -DSIM_ASSERT --top-module peak_unit4
+verilator --lint-only -Wall  --top-module frac_divp
+verilator --lint-only -Wall -DSIM_ASSERT --top-module frac_divp
+verilator --lint-only -Wall  --top-module scan_gb14
+verilator --lint-only -Wall -DSIM_ASSERT --top-module scan_gb14
+verilator --lint-only -Wall  -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall  -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall  -GFOURIER_P=1 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GFOURIER_P=1 --top-module dtof_top
+verilator --lint-only -Wall  -GFOURIER_P=1 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GFOURIER_P=1 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall  -GFOURIER_P=1 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GFOURIER_P=1 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GFOURIER_P=1 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GFOURIER_P=1 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GFOURIER_P=1 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GFOURIER_P=1 --top-module axil_regs
+verilator --lint-only -Wall  -GFOURIER_P=1 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GFOURIER_P=1 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall  -GBPC_P=4 -GTOP2_P=1 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GBPC_P=4 -GTOP2_P=1 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall  -GBPC_P=4 -GTOP2_P=0 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GBPC_P=4 -GTOP2_P=0 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall  -GTOP2_P=1 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 --top-module dtof_top
+verilator --lint-only -Wall  -GTOP2_P=1 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 -GCOATES_P=0 --top-module dtof_top
+verilator --lint-only -Wall  -GBPC_P=4 -GTOP2_P=1 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GBPC_P=4 -GTOP2_P=1 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GBPC_P=4 -GTOP2_P=0 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GBPC_P=4 -GTOP2_P=0 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GTOP2_P=1 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GTOP2_P=1 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 -GCOATES_P=0 --top-module pnr_wrapper
+verilator --lint-only -Wall  -GBPC_P=4 -GTOP2_P=1 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GBPC_P=4 -GTOP2_P=1 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall  -GBPC_P=4 -GTOP2_P=0 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GBPC_P=4 -GTOP2_P=0 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall  -GTOP2_P=1 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 --top-module axil_regs
+verilator --lint-only -Wall  -GTOP2_P=1 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 -GCOATES_P=0 --top-module axil_regs
+verilator --lint-only -Wall  -GTOP2_P=1 --top-module peak_unit4
+verilator --lint-only -Wall -DSIM_ASSERT -GTOP2_P=1 --top-module peak_unit4
+lint: verilator -Wall clean
+yosys -q -l <repo>/build/lint/yosys_synth.log -p 'read_verilog -sv rtl/axil_regs.sv rtl/ccl_blob.sv rtl/ccl_pnr_wrapper.sv rtl/coates_ln_rom.sv rtl/coates_unit.sv rtl/depth_ccl_chain.sv rtl/depth_threshold.sv rtl/dtof_ccl_chain.sv rtl/dtof_fifo.sv rtl/dtof_flash_top.sv rtl/dtof_top.sv rtl/fourier_drom.sv rtl/fourier_rom.sv rtl/fourier_unit.sv rtl/frac_div.sv rtl/frac_divp.sv rtl/hist_unit.sv rtl/hist_unit4.sv rtl/peak_unit.sv rtl/peak_unit4.sv rtl/pnr_flash_wrapper.sv rtl/pnr_wrapper.sv rtl/scan_gb14.sv; synth -top dtof_top; stat' \
+  > /dev/null
+Warning: Replacing memory \qb with list of registers. See rtl/frac_divp.sv:26
+Warning: Replacing memory \dd with list of registers. See rtl/frac_divp.sv:25
+Warning: Replacing memory \r with list of registers. See rtl/frac_divp.sv:24
+Warning: Replacing memory \dsh with list of registers. See rtl/peak_unit4.sv:523
+Warning: Replacing memory \sa_y with list of registers. See rtl/peak_unit4.sv:336
+Warning: Replacing memory \yp_q with list of registers. See rtl/peak_unit4.sv:329
+Warning: Replacing memory \gyp with list of registers. See rtl/peak_unit4.sv:301
+Warning: Replacing memory \gym with list of registers. See rtl/peak_unit4.sv:299
+Warning: Replacing memory \gidx with list of registers. See rtl/peak_unit4.sv:298
+Warning: Replacing memory \y4 with list of registers. See rtl/peak_unit4.sv:250
+Warning: Replacing memory \a23 with list of registers. See rtl/peak_unit4.sv:249
+Warning: Replacing memory \a01 with list of registers. See rtl/peak_unit4.sv:248
+Warning: Replacing memory \m3 with list of registers. See rtl/peak_unit4.sv:229
+Warning: Replacing memory \m2 with list of registers. See rtl/peak_unit4.sv:228
+Warning: Replacing memory \m1 with list of registers. See rtl/peak_unit4.sv:227
+Warning: Replacing memory \m0 with list of registers. See rtl/peak_unit4.sv:226
+Warning: Replacing memory \s3 with list of registers. See rtl/peak_unit4.sv:209
+Warning: Replacing memory \s2 with list of registers. See rtl/peak_unit4.sv:208
+Warning: Replacing memory \s1 with list of registers. See rtl/peak_unit4.sv:207
+Warning: Replacing memory \c1 with list of registers. See rtl/peak_unit4.sv:206
+Warning: Replacing memory \w with list of registers. See rtl/peak_unit4.sv:188
+yosys -q -l <repo>/build/lint/yosys_wrapper.log -p 'read_verilog -sv rtl/axil_regs.sv rtl/ccl_blob.sv rtl/ccl_pnr_wrapper.sv rtl/coates_ln_rom.sv rtl/coates_unit.sv rtl/depth_ccl_chain.sv rtl/depth_threshold.sv rtl/dtof_ccl_chain.sv rtl/dtof_fifo.sv rtl/dtof_flash_top.sv rtl/dtof_top.sv rtl/fourier_drom.sv rtl/fourier_rom.sv rtl/fourier_unit.sv rtl/frac_div.sv rtl/frac_divp.sv rtl/hist_unit.sv rtl/hist_unit4.sv rtl/peak_unit.sv rtl/peak_unit4.sv rtl/pnr_flash_wrapper.sv rtl/pnr_wrapper.sv rtl/scan_gb14.sv; hierarchy -check -top pnr_wrapper' \
+  > /dev/null
+Warning: Replacing memory \qb with list of registers. See rtl/frac_divp.sv:26
+Warning: Replacing memory \dd with list of registers. See rtl/frac_divp.sv:25
+Warning: Replacing memory \r with list of registers. See rtl/frac_divp.sv:24
+Warning: Replacing memory \dsh with list of registers. See rtl/peak_unit4.sv:523
+Warning: Replacing memory \sa_y with list of registers. See rtl/peak_unit4.sv:336
+Warning: Replacing memory \yp_q with list of registers. See rtl/peak_unit4.sv:329
+Warning: Replacing memory \gyp with list of registers. See rtl/peak_unit4.sv:301
+Warning: Replacing memory \gym with list of registers. See rtl/peak_unit4.sv:299
+Warning: Replacing memory \gidx with list of registers. See rtl/peak_unit4.sv:298
+Warning: Replacing memory \y4 with list of registers. See rtl/peak_unit4.sv:250
+Warning: Replacing memory \a23 with list of registers. See rtl/peak_unit4.sv:249
+Warning: Replacing memory \a01 with list of registers. See rtl/peak_unit4.sv:248
+Warning: Replacing memory \m3 with list of registers. See rtl/peak_unit4.sv:229
+Warning: Replacing memory \m2 with list of registers. See rtl/peak_unit4.sv:228
+Warning: Replacing memory \m1 with list of registers. See rtl/peak_unit4.sv:227
+Warning: Replacing memory \m0 with list of registers. See rtl/peak_unit4.sv:226
+Warning: Replacing memory \s3 with list of registers. See rtl/peak_unit4.sv:209
+Warning: Replacing memory \s2 with list of registers. See rtl/peak_unit4.sv:208
+Warning: Replacing memory \s1 with list of registers. See rtl/peak_unit4.sv:207
+Warning: Replacing memory \c1 with list of registers. See rtl/peak_unit4.sv:206
+Warning: Replacing memory \w with list of registers. See rtl/peak_unit4.sv:188
+yosys -q -l <repo>/build/lint/yosys_synth_fourier.log -p 'read_verilog -sv rtl/axil_regs.sv rtl/ccl_blob.sv rtl/ccl_pnr_wrapper.sv rtl/coates_ln_rom.sv rtl/coates_unit.sv rtl/depth_ccl_chain.sv rtl/depth_threshold.sv rtl/dtof_ccl_chain.sv rtl/dtof_fifo.sv rtl/dtof_flash_top.sv rtl/dtof_top.sv rtl/fourier_drom.sv rtl/fourier_rom.sv rtl/fourier_unit.sv rtl/frac_div.sv rtl/frac_divp.sv rtl/hist_unit.sv rtl/hist_unit4.sv rtl/peak_unit.sv rtl/peak_unit4.sv rtl/pnr_flash_wrapper.sv rtl/pnr_wrapper.sv rtl/scan_gb14.sv; chparam -set FOURIER_P 1 dtof_top; synth -top dtof_top; stat' \
+  > /dev/null
+Warning: Replacing memory \qb with list of registers. See rtl/frac_divp.sv:26
+Warning: Replacing memory \dd with list of registers. See rtl/frac_divp.sv:25
+Warning: Replacing memory \r with list of registers. See rtl/frac_divp.sv:24
+Warning: Replacing memory \dsh with list of registers. See rtl/peak_unit4.sv:523
+Warning: Replacing memory \sa_y with list of registers. See rtl/peak_unit4.sv:336
+Warning: Replacing memory \yp_q with list of registers. See rtl/peak_unit4.sv:329
+Warning: Replacing memory \gyp with list of registers. See rtl/peak_unit4.sv:301
+Warning: Replacing memory \gym with list of registers. See rtl/peak_unit4.sv:299
+Warning: Replacing memory \gidx with list of registers. See rtl/peak_unit4.sv:298
+Warning: Replacing memory \y4 with list of registers. See rtl/peak_unit4.sv:250
+Warning: Replacing memory \a23 with list of registers. See rtl/peak_unit4.sv:249
+Warning: Replacing memory \a01 with list of registers. See rtl/peak_unit4.sv:248
+Warning: Replacing memory \m3 with list of registers. See rtl/peak_unit4.sv:229
+Warning: Replacing memory \m2 with list of registers. See rtl/peak_unit4.sv:228
+Warning: Replacing memory \m1 with list of registers. See rtl/peak_unit4.sv:227
+Warning: Replacing memory \m0 with list of registers. See rtl/peak_unit4.sv:226
+Warning: Replacing memory \s3 with list of registers. See rtl/peak_unit4.sv:209
+Warning: Replacing memory \s2 with list of registers. See rtl/peak_unit4.sv:208
+Warning: Replacing memory \s1 with list of registers. See rtl/peak_unit4.sv:207
+Warning: Replacing memory \c1 with list of registers. See rtl/peak_unit4.sv:206
+Warning: Replacing memory \w with list of registers. See rtl/peak_unit4.sv:188
+yosys -q -l <repo>/build/lint/yosys_synth_x4.log -p 'read_verilog -sv rtl/axil_regs.sv rtl/ccl_blob.sv rtl/ccl_pnr_wrapper.sv rtl/coates_ln_rom.sv rtl/coates_unit.sv rtl/depth_ccl_chain.sv rtl/depth_threshold.sv rtl/dtof_ccl_chain.sv rtl/dtof_fifo.sv rtl/dtof_flash_top.sv rtl/dtof_top.sv rtl/fourier_drom.sv rtl/fourier_rom.sv rtl/fourier_unit.sv rtl/frac_div.sv rtl/frac_divp.sv rtl/hist_unit.sv rtl/hist_unit4.sv rtl/peak_unit.sv rtl/peak_unit4.sv rtl/pnr_flash_wrapper.sv rtl/pnr_wrapper.sv rtl/scan_gb14.sv; chparam -set BPC_P 4 -set TOP2_P 1 -set COATES_P 0 dtof_top; synth -top dtof_top; stat' \
+  > /dev/null
+Warning: Replacing memory \qb with list of registers. See rtl/frac_divp.sv:26
+Warning: Replacing memory \dd with list of registers. See rtl/frac_divp.sv:25
+Warning: Replacing memory \r with list of registers. See rtl/frac_divp.sv:24
+Warning: Replacing memory \dsh with list of registers. See rtl/peak_unit4.sv:523
+Warning: Replacing memory \sa_y with list of registers. See rtl/peak_unit4.sv:336
+Warning: Replacing memory \yp_q with list of registers. See rtl/peak_unit4.sv:329
+Warning: Replacing memory \gyp with list of registers. See rtl/peak_unit4.sv:301
+Warning: Replacing memory \gym with list of registers. See rtl/peak_unit4.sv:299
+Warning: Replacing memory \gidx with list of registers. See rtl/peak_unit4.sv:298
+Warning: Replacing memory \y4 with list of registers. See rtl/peak_unit4.sv:250
+Warning: Replacing memory \a23 with list of registers. See rtl/peak_unit4.sv:249
+Warning: Replacing memory \a01 with list of registers. See rtl/peak_unit4.sv:248
+Warning: Replacing memory \m3 with list of registers. See rtl/peak_unit4.sv:229
+Warning: Replacing memory \m2 with list of registers. See rtl/peak_unit4.sv:228
+Warning: Replacing memory \m1 with list of registers. See rtl/peak_unit4.sv:227
+Warning: Replacing memory \m0 with list of registers. See rtl/peak_unit4.sv:226
+Warning: Replacing memory \s3 with list of registers. See rtl/peak_unit4.sv:209
+Warning: Replacing memory \s2 with list of registers. See rtl/peak_unit4.sv:208
+Warning: Replacing memory \s1 with list of registers. See rtl/peak_unit4.sv:207
+Warning: Replacing memory \c1 with list of registers. See rtl/peak_unit4.sv:206
+Warning: Replacing memory \w with list of registers. See rtl/peak_unit4.sv:188
+Warning: Replacing memory \g_top2.pm with list of registers. See rtl/peak_unit4.sv:426
+Warning: Replacing memory \g_top2.t1_cp with list of registers. See rtl/peak_unit4.sv:421
+Warning: Replacing memory \g_top2.sfx with list of registers. See rtl/peak_unit4.sv:414
+Warning: Replacing memory \g_top2.cp with list of registers. See rtl/peak_unit4.sv:413
+Warning: Replacing memory \g_top2.sx with list of registers. See rtl/peak_unit4.sv:409, rtl/peak_unit4.sv:407
+Warning: Replacing memory \g_top2.pw with list of registers. See rtl/peak_unit4.sv:403, rtl/peak_unit4.sv:401
+Warning: Replacing memory \g_top2.c with list of registers. See rtl/peak_unit4.sv:413, rtl/peak_unit4.sv:396
+yosys -q -l <repo>/build/lint/yosys_synth_t2.log -p 'read_verilog -sv rtl/axil_regs.sv rtl/ccl_blob.sv rtl/ccl_pnr_wrapper.sv rtl/coates_ln_rom.sv rtl/coates_unit.sv rtl/depth_ccl_chain.sv rtl/depth_threshold.sv rtl/dtof_ccl_chain.sv rtl/dtof_fifo.sv rtl/dtof_flash_top.sv rtl/dtof_top.sv rtl/fourier_drom.sv rtl/fourier_rom.sv rtl/fourier_unit.sv rtl/frac_div.sv rtl/frac_divp.sv rtl/hist_unit.sv rtl/hist_unit4.sv rtl/peak_unit.sv rtl/peak_unit4.sv rtl/pnr_flash_wrapper.sv rtl/pnr_wrapper.sv rtl/scan_gb14.sv; chparam -set TOP2_P 1 dtof_top; synth -top dtof_top; stat' \
+  > /dev/null
+Warning: Replacing memory \qb with list of registers. See rtl/frac_divp.sv:26
+Warning: Replacing memory \dd with list of registers. See rtl/frac_divp.sv:25
+Warning: Replacing memory \r with list of registers. See rtl/frac_divp.sv:24
+Warning: Replacing memory \dsh with list of registers. See rtl/peak_unit4.sv:523
+Warning: Replacing memory \sa_y with list of registers. See rtl/peak_unit4.sv:336
+Warning: Replacing memory \yp_q with list of registers. See rtl/peak_unit4.sv:329
+Warning: Replacing memory \gyp with list of registers. See rtl/peak_unit4.sv:301
+Warning: Replacing memory \gym with list of registers. See rtl/peak_unit4.sv:299
+Warning: Replacing memory \gidx with list of registers. See rtl/peak_unit4.sv:298
+Warning: Replacing memory \y4 with list of registers. See rtl/peak_unit4.sv:250
+Warning: Replacing memory \a23 with list of registers. See rtl/peak_unit4.sv:249
+Warning: Replacing memory \a01 with list of registers. See rtl/peak_unit4.sv:248
+Warning: Replacing memory \m3 with list of registers. See rtl/peak_unit4.sv:229
+Warning: Replacing memory \m2 with list of registers. See rtl/peak_unit4.sv:228
+Warning: Replacing memory \m1 with list of registers. See rtl/peak_unit4.sv:227
+Warning: Replacing memory \m0 with list of registers. See rtl/peak_unit4.sv:226
+Warning: Replacing memory \s3 with list of registers. See rtl/peak_unit4.sv:209
+Warning: Replacing memory \s2 with list of registers. See rtl/peak_unit4.sv:208
+Warning: Replacing memory \s1 with list of registers. See rtl/peak_unit4.sv:207
+Warning: Replacing memory \c1 with list of registers. See rtl/peak_unit4.sv:206
+Warning: Replacing memory \w with list of registers. See rtl/peak_unit4.sv:188
+Warning: Replacing memory \g_top2.pm with list of registers. See rtl/peak_unit4.sv:426
+Warning: Replacing memory \g_top2.t1_cp with list of registers. See rtl/peak_unit4.sv:421
+Warning: Replacing memory \g_top2.sfx with list of registers. See rtl/peak_unit4.sv:414
+Warning: Replacing memory \g_top2.cp with list of registers. See rtl/peak_unit4.sv:413
+Warning: Replacing memory \g_top2.sx with list of registers. See rtl/peak_unit4.sv:409, rtl/peak_unit4.sv:407
+Warning: Replacing memory \g_top2.pw with list of registers. See rtl/peak_unit4.sv:403, rtl/peak_unit4.sv:401
+Warning: Replacing memory \g_top2.c with list of registers. See rtl/peak_unit4.sv:413, rtl/peak_unit4.sv:396
+lint: yosys read_verilog -sv + synth -top dtof_top OK
+verilator --lint-only -Wall  --top-module ccl_blob
+verilator --lint-only -Wall -DSIM_ASSERT --top-module ccl_blob
+verilator --lint-only -Wall  --top-module depth_threshold
+verilator --lint-only -Wall -DSIM_ASSERT --top-module depth_threshold
+verilator --lint-only -Wall  --top-module depth_ccl_chain
+verilator --lint-only -Wall -DSIM_ASSERT --top-module depth_ccl_chain
+verilator --lint-only -Wall  --top-module dtof_ccl_chain
+verilator --lint-only -Wall -DSIM_ASSERT --top-module dtof_ccl_chain
+verilator --lint-only -Wall  --top-module ccl_pnr_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT --top-module ccl_pnr_wrapper
+verilator --lint-only -Wall -GMAX_W=3 -GMAX_H=2 -GMAX_LABELS=1 --top-module ccl_blob
+verilator --lint-only -Wall -GMAX_W=100 -GMAX_H=7 -GMAX_LABELS=1000 --top-module ccl_blob
+verilator --lint-only -Wall -GMAX_W=4096 -GMAX_H=4096 -GMAX_LABELS=65535 --top-module ccl_blob
+yosys -q -p 'read_verilog -sv rtl/depth_threshold.sv rtl/ccl_blob.sv rtl/depth_ccl_chain.sv; synth -top depth_ccl_chain' > /dev/null
+lint: CCL chain tops clean
+verilator --lint-only -Wall  -GFLASH_P=1 --top-module dtof_flash_top
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=1 --top-module dtof_flash_top
+verilator --lint-only -Wall  -GFLASH_P=1 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=1 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall  -GFLASH_P=3 --top-module dtof_flash_top
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=3 --top-module dtof_flash_top
+verilator --lint-only -Wall  -GFLASH_P=3 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=3 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall  -GFLASH_P=4 --top-module dtof_flash_top
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=4 --top-module dtof_flash_top
+verilator --lint-only -Wall  -GFLASH_P=4 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=4 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall  -GFLASH_P=8 --top-module dtof_flash_top
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=8 --top-module dtof_flash_top
+verilator --lint-only -Wall  -GFLASH_P=8 --top-module pnr_flash_wrapper
+verilator --lint-only -Wall -DSIM_ASSERT -GFLASH_P=8 --top-module pnr_flash_wrapper
+lint_flash: verilator -Wall clean
+rm -rf <repo>/build/data
+<repo>/.venv/bin/python scripts/gen_cases.py --out <repo>/build/data
+  headline    60 cases    113.45 MB evt    56722846 beats   184320 px
+  bulk        60 cases     27.29 MB evt    13644344 beats    46080 px
+  emerge       5 cases      4.16 MB evt     2080433 beats    15360 px
+  crlb        16 cases      7.24 MB evt     3621319 beats    12288 px
+  pileup       1 cases      0.58 MB evt      288308 beats      640 px
+  multiframe   4 cases      2.06 MB evt     1028347 beats     2536 px
+gen_cases: 146 cases, 154.8 MB .evt, 4.9 s -> <repo>/build/data/manifest.json
+<repo>/.venv/bin/python scripts/golden_selftest.py
+unit tests: {'exhaustive_triples': 344605, 'frac_rule_pairs': 9726, 'random_rows': 12000, 'checks_failed': 0}
+cross-check: {'pixels': 261224, 'k_mismatch': 0, 'k_tie': 0, 'frac_viol': 0, 'depth_viol': 0, 'valid_mismatch': 0, 'conf_mismatch': 0, 'hist_mismatch': 0, 'word_mismatch': 0, 'max_frac_err': 0.003906052804280885, 'max_depth_err_mm': 1.9300784772317456, 'valid_bgfloat_diff': 2628, 'cases': 146, 'max_depth_err_mm_mm9600': 1.1411627402021622}
+coates: {'lnq': {'inputs': 65536, 'monotone': True, 'max_abs_err_lsb': 1.504772990127094, 'max_abs_err': 2.2961013643296724e-05, 'mean_err_lsb': -0.39694406262400717, 'lnq_max': 772242, 'lam1_rel_err_D1000': 0.008674704275157374, 'lam1_max_rel_err_D_le_4096': 0.05718230670767821}, 'rom_matches_generator': True, 'scalar_rows': 1600, 'scalar_bins': 597568, 'vs_float_bins': 15141, 'vs_float_max_abs_diff_counts': 1.3122, 'vs_float_max_rel_diff_C_ge_10': 0.093727}
+fourier: {'lut': {'entries': 1024, 'amplitude': 1023, 'width_bits': 11, 'amplitude_d': 32767, 'width_bits_d': 16, 'max_abs_err_d_lsb': 0.4987579835142242, 'max_rel_err_d': 1.5221350246108102e-05, 'max_abs_err_cos_lsb': 0.4997899388827136, 'max_abs_err_sin_lsb': 0.4997899388827136, 'rms_err_lsb': 0.28026683603970376, 'max_rel_err': 0.000488553214939114, 'even_symmetry': True, 'half_wave_antisym': True, 'max_phase_err_rad': 0.000515060222898956, 'max_phase_err_bins_B1024': 0.08394176559552745, 'max_norm_err_lsb': 0.612108835398999}, 'rom_matches_generator': True, 'scalar_pixels': 606, 'vs_float_pixels': 400, 'vs_float_max_pos_diff_bins': np.float64(0.011311290757362258), 'vs_float_mean_pos_diff_bins': np.float64(0.003258371749402187), 'R_max_rel_err': 0.00019993062637286348}
+golden_selftest: PASS (40.0 s)
+<repo>/.venv/bin/python tb/cocotb/coates/run_coates.py
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+coates_unit cocotb: 2 passed, 0 failed (3.4 s)
+  PASS test_full_speed
+  PASS test_gaps_and_backpressure
+<repo>/.venv/bin/python tb/cocotb/coates/mutants.py
+en_ignores_ready: killed (coates_unit cocotb: 1 passed, 1 failed (0.6 s))
+inready_no_slot: killed (coates_unit cocotb: 0 passed, 2 failed (47.6 s))
+s6v_no_prod_gate: killed (coates_unit cocotb: 0 passed, 2 failed (0.6 s))
+ofirst_no_ev_guard: killed (coates_unit cocotb: 1 passed, 1 failed (0.9 s))
+acc_ignores_ready: killed (coates_unit cocotb: 0 passed, 3 failed (0.3 s))
+slot_pend_kept: killed (coates_unit cocotb: 0 passed, 2 failed (0.8 s))
+n_every_beat: killed (coates_unit cocotb: 0 passed, 2 failed (0.9 s))
+coates mutation: survivors: none
+<repo>/.venv/bin/python tb/cocotb/hist/run_hist.py
+hist_unit cocotb: 48 passed, 0 failed, 1 skipped (51.1 s)
+forwarding-stress throughput (accepted beats / valid cycles not waiting on a first-beat swap): {'LOG2B_P=6': 1.0, 'LOG2B_P=10': 1.0}; in_ready low inside a pixel: 0 cycles (all runs)
+<repo>/.venv/bin/python tb/cocotb/top/run_top.py
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+dtof_top cocotb: 9 passed, 0 failed (2.5 s)
+  PASS test_reset_and_ids
+  PASS test_axil_write_orders
+  PASS test_random_full_speed
+  PASS test_random_gaps_stalls
+  PASS test_coates_random
+  PASS test_shadow_timing
+  PASS test_counters_and_backpressure
+  PASS test_error_flags
+  PASS test_debug_hist_and_edges
+<repo>/.venv/bin/python tb/cocotb/peak4/run_peak4.py
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:390: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/peak_unit4.sv:286: warning: A for statement must have a constant initial value to be synthesized in an always_comb process.
+peak_unit4 cocotb: 3 passed, 0 failed (3.2 s)
+  PASS test_full_speed
+  PASS test_gaps_and_backpressure
+  PASS test_credit_limit
+<repo>/.venv/bin/python tb/cocotb/peak4/run_peak4.py --netlist
+peak_unit4 (yosys netlist) cocotb: 3 passed, 0 failed (60.6 s)
+  PASS test_full_speed
+  PASS test_gaps_and_backpressure
+  PASS test_credit_limit
+<repo>/.venv/bin/python tb/cocotb/peak4/mutants.py
+no_credit: killed (peak_unit4 cocotb: 1 passed, 3 failed (1.2 s))
+no_flush_wait: killed (peak_unit4 cocotb: 0 passed, 4 failed (0.3 s))
+pop_ignores_ready: killed (peak_unit4 cocotb: 1 passed, 3 failed (0.8 s))
+hs_always_ready: killed (peak_unit4 cocotb: 0 passed, 3 failed (47.3 s))
+hs_cnt_stall: killed (peak_unit4 cocotb: 2 passed, 1 failed (1.5 s))
+second_always: killed (peak_unit4 cocotb: 0 passed, 4 failed (0.4 s))
+tuser_second: killed (peak_unit4 cocotb: 0 passed, 3 failed (2.0 s))
+credit_one: killed (peak_unit4 cocotb: 1 passed, 3 failed (2.1 s))
+peak_unit4 cocotb mutation: survivors: none
+<repo>/.venv/bin/python tb/cocotb/top/run_top.py --fourier
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:166: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/coates_unit.sv:246: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+dtof_top (FOURIER_P = 1) cocotb: 2 passed, 0 failed (2.7 s)
+  PASS test_reset_mid_decode_and_mid_pixel
+  PASS test_inflight_deep_backpressure
+<repo>/.venv/bin/python tb/cocotb/fourier/run_fourier.py
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+<repo>/rtl/fourier_unit.sv:219: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+fourier_unit cocotb: 3 passed, 0 failed (17.0 s)
+  PASS test_full_speed
+  PASS test_gaps_and_backpressure
+  PASS test_overflow_boundary
+<repo>/.venv/bin/python tb/cocotb/fourier/mutants.py
+first_ok_no_pending: killed (fourier_unit cocotb: 0 passed, 4 failed (0.3 s))
+first_ok_ignores_h0: killed (fourier_unit cocotb: 0 passed, 4 failed (0.4 s))
+no_inflight_limit: killed (fourier_unit cocotb: 2 passed, 1 failed (16.6 s))
+inflight_dec_push: killed (fourier_unit cocotb: 2 passed, 1 failed (16.4 s))
+no_rec_hold: killed (fourier_unit cocotb: 0 passed, 3 failed (41.3 s))
+mv_direct_ignores_busy: killed (fourier_unit cocotb: 0 passed, 4 failed (0.3 s))
+rec_cfg_not_kept: killed (fourier_unit cocotb: 0 passed, 3 failed (0.4 s))
+acc_no_restart: killed (fourier_unit cocotb: 0 passed, 3 failed (0.4 s))
+cfg_every_beat: killed (fourier_unit cocotb: 0 passed, 3 failed (26.8 s))
+mr_v_no_reset: killed (fourier_unit cocotb: 2 passed, 1 failed (36.7 s))
+batch_no_drain: killed (fourier_unit cocotb: 0 passed, 3 failed (4.5 s))
+fourier mutation: survivors: none
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style -O3 -CFLAGS -O2 -I<repo>/rtl --top-module depth_ccl_chain -GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255 -Mdir <repo>/build/ccl/obj -o harness \
+  <repo>/rtl/depth_threshold.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/depth_ccl_chain.sv <repo>/tb/ccl/harness.cpp > <repo>/build/ccl/build.log 2>&1 || { tail -30 <repo>/build/ccl/build.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style -O3 -CFLAGS -O2 -I<repo>/rtl -CFLAGS -DENGINE=1 --top-module dtof_ccl_chain -GMAX_W=64 -GMAX_H=64 -GMAX_LABELS=255 -GLOG2B_P=10 -Mdir <repo>/build/ccl/obj_eng \
+  -o harness <repo>/rtl/axil_regs.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/ccl_pnr_wrapper.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/coates_unit.sv <repo>/rtl/depth_ccl_chain.sv <repo>/rtl/depth_threshold.sv <repo>/rtl/dtof_ccl_chain.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/dtof_flash_top.sv <repo>/rtl/dtof_top.sv <repo>/rtl/fourier_drom.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/frac_divp.sv <repo>/rtl/hist_unit.sv <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/pnr_flash_wrapper.sv <repo>/rtl/pnr_wrapper.sv <repo>/rtl/scan_gb14.sv <repo>/tb/ccl/harness.cpp > <repo>/build/ccl/build_eng.log 2>&1 \
+  || { tail -30 <repo>/build/ccl/build_eng.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style -O3 -CFLAGS -O2 -I<repo>/rtl --top-module depth_ccl_chain -GMAX_W=256 -GMAX_H=160 -GMAX_LABELS=255 -Mdir <repo>/build/ccl/obj_big \
+  -o harness <repo>/rtl/depth_threshold.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/depth_ccl_chain.sv <repo>/tb/ccl/harness.cpp > <repo>/build/ccl/build_big.log 2>&1 \
+  || { tail -30 <repo>/build/ccl/build_big.log; exit 1; }
+<repo>/.venv/bin/python tb/ccl/run_ccl.py --harness <repo>/build/ccl/obj/harness --harness-eng <repo>/build/ccl/obj_eng/harness --harness-big <repo>/build/ccl/obj_big/harness \
+  --data <repo>/build/data --out <repo>/build/ccl
+# CCL chain demo: RTL vs golden (bit-exact)
+
+`depth_ccl_chain` (MAX_W=64, MAX_H=64, MAX_LABELS=255, Verilator) against `golden/ccl_ref.py`; every output record (box words + trailer, TUSER, TLAST) compared. Seeds [0, 1, 2] (0 = full speed; >0 = random input gaps and output stalls). Category `big` runs on a second build (MAX_W 256, MAX_H 160, 255 labels) for the 15-bit count saturation.
+
+| category | stimuli | frames/seed | boxes/seed | overflow | truncated | too wide | too tall | saturated counts | runs | mismatches | violations | failures | max input stall (clk) | max pixel period, seed 0 (clk) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| scenario | 6 | 608 | 2289 | 0 | 0 | 0 | 0 | 0 | 18 | 0 | 0 | 0 | 1284 | 22 |
+| directed | 1 | 56 | 1551 | 5 | 5 | 8 | 2 | 0 | 3 | 0 | 0 | 0 | 2336 | 19 |
+| random | 8 | 2000 | 26279 | 89 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 3652 | 19 |
+| big | 1 | 12 | 55 | 4 | 0 | 0 | 0 | 5 | 3 | 0 | 0 | 0 | 1254 | 19 |
+
+**Total: 2676 frames x 3 seeds = 8028 frame runs, 30174 boxes per seed, 0 mismatches, 0 violations, 0 harness failures.**
+
+Random shape families (frames): blobs 121, border 125, checker 117, checker2 110, dots 112, e_comb 118, empty 128, full 126, hstripes 110, random 260, spiral 124, staircase 103, u 112, u_nested 119, vstripes 124, w_comb 91
+
+Golden cross-check vs `scipy.ndimage.label` (8-connected, find_objects): 574 frames without label overflow, 0 mismatches; on uneven / too-wide lines (zero-padded, cropped to MAX_W): 600 frames, 0 mismatches.
+
+Max input stall = longest TVALID && !TREADY run (includes end-of-frame emission and output stalls). Max pixel period = longest accept-to-accept time of a non-SOF pixel with no record sent meanwhile (seed 0: pure pixel processing incl. parent-chain hops).
+
+## Photons to boxes (`dtof_ccl_chain`, engine + threshold + CCL)
+
+conf_th 16, depth_th 6000 mm, min_area 4, cfg_h = each frame's H (multiframe: register writes of frame k before its SOF, cfg_h switched when frame k's SOF depth word reaches the CCL). depth = words between engine and threshold vs the engine golden (.exp); boxes vs the CCL golden on that golden depth; on time = one untruncated packet per frame, each emitted after the frame's last depth word (max latency at seed 0: 237 clk).
+
+**138 runs (69 cases incl. 4 multiframe x seeds 0, 1; 150 frames, 150 packets): on time in 138, depth words bit-exact in 138, box packets bit-exact in 138, 404432 depth words, 234 boxes.**
+
+| case | seed | depth words | depth bit-exact | boxes | boxes bit-exact | sim s |
+|---|---|---|---|---|---|---|
+| h00_b0p05_n1000 | 0 | 3072 | True | 2 | True | 0.6 |
+| h00_b0p05_n200 | 0 | 3072 | True | 2 | True | 0.6 |
+| h00_b0p5_n1000 | 0 | 3072 | True | 2 | True | 0.7 |
+| h00_b0p5_n200 | 0 | 3072 | True | 2 | True | 0.6 |
+| h00_b2_n1000 | 0 | 3072 | True | 2 | True | 0.7 |
+| h00_b2_n200 | 0 | 3072 | True | 2 | True | 0.7 |
+| e_n0010 | 0 | 3072 | True | 13 | True | 0.6 |
+| e_n0030 | 0 | 3072 | True | 2 | True | 0.6 |
+| e_n0100 | 0 | 3072 | True | 2 | True | 0.6 |
+| e_n0300 | 0 | 3072 | True | 2 | True | 0.6 |
+| e_n1000 | 0 | 3072 | True | 2 | True | 0.6 |
+| m00 | 0 | 1728 | True | 4 | True | 0.4 |
+| m01 | 0 | 432 | True | 3 | True | 0.1 |
+| m02 | 0 | 184 | True | 1 | True | 0.0 |
+| m03 | 0 | 192 | True | 3 | True | 0.1 |
+| (other rows: reports/json/ccl_bitexact.json) | | | | | | |
+ccl regression: PASS
+<repo>/.venv/bin/python tb/ccl/mutate_ccl.py --stim <repo>/build/ccl/stim --out <repo>/build/ccl/mut
+no_up_right            data      mismatched records  96678  violation/failure runs 0
+th_conf_strict         data      mismatched records  42520  violation/failure runs 0
+th_depth_strict        data      mismatched records  39302  violation/failure runs 0
+th_ignore_valid        data      mismatched records  21426  violation/failure runs 0
+ur_cut_at_eol          data      mismatched records   3128  violation/failure runs 0
+ur_ignores_pw          data      mismatched records  20826  violation/failure runs 0
+no_up_left             data      mismatched records  26590  violation/failure runs 0
+no_second_nbr          data      mismatched records  41650  violation/failure runs 0
+root_is_max            data      mismatched records  33942  violation/failure runs 0
+bbox_xmin_max          data      mismatched records   6312  violation/failure runs 0
+no_parent_write        data      mismatched records  34188  violation/failure runs 0
+bbox_ymax_min          data      mismatched records   6172  violation/failure runs 0
+count_or               data      mismatched records  18134  violation/failure runs 0
+min_area_strict        data      mismatched records  20668  violation/failure runs 0
+ovf_one_early          data      mismatched records  14118  violation/failure runs 0
+eof_one_line_early     data      mismatched records  20412  violation/failure runs 0
+trunc_flag_lost        data      mismatched records     10  violation/failure runs 0
+tuser_every_box        data      mismatched records  17760  violation/failure runs 0
+out_ignores_ready      data      mismatched records  10412  violation/failure runs 5
+pw_ignores_len         data      mismatched records  17560  violation/failure runs 0
+x_not_reset_eol        data      mismatched records  20906  violation/failure runs 0
+ul_not_shifted         data      mismatched records  26590  violation/failure runs 0
+x_no_saturate          data      mismatched records     52  violation/failure runs 0
+mina_sat_truncates     data      mismatched records     94  violation/failure runs 0
+pw_wide_from_x         data      mismatched records   3172  violation/failure runs 0
+pw_not_reset_sof       data      mismatched records  20814  violation/failure runs 0
+wide_flag_sticky       data      mismatched records     90  violation/failure runs 0
+ul_not_reset_eol       data      mismatched records  19948  violation/failure runs 0
+ovf_flag_sticky        data      mismatched records    882  violation/failure runs 0
+lb_we_on_wide          data      mismatched records   3146  violation/failure runs 0
+tall_flag_never        data      mismatched records      4  violation/failure runs 0
+tall_ge                data      mismatched records    146  violation/failure runs 0
+count_no_saturate      data      mismatched records     10  violation/failure runs 0
+ccl mutants: 33/33 killed (33 by data mismatch)
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style \
+  --top-module dtof_flash_top -GLOG2B_P=10 -GFLASH_P=1 -I<repo>/rtl -O3 -DSIM_ASSERT --assert \
+  -Mdir <repo>/build/verilator/obj_flash1 -o harness -CFLAGS "-O2 -DFLASH_P=1" <repo>/rtl/axil_regs.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/ccl_pnr_wrapper.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/coates_unit.sv <repo>/rtl/depth_ccl_chain.sv <repo>/rtl/depth_threshold.sv <repo>/rtl/dtof_ccl_chain.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/dtof_flash_top.sv <repo>/rtl/dtof_top.sv <repo>/rtl/fourier_drom.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/frac_divp.sv <repo>/rtl/hist_unit.sv <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/scan_gb14.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/flash_harness.cpp \
+  > <repo>/build/verilator/build_flash1.log 2>&1 || { tail -40 <repo>/build/verilator/build_flash1.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style \
+  --top-module dtof_flash_top -GLOG2B_P=10 -GFLASH_P=2 -I<repo>/rtl -O3 -DSIM_ASSERT --assert \
+  -Mdir <repo>/build/verilator/obj_flash2 -o harness -CFLAGS "-O2 -DFLASH_P=2" <repo>/rtl/axil_regs.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/ccl_pnr_wrapper.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/coates_unit.sv <repo>/rtl/depth_ccl_chain.sv <repo>/rtl/depth_threshold.sv <repo>/rtl/dtof_ccl_chain.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/dtof_flash_top.sv <repo>/rtl/dtof_top.sv <repo>/rtl/fourier_drom.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/frac_divp.sv <repo>/rtl/hist_unit.sv <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/scan_gb14.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/flash_harness.cpp \
+  > <repo>/build/verilator/build_flash2.log 2>&1 || { tail -40 <repo>/build/verilator/build_flash2.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style \
+  --top-module dtof_flash_top -GLOG2B_P=10 -GFLASH_P=4 -I<repo>/rtl -O3 -DSIM_ASSERT --assert \
+  -Mdir <repo>/build/verilator/obj_flash4 -o harness -CFLAGS "-O2 -DFLASH_P=4" <repo>/rtl/axil_regs.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/ccl_pnr_wrapper.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/coates_unit.sv <repo>/rtl/depth_ccl_chain.sv <repo>/rtl/depth_threshold.sv <repo>/rtl/dtof_ccl_chain.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/dtof_flash_top.sv <repo>/rtl/dtof_top.sv <repo>/rtl/fourier_drom.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/frac_divp.sv <repo>/rtl/hist_unit.sv <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/scan_gb14.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/flash_harness.cpp \
+  > <repo>/build/verilator/build_flash4.log 2>&1 || { tail -40 <repo>/build/verilator/build_flash4.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style \
+  --top-module dtof_flash_top -GLOG2B_P=10 -GFLASH_P=8 -I<repo>/rtl -O3 -DSIM_ASSERT --assert \
+  -Mdir <repo>/build/verilator/obj_flash8 -o harness -CFLAGS "-O2 -DFLASH_P=8" <repo>/rtl/axil_regs.sv <repo>/rtl/ccl_blob.sv <repo>/rtl/ccl_pnr_wrapper.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/coates_unit.sv <repo>/rtl/depth_ccl_chain.sv <repo>/rtl/depth_threshold.sv <repo>/rtl/dtof_ccl_chain.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/dtof_flash_top.sv <repo>/rtl/dtof_top.sv <repo>/rtl/fourier_drom.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/frac_divp.sv <repo>/rtl/hist_unit.sv <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/scan_gb14.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/flash_harness.cpp \
+  > <repo>/build/verilator/build_flash8.log 2>&1 || { tail -40 <repo>/build/verilator/build_flash8.log; exit 1; }
+flash P=1: 86 cases ({'bulk': 60, 'emerge': 5, 'crlb': 16, 'pileup': 1, 'multiframe': 4}), 0 skipped, 76904 pixels; golden self-check PASS
+flash P=2: 85 cases ({'bulk': 60, 'emerge': 5, 'crlb': 16, 'pileup': 1, 'multiframe': 3}), 1 skipped, 76712 pixels; golden self-check PASS
+flash P=4: 145 cases ({'headline': 60, 'bulk': 60, 'emerge': 5, 'crlb': 16, 'pileup': 1, 'multiframe': 3}), 1 skipped, 261032 pixels; golden self-check PASS
+flash P=8: 84 cases ({'bulk': 60, 'emerge': 5, 'crlb': 16, 'pileup': 1, 'multiframe': 2}), 2 skipped, 76528 pixels; golden self-check PASS
+<repo>/.venv/bin/python tb/verilator/run_flash.py --jobs 4 \
+  --group 4:<repo>/build/verilator/obj_flash4/harness:<repo>/build/flash4:0 \
+  --group 4:<repo>/build/verilator/obj_flash4/harness:<repo>/build/flash4:1:bulk,crlb,emerge,multiframe,pileup \
+  --group 2:<repo>/build/verilator/obj_flash2/harness:<repo>/build/flash2:0 \
+  --group 8:<repo>/build/verilator/obj_flash8/harness:<repo>/build/flash8:0 \
+  --group 1:<repo>/build/verilator/obj_flash1/harness:<repo>/build/flash1:0 \
+  --group 8:<repo>/build/verilator/obj_flash8/harness:<repo>/build/flash8:2:bulk,multiframe,pileup \
+  --group 2:<repo>/build/verilator/obj_flash2/harness:<repo>/build/flash2:1:bulk,multiframe,pileup \
+  --title "Flash-array mode: dtof_flash_top, FLASH_P lanes (stretch 4)" \
+  --report reports/bitexact_flash.md --json reports/json/bitexact_flash.json
+Result: **PASS** — 612/612 runs, 665,832 depth words, 0 mismatches, 2,578,080 debug-hist words, 0 mismatches, raster check 0 mismatches, 0 violations (wall 54 s).
+make -s mutation_flash
+reference: {'runs': 6, 'all_pass': True, 'data_mismatch': 0, 'violations': 0, 'crash': 0}
+valid_l0   killed=True by data  (P-wide TVALID from lane 0 only)
+in_swap    killed=True by data  (lane k gets the TDATA of lane k+1)
+out_rev    killed=True by data  (output lanes in reverse order)
+user_rev   killed=False by None  (TUSER lanes in reverse order)
+tlast_rev  killed=False by None  (TLAST lanes in reverse order)
+hready_sw  killed=True by data  (lane k's hist uses lane k+1's TREADY)
+join_off   killed=True by data  (output join removed: every lane pops when TREADY)
+rsel_live  killed=True by violation  (read data selected by the live ARADDR, not the one captured at the AR handshake)
+rsel_l0    killed=True by violation  (reads always return lane 0)
+last_l0    killed=True by data  (every lane uses lane 0's TLAST)
+mutation_flash: 8/8 non-equivalent killed (6 by data mismatch), sim-equivalent: ['user_rev', 'tlast_rev']; pass=True
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj -o harness \
+  -GCOATES_P=1 -CFLAGS "-O2 -DCOATES_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp > <repo>/build/verilator/build.log 2>&1 || { tail -40 <repo>/build/verilator/build.log; exit 1; }
+<repo>/.venv/bin/python scripts/directed_cases.py --out <repo>/build/directed
+directed: peaks_edges        beats=     900 pixels=    15 hist=1104
+directed: ties_flat          beats=     364 pixels=     6 hist=64
+directed: empty_den0         beats=      59 pixels=    24 hist=96
+directed: saturation         beats=  135936 pixels=     2 hist=16
+directed: pc_sat             beats= 1052676 pixels=     2 hist=32
+directed: rmw_patterns       beats=   39200 pixels=    42 hist=7168
+directed: h4_hazards         beats=     701 pixels=   192 hist=1072
+directed: frame_1x1          beats=    1080 pixels=    12 hist=1008
+directed: max_w4095          beats=    7187 pixels=  4105 hist=16
+directed: max_h4095          beats=    7238 pixels=  4095 hist=16
+directed: log2b_sweep        beats=    9360 pixels=    78 hist=4128
+directed: shadow_midstream   beats=   10890 pixels=    72 hist=1968
+directed: back_to_back       beats=      91 pixels=    64 hist=1040
+directed: extreme_regs       beats=  133693 pixels=    28 hist=3328
+directed: tlast_empty_tail   beats=      44 pixels=     6 hist=64
+directed: sof_nonfirst       beats=     661 pixels=     9 hist=1056
+directed: error_frames       beats=     665 pixels=    19 hist=16
+directed: throughput         beats=   24640 pixels=    16 hist=1040
+directed: sof_onebeat        beats=     918 pixels=    20 hist=1104
+directed: unaligned_addr     beats=    1200 pixels=    12 hist=576
+directed: tdet_high          beats=  656550 pixels=     7 hist=7168
+directed: rand_a             beats=    9844 pixels=    29 hist=3072
+directed: rand_b             beats=    5873 pixels=    15 hist=656
+directed: rand_c             beats=   18281 pixels=    58 hist=2048
+directed: coates_corners     beats=    8054 pixels=    20 hist=11408
+directed: coates_shots       beats=   25141 pixels=    46 hist=16576
+directed: coates_sat         beats=  253231 pixels=     7 hist=5200
+directed: coates_toggle      beats=   13641 pixels=   120 hist=2352
+directed: coates_rand        beats=   24668 pixels=    48 hist=4128
+directed: fourier_corners    beats=   51820 pixels=    48 hist=12016
+directed: fourier_ovf        beats=  244638 pixels=    16 hist=4160
+directed: fourier_toggle     beats=    9041 pixels=   132 hist=3504
+directed: fourier_burst      beats=     864 pixels=   144 hist=1056
+directed: fourier_rand       beats=   20532 pixels=    42 hist=4272
+directed: t2_corners         beats=   11440 pixels=   428 hist=4544
+directed: t2_toggle          beats=    1891 pixels=    40 hist=2336
+directed: t2_short           beats=     513 pixels=   288 hist=64
+directed: t2_rand            beats=    5058 pixels=    90 hist=2112
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj/harness --data <repo>/build/data --directed <repo>/build/directed \
+  --seeds 0,1,2 --jobs 4 --report reports/bitexact.md --json reports/json/bitexact.json
+regress: 184 cases x 3 seeds = 552 runs on 4 workers
+  50/552 runs done, 13 s
+  100/552 runs done, 25 s
+  150/552 runs done, 36 s
+  200/552 runs done, 46 s
+  250/552 runs done, 50 s
+  300/552 runs done, 53 s
+  350/552 runs done, 56 s
+  400/552 runs done, 58 s
+  450/552 runs done, 60 s
+  500/552 runs done, 61 s
+  550/552 runs done, 61 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 814,863 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (552 runs, 61 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| bulk | 60 | 0,1,2 | 180 | 138,240 | 0 | 184,320 | 0 | 0 | 151,674,995 |
+| crlb | 16 | 0,1,2 | 48 | 36,864 | 0 | 49,152 | 0 | 0 | 39,906,241 |
+| emerge | 5 | 0,1,2 | 15 | 46,080 | 0 | 15,360 | 0 | 0 | 48,362,462 |
+| headline | 60 | 0,1,2 | 180 | 552,960 | 0 | 184,320 | 0 | 0 | 605,466,319 |
+| multiframe | 4 | 0,1,2 | 12 | 7,608 | 0 | 19,296 | 0 | 0 | 7,709,609 |
+| pileup | 1 | 0,1,2 | 3 | 1,920 | 0 | 3,072 | 0 | 0 | 2,215,528 |
+| directed | 38 | 0,1,2 | 114 | 31,191 | 0 | 334,752 | 0 | 0 | 13,838,605 |
+
+## Configuration evidence
+
+- Expected files: `build/data/manifest.json` (sha256 1fd5a18abb745f74…), Coates manifest: False, Fourier manifest: False; RTL built with COATES_P = [1], FOURIER_P = [0]; PARAMS read back: ['0x10a0a'].
+- Build: BPC_P = [1], TOP2_P = [0]; directed golden generated with coates_p = 1, top2_p = 0; second (top-2) words compared: 0.
+
+## Performance (seed 0, full speed)
+
+- Throughput (directed `throughput`, 1 photon/clk, pixels longer than a scan): accepted beats / cycles while not blocked by a scan = **1.000000** (24640 beats, 0 stall cycles on non-first beats).
+regress: PASS
+rm -rf <repo>/build/coates && <repo>/.venv/bin/python scripts/gen_coates_cases.py --data <repo>/build/data --out <repo>/build/coates > <repo>/build/gen_coates.log
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj/harness --data <repo>/build/coates --directed <repo>/build/coates/no_directed \
+  --seeds 0,1,2 --jobs 4 --title "Coates correction enabled (CTRL=1, SHOTS=shots)" \
+  --report reports/bitexact_coates.md --json reports/json/bitexact_coates.json
+regress: 82 cases x 3 seeds = 246 runs on 4 workers
+  50/246 runs done, 14 s
+  100/246 runs done, 26 s
+  150/246 runs done, 37 s
+  200/246 runs done, 46 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — Coates correction enabled (CTRL=1, SHOTS=shots)
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 637,824 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (246 runs, 49 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| crlb | 16 | 0,1,2 | 48 | 36,864 | 0 | 49,152 | 0 | 0 | 39,896,882 |
+| emerge | 5 | 0,1,2 | 15 | 46,080 | 0 | 15,360 | 0 | 0 | 48,349,703 |
+| headline | 60 | 0,1,2 | 180 | 552,960 | 0 | 184,320 | 0 | 0 | 605,559,763 |
+| pileup | 1 | 0,1,2 | 3 | 1,920 | 0 | 3,072 | 0 | 0 | 2,216,883 |
+
+## Configuration evidence
+
+- Expected files: `build/coates/manifest.json` (sha256 26db8533aaa69dcb…), Coates manifest: True, Fourier manifest: False; RTL built with COATES_P = [1], FOURIER_P = [0]; PARAMS read back: ['0x10a0a'].
+- Coates: 246 runs; end-of-run AXI-Lite read-back CTRL == 1 in 246, SHOTS == case shots in 246; 82/82 cases' .exp/.hexp match the sha256 recorded when they were generated (golden/dtof_ref.py run(), regs + CTRL=1, SHOTS=shots at every frame).
+- Build: BPC_P = [1], TOP2_P = [0]; directed golden generated with coates_p = None, top2_p = None; second (top-2) words compared: 0.
+
+## Performance (seed 0, full speed)
+
+regress: PASS
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj_nocoates -o harness \
+  -GCOATES_P=0 -CFLAGS "-O2 -DCOATES_P=0" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp > <repo>/build/verilator/build_nc.log 2>&1 || { tail -40 <repo>/build/verilator/build_nc.log; exit 1; }
+rm -rf <repo>/build/directed_nc <repo>/build/data_nc && <repo>/.venv/bin/python scripts/directed_cases.py --out <repo>/build/directed_nc --coates-p 0 > /dev/null
+<repo>/.venv/bin/python scripts/gen_coates_cases.py --data <repo>/build/data --out <repo>/build/data_nc --sets pileup --link-only
+gen_coates: linked 1 cases -> <repo>/build/data_nc
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj_nocoates/harness --data <repo>/build/data_nc --directed <repo>/build/directed_nc \
+  --only-set directed,pileup --seeds 0,1,2 --jobs 4 --title "built with COATES_P = 0" \
+  --report reports/bitexact_nocoates.md --json reports/json/bitexact_nocoates.json
+regress: 39 cases x 3 seeds = 117 runs on 4 workers
+  50/117 runs done, 1 s
+  100/117 runs done, 1 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — built with COATES_P = 0
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 33,111 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (117 runs, 1 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| pileup | 1 | 0,1,2 | 3 | 1,920 | 0 | 3,072 | 0 | 0 | 2,215,517 |
+| directed | 38 | 0,1,2 | 114 | 31,191 | 0 | 334,752 | 0 | 0 | 13,861,079 |
+
+## Configuration evidence
+
+- Expected files: `build/data_nc/manifest.json` (sha256 e0890fb9f36be786…), Coates manifest: False, Fourier manifest: False; RTL built with COATES_P = [0], FOURIER_P = [0]; PARAMS read back: ['0xa0a'].
+- Build: BPC_P = [1], TOP2_P = [0]; directed golden generated with coates_p = 0, top2_p = 0; second (top-2) words compared: 0.
+
+## Performance (seed 0, full speed)
+
+- Throughput (directed `throughput`, 1 photon/clk, pixels longer than a scan): accepted beats / cycles while not blocked by a scan = **1.000000** (24640 beats, 0 stall cycles on non-first beats).
+regress: PASS
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O1 --coverage-line --coverage-toggle -Mdir <repo>/build/verilator/obj_cov -o harness \
+  <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp > <repo>/build/verilator/build_cov.log 2>&1 || { tail -40 <repo>/build/verilator/build_cov.log; exit 1; }
+<repo>/.venv/bin/python tb/verilator/run_coverage.py --harness <repo>/build/verilator/obj_cov/harness --data <repo>/build/data \
+  --directed <repo>/build/directed --out reports/coverage --json reports/json/coverage.json
+# Coverage: dtof_top (Verilator line + toggle)
+
+Build: `verilator --coverage-line --coverage-toggle` (no SIM_ASSERT). Runs: 82 (all directed cases with seeds 0 and 1, the smallest case of each data set with seed 2 = heavy random stalls). Line coverage = Verilator line + branch points. Annotated sources: `reports/coverage/annotated/`, lcov: `reports/coverage/coverage.info`.
+
+**rtl/ line coverage: 100.00% (336/336), toggle coverage: 93.74% (5478/5844)**
+
+| file | line+branch | toggle |
+|---|---:|---:|
+| rtl/axil_regs.sv | 100.00% (76/76) | 85.97% (821/955) |
+| rtl/coates_ln_rom.sv | 100.00% (21/21) | 100.00% (59/59) |
+| rtl/coates_unit.sv | 100.00% (79/79) | 93.99% (829/882) |
+| rtl/dtof_fifo.sv | 100.00% (20/20) | 90.36% (150/166) |
+| rtl/dtof_top.sv | 100.00% (13/13) | 92.73% (1007/1086) |
+| rtl/frac_div.sv | 100.00% (14/14) | 87.82% (137/156) |
+| rtl/hist_unit.sv | 100.00% (44/44) | 100.00% (888/888) |
+| rtl/peak_unit.sv | 100.00% (69/69) | 96.07% (1587/1652) |
+
+Toggle coverage counts every bit of every signal (0->1 and 1->0); upper bits of 32-bit counters, wide configuration registers and products cannot all toggle in a bounded run.
+
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj_x4 -o harness -GCOATES_P=0 -GBPC_P=4 -GTOP2_P=1 \
+  -CFLAGS "-O2 -DCOATES_P=0 -DBPC_P=4 -DTOP2_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/frac_divp.sv <repo>/rtl/scan_gb14.sv > <repo>/build/verilator/build_x4.log 2>&1 || { tail -40 <repo>/build/verilator/build_x4.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj_x4n -o harness -GCOATES_P=0 -GBPC_P=4 -GTOP2_P=0 \
+  -CFLAGS "-O2 -DCOATES_P=0 -DBPC_P=4 -DTOP2_P=0" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/frac_divp.sv <repo>/rtl/scan_gb14.sv > <repo>/build/verilator/build_x4n.log 2>&1 || { tail -40 <repo>/build/verilator/build_x4n.log; exit 1; }
+rm -rf <repo>/build/top2 <repo>/build/directed_x4 <repo>/build/directed_x4n <repo>/build/directed_t2
+<repo>/.venv/bin/python scripts/gen_top2_cases.py --data <repo>/build/data --out <repo>/build/top2 > <repo>/build/gen_top2.log
+<repo>/.venv/bin/python scripts/directed_cases.py --out <repo>/build/directed_x4 --coates-p 0 --top2-p 1 > /dev/null
+<repo>/.venv/bin/python scripts/directed_cases.py --out <repo>/build/directed_x4n --coates-p 0 --top2-p 0 > /dev/null
+<repo>/.venv/bin/python scripts/directed_cases.py --out <repo>/build/directed_t2 --coates-p 1 --top2-p 1 > /dev/null
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj_x4/harness --data <repo>/build/data --extra-data <repo>/build/top2 \
+  --directed <repo>/build/directed_x4 --seeds 0,1,2 --jobs 4 \
+  --title "4 bins/clk + top-2 (BPC_P = 4, TOP2_P = 1, COATES_P = 0; build/data CTRL = 0, build/top2 CTRL = 4)" \
+  --report reports/bitexact_x4.md --json reports/json/bitexact_x4.json
+regress: 268 cases x 3 seeds = 804 runs on 4 workers
+  50/804 runs done, 14 s
+  100/804 runs done, 20 s
+  150/804 runs done, 24 s
+  200/804 runs done, 27 s
+  250/804 runs done, 41 s
+  300/804 runs done, 47 s
+  350/804 runs done, 51 s
+  400/804 runs done, 55 s
+  450/804 runs done, 57 s
+  500/804 runs done, 60 s
+  550/804 runs done, 62 s
+  600/804 runs done, 63 s
+  650/804 runs done, 64 s
+  700/804 runs done, 65 s
+  750/804 runs done, 66 s
+  800/804 runs done, 66 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — 4 bins/clk + top-2 (BPC_P = 4, TOP2_P = 1, COATES_P = 0; build/data CTRL = 0, build/top2 CTRL = 4)
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 2,111,862 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (804 runs, 66 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| bulk | 60 | 0,1,2 | 180 | 138,240 | 0 | 184,320 | 0 | 0 | 69,675,300 |
+| crlb | 16 | 0,1,2 | 48 | 36,864 | 0 | 49,152 | 0 | 0 | 17,320,018 |
+| emerge | 5 | 0,1,2 | 15 | 46,080 | 0 | 15,360 | 0 | 0 | 15,891,334 |
+| headline | 60 | 0,1,2 | 180 | 552,960 | 0 | 184,320 | 0 | 0 | 280,772,112 |
+| multiframe | 4 | 0,1,2 | 12 | 7,608 | 0 | 19,296 | 0 | 0 | 4,559,164 |
+| pileup | 1 | 0,1,2 | 3 | 1,920 | 0 | 3,072 | 0 | 0 | 1,301,039 |
+| top2:crlb | 16 | 0,1,2 | 48 | 73,728 | 0 | 49,152 | 0 | 0 | 17,451,387 |
+| top2:emerge | 5 | 0,1,2 | 15 | 92,160 | 0 | 15,360 | 0 | 0 | 15,922,289 |
+| top2:headline | 60 | 0,1,2 | 180 | 1,105,920 | 0 | 184,320 | 0 | 0 | 280,881,194 |
+| top2:pileup | 1 | 0,1,2 | 3 | 3,840 | 0 | 3,072 | 0 | 0 | 1,317,621 |
+| top2:tworet | 2 | 0,1,2 | 6 | 19,200 | 0 | 6,144 | 0 | 0 | 4,701,240 |
+| directed | 38 | 0,1,2 | 114 | 33,342 | 0 | 334,752 | 0 | 0 | 12,603,528 |
+
+## Configuration evidence
+
+- Expected files: `build/data/manifest.json` (sha256 1fd5a18abb745f74…), Coates manifest: False, Fourier manifest: False; RTL built with COATES_P = [0], FOURIER_P = [0]; PARAMS read back: ['0xc0a0a'].
+- Top-2: 252 runs on 84 cases (top2:crlb, top2:emerge, top2:headline, top2:pileup, top2:tworet); end-of-run AXI-Lite read-back CTRL == 4 in 252; two depth words per pixel (second words == pixels) in 252; 84/84 cases' .exp/.hexp match the sha256 recorded when they were generated.
+- Build: BPC_P = [4], TOP2_P = [1]; directed golden generated with coates_p = 0, top2_p = 1; second (top-2) words compared: 649,575.
+
+## Performance (seed 0, full speed)
+
+regress: PASS
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj_x4n/harness --data <repo>/build/data --directed <repo>/build/directed_x4n \
+  --seeds 0,1,2 --jobs 4 --title "4 bins/clk without top-2 (BPC_P = 4, TOP2_P = 0, COATES_P = 0)" \
+  --report reports/bitexact_x4n.md --json reports/json/bitexact_x4n.json
+regress: 184 cases x 3 seeds = 552 runs on 4 workers
+  50/552 runs done, 11 s
+  100/552 runs done, 17 s
+  150/552 runs done, 21 s
+  200/552 runs done, 24 s
+  250/552 runs done, 27 s
+  300/552 runs done, 29 s
+  350/552 runs done, 30 s
+  400/552 runs done, 31 s
+  450/552 runs done, 31 s
+  500/552 runs done, 32 s
+  550/552 runs done, 32 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — 4 bins/clk without top-2 (BPC_P = 4, TOP2_P = 0, COATES_P = 0)
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 814,863 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (552 runs, 32 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| bulk | 60 | 0,1,2 | 180 | 138,240 | 0 | 184,320 | 0 | 0 | 69,791,942 |
+| crlb | 16 | 0,1,2 | 48 | 36,864 | 0 | 49,152 | 0 | 0 | 17,387,193 |
+| emerge | 5 | 0,1,2 | 15 | 46,080 | 0 | 15,360 | 0 | 0 | 15,965,528 |
+| headline | 60 | 0,1,2 | 180 | 552,960 | 0 | 184,320 | 0 | 0 | 281,461,716 |
+| multiframe | 4 | 0,1,2 | 12 | 7,608 | 0 | 19,296 | 0 | 0 | 4,591,362 |
+| pileup | 1 | 0,1,2 | 3 | 1,920 | 0 | 3,072 | 0 | 0 | 1,293,944 |
+| directed | 38 | 0,1,2 | 114 | 31,191 | 0 | 334,752 | 0 | 0 | 12,613,589 |
+
+## Configuration evidence
+
+- Expected files: `build/data/manifest.json` (sha256 1fd5a18abb745f74…), Coates manifest: False, Fourier manifest: False; RTL built with COATES_P = [0], FOURIER_P = [0]; PARAMS read back: ['0x40a0a'].
+- Build: BPC_P = [4], TOP2_P = [0]; directed golden generated with coates_p = 0, top2_p = 0; second (top-2) words compared: 0.
+
+## Performance (seed 0, full speed)
+
+- Throughput (directed `throughput`, 1 photon/clk, pixels longer than a scan): accepted beats / cycles while not blocked by a scan = **1.000000** (24640 beats, 0 stall cycles on non-first beats).
+regress: PASS
+<repo>/.venv/bin/python tb/verilator/mutate_x4.py
+p4_lane_tie {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 10, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 10}} 
+p4_newmax_ge {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 14, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 6}} 
+p4_prev3 {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 10, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 10}} 
+p4_pad {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 2, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 18}} 
+p4_window {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 16, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 4}} 
+p4_flush1 {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 16, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 4}} 
+t2_left_guard {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 6, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 14}} 
+t2_right_guard {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 6, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 14}} 
+t2_peak_left {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 8, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 12}} 
+t2_better_ge {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 8, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 12}} 
+t2_tlast {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 8, 'checker_only': 0, 'aborted': 0, 'ok': 12}} 
+t2_found {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 8, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 12}} 
+t2_credit {'detected': True, 'kill_type': 'failure', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 1, 'ok': 19}} data
+p4_hs_ready {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 12, 'mismatch_with_checker': 8, 'checker_only': 0, 'aborted': 0, 'ok': 0}} 
+h4_lane {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 16, 'checker_only': 0, 'aborted': 0, 'ok': 4}} 
+h4_gmask {'detected': True, 'kill_type': 'failure', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 20, 'ok': 0}} data
+h4_noclear {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 20, 'checker_only': 0, 'aborted': 0, 'ok': 0}} 
+h4_h1 {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 18, 'checker_only': 0, 'aborted': 0, 'ok': 2}} 
+h4_h2 {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 13, 'checker_only': 0, 'aborted': 0, 'ok': 7}} 
+h4_bank_h1 {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 14, 'checker_only': 0, 'aborted': 0, 'ok': 6}} 
+h4_bank_h2 {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 14, 'checker_only': 0, 'aborted': 0, 'ok': 6}} 
+h4_drain {'detected': True, 'kill_type': 'data', 'classes': {'runs': 20, 'clean_mismatch': 0, 'mismatch_with_checker': 1, 'checker_only': 0, 'aborted': 18, 'ok': 1}} 
+gb_first {'detected': True, 'kill_type': 'failure', 'classes': {'runs': 22, 'clean_mismatch': 0, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 22, 'ok': 0}} survived
+gb_ready {'detected': True, 'kill_type': 'failure', 'classes': {'runs': 22, 'clean_mismatch': 0, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 22, 'ok': 0}} data
+gb_lanes {'detected': True, 'kill_type': 'data', 'classes': {'runs': 22, 'clean_mismatch': 22, 'mismatch_with_checker': 0, 'checker_only': 0, 'aborted': 0, 'ok': 0}} 
+4 bins/clk + top-2 mutation: survivors (non-equivalent): none
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj_t2 -o harness -GCOATES_P=1 -GBPC_P=1 -GTOP2_P=1 \
+  -CFLAGS "-O2 -DCOATES_P=1 -DBPC_P=1 -DTOP2_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/frac_divp.sv <repo>/rtl/scan_gb14.sv > <repo>/build/verilator/build_t2.log 2>&1 || { tail -40 <repo>/build/verilator/build_t2.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj_t2n -o harness -GCOATES_P=0 -GBPC_P=1 -GTOP2_P=1 \
+  -CFLAGS "-O2 -DCOATES_P=0 -DBPC_P=1 -DTOP2_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/frac_divp.sv <repo>/rtl/scan_gb14.sv > <repo>/build/verilator/build_t2n.log 2>&1 || { tail -40 <repo>/build/verilator/build_t2n.log; exit 1; }
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj_t2/harness --data <repo>/build/top2 --directed <repo>/build/directed_t2 \
+  --seeds 0,1,2 --jobs 4 --title "top-2 at 1 bin/clk (BPC_P = 1, TOP2_P = 1, COATES_P = 1; build/top2 CTRL = 4)" \
+  --report reports/bitexact_t2.md --json reports/json/bitexact_t2.json
+regress: 122 cases x 3 seeds = 366 runs on 4 workers
+  50/366 runs done, 19 s
+  100/366 runs done, 35 s
+  150/366 runs done, 50 s
+  200/366 runs done, 62 s
+  250/366 runs done, 67 s
+  300/366 runs done, 68 s
+  350/366 runs done, 68 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — top-2 at 1 bin/clk (BPC_P = 1, TOP2_P = 1, COATES_P = 1; build/top2 CTRL = 4)
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 1,328,190 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (366 runs, 68 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| crlb | 16 | 0,1,2 | 48 | 73,728 | 0 | 49,152 | 0 | 0 | 39,817,056 |
+| emerge | 5 | 0,1,2 | 15 | 92,160 | 0 | 15,360 | 0 | 0 | 48,279,385 |
+| headline | 60 | 0,1,2 | 180 | 1,105,920 | 0 | 184,320 | 0 | 0 | 605,255,095 |
+| pileup | 1 | 0,1,2 | 3 | 3,840 | 0 | 3,072 | 0 | 0 | 2,221,771 |
+| tworet | 2 | 0,1,2 | 6 | 19,200 | 0 | 6,144 | 0 | 0 | 10,470,943 |
+| directed | 38 | 0,1,2 | 114 | 33,342 | 0 | 334,752 | 0 | 0 | 13,944,126 |
+
+## Configuration evidence
+
+- Expected files: `build/top2/manifest.json` (sha256 a5eb34872c9791e0…), Coates manifest: False, Fourier manifest: False; RTL built with COATES_P = [1], FOURIER_P = [0]; PARAMS read back: ['0x90a0a'].
+- Top-2: 252 runs on 84 cases (crlb, emerge, headline, pileup, tworet); end-of-run AXI-Lite read-back CTRL == 4 in 252; two depth words per pixel (second words == pixels) in 252; 84/84 cases' .exp/.hexp match the sha256 recorded when they were generated.
+- Build: BPC_P = [1], TOP2_P = [1]; directed golden generated with coates_p = 1, top2_p = 1; second (top-2) words compared: 649,575.
+
+## Performance (seed 0, full speed)
+
+regress: PASS
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj_t2n/harness --data <repo>/build/top2 --directed <repo>/build/directed_x4 \
+  --only-set directed,pileup --seeds 0,1,2 --jobs 4 \
+  --title "top-2 at 1 bin/clk without Coates (BPC_P = 1, TOP2_P = 1, COATES_P = 0; directed + pileup CTRL = 4)" \
+  --report reports/bitexact_t2n.md --json reports/json/bitexact_t2n.json
+regress: 39 cases x 3 seeds = 117 runs on 4 workers
+  50/117 runs done, 1 s
+  100/117 runs done, 1 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — top-2 at 1 bin/clk without Coates (BPC_P = 1, TOP2_P = 1, COATES_P = 0; directed + pileup CTRL = 4)
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 37,182 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (117 runs, 1 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| pileup | 1 | 0,1,2 | 3 | 3,840 | 0 | 3,072 | 0 | 0 | 2,198,331 |
+| directed | 38 | 0,1,2 | 114 | 33,342 | 0 | 334,752 | 0 | 0 | 13,879,783 |
+
+## Configuration evidence
+
+- Expected files: `build/top2/manifest.json` (sha256 a5eb34872c9791e0…), Coates manifest: False, Fourier manifest: False; RTL built with COATES_P = [0], FOURIER_P = [0]; PARAMS read back: ['0x80a0a'].
+- Top-2: 3 runs on 1 cases (pileup); end-of-run AXI-Lite read-back CTRL == 4 in 3; two depth words per pixel (second words == pixels) in 3; 1/1 cases' .exp/.hexp match the sha256 recorded when they were generated.
+- Build: BPC_P = [1], TOP2_P = [1]; directed golden generated with coates_p = 0, top2_p = 1; second (top-2) words compared: 4,071.
+
+## Performance (seed 0, full speed)
+
+regress: PASS
+make -s pixel_period
+period default    L= 4 photons/px=   4: median 19 clk (mean 18.85)
+period default    L= 5 photons/px=   4: median 35 clk (mean 34.68)
+period default    L= 6 photons/px=   4: median 67 clk (mean 66.35)
+period default    L= 8 photons/px=   4: median 259 clk (mean 256.33)
+period default    L= 9 photons/px=   4: median 515 clk (mean 509.63)
+period default    L=10 photons/px=   4: median 1027 clk (mean 1016.24)
+period default    L= 8 photons/px= 600: median 600 clk (mean 600.00)
+period default    L=10 photons/px= 600: median 1027 clk (mean 1020.24)
+period x4n        L= 4 photons/px=   4: median 6 clk (mean 6.13)
+period x4n        L= 5 photons/px=   4: median 10 clk (mean 10.25)
+period x4n        L= 6 photons/px=   4: median 18 clk (mean 18.50)
+period x4n        L= 8 photons/px=   4: median 66 clk (mean 68.02)
+period x4n        L= 9 photons/px=   4: median 130 clk (mean 134.04)
+period x4n        L=10 photons/px=   4: median 258 clk (mean 266.08)
+period x4n        L= 8 photons/px= 600: median 600 clk (mean 600.00)
+period x4n        L=10 photons/px= 600: median 600 clk (mean 610.79)
+period x4         L= 4 photons/px=   4: median 6 clk (mean 6.13)
+period x4         L= 5 photons/px=   4: median 10 clk (mean 10.25)
+period x4         L= 6 photons/px=   4: median 18 clk (mean 18.50)
+period x4         L= 8 photons/px=   4: median 66 clk (mean 68.02)
+period x4         L= 9 photons/px=   4: median 130 clk (mean 134.04)
+period x4         L=10 photons/px=   4: median 258 clk (mean 266.08)
+period x4         L= 8 photons/px= 600: median 600 clk (mean 600.00)
+period x4         L=10 photons/px= 600: median 600 clk (mean 610.79)
+period x4_top2    L= 4 photons/px=   4: median 6 clk (mean 6.13)
+period x4_top2    L= 5 photons/px=   4: median 10 clk (mean 10.25)
+period x4_top2    L= 6 photons/px=   4: median 18 clk (mean 18.50)
+period x4_top2    L= 8 photons/px=   4: median 66 clk (mean 68.02)
+period x4_top2    L= 9 photons/px=   4: median 130 clk (mean 134.04)
+period x4_top2    L=10 photons/px=   4: median 258 clk (mean 266.08)
+period x4_top2    L= 8 photons/px= 600: median 600 clk (mean 600.00)
+period x4_top2    L=10 photons/px= 600: median 600 clk (mean 610.79)
+period t2_top2    L= 4 photons/px=   4: median 18 clk (mean 17.87)
+period t2_top2    L= 5 photons/px=   4: median 34 clk (mean 33.74)
+period t2_top2    L= 6 photons/px=   4: median 66 clk (mean 65.48)
+period t2_top2    L= 8 photons/px=   4: median 258 clk (mean 255.97)
+period t2_top2    L= 9 photons/px=   4: median 514 clk (mean 509.95)
+period t2_top2    L=10 photons/px=   4: median 1026 clk (mean 1017.90)
+period t2_top2    L= 8 photons/px= 600: median 600 clk (mean 600.00)
+period t2_top2    L=10 photons/px= 600: median 1026 clk (mean 1023.25)
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O1 --coverage-line --coverage-toggle -Mdir <repo>/build/verilator/obj_x4_cov -o harness -GCOATES_P=0 -GBPC_P=4 -GTOP2_P=1 \
+  -CFLAGS "-DCOATES_P=0 -DBPC_P=4 -DTOP2_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/frac_divp.sv <repo>/rtl/scan_gb14.sv > <repo>/build/verilator/build_x4_cov.log 2>&1 || { tail -40 <repo>/build/verilator/build_x4_cov.log; exit 1; }
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O1 --coverage-line --coverage-toggle -Mdir <repo>/build/verilator/obj_t2_cov -o harness -GCOATES_P=1 -GBPC_P=1 -GTOP2_P=1 \
+  -CFLAGS "-DCOATES_P=1 -DBPC_P=1 -DTOP2_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp <repo>/rtl/hist_unit4.sv <repo>/rtl/peak_unit4.sv <repo>/rtl/frac_divp.sv <repo>/rtl/scan_gb14.sv > <repo>/build/verilator/build_t2_cov.log 2>&1 || { tail -40 <repo>/build/verilator/build_t2_cov.log; exit 1; }
+<repo>/.venv/bin/python tb/verilator/run_coverage.py --harness <repo>/build/verilator/obj_x4_cov/harness --data <repo>/build/top2 \
+  --directed <repo>/build/directed_x4 --out reports/coverage_x4 --json reports/json/coverage_x4.json \
+  --title "dtof_top built with BPC_P = 4, TOP2_P = 1, COATES_P = 0"
+# Coverage: dtof_top built with BPC_P = 4, TOP2_P = 1, COATES_P = 0 (Verilator line + toggle)
+
+Build: `verilator --coverage-line --coverage-toggle` (no SIM_ASSERT). Runs: 81 (all directed cases with seeds 0 and 1, the smallest case of each data set with seed 2 = heavy random stalls). Line coverage = Verilator line + branch points. Annotated sources: `reports/coverage/annotated/`, lcov: `reports/coverage/coverage.info`.
+
+**rtl/ line coverage: 100.00% (256/256), toggle coverage: 94.28% (7074/7503)**
+
+| file | line+branch | toggle |
+|---|---:|---:|
+| rtl/axil_regs.sv | 100.00% (74/74) | 82.09% (784/955) |
+| rtl/dtof_fifo.sv | 100.00% (10/10) | 89.01% (81/91) |
+| rtl/dtof_top.sv | 100.00% (10/10) | 92.09% (1059/1150) |
+| rtl/frac_divp.sv | 100.00% (4/4) | 76.00% (114/150) |
+| rtl/hist_unit4.sv | 100.00% (41/41) | 100.00% (1145/1145) |
+| rtl/peak_unit4.sv | 100.00% (117/117) | 96.98% (3891/4012) |
+
+Toggle coverage counts every bit of every signal (0->1 and 1->0); upper bits of 32-bit counters, wide configuration registers and products cannot all toggle in a bounded run.
+
+<repo>/.venv/bin/python tb/verilator/run_coverage.py --harness <repo>/build/verilator/obj_t2_cov/harness --data <repo>/build/top2 \
+  --directed <repo>/build/directed_t2 --out reports/coverage_t2 --json reports/json/coverage_t2.json \
+  --title "dtof_top built with BPC_P = 1, TOP2_P = 1, COATES_P = 1"
+# Coverage: dtof_top built with BPC_P = 1, TOP2_P = 1, COATES_P = 1 (Verilator line + toggle)
+
+Build: `verilator --coverage-line --coverage-toggle` (no SIM_ASSERT). Runs: 81 (all directed cases with seeds 0 and 1, the smallest case of each data set with seed 2 = heavy random stalls). Line coverage = Verilator line + branch points. Annotated sources: `reports/coverage/annotated/`, lcov: `reports/coverage/coverage.info`.
+
+**rtl/ line coverage: 100.00% (390/390), toggle coverage: 95.22% (8244/8658)**
+
+| file | line+branch | toggle |
+|---|---:|---:|
+| rtl/axil_regs.sv | 100.00% (83/83) | 85.86% (820/955) |
+| rtl/coates_ln_rom.sv | 100.00% (21/21) | 100.00% (59/59) |
+| rtl/coates_unit.sv | 100.00% (79/79) | 93.99% (829/882) |
+| rtl/dtof_fifo.sv | 100.00% (10/10) | 89.01% (81/91) |
+| rtl/dtof_top.sv | 100.00% (13/13) | 93.20% (1014/1088) |
+| rtl/frac_divp.sv | 100.00% (4/4) | 76.00% (114/150) |
+| rtl/hist_unit.sv | 100.00% (44/44) | 100.00% (891/891) |
+| rtl/peak_unit4.sv | 100.00% (117/117) | 97.36% (3906/4012) |
+| rtl/scan_gb14.sv | 100.00% (19/19) | 100.00% (530/530) |
+
+Toggle coverage counts every bit of every signal (0->1 and 1->0); upper bits of 32-bit counters, wide configuration registers and products cannot all toggle in a bounded run.
+
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O3 -DSIM_ASSERT --assert -Mdir <repo>/build/verilator/obj_fourier -o harness \
+  -GCOATES_P=1 -GFOURIER_P=1 -CFLAGS "-O2 -DCOATES_P=1 -DFOURIER_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp > <repo>/build/verilator/build_f.log 2>&1 || { tail -40 <repo>/build/verilator/build_f.log; exit 1; }
+rm -rf <repo>/build/fourier <repo>/build/directed_f
+<repo>/.venv/bin/python scripts/gen_fourier_cases.py --data <repo>/build/data --out <repo>/build/fourier > <repo>/build/gen_fourier.log
+<repo>/.venv/bin/python scripts/directed_cases.py --out <repo>/build/directed_f --fourier-p 1 > /dev/null
+<repo>/.venv/bin/python tb/verilator/run_regress.py --harness <repo>/build/verilator/obj_fourier/harness --data <repo>/build/fourier --directed <repo>/build/directed_f \
+  --seeds 0,1,2 --jobs 4 --title "Fourier mode (FOURIER_P = 1, CTRL = 2 on the data sets; full directed set)" \
+  --report reports/bitexact_fourier.md --json reports/json/bitexact_fourier.json
+regress: 120 cases x 3 seeds = 360 runs on 4 workers
+  50/360 runs done, 18 s
+  100/360 runs done, 34 s
+  150/360 runs done, 50 s
+  200/360 runs done, 65 s
+  250/360 runs done, 69 s
+  300/360 runs done, 70 s
+  350/360 runs done, 71 s
+# Bit-exact regression: dtof_top (Verilator) vs golden/dtof_ref.py — Fourier mode (FOURIER_P = 1, CTRL = 2 on the data sets; full directed set)
+
+Generated by `make verilator` (tb/verilator/run_regress.py). LOG2B_P = 10. Seeds: 0, 1, 2 (0 = full speed, no gaps/stalls; 1, 2 = seeded random TVALID gaps, m_axis_depth/m_axis_hist TREADY stalls and AXI-Lite AW/W order/delays). Every output file is byte-compared with the golden `.exp` / `.hexp`.
+
+**Result: PASS** — 669,015 depth words compared, 0 mismatches, 0 checker violations, 0 harness failures (360 runs, 71 s wall on 4 workers).
+
+| set | cases | seeds | runs | pixels compared | depth mismatches | hist beats compared | hist mismatches | checker violations | simulated cycles |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| crlb | 16 | 0,1,2 | 48 | 36,864 | 0 | 49,152 | 0 | 0 | 39,999,380 |
+| emerge | 5 | 0,1,2 | 15 | 46,080 | 0 | 15,360 | 0 | 0 | 48,330,292 |
+| headline | 60 | 0,1,2 | 180 | 552,960 | 0 | 184,320 | 0 | 0 | 605,690,433 |
+| pileup | 1 | 0,1,2 | 3 | 1,920 | 0 | 3,072 | 0 | 0 | 2,254,708 |
+| directed | 38 | 0,1,2 | 114 | 31,191 | 0 | 334,752 | 0 | 0 | 13,981,401 |
+
+## Configuration evidence
+
+- Expected files: `build/fourier/manifest.json` (sha256 37464ab38082df71…), Coates manifest: False, Fourier manifest: True; RTL built with COATES_P = [1], FOURIER_P = [1]; PARAMS read back: ['0x30a0a'].
+- Fourier: 246 runs; end-of-run AXI-Lite read-back CTRL == programmed value (FOURIER_EN = 1) in 246; 82/82 cases' .exp/.hexp match the sha256 recorded when they were generated (golden/dtof_ref.py run(fourier_p=1), regs + CTRL=2, Fourier T_DET/CONF_SHIFT host policy at every frame).
+- Build: BPC_P = [1], TOP2_P = [0]; directed golden generated with coates_p = 1, top2_p = 0; second (top-2) words compared: 0.
+
+## Performance (seed 0, full speed)
+
+regress: PASS
+<repo>/.venv/bin/python tb/verilator/mutate_fourier.py
+m_search_ge {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 178, 'violations': 0, 'harness_failures': 0}
+m_nb_swap {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 232, 'violations': 0, 'harness_failures': 0}
+m_frac_sign {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 94, 'violations': 0, 'harness_failures': 0}
+m_frac_clamp {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 6, 'violations': 0, 'harness_failures': 0}
+m_y_shift {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 358, 'violations': 0, 'harness_failures': 0}
+m_tdet_ge {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 20, 'violations': 0, 'harness_failures': 0}
+m_conf_sat {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 22, 'violations': 0, 'harness_failures': 0}
+m_depth_clamp {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 2, 'violations': 0, 'harness_failures': 0}
+m_ovf_ge {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 6, 'violations': 0, 'harness_failures': 0}
+m_coarse_step {'file': 'fourier_unit.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 110, 'violations': 0, 'harness_failures': 0}
+m_drom_word {'file': 'fourier_drom.sv', 'equivalent': False, 'detected': True, 'runs': 10, 'mismatches': 70, 'violations': 0, 'harness_failures': 0}
+fourier decoder mutation: survivors (non-equivalent): none
+verilator --cc --exe --build -j 4 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style --top-module dtof_top -GLOG2B_P=10 -I<repo>/rtl -O1 --coverage-line --coverage-toggle -Mdir <repo>/build/verilator/obj_fourier_cov -o harness \
+  -GCOATES_P=1 -GFOURIER_P=1 -CFLAGS "-DCOATES_P=1 -DFOURIER_P=1" <repo>/rtl/dtof_top.sv <repo>/rtl/axil_regs.sv <repo>/rtl/hist_unit.sv <repo>/rtl/peak_unit.sv <repo>/rtl/frac_div.sv <repo>/rtl/dtof_fifo.sv <repo>/rtl/coates_unit.sv <repo>/rtl/coates_ln_rom.sv <repo>/rtl/fourier_unit.sv <repo>/rtl/fourier_rom.sv <repo>/rtl/fourier_drom.sv <repo>/tb/verilator/dtof_chk.sv <repo>/tb/verilator/harness.cpp > <repo>/build/verilator/build_f_cov.log 2>&1 || { tail -40 <repo>/build/verilator/build_f_cov.log; exit 1; }
+<repo>/.venv/bin/python tb/verilator/run_coverage.py --harness <repo>/build/verilator/obj_fourier_cov/harness --data <repo>/build/fourier \
+  --directed <repo>/build/directed_f --out reports/coverage_fourier --json reports/json/coverage_fourier.json \
+  --title "dtof_top built with FOURIER_P = 1"
+# Coverage: dtof_top built with FOURIER_P = 1 (Verilator line + toggle)
+
+Build: `verilator --coverage-line --coverage-toggle` (no SIM_ASSERT). Runs: 80 (all directed cases with seeds 0 and 1, the smallest case of each data set with seed 2 = heavy random stalls). Line coverage = Verilator line + branch points. Annotated sources: `reports/coverage/annotated/`, lcov: `reports/coverage/coverage.info`.
+
+**rtl/ line coverage: 99.33% (446/449), toggle coverage: 94.91% (9062/9548)**
+
+| file | line+branch | toggle |
+|---|---:|---:|
+| rtl/axil_regs.sv | 100.00% (83/83) | 85.86% (820/955) |
+| rtl/coates_ln_rom.sv | 100.00% (21/21) | 100.00% (59/59) |
+| rtl/coates_unit.sv | 100.00% (79/79) | 93.99% (829/882) |
+| rtl/dtof_fifo.sv | 100.00% (30/30) | 87.75% (222/253) |
+| rtl/dtof_top.sv | 100.00% (13/13) | 92.73% (1007/1086) |
+| rtl/fourier_drom.sv | 75.00% (3/4) | 100.00% (54/54) |
+| rtl/fourier_rom.sv | 75.00% (3/4) | 86.36% (38/44) |
+| rtl/fourier_unit.sv | 98.86% (87/88) | 97.22% (3421/3519) |
+| rtl/frac_div.sv | 100.00% (14/14) | 87.82% (137/156) |
+| rtl/hist_unit.sv | 100.00% (44/44) | 100.00% (888/888) |
+| rtl/peak_unit.sv | 100.00% (69/69) | 96.07% (1587/1652) |
+
+## Uncovered line/branch points
+
+- rtl/fourier_drom.sv: 1041 (else)
+- rtl/fourier_rom.sv: 1041 (else)
+- rtl/fourier_unit.sv: 472 (case)
+
+Toggle coverage counts every bit of every signal (0->1 and 1->0); upper bits of 32-bit counters, wide configuration registers and products cannot all toggle in a bounded run.
+
+mkdir -p tools/src && ( [ -d tools/src/sby ] || git clone -q --depth 1 -b yosys-0.33 https://github.com/YosysHQ/sby tools/src/sby ) && \
+make -s -C tools/src/sby install PREFIX=<repo>/tools/sby
+Note: switching to '85dd50b92a3acf170954a06f20f49e2162ce5273'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+<repo>/.venv/bin/python formal/run_ccl_formal.py
+ccl formal cover_ovf  PASS         44 s depth 32 covers 2 reached / 0 unreached
+ccl formal bmc_ovf    PASS         48 s depth 32 covers 0 reached / 0 unreached
+ccl formal reach_union WITNESS      50 s depth 40 covers 1 reached / 0 unreached
+ccl formal cover      PASS         70 s depth 32 covers 3 reached / 0 unreached
+ccl formal bmc        PASS         71 s depth 32 covers 0 reached / 0 unreached
+ccl formal prove      PASS        218 s depth None covers 0 reached / 0 unreached
+<repo>/.venv/bin/python formal/run_flash_formal.py
+{"prove_glue4": ["PASS", 1.0], "prove_glue3": ["PASS", 0.8], "bmc_lanes": ["PASS", 291.9], "reach_lanes": ["FAIL", 220.6]} mutants 10/10 pass True
+<repo>/.venv/bin/python formal/run_hist_formal.py
+formal hist kind: PASS (7.4 s)
+formal hist kind_pc: PASS (10.1 s)
+formal hist bmc: PASS (336.1 s) steps 0..39
+formal hist cover: PASS (331.2 s) covers 3 reached, 0 unreached
+formal hist kind_l5: PASS (15.9 s)
+formal hist bmc_l5: PASS (681.0 s) frames 120
+formal hist cover_l5: PASS (857.1 s) covers 4 reached, 0 unreached
+formal hist kind4: PASS (8.8 s)
+formal hist bmc4: PASS (313.3 s) steps 0..29
+formal hist cover4: PASS (532.8 s) covers 0 reached, 0 unreached
+formal hist: 10 pass, 0 fail, 0 unknown; required not PASS: none -> OK
+<repo>/.venv/bin/python formal/hist4_mutants.py
+hist_unit4 mutant h1_off: bmc4 (depth 16) FAIL
+hist_unit4 mutant h2_off: bmc4 (depth 16) FAIL
+hist_unit4 mutant h1_no_bank: bmc4 (depth 16) FAIL
+hist_unit4 mutant h2_no_bank: bmc4 (depth 16) FAIL
+hist_unit4 mutant no_drain: bmc4 (depth 16) FAIL
+<repo>/.venv/bin/python formal/run_streams_formal.py
+formal streams prove: PASS (2.1 s)
+formal streams prove_framing: PASS (100.9 s)
+formal streams bmc_abc: PASS (201.9 s) frames 64
+formal streams bmc: PASS (213.3 s) steps 42
+formal streams cover: PASS (70.0 s) covers 8 reached, 0 unreached
+formal streams reach_c2: PASS (14.0 s) covers 1 reached, 0 unreached
+formal streams prove_coates: PASS (2.5 s)
+formal streams prove_framing_c: PASS (987.1 s)
+formal streams bmc_c: PASS (45.0 s) steps 42
+formal streams bmc_abc_c: PASS (472.1 s) frames 72
+formal streams cover_c: PASS (165.4 s) covers 8 reached, 0 unreached
+formal streams reach_c2_c: PASS (27.0 s) covers 1 reached, 0 unreached
+formal streams prove_fourier: PASS (6.1 s)
+formal streams prove_framing_f: PASS (241.0 s)
+formal streams bmc_f: PASS (151.3 s) steps 42
+formal streams cover_f: PASS (232.2 s) covers 13 reached, 0 unreached
+formal streams bmc_abc_f: PASS (563.0 s) frames 72
+formal streams prove_x4: PASS (3.0 s)
+formal streams prove_t2: PASS (3.6 s)
+formal streams bmc_abc_x4: PASS (111.1 s) frames 46
+formal streams bmc_abc_t2: PASS (462.8 s) frames 80
+formal streams cover_x4: PASS (54.2 s) covers 8 reached, 0 unreached
+formal streams reach_t2a_x4: PASS (5.6 s) covers 1 reached, 0 unreached
+formal streams reach_t2b_x4: PASS (6.5 s) covers 1 reached, 0 unreached
+formal streams reach_t2c_t2: PASS (12.6 s) covers 1 reached, 0 unreached
+formal streams: 25 pass, 0 fail, 0 unknown; not PASS: none; required missing: none -> OK
+<repo>/.venv/bin/python formal/run_equiv_nocoates.py
+formal equiv_nocoates: PASS (58.1 s), 5024 $equiv cells proven, 0 unproven
+<repo>/.venv/bin/python formal/run_equiv_nofourier.py
+formal equiv_nofourier LOG2B_P=4 COATES_P=1: PASS (116.9 s), 6345 proven, 0 unproven
+formal equiv_nofourier LOG2B_P=4 COATES_P=0: PASS (61.1 s), 5304 proven, 0 unproven
+formal equiv_nofourier: PASS; negative control: not run (set EQUIV_NEGATIVE=1)
+<repo>/.venv/bin/python formal/run_equiv_notop2.py
+formal equiv_notop2 LOG2B_P=4 COATES_P=1: PASS (107.2 s), 6387 proven, 0 unproven
+formal equiv_notop2 LOG2B_P=4 COATES_P=0: PASS (56.4 s), 5346 proven, 0 unproven
+formal equiv_notop2: PASS; negative control: not run (set EQUIV_NEGATIVE=1)
+<repo>/.venv/bin/python scripts/pnr_ccl.py
+# PPA: CCL chain demo (depth_threshold + ccl_blob)
+
+Wrapper `rtl/ccl_pnr_wrapper.sv` (LFSR-driven 64 x 48 depth frames, box records folded into 2 LEDs); `depth_ccl_chain` with MAX_W = 64, MAX_H = 64, MAX_LABELS = 255 (8-bit labels, 45-bit table records). Yosys 0.33 `synth_ecp5`, nextpnr-ecp5 `--speed 6 --freq 75`. Numbers include the small LFSR wrapper.
+
+| run | LUT4 (TRELLIS_COMB) | FF (TRELLIS_FF) | EBR (DP16KD) | Fmax MHz | 75 MHz met |
+|---|---|---|---|---|---|
+| ECP5-85f_s1 | 1276 | 578 | 2 | 80.37 | True |
+| ECP5-85f_s2 | 1276 | 578 | 2 | 74.7 | False |
+| ECP5-25f_s1 | 1276 | 578 | 2 | 83.61 | True |
+
+Yosys cell counts: LUT4 886, FF 578, DP16KD 2, TRELLIS_DPR16X4 (LUT RAM) 8, CCU2C 112.
+
+For scale, the default engine (dtof_top, B = 1024) is in reports/ppa_ecp5.md. Throughput (rtl/ccl_blob.sv header): background / new label 4 clk, join 7 clk, union 11 clk, + 3 clk per parent hop of each find, + 2 clk per EOL; emission 3 clk per allocated label + 2. There is no path compression, so the per-pixel worst case is bounded only by the frame's label count (<= 12 + 6 (MAX_LABELS - 1) clk); the longest pixel period measured over the whole regression is in reports/bitexact_ccl.md (seed 0). At 75 MHz that is still far above the engine's pixel rate (B + 4 = 1028 clk per pixel at B = 1024).
+
+<repo>/.venv/bin/python scripts/pnr_flash.py
+FLASH_P= 1 LFE5U-85F: rc=0 fmax=91.21 DP16KD=(3, 208) COMB=(3484, 83640) (16.8 s)
+FLASH_P= 1 LFE5U-25F: rc=0 fmax=95.16 DP16KD=(3, 56) COMB=(3484, 24288) (13.3 s)
+FLASH_P= 2 LFE5U-85F: rc=0 fmax=90.76 DP16KD=(6, 208) COMB=(7006, 83640) (48.4 s)
+FLASH_P= 2 LFE5U-25F: rc=0 fmax=89.9 DP16KD=(6, 56) COMB=(7006, 24288) (92.3 s)
+FLASH_P= 4 LFE5U-85F: rc=0 fmax=82.23 DP16KD=(12, 208) COMB=(14076, 83640) (114.7 s)
+FLASH_P= 4 LFE5U-25F: rc=0 fmax=73.99 DP16KD=(12, 56) COMB=(14076, 24288) (174.2 s)
+<repo>/.venv/bin/python tb/cocotb/hist/synth_hist.py
+# hist_unit synthesis (Yosys 0.33)
+
+Commands: `yosys -p "read_verilog -sv rtl/hist_unit.sv; chparam ...; synth_ice40 -dsp -top hist_unit"` and `synth_ecp5 -top hist_unit` (CNT_W=16, CFG_W=64).
+
+| family | LOG2B_P | block RAM | LUT4 | carry | FF | DSP/MULT | warnings |
+|---|---|---|---|---|---|---|---|
+| ice40 | 10 | 8 SB_RAM40_4K | 475 | 58 | 489 | 0 | 0 |
+| ice40 | 6 | 2 SB_RAM40_4K | 403 | 46 | 449 | 0 | 0 |
+| ecp5 | 10 | 2 DP16KD | 492 | 33 | 489 | 0 | 0 |
+| ecp5 | 6 | 0 DP16KD (32 TRELLIS_DPR16X4 LUT-RAM) | 556 | 27 | 401 | 0 | 0 |
+
+Expected: 2 banks x B_P x 16 bit, each one simple-dual-port RAM (LOG2B_P=10: 2 x 4 SB_RAM40_4K = 8, 2 DP16KD); no DSP/multiplier.
+At LOG2B_P=6 (64 x 16) Yosys' ECP5 mapper picks distributed LUT-RAM (TRELLIS_DPR16X4) for the small banks, which is its cost choice (still 1R+1W per bank).
+FF count includes the 2 x 64-bit CFG sideband registers (hold + scan copy).
+
+Result: PASS
+<repo>/.venv/bin/python scripts/pnr.py
+ecp5_85f_gate75        rc=0 fmax=90.92 MHz  22s
+ecp5_25f_fit75         rc=0 fmax=96.94 MHz  19s
+up5k_gate24            rc=0 fmax=29.32 MHz  23s
+ecp5_85f_nocoates75    rc=0 fmax=88.9 MHz  15s
+up5k_nocoates24        rc=0 fmax=26.62 MHz  14s
+ecp5_85f_fourier75     rc=0 fmax=94.29 MHz  56s
+up5k_fourier24         rc=255 fmax=None MHz  1s
+ecp5_85f_x475          rc=0 fmax=90.47 MHz  68s
+up5k_x424              rc=255 fmax=None MHz  1s
+ecp5_85f_x4n75         rc=0 fmax=93.91 MHz  40s
+up5k_x4n24             rc=255 fmax=None MHz  1s
+ecp5_85f_t275          rc=0 fmax=74.71 MHz  85s
+up5k_t224              rc=255 fmax=None MHz  1s
+ecp5_85f_100_s1        rc=0 fmax=90.92 MHz  20s
+ecp5_85f_100_s2        rc=0 fmax=94.53 MHz  16s
+ecp5_85f_100_s3        rc=0 fmax=96.65 MHz  12s
+gate_pass = True
+<repo>/.venv/bin/python scripts/ccl_figure.py --run <repo>/build/ccl/eng
+wrote <repo>/docs/img/ccl_boxes.png
+<repo>/.venv/bin/python scripts/quality_top2.py --top2 <repo>/build/top2
+# Two-return quality: top-2 peak search (stretch 3; reported, not gated)
+
+Generated by `make quality_top2` (scripts/quality_top2.py) from the RTL outputs of the two-return set (`build/top2/tworet`, sim/tworeturn.py, parameters of sim/tworet.yaml), each verified byte-identical to the golden `.exp` (TOP2_P = 1, CTRL = 4). Scene: a partially transmitting front surface (glass, foliage) at t1 with lambda_s1 signal photons per shot, a rear surface at t1 + separation with lambda_s2 = ratio x lambda_s1; first-photon detection (the rear return is attenuated by about exp(-lambda_s1) per shot by pile-up), Gaussian jitter 1 bin, host T_DET policy of spec §2.
+
+
+RTL outputs verified: 2 cases, 6,400 depth words, all byte-identical to the golden.
+
+
+## Ambient 0.05 photons/shot, 1000 shots, lambda_s1 = 0.1 (T_DET = 752; 32 pixels per cell)
+
+Resolved (both surfaces reported valid by the two words, within +-3 bins) / rear-surface depth MAE in bins over the resolved pixels. Separation 0 = one surface: false-second rate (second word valid) instead.
+
+| separation (bins) | ratio 2 | ratio 1 | ratio 0.5 | ratio 0.25 | ratio 0.125 |
+|---:|---:|---:|---:|---:|---:|
+| 0 | false 2nd 0 % | false 2nd 0 % | false 2nd 3 % | false 2nd 0 % | false 2nd 0 % |
+| 2 | 0 % / - | 0 % / - | 0 % / - | 0 % / - | 0 % / - |
+| 3 | 0 % / - | 0 % / - | 0 % / - | 0 % / - | 0 % / - |
+| 4 | 53 % / 0.14 | 69 % / 0.23 | 34 % / 0.34 | 6 % / 0.45 | 0 % / - |
+| 5 | 100 % / 0.11 | 100 % / 0.14 | 100 % / 0.25 | 100 % / 0.23 | 72 % / 0.29 |
+| 6 | 100 % / 0.09 | 100 % / 0.11 | 100 % / 0.13 | 100 % / 0.23 | 94 % / 0.35 |
+| 8 | 100 % / 0.12 | 100 % / 0.09 | 100 % / 0.15 | 100 % / 0.26 | 100 % / 0.32 |
+| 12 | 100 % / 0.14 | 100 % / 0.12 | 100 % / 0.17 | 100 % / 0.20 | 100 % / 0.35 |
+| 16 | 100 % / 0.09 | 100 % / 0.11 | 100 % / 0.13 | 100 % / 0.26 | 100 % / 0.35 |
+| 32 | 100 % / 0.11 | 100 % / 0.14 | 100 % / 0.17 | 100 % / 0.22 | 100 % / 0.30 |
+
+Single-peak baseline (what the one-word engine reports of the rear surface: primary valid, within +-3 bins of t2 and nearer to t2 than to t1). At separations of 2-3 bins the two returns merge into one peak between them; the nearest-surface rule then credits the rear surface only when the merged peak lies closer to it (strong rear return), which is a merged, not a resolved, detection.
+
+| separation (bins) | ratio 2 | ratio 1 | ratio 0.5 | ratio 0.25 | ratio 0.125 |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 100 % | 19 % | 0 % | 0 % | 0 % |
+| 3 | 100 % | 47 % | 0 % | 0 % | 0 % |
+| 4 | 100 % | 25 % | 0 % | 0 % | 0 % |
+| 5 | 100 % | 34 % | 0 % | 0 % | 0 % |
+| 6 | 100 % | 31 % | 0 % | 0 % | 0 % |
+| 8 | 100 % | 25 % | 0 % | 0 % | 0 % |
+| 12 | 100 % | 34 % | 0 % | 0 % | 0 % |
+| 16 | 100 % | 41 % | 0 % | 0 % | 0 % |
+| 32 | 100 % | 28 % | 0 % | 0 % | 0 % |
+
+## Ambient 0.5 photons/shot, 1000 shots, lambda_s1 = 0.1 (T_DET = 2376; 32 pixels per cell)
+
+Resolved (both surfaces reported valid by the two words, within +-3 bins) / rear-surface depth MAE in bins over the resolved pixels. Separation 0 = one surface: false-second rate (second word valid) instead.
+
+| separation (bins) | ratio 2 | ratio 1 | ratio 0.5 | ratio 0.25 | ratio 0.125 |
+|---:|---:|---:|---:|---:|---:|
+| 0 | false 2nd 0 % | false 2nd 0 % | false 2nd 0 % | false 2nd 0 % | false 2nd 0 % |
+| 2 | 0 % / - | 0 % / - | 0 % / - | 0 % / - | 0 % / - |
+| 3 | 0 % / - | 0 % / - | 0 % / - | 0 % / - | 0 % / - |
+| 4 | 47 % / 0.13 | 81 % / 0.23 | 50 % / 0.34 | 12 % / 0.27 | 9 % / 0.32 |
+| 5 | 100 % / 0.12 | 100 % / 0.15 | 100 % / 0.17 | 91 % / 0.32 | 9 % / 0.27 |
+| 6 | 100 % / 0.13 | 100 % / 0.12 | 100 % / 0.16 | 88 % / 0.28 | 25 % / 0.28 |
+| 8 | 100 % / 0.08 | 100 % / 0.11 | 100 % / 0.20 | 88 % / 0.24 | 12 % / 0.39 |
+| 12 | 100 % / 0.10 | 100 % / 0.13 | 100 % / 0.18 | 97 % / 0.27 | 22 % / 0.40 |
+| 16 | 100 % / 0.10 | 100 % / 0.16 | 100 % / 0.20 | 75 % / 0.22 | 25 % / 0.41 |
+| 32 | 100 % / 0.10 | 100 % / 0.15 | 100 % / 0.17 | 94 % / 0.22 | 19 % / 0.25 |
+
+Single-peak baseline (what the one-word engine reports of the rear surface: primary valid, within +-3 bins of t2 and nearer to t2 than to t1). At separations of 2-3 bins the two returns merge into one peak between them; the nearest-surface rule then credits the rear surface only when the merged peak lies closer to it (strong rear return), which is a merged, not a resolved, detection.
+
+| separation (bins) | ratio 2 | ratio 1 | ratio 0.5 | ratio 0.25 | ratio 0.125 |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 97 % | 28 % | 3 % | 0 % | 0 % |
+| 3 | 100 % | 28 % | 3 % | 0 % | 0 % |
+| 4 | 100 % | 19 % | 0 % | 0 % | 0 % |
+| 5 | 100 % | 31 % | 0 % | 0 % | 0 % |
+| 6 | 100 % | 25 % | 0 % | 0 % | 0 % |
+| 8 | 100 % | 31 % | 0 % | 0 % | 0 % |
+| 12 | 100 % | 16 % | 0 % | 0 % | 0 % |
+| 16 | 100 % | 25 % | 0 % | 0 % | 0 % |
+| 32 | 100 % | 9 % | 0 % | 0 % | 0 % |
+
+## Reading the tables
+
+- Below the guard distance (separation < 4 bins) the two returns merge into one matched-filter peak (the 7-tap filter spans +-3 bins and the jitter is 1 bin): the second word can only report a background or tail peak there, so resolution is not expected.
+- With first-photon detection the rear return loses about exp(-lambda_s1) of its shots to the front one; at ratio < 1 and low counts its local peak can fall below T_DET (valid2 = 0) although found2 = 1.
+- Ratio > 1 means the rear surface is the stronger return: the primary word then usually reports the rear surface and the second word the front one (counted as resolved, either order).
+- The numbers come from the RTL outputs; the golden model gives the same bytes (checked above).
+<repo>/.venv/bin/python scripts/quality.py --data <repo>/build/data --coates <repo>/build/coates --fourier <repo>/build/fourier
+quality: 146 cases, RTL .s0.out/.s0.hout byte-identical to golden
+quality: 82 Coates cases, RTL outputs byte-identical to the Coates golden
+  pile-up bias lambda_s=1: RTL off -0.32, RTL Coates -0.0167, float Coates -0.0104 (reported, not gated)
+  pile-up bias lambda_s=4: RTL off -0.9612, RTL Coates 0.0087, float Coates 0.015 (reported, not gated)
+quality: 82 Fourier cases, RTL outputs byte-identical to the Fourier golden
+  gate outlier_rate: RTL 0.0 <= 0.01: PASS
+  gate inlier_mae_bins: RTL 0.1603 <= 0.3: PASS
+quality: PASS -> <repo>/reports/quality.md
+<repo>/.venv/bin/python scripts/summary.py
+  [PASS] A1   Golden model self-test (exhaustive peak math, float cross-check): {"pixels": 261224, "max_depth_err_mm": 1.141}
+  [PASS] A2   RTL bit-exact vs int64 golden, 3 handshake seeds + directed corners: {"pixels": 814863, "runs": 552, "mismatches": 0, "violations": 0}
+  [PASS] S1   Stretch (added after the freeze): RTL bit-exact with Coates enabled (CTRL=1 / SHOTS read back from the RTL every run, Coates golden by hash) on pileup/emerge/headline/crlb, 3 seeds: {"pixels": 637824, "runs": 246, "mismatches": 0, "violations": 0, "sets": ["crlb", "emerge", "headline", "pileup"], "ctrl_readback_1": 246, "shots_readback_ok": 246, "exp_hash_ok": "82/82", "manifest_sha_matches": true}
+  [PASS] S2   Stretch: COATES_P = 0 build (Verilator) bit-exact vs the Coates-off golden on the directed set (incl. CTRL/SHOTS writes) + pileup, PARAMS.bit16 = 0, CTRL reads 0: {"pixels": 33111, "runs": 117, "mismatches": 0, "violations": 0, "params_readback": ["0xa0a"], "ctrl_readback": [0]}
+  [PASS] F1   Stretch 2 (added after the freeze): RTL bit-exact with the Fourier mode on (FOURIER_P = 1, CTRL = 2 read back from the RTL every run, Fourier golden by hash) on headline/emerge/crlb/pileup + the whole directed set with the fourier_p = 1 golden (incl. fourier_* corners), 3 seeds, no back-pressure inside a pixel: {"pixels": 669015, "runs": 360, "mismatches": 0, "violations": 0, "sets": ["crlb", "directed", "emerge", "headline", "pileup"], "ctrl_readback_fourier": "246/246", "exp_hash_ok": "82/82", "fourier_directed": ["fourier_burst", "fourier_corners", "fourier_ovf", "fourier_rand", "fourier_toggle"], "params_readback": ["0x30a0a"], "manifest_sha_matches": true}
+  [PASS] F2   Stretch 2: FOURIER_P = 0 (default) build simulated: the A2 regression ran on it, incl. the fourier_* directed streams (CTRL.bit1 written) against the fourier_p = 0 golden; PARAMS.bit17 = 0 and CTRL.bit1 reads 0 in every run: {"build_fourier_p": [0], "params_readback": ["0x10a0a"], "ctrl_readback": [0, 1], "fourier_directed": ["fourier_burst", "fourier_corners", "fourier_ovf", "fourier_rand", "fourier_toggle"]}
+  [PASS] F3   Stretch 2: fourier_unit standalone cocotb (golden words, beat gaps, result back-pressure, in-flight limit reached, overflow boundary) passes and every hand-over/back-pressure mutant is killed: {"tests": "3 pass / 0 fail", "mutants": "11/11 killed"}
+  [PASS] F10  Stretch 2: dtof_top at FOURIER_P = 1 (cocotb, golden): reset in the middle of a pixel while the decoder is busy / a record is held / in the final batch, then a bit-exact fresh run; deep m_axis_depth back-pressure (in-flight count reported): {"tests": "2 pass / 0 fail", "max_inflight_system": 10}
+  [PASS] F9   Stretch 2: Fourier decoder-math mutants (search compare, neighbour swap, fraction sign / clamp, Y shift, T_DET compare, conf / depth saturation, overflow threshold, coarse step, decoder ROM word) all killed by the FOURIER_P = 1 bit-exact regression (fourier_* directed, seeds 0, 1): {"killed": 11, "total": 11, "equivalent": []}
+  [PASS] F4   Stretch 2: line coverage >= 95 % of the FOURIER_P = 1 build and of rtl/fourier_unit.sv (toggle reported): {"line_pct": 99.33, "toggle_pct": 94.91, "fourier_unit_line_pct": 98.86}
+  [PASS] A3   1 photon/clk sustained (accepted beats / unblocked valid cycles): {"top": 1.0, "hist": {"LOG2B_P=6": 1.0, "LOG2B_P=10": 1.0}, "stall_nonfirst_total": 0, "ready_low_midpixel_total": 0, "hist_stall_mid_pixel_total": 0, "pixel_period_l10_max": 1028.0}
+  [PASS] A4a  Formal: histogram increment conservation, unbounded (k-induction), B=16: {"kind": "PASS", "kind_pc": "PASS", "bmc": "PASS", "cover": "PASS", "kind_l5": "PASS", "bmc_l5": "PASS", "cover_l5": "PASS", "kind4": "PASS", "bmc4": "PASS", "cover4": "PASS"}
+  [PASS] A4b  Formal: AXI4-Stream / AXI4-Lite protocol (smtbmc z3 k-induction + deep BMC, covers): {"prove": "PASS", "prove_framing": "PASS", "bmc_abc": "PASS", "bmc": "PASS", "cover": "PASS", "reach_c2": "PASS", "prove_coates": "PASS", "prove_framing_c": "PASS", "bmc_c": "PASS", "bmc_abc_c": "PASS", "cover_c": "PASS", "reach_c2_c": "PASS", "prove_fourier": "PASS", "prove_framing_f": "PASS", "bmc_f": "PASS", "cover_f": "PASS", "bmc_abc_f": "PASS", "prove_x4": "PASS", "prove_t2": "PASS", "bmc_abc_x4": "PASS", "bmc_abc_t2": "PASS", "cover_x4": "PASS", "reach_t2a_x4": "PASS", "reach_t2b_x4": "PASS", "reach_t2c_t2": "PASS"}
+  [PASS] S4   Stretch: COATES_P = 0 build sequentially equivalent to the pre-Coates engine (yosys equiv, LOG2B_P = 4): {"status": "PASS", "proven": 5024, "unproven": 0}
+  [PASS] F5   Stretch 2: formal with the Fourier unit present: PROTO + Fourier hand-over invariants (FIFO never overflows, no record collision, conservation of in-flight pixels, depth word <-> result pairing) unbounded at FOURIER_P = 1 / COATES_P = 1; FRAMING F1-F4 unbounded at FOURIER_P = 1 / COATES_P = 0; bounded only with both units (abc bmc3 to depth 72, past the first depth beat); Fourier covers up to a result push (a completed Fourier decode is not reached formally: simulation only): {"prove_fourier": "PASS", "prove_framing_f": "PASS", "bmc_f": "PASS", "bmc_abc_f": "PASS", "cover_f": "PASS"}
+  [PASS] F6   Stretch 2: FOURIER_P = 0 (default) build sequentially equivalent to the engine before stretch 2 (v1.1, yosys equiv) at LOG2B_P = 4 with COATES_P = 1 and with COATES_P = 0 (LOG2B_P = 10 not attempted; that build is simulated, A2/F2): {"configs": [{"LOG2B_P": 4, "COATES_P": 1, "FOURIER_P": 0, "status": "PASS", "proven": 6345, "unproven": 0}, {"LOG2B_P": 4, "COATES_P": 0, "FOURIER_P": 0, "status": "PASS", "proven": 5304, "unproven": 0}], "negative_control": "not run (set EQUIV_NEGATIVE=1)"}
+  [PASS] A5   verilator --lint-only -Wall clean (all tops, with/without SIM_ASSERT) + yosys synth: {"pass": true, "verilator_wall": "clean", "yosys": "clean"}
+  [PASS] A6   Line coverage >= 95 % (toggle reported): {"line_pct": 100.0, "toggle_pct": 93.74}
+  [PASS] A7   cocotb suites (hist_unit, dtof_top) all pass: {"hist": "48 pass / 0 fail", "top": "9 pass / 0 fail"}
+  [PASS] S3   Stretch: coates_unit standalone cocotb (golden per-bin C, input gaps + output back-pressure) passes and every stall/event-logic mutant is killed: {"tests": "2 pass / 0 fail", "mutants": "7/7 killed"}
+  [PASS] A8   P&R: ECP5-85F >= 75 MHz, iCE40 UP5K >= 24 MHz @ B=1024, bitstreams packed: {"ecp5_85f_mhz": 90.92, "up5k_mhz": 29.32, "ecp5_bit_bytes": 1934679, "up5k_bin_bytes": 104090}
+  [info] I1   ECP5-85F at 100 MHz over 3 seeds (reported, not gated): {"fmax_mhz": [90.92, 94.53, 96.65]}
+  [PASS] I2   ECP5-25F fit (reported, not gated): {"fmax_mhz": 96.94}
+  [PASS] F7   Stretch 2: P&R of the FOURIER_P = 1 build on ECP5-85F completed and reported (area / Fmax); UP5K fit attempted and reported (default-build gates: A8): {"ecp5_85f_fmax_mhz": 94.29, "ecp5_meets_75": true, "ecp5_comb": [7253, 83640], "ecp5_dp16kd": [12, 208], "ecp5_mult": [12, 156], "up5k_fits": false}
+  [PASS] A9   Depth quality: frozen gates met by RTL output: {"outlier_rate": 0.0, "inlier_mae_bins": 0.1603}
+  [PASS] I4   Stretch: pile-up bias with RTL Coates (reported, not gated): {"lambda_s=1": {"off": -0.32, "rtl_coates": -0.0167, "float_coates": -0.0104}, "lambda_s=4": {"off": -0.9612, "rtl_coates": 0.0087, "float_coates": 0.015}}
+  [PASS] F8   Stretch 2: Fourier vs full-histogram quality comparison computed from RTL outputs verified byte-identical to the Fourier golden (reported, frozen gates unchanged): {"crlb amb=0.05 ls=0.05 outliers hist/fourier": "0.0/0.0", "crlb amb=0.05 ls=0.5 outliers hist/fourier": "0.0/0.0", "crlb amb=0.5 ls=0.05 outliers hist/fourier": "0.0/0.0352", "crlb amb=0.5 ls=0.5 outliers hist/fourier": "0.0/0.0", "memory_bits_per_px_hist_vs_k8": "16384/398 (<= 8192 photons/px)"}
+  [PASS] T1   Stretch 3 (added after the freeze): RTL with 4 bins/clk + top-2 (BPC_P = 4, TOP2_P = 1, COATES_P = 0) bit-exact on every data set with CTRL = 0 (the unchanged default golden), the CTRL = 4 top-2 variants of headline/emerge/crlb/pileup + the two-return set (top2_p = 1 golden, by hash, CTRL = 4 read back, two words per pixel) and the whole directed set incl. t2_* corners (coates_p = 0 / top2_p = 1 golden), 3 seeds, no back-pressure inside a pixel: {"depth_words": 2111862, "runs": 804, "mismatches": 0, "violations": 0, "second_words": 649575, "ctrl_readback_top2": "252/252", "exp_hash_ok": "84/84", "params_readback": ["0xc0a0a"], "t2_directed": ["t2_corners", "t2_rand", "t2_short", "t2_toggle"]}
+  [PASS] T2   Stretch 3: 4 bins/clk without top-2 (BPC_P = 4, TOP2_P = 0) bit-exact on every data set + the directed set (CTRL.bit2 written by the t2_* cases and ignored: one word per pixel, CTRL.bit2 reads 0, PARAMS = BPC4 only), 3 seeds: {"depth_words": 814863, "runs": 552, "mismatches": 0, "violations": 0, "params_readback": ["0x40a0a"], "ctrl_readback": [0]}
+  [PASS] T3   Stretch 3: top-2 at 1 bin/clk with Coates in the path (BPC_P = 1, TOP2_P = 1, COATES_P = 1; 1 -> 4 gearbox) bit-exact on the CTRL = 4 sets + two-return set (by hash, CTRL read back) and the whole directed set (coates_p = 1 / top2_p = 1 golden: Coates + top-2 together), 3 seeds: {"depth_words": 1328190, "runs": 366, "mismatches": 0, "violations": 0, "second_words": 649575, "ctrl_readback_top2": "252/252", "params_readback": ["0x90a0a"]}
+  [PASS] T14  Stretch 3: top-2 at 1 bin/clk without Coates (BPC_P = 1, TOP2_P = 1, COATES_P = 0) bit-exact on the whole directed set (coates_p = 0 / top2_p = 1 golden) + the CTRL = 4 pileup set, 3 seeds: {"depth_words": 37182, "runs": 117, "mismatches": 0, "violations": 0, "params_readback": ["0x80a0a"], "ctrl_readback_top2": "3/3"}
+  [PASS] T4   Stretch 3: default build (BPC_P = 1, TOP2_P = 0) simulated: the A2 regression ran on it incl. the t2_* directed streams (CTRL.bit2 written) against the top2_p = 0 golden; PARAMS bits 18/19 = 0, CTRL.bit2 reads 0, no second word in any run: {"params_readback": ["0x10a0a"], "ctrl_readback": [0, 1], "t2_directed": ["t2_corners", "t2_rand", "t2_short", "t2_toggle"]}
+  [PASS] T5   Stretch 3: default build (BPC_P = 1, TOP2_P = 0) sequentially equivalent to the engine before stretch 3 (v1.2, yosys equiv) at LOG2B_P = 4 with COATES_P = 1 and 0, FOURIER_P = 0 (LOG2B_P = 10 / FOURIER_P = 1 not attempted; simulated, A2 / F1): {"configs": [{"LOG2B_P": 4, "COATES_P": 1, "status": "PASS", "proven": 6387, "unproven": 0}, {"LOG2B_P": 4, "COATES_P": 0, "status": "PASS", "proven": 5346, "unproven": 0}], "negative_control": "not run (set EQUIV_NEGATIVE=1)"}
+  [PASS] T6   Stretch 3: measured pixel period (Verilator, full speed, short pixels) of the BPC_P = 4 builds <= B/4 + 2 clk at every L (with and without top-2; default build <= B + 16), outputs bit-exact; input-bound pixels reported: {"L4": "19.0 -> 6.0 clk", "L5": "35.0 -> 10.0 clk", "L6": "67.0 -> 18.0 clk", "L8": "259.0 -> 66.0 clk", "L9": "515.0 -> 130.0 clk", "L10": "1027.0 -> 258.0 clk", "L10, 600 photons/px": "1027.0 -> 600.0 clk"}
+  [PASS] T7   Stretch 3: peak_unit4 standalone cocotb (golden words incl. second words, gaps, depth / hist back-pressure, output-credit limit, acceptance period B/4 + 2) passes on the RTL and on its Yosys netlist; every hand-over / back-pressure mutant killed: {"rtl": "3 pass / 0 fail", "netlist": "3 pass / 0 fail", "mutants": "8/8 killed"}
+  [PASS] T8   Stretch 3: data-path mutants of peak_unit4 (lane ties, padding, window, flush, guard, local-peak test, tie rule, TLAST, credit), hist_unit4 (lane select, scan length, clear, H1 / H2 forwarding, bank id, drain) and the gearbox all killed by the bit-exact regression (directed, seeds 0, 1); kill type per mutant (data mismatch vs abort / checker only) reported: {"killed": 25, "total": 25, "killed_by_data": 21, "of_which_without_checker_violation": 13, "killed_only_by_failure": ["gb_first", "gb_ready", "h4_gmask", "t2_credit"], "data_kill_once_assertions_removed": ["gb_ready", "h4_gmask", "t2_credit"]}
+  [PASS] T9   Stretch 3: line coverage >= 95 % of the BPC_P = 4 / TOP2_P = 1 and BPC_P = 1 / TOP2_P = 1 builds and of each new file (toggle reported): {"x4_line": 100.0, "x4_toggle": 94.28, "t2_line": 100.0, "t2_toggle": 95.22, "files": {"rtl/hist_unit4.sv": 100.0, "rtl/peak_unit4.sv": 100.0, "rtl/frac_divp.sv": 100.0, "rtl/scan_gb14.sv": 100.0}}
+  [PASS] T10  Stretch 3: formal with the new units present: PROTO + INV unbounded (k-induction) at BPC_P = 4 / TOP2_P = 1 and at BPC_P = 1 / TOP2_P = 1 / COATES_P = 1; FRAMING with the top-2 model (second word iff CTRL.bit2, TUSER / TLAST placement) BOUNDED only (abc bmc3) in both builds, each to a depth past the build's first second word (witness steps); covers C1, C3-C9 and top-2 witnesses C16 / C17 / C19: {"prove_x4": "PASS", "prove_t2": "PASS", "bmc_abc_x4": "PASS (46 frames)", "bmc_abc_t2": "PASS (80 frames)", "cover_x4": "PASS", "reach_t2a_x4": "PASS (41 frames) (step 40)", "reach_t2b_x4": "PASS (43 frames) (step 42)", "reach_t2c_t2": "PASS (73 frames) (step 72)"}
+  [PASS] T13  Stretch 3: hist_unit4 conservation (the hist_unit properties P1-P4 for the banked memory and 4-bin scan beats) proven unbounded by k-induction at LOG2B_P = 4 (kind4) + BMC + covers; H1 / H2 forwarding, bank-id and drain mutants each refuted by a BMC counterexample: {"kind4": "PASS", "bmc4": "PASS", "cover4": "PASS", "mutants": "5/5 refuted"}
+  [PASS] T11  Stretch 3: P&R of the BPC_P = 4 builds on ECP5-85F completed and reported (Fmax, area); UP5K attempted and reported (default-build gates: A8): {"ecp5_x4_fmax": 90.47, "ecp5_x4_meets_75": true, "ecp5_x4_comb": [8513, 83640], "ecp5_x4_mult": [18, 156], "ecp5_x4_dp16kd": [8, 208], "ecp5_x4n_fmax": 93.91, "up5k_x4_fits": false, "up5k_x4n_fits": false, "up5k_x4n_fmax": null}
+  [PASS] T12  Stretch 3: two-return quality (second-return detection and depth error vs separation and intensity ratio) computed from RTL outputs verified byte-identical to the golden (reported, not gated): {"amb 0.05 sep 4 ratio 1 resolved": 0.688, "amb 0.05 sep 4 ratio 0.25 resolved": 0.062, "amb 0.05 sep 6 ratio 1 resolved": 1.0, "amb 0.05 sep 6 ratio 0.25 resolved": 1.0, "amb 0.05 sep 16 ratio 1 resolved": 1.0, "amb 0.05 sep 16 ratio 0.25 resolved": 1.0, "amb 0.5 sep 4 ratio 1 resolved": 0.812, "amb 0.5 sep 4 ratio 0.25 resolved": 0.125, "amb 0.5 sep 6 ratio 1 resolved": 1.0, "amb 0.5 sep 6 ratio 0.25 resolved": 0.875, "amb 0.5 sep 16 ratio 1 resolved": 1.0, "amb 0.5 sep 16 ratio 0.25 resolved": 0.75}
+  [PASS] CC1  Stretch 5 (added after the freeze): CCL chain (depth_threshold + ccl_blob, 64 x 64, 255 labels) bit-exact vs golden/ccl_ref.py on the scenario depth frames x 4 threshold settings, random + adversarial masks (U / W / comb / spiral / checkerboard / full / empty / border pixels / label overflow) and stream corners (truncated frame, too-wide / too-tall / uneven lines, min-area and column-counter saturation), + a 256 x 160 build for count saturation; runs = stimuli x 3 seeds (gaps / stalls); golden cross-checked against scipy.ndimage.label incl. uneven lines: {"frames_per_seed": 2676, "frame_runs": 8028, "boxes_per_seed": 30174, "mismatches": 0, "violations": 0, "overflow_frames": 98, "truncated_frames": 5, "too_tall_frames": 2, "saturated_counts": 5, "runs": "48/48", "scipy_cross": {"frames": 574, "mismatches": 0}, "scipy_cross_uneven": {"frames": 600, "mismatches": 0}}
+  [PASS] CC2  Stretch 5: photons -> boxes through dtof_ccl_chain (engine + threshold + CCL, Verilator): depth words inside the chain equal the engine golden, the box packets equal the CCL golden and every frame gives one untruncated packet (on time), headline + emerge + multiframe (per-frame register writes and cfg_h) cases, seeds 0, 1: {"runs": 138, "cases": 69, "multiframe_cases": 4, "frames": 150, "packets": 150, "on_time": 138, "depth_bitexact": 138, "boxes_bitexact": 138, "boxes": 234}
+  [PASS] CC3  Stretch 5: RTL mutants of ccl_blob / depth_threshold all killed by output-record data mismatch: {"killed": "33/33", "by_data": 33}
+  [PASS] CC4  Stretch 5: ccl_blob formal (MAX_W 3, MAX_H 2): AXI4-Stream hold, TUSER / TLAST placement, trailer box count == box records, n_box <= n_comp <= n_labels, box sanity, BOUNDED (abc bmc3, the gate) with 2 and 1 labels + covers (incl. too_tall), a union reached (abc bmc3 witness); abc pdr unbounded result at 2 labels reported (not gated): {"bmc": "PASS (depth 32)", "bmc_ovf": "PASS (depth 32)", "cover": "PASS (depth 32) covers 3/3", "cover_ovf": "PASS (depth 32) covers 2/2", "reach_union": "WITNESS (depth 40) at step 29", "prove": "PASS"}
+  [PASS] CC5  Stretch 5: P&R of the CCL chain (64 x 64, 255 labels) on ECP5-85F completed and reported (LUT / FF / EBR / Fmax, 2 seeds): {"lut4": 1276, "ff": 578, "ebr": 2, "fmax_s1": 80.37, "fmax_s2": 74.7, "meets_75": false}
+  [PASS] CC6  Stretch 5: figure docs/img/ccl_boxes.png drawn from the RTL photons -> boxes run: {"cases": ["h03_b0p5_n1000: 3 boxes", "e_n0010: 13 boxes"]}
+  [PASS] I3   Mutation: non-equivalent top-level mutants killed (reported): {"killed": 50, "total": 50}
+  [PASS] FL1  Stretch 4 (added after the freeze): flash-array top (FLASH_P lanes of dtof_top) bit-exact vs the per-lane golden and, re-interleaved in raster order, vs the single-pixel golden of the whole image; P = 1, 2, 4, 8, seeds with independent per-lane gaps / output stalls: {"runs": "612/612", "depth_words": 665832, "mismatches": 0, "hist_words": 2578080, "hist_mismatches": 0, "raster_mismatches": 0, "violations": 0, "readback_ok": "612/612"}
+  [PASS] FL2  Stretch 4: flash glue mutants (join, lane wiring, read-lane select) all killed; the data-path ones by a data mismatch: {"killed_non_equivalent": "8/8", "by_data": 6, "sim_equivalent": ["user_rev", "tlast_rev"], "required_by_data": 6}
+  [PASS] FL3  Stretch 4: formal — glue G1-G5 unbounded (k-induction, FLASH_P = 3 and 4, lanes abstracted); per-lane framing through the join with 2 real lanes BOUNDED (abc bmc3) + reach witness; glue mutants refuted: {"prove_glue4": "PASS", "prove_glue3": "PASS", "bmc_lanes": "PASS (bounded, depth 62, 2 real lanes)", "reach_step": 58, "mutants": "10/10"}
+  [PASS] FL4  Stretch 4: ECP5 P&R of FLASH_P = 1, 2, 4 on the 85F (built by this make all), DP16KD = 3 x P (model); Fmax reported, not gated (P = 4 misses 75 MHz); xc7z020 RAMB18/RAMB36 estimated analytically (NOT RUN): {"P1": {"dp16kd": 3, "mult": 7, "fmax_85f": 91.21, "fits_25f": true}, "P2": {"dp16kd": 6, "mult": 14, "fmax_85f": 90.76, "fits_25f": true}, "P4": {"dp16kd": 12, "mult": 28, "fmax_85f": 82.23, "fits_25f": true}, "xc7z020_ramb18_per_lane": 3, "xc7z020_pmax_bram": 93, "xc7z020_pmax_dsp_at_least": 31}
+  [PASS] FL5  Stretch 4 (informational): P = 8 / 16 on the 85F from `make pnr_flash_max` (not rebuilt by make all; source log date shown); P = 16 did not finish routing: {"P8": {"routed": true, "fmax_85f": 61.06, "source_date": "2026-12-07", "note": null}, "P16": {"routed": false, "fmax_85f": null, "source_date": "2026-12-07", "note": "routing NOT completed: the run was stopped (container restart) with 3556 overused wires after 4260 s of router1"}}
+summary: PASS -> reports/summary.json
+ALL DONE — see reports/summary.json and STATUS.md
+
+real	88m44.808s
+user	232m44.393s
+sys	2m31.658s
+EXIT=0

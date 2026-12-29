@@ -1,0 +1,128 @@
+{
+ "gate": "csi2_pnr",
+ "passed": true,
+ "metrics": {
+  "seeds": [
+   {
+    "seed": 1,
+    "rc": 0,
+    "byte_clk": 114.21,
+    "isp_clk": 87.89
+   },
+   {
+    "seed": 2,
+    "rc": 0,
+    "byte_clk": 116.8,
+    "isp_clk": 88.91
+   },
+   {
+    "seed": 3,
+    "rc": 0,
+    "byte_clk": 115.7,
+    "isp_clk": 81.36
+   }
+  ],
+  "byte_clk_min": 114.21,
+  "isp_clk_min": 81.36,
+  "byte_clk_target": 100.0,
+  "isp_clk_target": 74.25,
+  "lane_rate_mbps_1to8": 914,
+  "single_clock_fmax": 87.7,
+  "phy_build": {
+   "rc": -6,
+   "fmax": {},
+   "sclk_fmax": null,
+   "note": "terminate called after throwing an instance of 'std::out_of_range' |   what():  dict::at()",
+   "synthesized_cells": {
+    "CLKDIVF": 1,
+    "ECLKSYNCB": 1,
+    "IDDRX2F": 4
+   },
+   "lane_rate_mbps_1to4": null
+  },
+  "resources": {
+   "dual": {
+    "CCU2C": 1877,
+    "DP16KD": 32,
+    "L6MUX21": 368,
+    "LUT4": 9842,
+    "MULT18X18D": 20,
+    "PFUMX": 1491,
+    "TRELLIS_DPR16X4": 136,
+    "TRELLIS_FF": 9974
+   },
+   "single": {
+    "CCU2C": 1877,
+    "DP16KD": 32,
+    "L6MUX21": 361,
+    "LUT4": 9878,
+    "MULT18X18D": 20,
+    "PFUMX": 1536,
+    "TRELLIS_DPR16X4": 136,
+    "TRELLIS_FF": 9552
+   },
+   "phy": {
+    "CCU2C": 1877,
+    "CLKDIVF": 1,
+    "DP16KD": 32,
+    "ECLKSYNCB": 1,
+    "IDDRX2F": 4,
+    "L6MUX21": 360,
+    "LUT4": 9876,
+    "MULT18X18D": 20,
+    "PFUMX": 1543,
+    "TRELLIS_DPR16X4": 136,
+    "TRELLIS_FF": 9933
+   },
+   "rx_only": {
+    "CCU2C": 194,
+    "DP16KD": 2,
+    "L6MUX21": 270,
+    "LUT4": 3616,
+    "PFUMX": 761,
+    "TRELLIS_DPR16X4": 8,
+    "TRELLIS_FF": 2686
+   }
+  },
+  "modes": [
+   {
+    "mode": "1920x1080@30 RAW10, 2 lane(s)",
+    "lane_mbps_needed": 358,
+    "link_ok": true,
+    "isp_1ppc_ok": true
+   },
+   {
+    "mode": "1920x1080@30 RAW12, 2 lane(s)",
+    "lane_mbps_needed": 429,
+    "link_ok": true,
+    "isp_1ppc_ok": true
+   },
+   {
+    "mode": "1920x1080@30 RAW10, 1 lane(s)",
+    "lane_mbps_needed": 715,
+    "link_ok": true,
+    "isp_1ppc_ok": true
+   },
+   {
+    "mode": "1280x720@60 RAW10, 2 lane(s)",
+    "lane_mbps_needed": 318,
+    "link_ok": true,
+    "isp_1ppc_ok": true
+   },
+   {
+    "mode": "640x480@60 RAW10, 1 lane(s)",
+    "lane_mbps_needed": 212,
+    "link_ok": true,
+    "isp_1ppc_ok": true
+   },
+   {
+    "mode": "1920x1080@60 RAW10, 4 lane(s)",
+    "lane_mbps_needed": 358,
+    "link_ok": true,
+    "isp_1ppc_ok": false
+   }
+  ]
+ },
+ "note": "ECP5 LFE5U-85F-6, two clocks, no --timing-allow-fail: byte_clk 114.21, 116.80, 115.70 MHz (>= 100: 1:8 gearing = 914 Mbps/lane), ISP clk 87.89, 88.91, 81.36 MHz (>= 74.25); single-clock build 87.7 MHz; ECP5 IDDRX2F PHY build: synthesized, nextpnr-ecp5 0.6 P&R did not complete (terminate called after throwing an instance of 'std::out_of_range' |   what():  dict::at())",
+ "time": "2026-12-22T13:18:48"
+}

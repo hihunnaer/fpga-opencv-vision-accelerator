@@ -1,0 +1,401 @@
+{
+ "total": {
+  "toggle": {
+   "hit": 3704,
+   "points": 4001,
+   "pct": 92.58
+  },
+  "line": {
+   "hit": 277,
+   "points": 282,
+   "pct": 98.23
+  }
+ },
+ "per_file": {
+  "axil_regs.sv:line": {
+   "hit": 48,
+   "points": 48,
+   "pct": 100.0
+  },
+  "axil_regs.sv:toggle": {
+   "hit": 509,
+   "points": 583,
+   "pct": 87.31
+  },
+  "axis_skid.sv:line": {
+   "hit": 8,
+   "points": 8,
+   "pct": 100.0
+  },
+  "axis_skid.sv:toggle": {
+   "hit": 19,
+   "points": 19,
+   "pct": 100.0
+  },
+  "cca_core.sv:line": {
+   "hit": 84,
+   "points": 84,
+   "pct": 100.0
+  },
+  "cca_core.sv:toggle": {
+   "hit": 1283,
+   "points": 1387,
+   "pct": 92.5
+  },
+  "ccl_top.sv:toggle": {
+   "hit": 385,
+   "points": 427,
+   "pct": 90.16
+  },
+  "eof_scanner.sv:line": {
+   "hit": 39,
+   "points": 39,
+   "pct": 100.0
+  },
+  "eof_scanner.sv:toggle": {
+   "hit": 525,
+   "points": 536,
+   "pct": 97.95
+  },
+  "frame_guard.sv:line": {
+   "hit": 35,
+   "points": 35,
+   "pct": 100.0
+  },
+  "frame_guard.sv:toggle": {
+   "hit": 192,
+   "points": 224,
+   "pct": 85.71
+  },
+  "morph_open3.sv:line": {
+   "hit": 37,
+   "points": 41,
+   "pct": 90.24
+  },
+  "morph_open3.sv:toggle": {
+   "hit": 303,
+   "points": 333,
+   "pct": 90.99
+  },
+  "record_fifo.sv:line": {
+   "hit": 7,
+   "points": 7,
+   "pct": 100.0
+  },
+  "record_fifo.sv:toggle": {
+   "hit": 98,
+   "points": 98,
+   "pct": 100.0
+  },
+  "sdp_ram.sv:line": {
+   "hit": 19,
+   "points": 20,
+   "pct": 95.0
+  },
+  "sdp_ram.sv:toggle": {
+   "hit": 390,
+   "points": 394,
+   "pct": 98.98
+  }
+ },
+ "covers": [
+  {
+   "name": "c_abort",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_abort",
+   "hits": 358
+  },
+  {
+   "name": "c_abort_idle",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_abort_idle",
+   "hits": 30
+  },
+  {
+   "name": "c_chain3",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_chain3",
+   "hits": 6630
+  },
+  {
+   "name": "c_discard",
+   "hier": "TOP.ccl_top.u_core.u_scan.u_scan_sva.c_discard",
+   "hits": 169485
+  },
+  {
+   "name": "c_done",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_done",
+   "hits": 80033
+  },
+  {
+   "name": "c_emit",
+   "hier": "TOP.ccl_top.u_core.u_scan.u_scan_sva.c_emit",
+   "hits": 944805
+  },
+  {
+   "name": "c_framing",
+   "hier": "TOP.ccl_top.u_top_sva.c_framing",
+   "hits": 753
+  },
+  {
+   "name": "c_in_bp",
+   "hier": "TOP.ccl_top.u_top_sva.c_in_bp",
+   "hits": 67387601
+  },
+  {
+   "name": "c_noemit",
+   "hier": "TOP.ccl_top.u_core.u_scan.u_scan_sva.c_noemit",
+   "hits": 476677
+  },
+  {
+   "name": "c_out_bp",
+   "hier": "TOP.ccl_top.u_top_sva.c_out_bp",
+   "hits": 2831068
+  },
+  {
+   "name": "c_overflow",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_overflow",
+   "hits": 1018711
+  },
+  {
+   "name": "c_rec_bp",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_rec_bp",
+   "hits": 728045
+  },
+  {
+   "name": "c_stall",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_stall",
+   "hits": 76539252
+  },
+  {
+   "name": "c_union",
+   "hier": "TOP.ccl_top.u_core.u_core_sva.c_union",
+   "hits": 410070
+  },
+  {
+   "name": "c_zero",
+   "hier": "TOP.ccl_top.u_core.u_scan.u_scan_sva.c_zero",
+   "hits": 1147
+  }
+ ],
+ "covers_unhit": [],
+ "missed": {
+  "axil_regs.sv:toggle": [
+   "114:rmux[21]",
+   "114:rmux[23]",
+   "114:rmux[26]",
+   "114:rmux[27]",
+   "114:rmux[28]",
+   "114:rmux[29]",
+   "114:rmux[31]",
+   "13:s_axil_bresp[0]",
+   "13:s_axil_bresp[1]",
+   "19:s_axil_rdata[21]",
+   "19:s_axil_rdata[23]",
+   "19:s_axil_rdata[26]",
+   "19:s_axil_rdata[27]",
+   "19:s_axil_rdata[28]",
+   "19:s_axil_rdata[29]",
+   "19:s_axil_rdata[31]",
+   "20:s_axil_rresp[0]",
+   "20:s_axil_rresp[1]",
+   "33:st_blob_count[12]",
+   "33:st_blob_count[13]",
+   "33:st_blob_count[14]",
+   "33:st_blob_count[15]",
+   "34:st_labels_used[12]",
+   "34:st_labels_used[13]",
+   "34:st_labels_used[14]",
+   "34:st_labels_used[15]",
+   "35:st_stall_cycles[20]",
+   "35:st_stall_cycles[21]",
+   "35:st_stall_cycles[22]",
+   "35:st_stall_cycles[23]",
+   "35:st_stall_cycles[24]",
+   "35:st_stall_cycles[25]",
+   "35:st_stall_cycles[26]",
+   "35:st_stall_cycles[27]",
+   "35:st_stall_cycles[28]",
+   "35:st_stall_cycles[29]",
+   "35:st_stall_cycles[30]",
+   "35:st_stall_cycles[31]",
+   "40:r_blob[12]",
+   "40:r_blob[13]"
+  ],
+  "cca_core.sv:toggle": [
+   "123:run_sx[19]",
+   "127:u_hiq[116]",
+   "127:u_hiq[117]",
+   "127:u_hiq[118]",
+   "127:u_hiq[119]",
+   "127:u_hiq[120]",
+   "127:u_hiq[24]",
+   "127:u_hiq[25]",
+   "127:u_hiq[26]",
+   "127:u_hiq[27]",
+   "127:u_hiq[28]",
+   "127:u_hiq[29]",
+   "127:u_hiq[55]",
+   "127:u_hiq[56]",
+   "127:u_hiq[57]",
+   "127:u_hiq[58]",
+   "127:u_hiq[59]",
+   "127:u_loq[120]",
+   "127:u_loq[29]",
+   "127:u_loq[59]",
+   "134:stall_cnt[20]",
+   "134:stall_cnt[21]",
+   "134:stall_cnt[22]",
+   "134:stall_cnt[23]",
+   "134:stall_cnt[24]",
+   "134:stall_cnt[25]",
+   "134:stall_cnt[26]",
+   "134:stall_cnt[27]",
+   "134:stall_cnt[28]",
+   "134:stall_cnt[29]",
+   "134:stall_cnt[30]",
+   "134:stall_cnt[31]",
+   "153:x17[10]",
+   "153:x17[11]",
+   "153:x17[12]",
+   "153:x17[13]",
+   "153:x17[14]",
+   "153:x17[15]",
+   "153:x17[16]",
+   "168:sc_blobs[12]"
+  ],
+  "ccl_top.sv:toggle": [
+   "122:unused_ok",
+   "27:s_axil_bresp[0]",
+   "27:s_axil_bresp[1]",
+   "33:s_axil_rdata[21]",
+   "33:s_axil_rdata[23]",
+   "33:s_axil_rdata[26]",
+   "33:s_axil_rdata[27]",
+   "33:s_axil_rdata[28]",
+   "33:s_axil_rdata[29]",
+   "33:s_axil_rdata[31]",
+   "34:s_axil_rresp[0]",
+   "34:s_axil_rresp[1]",
+   "42:cfg_w[11]",
+   "42:cfg_w[12]",
+   "42:cfg_w[13]",
+   "42:cfg_w[14]",
+   "42:cfg_w[15]",
+   "42:cfg_h[11]",
+   "42:cfg_h[12]",
+   "42:cfg_h[13]",
+   "42:cfg_h[14]",
+   "42:cfg_h[15]",
+   "46:st_blob_count[12]",
+   "46:st_blob_count[13]",
+   "46:st_blob_count[14]",
+   "46:st_blob_count[15]",
+   "46:st_labels_used[12]",
+   "46:st_labels_used[13]",
+   "46:st_labels_used[14]",
+   "46:st_labels_used[15]",
+   "47:st_stall_cycles[20]",
+   "47:st_stall_cycles[21]",
+   "47:st_stall_cycles[22]",
+   "47:st_stall_cycles[23]",
+   "47:st_stall_cycles[24]",
+   "47:st_stall_cycles[25]",
+   "47:st_stall_cycles[26]",
+   "47:st_stall_cycles[27]",
+   "47:st_stall_cycles[28]",
+   "47:st_stall_cycles[29]"
+  ],
+  "eof_scanner.sv:toggle": [
+   "24:ft_q[29]",
+   "24:ft_q[59]",
+   "34:blob_count[12]",
+   "34:blob_count[13]",
+   "34:blob_count[14]",
+   "34:blob_count[15]",
+   "59:feat[119]",
+   "59:feat[29]",
+   "59:feat[59]",
+   "62:q_area[19]",
+   "74:f_h1[9]"
+  ],
+  "frame_guard.sv:toggle": [
+   "40:cfg_w[11]",
+   "40:cfg_w[12]",
+   "40:cfg_w[13]",
+   "40:cfg_w[14]",
+   "40:cfg_w[15]",
+   "41:cfg_h[11]",
+   "41:cfg_h[12]",
+   "41:cfg_h[13]",
+   "41:cfg_h[14]",
+   "41:cfg_h[15]",
+   "67:gx[10]",
+   "67:gx[11]",
+   "67:gx[12]",
+   "67:gx[13]",
+   "67:gx[14]",
+   "67:gx[15]",
+   "67:gy[10]",
+   "67:gy[11]",
+   "67:gy[12]",
+   "67:gy[13]",
+   "67:gy[14]",
+   "67:gy[15]",
+   "75:w_clamped[11]",
+   "75:w_clamped[12]",
+   "75:w_clamped[13]",
+   "75:w_clamped[14]",
+   "75:w_clamped[15]",
+   "75:h_clamped[11]",
+   "75:h_clamped[12]",
+   "75:h_clamped[13]",
+   "75:h_clamped[14]",
+   "75:h_clamped[15]"
+  ],
+  "morph_open3.sv:line": [
+   "103:else",
+   "103:if",
+   "105:else",
+   "105:if"
+  ],
+  "morph_open3.sv:toggle": [
+   "161:cfg_w[11]",
+   "161:cfg_w[12]",
+   "161:cfg_w[13]",
+   "161:cfg_w[14]",
+   "161:cfg_w[15]",
+   "162:cfg_h[11]",
+   "162:cfg_h[12]",
+   "162:cfg_h[13]",
+   "162:cfg_h[14]",
+   "162:cfg_h[15]",
+   "34:cfg_w[11]",
+   "34:cfg_w[12]",
+   "34:cfg_w[13]",
+   "34:cfg_w[14]",
+   "34:cfg_w[15]",
+   "34:cfg_w[11]",
+   "34:cfg_w[12]",
+   "34:cfg_w[13]",
+   "34:cfg_w[14]",
+   "34:cfg_w[15]",
+   "35:cfg_h[11]",
+   "35:cfg_h[12]",
+   "35:cfg_h[13]",
+   "35:cfg_h[14]",
+   "35:cfg_h[15]",
+   "35:cfg_h[11]",
+   "35:cfg_h[12]",
+   "35:cfg_h[13]",
+   "35:cfg_h[14]",
+   "35:cfg_h[15]"
+  ],
+  "sdp_ram.sv:toggle": [
+   "12:wd[29]",
+   "12:wd[59]",
+   "15:rd[29]",
+   "15:rd[59]"
+  ],
+  "sdp_ram.sv:line": [
+   "23:else"
+  ]
+ }
+}

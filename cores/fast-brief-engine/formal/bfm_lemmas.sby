@@ -1,0 +1,28 @@
+# G3 lemmas of rtl/fbe_bfm.sv (unbounded). See bfm_merge.sv / bfm_bq.sv.
+# merge: combinational, abc pdr. bq: k-induction (smtbmc z3, the property + helper invariants are
+# 1-inductive; abc pdr does not converge on the 11-bit query counter).
+# bfm_t2_merge.vh / bfm_bq_we.vh are extracted verbatim from fbe_bfm.sv by run_formal_bfm.sh.
+[tasks]
+merge
+bq
+
+[options]
+mode prove
+aigsmt z3
+bq: depth 6
+
+[engines]
+merge: abc pdr
+bq:    smtbmc z3
+
+[script]
+merge: read -formal bfm_merge.sv
+merge: prep -top bfm_merge
+bq:    read -formal bfm_bq.sv
+bq:    prep -top bfm_bq
+
+[files]
+bfm_merge.sv
+bfm_bq.sv
+bfm_t2_merge.vh
+bfm_bq_we.vh

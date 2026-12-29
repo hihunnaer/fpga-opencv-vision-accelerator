@@ -1,0 +1,62 @@
+# ULX3S (v2.x / v3.0.x, LFE5U-85F CABGA381) constraints for the haar-exact DVI demo.
+# Pin locations and IO standards copied from the official board file
+#   https://github.com/emard/ulx3s  doc/constraints/ulx3s_v20.lpf  (commit 6a92cec6, 2025-04-27)
+#   lines 1-8 (clock), 29-44 (LEDs), 181/201 (wifi_gpio0), 319-339 (GPDI).
+# Only the pins used by ulx3s_haar_top are listed.
+# The pin data comes from the ULX3S project: Copyright (c) 2016-2018 EMARD, distributed under
+# the ULX3S license (MIT-style); the full notice is reproduced in THIRD_PARTY_NOTICES.md.
+
+BLOCK RESETPATHS;
+BLOCK ASYNCPATHS;
+
+# 25 MHz oscillator ("usb" / "gpdi" sheet).  nextpnr derives the PLL output clocks from it.
+LOCATE COMP "clk_25mhz" SITE "G2";
+IOBUF  PORT "clk_25mhz" PULLMODE=NONE IO_TYPE=LVCMOS33;
+FREQUENCY PORT "clk_25mhz" 25 MHZ;
+
+# PLL outputs (ecp5_pll.sv): explicit per-domain targets for nextpnr's timing report
+FREQUENCY NET "clk125" 125 MHZ;
+FREQUENCY NET "clk50" 50 MHZ;
+FREQUENCY NET "clk25" 25 MHZ;
+
+# Same SYSCONFIG as the official file (boot from SPI flash, flash writable over JTAG).
+SYSCONFIG CONFIG_IOVOLTAGE=3.3 COMPRESS_CONFIG=ON MCCLK_FREQ=62 SLAVE_SPI_PORT=DISABLE MASTER_SPI_PORT=ENABLE SLAVE_PARALLEL_PORT=DISABLE;
+
+# LEDs ("blinkey" sheet)
+LOCATE COMP "led[7]" SITE "H3";
+LOCATE COMP "led[6]" SITE "E1";
+LOCATE COMP "led[5]" SITE "E2";
+LOCATE COMP "led[4]" SITE "D1";
+LOCATE COMP "led[3]" SITE "D2";
+LOCATE COMP "led[2]" SITE "C1";
+LOCATE COMP "led[1]" SITE "C2";
+LOCATE COMP "led[0]" SITE "B2";
+IOBUF  PORT "led[0]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[1]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[2]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[3]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[4]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[5]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[6]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+IOBUF  PORT "led[7]" PULLMODE=NONE IO_TYPE=LVCMOS33 DRIVE=4;
+
+# ESP32 GPIO0: driven high so the ESP32 does not enter its bootloader / reprogram the FPGA
+LOCATE COMP "wifi_gpio0" SITE "L2";
+IOBUF  PORT "wifi_gpio0" PULLMODE=UP IO_TYPE=LVCMOS33 DRIVE=4;
+
+# GPDI (DVI/HDMI connector, "gpdi" sheet).  Pseudo-differential LVCMOS33D: the design has
+# only the positive ports gpdi_dp[3:0]; with IO_TYPE=LVCMOS33D nextpnr-ecp5 drives the
+# complementary pad of the PIO pair (A16/B16, A14/C14, A12/A13, A17/B18) itself, as in the
+# open-source ULX3S DVI examples.  The official file also lists gpdi_dn[*]; those ports do not
+# exist in this design, so they are left out here (they would only give unmatched-constraint
+# warnings):
+#   LOCATE COMP "gpdi_dn[0]" SITE "B16";  LOCATE COMP "gpdi_dn[1]" SITE "C14";
+#   LOCATE COMP "gpdi_dn[2]" SITE "A13";  LOCATE COMP "gpdi_dn[3]" SITE "B18";
+LOCATE COMP "gpdi_dp[0]" SITE "A16"; # Blue +
+LOCATE COMP "gpdi_dp[1]" SITE "A14"; # Green +
+LOCATE COMP "gpdi_dp[2]" SITE "A12"; # Red +
+LOCATE COMP "gpdi_dp[3]" SITE "A17"; # Clock +
+IOBUF PORT "gpdi_dp[0]" IO_TYPE=LVCMOS33D DRIVE=4;
+IOBUF PORT "gpdi_dp[1]" IO_TYPE=LVCMOS33D DRIVE=4;
+IOBUF PORT "gpdi_dp[2]" IO_TYPE=LVCMOS33D DRIVE=4;
+IOBUF PORT "gpdi_dp[3]" IO_TYPE=LVCMOS33D DRIVE=4;

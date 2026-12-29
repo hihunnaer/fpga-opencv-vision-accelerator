@@ -1,0 +1,10 @@
+yosys: Yosys 0.33 (git sha1 2584903a060)
+iverilog: Icarus Verilog version 12.0 (stable) ()
+verilator: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+nextpnr-ecp5: "nextpnr-ecp5" -- Next Generation Place and Route (Version 0.6-3build5)
+cocotb: 2.1.0
+numpy: 2.5.5
+pillow: 13.0.0
+libjpeg_turbo: 3.2.0
+sby: usage: sby [options] [<jobname>.sby [tasknames] | <dirname>]
+python: 3.13.18

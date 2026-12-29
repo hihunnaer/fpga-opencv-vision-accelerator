@@ -1,0 +1,39 @@
+# Formal equivalence: optimised FAST score tree vs naive reference.
+# See score_miter.sv for the lemma structure and why they compose.
+[tasks]
+arc0 prv
+arc1 prv
+win  prv
+cmb0 prv
+cmb1 prv
+tail prv
+hold prv
+seq
+
+[options]
+prv: mode prove
+seq: mode bmc
+seq: depth 10
+
+[engines]
+prv: abc pdr
+seq: abc bmc3
+
+[script]
+arc0: read -formal -DARC -DBASE fast_score_naive.sv score_miter.sv
+arc1: read -formal -DARC        fast_score_naive.sv score_miter.sv
+win:  read -formal -DWIN        fbe_fast_score_comb.sv fast_score_lemmas.sv score_miter.sv
+cmb0: read -formal -DCMB -DBASE fast_score_naive.sv score_miter.sv
+cmb1: read -formal -DCMB        fast_score_naive.sv score_miter.sv
+tail: read -formal -DTAIL       fbe_fast_score_comb.sv fast_score_naive.sv score_miter.sv
+hold: read -formal -DHOLD       fbe_fast_preg.sv fbe_fast_score_comb.sv fbe_fast_score.sv score_miter.sv
+seq:  read -formal -DSEQ        fbe_fast_preg.sv fbe_fast_score_comb.sv fbe_fast_score.sv score_miter.sv
+prep -top score_miter
+
+[files]
+../rtl/fbe_fast_preg.sv
+../rtl/fbe_fast_score_comb.sv
+../rtl/fbe_fast_score.sv
+fast_score_naive.sv
+fast_score_lemmas.sv
+score_miter.sv

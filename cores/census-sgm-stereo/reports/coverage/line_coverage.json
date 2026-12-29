@@ -1,0 +1,87 @@
+{
+ "line_coverage_pct": 98.59,
+ "lines_found": 142,
+ "lines_hit": 140,
+ "per_file": {
+  "argmin_tree.sv": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  },
+  "axil_regs.sv": {
+   "found": 29,
+   "hit": 28,
+   "pct": 96.6
+  },
+  "census5x5.sv": {
+   "found": 16,
+   "hit": 16,
+   "pct": 100.0
+  },
+  "census_win.sv": {
+   "found": 21,
+   "hit": 21,
+   "pct": 100.0
+  },
+  "cost_unit.sv": {
+   "found": 5,
+   "hit": 5,
+   "pct": 100.0
+  },
+  "frame_guard.sv": {
+   "found": 6,
+   "hit": 5,
+   "pct": 83.3
+  },
+  "median3x3.sv": {
+   "found": 16,
+   "hit": 16,
+   "pct": 100.0
+  },
+  "min_tree.sv": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  },
+  "path_diag.sv": {
+   "found": 5,
+   "hit": 5,
+   "pct": 100.0
+  },
+  "path_h.sv": {
+   "found": 3,
+   "hit": 3,
+   "pct": 100.0
+  },
+  "post_wta.sv": {
+   "found": 26,
+   "hit": 26,
+   "pct": 100.0
+  },
+  "sdp_ram.sv": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  },
+  "sgm_core.sv": {
+   "found": 8,
+   "hit": 8,
+   "pct": 100.0
+  },
+  "sgm_step.svh": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  },
+  "sgm_top.sv": {
+   "found": 3,
+   "hit": 3,
+   "pct": 100.0
+  }
+ },
+ "gate_pct": 95.0,
+ "pass_line": true,
+ "branch_coverage_pct": 89.87,
+ "branch_points": 316,
+ "method": "merged over the default, LRU/SUBPIX and II=2 builds from raw .dat files; a line counts as hit if its line point was hit in any build; branch points (if/else) reported separately"
+}

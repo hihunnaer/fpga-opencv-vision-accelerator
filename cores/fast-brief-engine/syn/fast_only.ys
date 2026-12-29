@@ -1,0 +1,8 @@
+# FAST/NMS block alone (MAX_W = 1280), Yosys 0.33 synth_ecp5.
+# Run from the project root:  yosys -l build/fast_only/yosys.log syn/fast_only.ys
+# then (timing):  nextpnr-ecp5 --85k --package CABGA381 --speed 6 --freq 75 \
+#                   --json build/fast_only/fast_only.json
+read_verilog -sv -DSYNTHESIS rtl/fbe_linebuf.sv rtl/fbe_fast_preg.sv rtl/fbe_fast_score_comb.sv rtl/fbe_fast_score.sv rtl/fbe_fast_nms.sv
+hierarchy -top fbe_fast_nms -chparam MAX_W 1280
+synth_ecp5 -top fbe_fast_nms -json build/fast_only/fast_only.json
+tee -o build/fast_only/stat.txt stat

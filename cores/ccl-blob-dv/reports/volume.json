@@ -1,0 +1,187 @@
+{
+  "frames": 10365,
+  "markers": 10370,
+  "blobs": 825483,
+  "mism_opencv": 0,
+  "mism_model": 0,
+  "stall_mismatch": 0,
+  "sva_or_harness_fail": 0,
+  "overflow_ok": true,
+  "after_overflow_ok": true,
+  "malformed_ok": 20,
+  "malformed": 20,
+  "by_tag": {
+    "rand64": {
+      "frames": 9000,
+      "blobs": 800966,
+      "bad": 0
+    },
+    "gray64": {
+      "frames": 1000,
+      "blobs": 10024,
+      "bad": 0
+    },
+    "vga": {
+      "frames": 200,
+      "blobs": 6822,
+      "bad": 0
+    },
+    "skimage:coins:morph0": {
+      "frames": 1,
+      "blobs": 96,
+      "bad": 0
+    },
+    "skimage:coins:morph1": {
+      "frames": 1,
+      "blobs": 35,
+      "bad": 0
+    },
+    "skimage:coins:minarea20": {
+      "frames": 1,
+      "blobs": 33,
+      "bad": 0
+    },
+    "skimage:hubble_deep_field:morph0": {
+      "frames": 1,
+      "blobs": 1531,
+      "bad": 0
+    },
+    "skimage:hubble_deep_field:morph1": {
+      "frames": 1,
+      "blobs": 359,
+      "bad": 0
+    },
+    "skimage:hubble_deep_field:minarea20": {
+      "frames": 1,
+      "blobs": 198,
+      "bad": 0
+    },
+    "skimage:cell:morph0": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "skimage:cell:morph1": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "skimage:cell:minarea20": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "skimage:microaneurysms:morph0": {
+      "frames": 1,
+      "blobs": 14,
+      "bad": 0
+    },
+    "skimage:microaneurysms:morph1": {
+      "frames": 1,
+      "blobs": 7,
+      "bad": 0
+    },
+    "skimage:microaneurysms:minarea20": {
+      "frames": 1,
+      "blobs": 6,
+      "bad": 0
+    },
+    "skimage:page:morph0": {
+      "frames": 1,
+      "blobs": 230,
+      "bad": 0
+    },
+    "skimage:page:morph1": {
+      "frames": 1,
+      "blobs": 88,
+      "bad": 0
+    },
+    "skimage:page:minarea20": {
+      "frames": 1,
+      "blobs": 34,
+      "bad": 0
+    },
+    "skimage:text:morph0": {
+      "frames": 1,
+      "blobs": 143,
+      "bad": 0
+    },
+    "skimage:text:morph1": {
+      "frames": 1,
+      "blobs": 103,
+      "bad": 0
+    },
+    "skimage:text:minarea20": {
+      "frames": 1,
+      "blobs": 59,
+      "bad": 0
+    },
+    "pcb": {
+      "frames": 100,
+      "blobs": 429,
+      "bad": 0
+    },
+    "overflow_lattice": {
+      "frames": 1,
+      "blobs": 0,
+      "bad": 0
+    },
+    "after_overflow": {
+      "frames": 1,
+      "blobs": 11,
+      "bad": 0
+    },
+    "capacity_4095": {
+      "frames": 1,
+      "blobs": 4095,
+      "bad": 0
+    },
+    "capacity_4096_overflow": {
+      "frames": 1,
+      "blobs": 0,
+      "bad": 0
+    },
+    "deep_chain_k20": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "deep_chain_k100": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "deep_chain_k300": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "malformed1": {
+      "frames": 5,
+      "blobs": 0,
+      "bad": 0
+    },
+    "after_malformed": {
+      "frames": 20,
+      "blobs": 78,
+      "bad": 0
+    },
+    "malformed2": {
+      "frames": 5,
+      "blobs": 0,
+      "bad": 0
+    },
+    "malformed3": {
+      "frames": 5,
+      "blobs": 0,
+      "bad": 0
+    },
+    "malformed4": {
+      "frames": 5,
+      "blobs": 116,
+      "bad": 0
+    }
+  },
+  "seconds": 32.8,
+  "fails": []
+}

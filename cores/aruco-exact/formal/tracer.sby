@@ -1,0 +1,18 @@
+# ae_tracer: all RAM read/write addresses in range (+ helper invariants:
+# position inside the latched frame, row base == (y/3)*PPR, y mod 3 tracking).
+# Run via tb/tracer/tracer.mk (tracer-formal), which runs sby from formal/
+[options]
+mode prove
+# no z3 trace replay (z3 hangs on these models); a FAIL still leaves engine_0/trace.aiw
+aigsmt none
+
+[engines]
+abc pdr
+
+[script]
+read -formal ae_tracer.v
+chparam -set MAX_W 16 -set MAX_H 6 -set MAX_CONTOURS 7 ae_tracer
+prep -top ae_tracer
+
+[files]
+../rtl/ae_tracer.v

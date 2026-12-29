@@ -1,0 +1,423 @@
+# Stream / bus protocol of dtof_top (s_axis_evt, m_axis_depth, m_axis_hist, AXI4-Lite slave) at
+# LOG2B_P=4 (B=16), OFIFO_LOG2=3 (default). Registers (W, H, DBG_PIXEL, ...) are runtime: the
+# AXI-Lite master is free. Wrapper, assumptions, properties: formal/dtof_streams_fv.sv.
+# Runner: formal/run_streams_formal.py (overrides the depths below from STREAMS_FV_* env vars and
+# runs the tasks in parallel).
+#
+# Timeline (single reset): cycle 0 reset, 1-16 post-reset clear sweep (fixed by the RTL: 1<<LOG2B_P
+# cycles), first depth beat at step ~58, then one per ~19 cycles (~77, ~96).
+#
+# Tasks (property groups, see dtof_streams_fv.sv):
+#   prove          unbounded k-induction, PROTO + INV, reset free at any time, smtbmc --unroll z3
+#   *_c tasks + prove_coates: COATES_P = 1 (the default build: coates_unit in the scan path, its data
+#                  output pk_data cut); the others COATES_P = 0. prove_coates = prove, prove_framing_c =
+#                  prove_framing incl. the coates_unit event-chain invariants (FINV, tag cfinv; the RTL
+#                  is read with -DCOATES_FV_AUX for its formal-only shadow state), bmc_c = bmc, bmc_abc_c = bmc_abc at depth 72
+#                  (the first depth beat is at step 69),
+#                  cover_c = cover (depth 80), reach_c2_c = reach_c2 (depth 110)
+#   prove_framing  unbounded k-induction (k=24), PROTO + INV + FRAMING (F1-F4) + FINV (internal
+#                  strengthening invariants: reference model == RTL state, per-stage pixel
+#                  bookkeeping hist_unit -> peak_unit -> output FIFO), reset free at any time
+#   prove_nounr    as prove with plain `smtbmc z3` (z3 4.8.12 stalls on the non-unrolled encoding of
+#                  this model, as for hist_unit; kept to document that; not run by default)
+#   bmc_deep       bounded, abc bmc3, depth 100 (>= 3 depth beats): FRAMING + INV + PROTO without the
+#                  TDATA/RDATA-stability compares (FV_NO_DSTAB). Not run by default: superseded by
+#                  prove_framing, and abc needs ~80 s per frame beyond frame 60 (70 frames in 957 s)
+#   bmc_abc        bounded, abc bmc3, depth 64, full PROTO + INV + FRAMING (first depth beat)
+#   bmc            bounded, smtbmc --unroll z3, depth 42, full set (shallow cross-check)
+#   bmc_nounr      as bmc with plain `smtbmc z3` (not in the default list)
+#   cover          reachability of covers C1, C3-C9 (all by step 58), single reset, smtbmc z3
+#   reach_c2       reachability of C2 (second depth beat, step 77) as a witness search: the negated
+#                  cover is asserted (FV_REACH_C2) and abc bmc3 must FAIL it; the runner reports the
+#                  failing step as the cover step (PASS) and an assertion that holds to the depth as
+#                  an unreached cover (FAIL). smtbmc needs ~17 min for the UNSAT steps 59..76 alone
+# The RTL is read WITHOUT -formal, which keeps the hist_unit checker (formal/hist_unit_fv.svh) out.
+# Data-path cut points (see [script]) are a sound over-approximation for these control properties.
+[tasks]
+prove proto inv
+prove_coates proto inv coates
+prove_framing_c framing inv finv finvread cfinv coates
+bmc_c framing inv dstab coates
+bmc_abc_c framing inv dstab coates
+cover_c coates
+reach_c2_c coates
+prove_framing framing inv finv finvread
+prove_fourier inv fproto fourier coates
+prove_framing_f framing inv finv ffinv fourier
+bmc_f framing inv fdstab fourier coates
+cover_f fcover fourier
+bmc_abc_f framing inv fdstab fourier coates
+reach_fpush_f freach fourier
+prove_nounr proto inv
+bmc_deep framing inv ctrl
+bmc framing inv dstab
+bmc_abc framing inv dstab
+bmc_nounr framing inv dstab
+cover
+reach_c2
+prove_x4 proto inv4 x4 pk4
+prove_t2 proto inv4 t2 pk4 coates
+bmc_abc_x4 framing inv4 dstab x4 pk4
+bmc_abc_t2 framing inv4 dstab t2 pk4 coates
+cover_x4 x4cov x4 pk4
+reach_t2a_x4 x4ra x4 pk4
+reach_t2b_x4 x4rb x4 pk4
+reach_t2c_t2 t2rc t2 pk4 coates
+
+[options]
+prove_fourier: mode prove
+prove_fourier: depth 4
+prove_framing_f: mode prove
+prove_framing_f: depth 24
+bmc_f: mode bmc
+bmc_f: depth 42
+cover_f: mode cover
+cover_f: depth 64
+bmc_abc_f: mode bmc
+bmc_abc_f: depth 72
+bmc_abc_f: vcd_sim on
+reach_fpush_f: mode bmc
+reach_fpush_f: depth 230
+reach_fpush_f: vcd_sim on
+prove: mode prove
+prove: depth 4
+prove_x4: mode prove
+prove_x4: depth 4
+prove_t2: mode prove
+prove_t2: depth 4
+bmc_abc_x4: mode bmc
+bmc_abc_x4: depth 46
+bmc_abc_x4: vcd_sim on
+bmc_abc_t2: mode bmc
+bmc_abc_t2: depth 80
+bmc_abc_t2: vcd_sim on
+cover_x4: mode cover
+cover_x4: depth 40
+reach_t2a_x4: mode bmc
+reach_t2a_x4: depth 60
+reach_t2a_x4: vcd_sim on
+reach_t2b_x4: mode bmc
+reach_t2b_x4: depth 60
+reach_t2b_x4: vcd_sim on
+reach_t2c_t2: mode bmc
+reach_t2c_t2: depth 86
+reach_t2c_t2: vcd_sim on
+prove_coates: mode prove
+prove_coates: depth 4
+prove_framing_c: mode prove
+prove_framing_c: depth 24
+bmc_c: mode bmc
+bmc_c: depth 42
+bmc_abc_c: mode bmc
+bmc_abc_c: depth 72
+bmc_abc_c: vcd_sim on
+cover_c: mode cover
+cover_c: depth 80
+reach_c2_c: mode bmc
+reach_c2_c: depth 110
+reach_c2_c: vcd_sim on
+prove_framing: mode prove
+prove_framing: depth 24
+prove_nounr: mode prove
+prove_nounr: depth 4
+bmc: mode bmc
+bmc: depth 42
+bmc_abc: mode bmc
+bmc_abc: depth 64
+bmc_nounr: mode bmc
+bmc_nounr: depth 42
+bmc_deep: mode bmc
+bmc_deep: depth 100
+bmc_deep: vcd_sim on
+bmc_abc: vcd_sim on
+cover: mode cover
+cover: depth 64
+reach_c2: mode bmc
+reach_c2: depth 100
+reach_c2: vcd_sim on
+
+[engines]
+prove_x4: smtbmc --unroll z3
+prove_t2: smtbmc --unroll z3
+bmc_abc_x4: abc bmc3
+bmc_abc_t2: abc bmc3
+cover_x4: smtbmc --unroll z3
+reach_t2a_x4: abc bmc3
+reach_t2b_x4: abc bmc3
+reach_t2c_t2: abc bmc3
+prove_fourier: smtbmc --unroll z3
+prove_framing_f: smtbmc --unroll z3
+bmc_f: smtbmc --unroll z3
+cover_f: smtbmc --unroll z3
+bmc_abc_f: abc bmc3
+reach_fpush_f: abc bmc3
+prove: smtbmc --unroll z3
+prove_coates: smtbmc --unroll z3
+prove_framing_c: smtbmc --unroll z3
+bmc_c: smtbmc --unroll z3
+bmc_abc_c: abc bmc3
+cover_c: smtbmc --unroll z3
+reach_c2_c: abc bmc3
+prove_nounr: smtbmc z3
+prove_framing: smtbmc --unroll z3
+bmc: smtbmc --unroll z3
+bmc_abc: abc bmc3
+bmc_nounr: smtbmc z3
+bmc_deep: abc bmc3
+cover: smtbmc --unroll z3
+reach_c2: abc bmc3
+
+[script]
+read_verilog -sv -DCOATES_FV_AUX dtof_fifo.sv frac_div.sv hist_unit.sv peak_unit.sv axil_regs.sv dtof_top.sv coates_unit.sv coates_ln_rom.sv fourier_unit.sv fourier_rom.sv fourier_drom.sv hist_unit4.sv peak_unit4.sv frac_divp.sv scan_gb14.sv
+dstab: read_verilog -sv -formal -DFV_INV -DFV_FRAMING -DFV_RST_ONCE dtof_streams_fv.sv
+ctrl: read_verilog -sv -formal -DFV_INV -DFV_FRAMING -DFV_RST_ONCE -DFV_NO_DSTAB dtof_streams_fv.sv
+proto: read_verilog -sv -formal -DFV_INV dtof_streams_fv.sv
+finvread: read_verilog -sv -formal -DFV_INV -DFV_FRAMING -DFV_FINV dtof_streams_fv.sv
+fproto: read_verilog -sv -formal -DFV_INV -DFV_FOURIER dtof_streams_fv.sv
+ffinv: read_verilog -sv -formal -DFV_INV -DFV_FRAMING -DFV_FINV -DFV_FOURIER dtof_streams_fv.sv
+fdstab: read_verilog -sv -formal -DFV_INV -DFV_FRAMING -DFV_RST_ONCE -DFV_FOURIER dtof_streams_fv.sv
+fcover: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 -DFV_FOURIER dtof_streams_fv.sv
+freach: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 -DFV_FOURIER -DFV_REACH_FPUSH dtof_streams_fv.sv
+cover: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 dtof_streams_fv.sv
+x4cov: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 -DFV_NO_T2COV dtof_streams_fv.sv
+x4ra: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 -DFV_NO_T2COV -DFV_REACH_T2A dtof_streams_fv.sv
+t2rc: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 -DFV_NO_T2COV -DFV_REACH_T2C dtof_streams_fv.sv
+x4rb: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 -DFV_NO_T2COV -DFV_REACH_T2B dtof_streams_fv.sv
+reach_c2: read_verilog -sv -formal -DFV_RST_ONCE -DFV_REACH_C2 dtof_streams_fv.sv
+cover_c: read_verilog -sv -formal -DFV_RST_ONCE -DFV_NO_C2 dtof_streams_fv.sv
+reach_c2_c: read_verilog -sv -formal -DFV_RST_ONCE -DFV_REACH_C2 dtof_streams_fv.sv
+chparam -set LOG2B_P 4 -set OFIFO_LOG2 3 dtof_streams_fv
+coates: chparam -set COATES_P 1 dtof_streams_fv
+fourier: chparam -set FOURIER_P 1 dtof_streams_fv
+x4: chparam -set BPC_P 4 -set TOP2_P 1 dtof_streams_fv
+t2: chparam -set TOP2_P 1 dtof_streams_fv
+prep -top dtof_streams_fv
+flatten
+# fourier_unit data path (sound over-approximation): ROM data, accumulators / photon count, H0
+# coefficients and overflow flag, products, R, best/neighbour values, divider, depth, result word and
+# the candidate phases; the decoder control (state, batch issue, counters, valid bits) stays exact
+fourier: cutpoint w:dut.g_fourier.u_fourier.cq_c w:dut.g_fourier.u_fourier.cq_s w:dut.g_fourier.u_fourier.acc_c w:dut.g_fourier.u_fourier.acc_s w:dut.g_fourier.u_fourier.nph
+fourier: cutpoint w:dut.g_fourier.u_fourier.h_c w:dut.g_fourier.u_fourier.h_s w:dut.g_fourier.u_fourier.h_ovf w:dut.g_fourier.u_fourier.mr_qc w:dut.g_fourier.u_fourier.mr_qs
+fourier: cutpoint w:dut.g_fourier.u_fourier.m1_c w:dut.g_fourier.u_fourier.m1_s w:dut.g_fourier.u_fourier.mr_c w:dut.g_fourier.u_fourier.mr_s w:dut.g_fourier.u_fourier.m2_pc w:dut.g_fourier.u_fourier.m2_ps
+fourier: cutpoint w:dut.g_fourier.u_fourier.r_acc w:dut.g_fourier.u_fourier.best_r w:dut.g_fourier.u_fourier.ym1 w:dut.g_fourier.u_fourier.yp1 w:dut.g_fourier.u_fourier.dn_q w:dut.g_fourier.u_fourier.dd_q
+fourier: cutpoint w:dut.g_fourier.u_fourier.dv_r w:dut.g_fourier.u_fourier.dv_d w:dut.g_fourier.u_fourier.dv_q w:dut.g_fourier.u_fourier.dv_big w:dut.g_fourier.u_fourier.dv_dz w:dut.g_fourier.u_fourier.dv_neg
+fourier: cutpoint w:dut.g_fourier.u_fourier.pos_q w:dut.g_fourier.u_fourier.pm w:dut.g_fourier.u_fourier.valid_q w:dut.g_fourier.u_fourier.conf_q w:dut.g_fourier.u_fourier.w_q w:dut.g_fourier.u_fourier.rf_en
+fourier: cutpoint w:dut.g_fourier.u_fourier.best_tp w:dut.g_fourier.u_fourier.i_tp w:dut.g_fourier.u_fourier.i_ph w:dut.g_fourier.u_fourier.i_next w:dut.g_fourier.u_fourier.i_stepc
+fourier: cutpoint w:dut.g_fourier.u_fourier.m1_tp w:dut.g_fourier.u_fourier.mr_tp w:dut.g_fourier.u_fourier.m2_tp w:dut.g_fourier.u_fourier.r_tp w:dut.g_fourier.u_fourier.a_p
+fourier: opt_clean
+# FINV helper wires (prove_framing; asserted, not assumed); memory words exist after memory_map
+finv: memory_map
+finv: cd dtof_streams_fv
+finv: connect -set f_c_first_q dut.first_q
+finv: connect -set f_c_sof_q dut.sof_q
+finv: connect -set f_c_col_q dut.col_q
+finv: connect -set f_c_col_nxt_q dut.col_nxt_q
+finv: connect -set f_c_stg_w dut.u_regs.stg_w
+finv: connect -set f_c_act_wm1 dut.u_regs.act_wm1
+finv: connect -set f_c_dec_wm1 dut.u_regs.dec_wm1
+finv: connect -set f_c_aw_q dut.u_regs.aw_q
+finv: connect -set f_c_wd_q dut.u_regs.wd_q
+finv: connect -set f_c_ws_q dut.u_regs.ws_q
+finv: connect -set f_c_pend dut.g_hist1.u_hist.pend
+finv: connect -set f_c_scan_busy dut.g_hist1.u_hist.scan_busy
+finv: connect -set f_c_iss_done dut.g_hist1.u_hist.iss_done
+finv: connect -set f_c_rd_v dut.g_hist1.u_hist.rd_v
+finv: connect -set f_c_rd_first dut.g_hist1.u_hist.rd_first
+finv: connect -set f_c_rd_last dut.g_hist1.u_hist.rd_last
+finv: connect -set f_c_hold_cfg dut.g_hist1.u_hist.hold_cfg[103:101]
+finv: connect -set f_c_sc_cfg dut.g_hist1.u_hist.sc_cfg[103:101]
+finv: connect -set f_c_iss_addr dut.g_hist1.u_hist.iss_addr
+finv: connect -set f_c_rd_addr dut.g_hist1.u_hist.rd_addr
+finv: connect -set f_c_fcnt dut.g_hist1.u_hist.fcnt
+finv: connect -set f_c_hrp dut.g_hist1.u_hist.rp
+finv: connect -set f_c_hwp dut.g_hist1.u_hist.wp
+finv: connect -set f_c_fq0 dut.g_hist1.u_hist.fq0
+finv: connect -set f_c_fq1 dut.g_hist1.u_hist.fq1
+finv: connect -set f_c_fq2 dut.g_hist1.u_hist.fq2
+finv: connect -set f_c_used dut.g_peak1.u_peak.used_q
+finv: connect -set f_c_fe_busy dut.g_peak1.u_peak.fe_busy
+finv: connect -set f_c_pk_sof dut.g_peak1.u_peak.f_sof
+finv: connect -set f_c_pk_eol dut.g_peak1.u_peak.f_eol
+finv: connect -set f_c_a_sof dut.g_peak1.u_peak.a_sof
+finv: connect -set f_c_a_eol dut.g_peak1.u_peak.a_eol
+finv: connect -set f_c_j dut.g_peak1.u_peak.j_q
+finv: connect -set f_c_v0 dut.g_peak1.u_peak.v0
+finv: connect -set f_c_v1 dut.g_peak1.u_peak.v1
+finv: connect -set f_c_v2 dut.g_peak1.u_peak.v2
+finv: connect -set f_c_v3 dut.g_peak1.u_peak.v3
+finv: connect -set f_c_v4 dut.g_peak1.u_peak.v4
+finv: connect -set f_c_i0 dut.g_peak1.u_peak.idx0
+finv: connect -set f_c_i1 dut.g_peak1.u_peak.idx1
+finv: connect -set f_c_i2 dut.g_peak1.u_peak.idx2
+finv: connect -set f_c_i3 dut.g_peak1.u_peak.idx3
+finv: connect -set f_c_i4 dut.g_peak1.u_peak.idx4
+finv: connect -set f_c_om0 \dut.g_peak1.u_peak.u_ofifo.mem[0]
+finv: connect -set f_c_om1 \dut.g_peak1.u_peak.u_ofifo.mem[1]
+finv: connect -set f_c_om2 \dut.g_peak1.u_peak.u_ofifo.mem[2]
+finv: connect -set f_c_om3 \dut.g_peak1.u_peak.u_ofifo.mem[3]
+finv: connect -set f_c_om4 \dut.g_peak1.u_peak.u_ofifo.mem[4]
+finv: connect -set f_c_om5 \dut.g_peak1.u_peak.u_ofifo.mem[5]
+finv: connect -set f_c_om6 \dut.g_peak1.u_peak.u_ofifo.mem[6]
+finv: connect -set f_c_om7 \dut.g_peak1.u_peak.u_ofifo.mem[7]
+finv: connect -set f_c_hm0 \dut.g_peak1.u_peak.u_hfifo.mem[0]
+finv: connect -set f_c_hm1 \dut.g_peak1.u_peak.u_hfifo.mem[1]
+finv: connect -set f_c_b1 dut.g_peak1.u_peak.b1
+finv: connect -set f_c_b2 dut.g_peak1.u_peak.b2
+finv: connect -set f_c_b3 dut.g_peak1.u_peak.b3
+finv: connect -set f_c_b4 dut.g_peak1.u_peak.b4
+finv: connect -set f_c_b5 dut.g_peak1.u_peak.b5
+finv: connect -set f_c_dv_run dut.g_peak1.u_peak.u_div.run
+finv: connect -set f_c_dv_done dut.g_peak1.u_peak.u_div.done
+finv: connect -set f_c_b_sof dut.g_peak1.u_peak.b_sof
+finv: connect -set f_c_b_eol dut.g_peak1.u_peak.b_eol
+finv: connect -set f_c_o_word dut.g_peak1.u_peak.o_word
+finv: connect -set f_c_fl_cnt dut.g_peak1.u_peak.fl_cnt
+finv: connect -set f_c_l0 dut.g_peak1.u_peak.last0
+finv: connect -set f_c_l1 dut.g_peak1.u_peak.last1
+finv: connect -set f_c_l2 dut.g_peak1.u_peak.last2
+finv: connect -set f_c_l3 dut.g_peak1.u_peak.last3
+finv: connect -set f_c_l4 dut.g_peak1.u_peak.last4
+finv: connect -set f_c_done5 dut.g_peak1.u_peak.done5
+finv: connect -set f_c_sc_mask dut.g_hist1.u_hist.sc_mask
+finv: connect -set f_c_hold_l dut.g_hist1.u_hist.hold_l
+finv: cd ..
+# COATES_P = 1 (prove_framing_c): coates_unit tags / valid bits and the formal-only shadow state
+cfinv: cd dtof_streams_fv
+cfinv: connect -set f_cc_v1 dut.g_coates.u_coates.s1_v
+cfinv: connect -set f_cc_t1[3] dut.g_coates.u_coates.s1_p
+cfinv: connect -set f_cc_t1[2] dut.g_coates.u_coates.s1_f
+cfinv: connect -set f_cc_t1[1] dut.g_coates.u_coates.s1_l
+cfinv: connect -set f_cc_t1[0] dut.g_coates.u_coates.s1_t
+cfinv: connect -set f_cc_q1 dut.g_coates.u_coates.fv_s1
+cfinv: connect -set f_cc_v2 dut.g_coates.u_coates.s2_v
+cfinv: connect -set f_cc_t2[3] dut.g_coates.u_coates.s2_p
+cfinv: connect -set f_cc_t2[2] dut.g_coates.u_coates.s2_f
+cfinv: connect -set f_cc_t2[1] dut.g_coates.u_coates.s2_l
+cfinv: connect -set f_cc_t2[0] dut.g_coates.u_coates.s2_t
+cfinv: connect -set f_cc_q2 dut.g_coates.u_coates.fv_s2
+cfinv: connect -set f_cc_v3 dut.g_coates.u_coates.s3_v
+cfinv: connect -set f_cc_t3[3] dut.g_coates.u_coates.s3_p
+cfinv: connect -set f_cc_t3[2] dut.g_coates.u_coates.s3_f
+cfinv: connect -set f_cc_t3[1] dut.g_coates.u_coates.s3_l
+cfinv: connect -set f_cc_t3[0] dut.g_coates.u_coates.s3_t
+cfinv: connect -set f_cc_q3 dut.g_coates.u_coates.fv_s3
+cfinv: connect -set f_cc_v3r dut.g_coates.u_coates.s3r_v
+cfinv: connect -set f_cc_t3r[3] dut.g_coates.u_coates.s3r_p
+cfinv: connect -set f_cc_t3r[2] dut.g_coates.u_coates.s3r_f
+cfinv: connect -set f_cc_t3r[1] dut.g_coates.u_coates.s3r_l
+cfinv: connect -set f_cc_t3r[0] dut.g_coates.u_coates.s3r_t
+cfinv: connect -set f_cc_q3r dut.g_coates.u_coates.fv_s3r
+cfinv: connect -set f_cc_v4 dut.g_coates.u_coates.s4_v
+cfinv: connect -set f_cc_t4[3] dut.g_coates.u_coates.s4_p
+cfinv: connect -set f_cc_t4[2] dut.g_coates.u_coates.s4_f
+cfinv: connect -set f_cc_t4[1] dut.g_coates.u_coates.s4_l
+cfinv: connect -set f_cc_t4[0] dut.g_coates.u_coates.s4_t
+cfinv: connect -set f_cc_q4 dut.g_coates.u_coates.fv_s4
+cfinv: connect -set f_cc_v4b dut.g_coates.u_coates.s4b_v
+cfinv: connect -set f_cc_t4b[3] dut.g_coates.u_coates.s4b_p
+cfinv: connect -set f_cc_t4b[2] dut.g_coates.u_coates.s4b_f
+cfinv: connect -set f_cc_t4b[1] dut.g_coates.u_coates.s4b_l
+cfinv: connect -set f_cc_t4b[0] dut.g_coates.u_coates.s4b_t
+cfinv: connect -set f_cc_q4b dut.g_coates.u_coates.fv_s4b
+cfinv: connect -set f_cc_v5 dut.g_coates.u_coates.s5_v
+cfinv: connect -set f_cc_t5[3] dut.g_coates.u_coates.s5_p
+cfinv: connect -set f_cc_t5[2] dut.g_coates.u_coates.s5_f
+cfinv: connect -set f_cc_t5[1] dut.g_coates.u_coates.s5_l
+cfinv: connect -set f_cc_t5[0] dut.g_coates.u_coates.s5_t
+cfinv: connect -set f_cc_q5 dut.g_coates.u_coates.fv_s5
+cfinv: connect -set f_cc_v6 dut.g_coates.u_coates.s6_v
+cfinv: connect -set f_cc_t6[1] dut.g_coates.u_coates.s6_f
+cfinv: connect -set f_cc_t6[0] dut.g_coates.u_coates.s6_l
+cfinv: connect -set f_cc_q6 dut.g_coates.u_coates.fv_s6
+cfinv: connect -set f_cc_v7 dut.g_coates.u_coates.s7_v
+cfinv: connect -set f_cc_t7[1] dut.g_coates.u_coates.s7_f
+cfinv: connect -set f_cc_t7[0] dut.g_coates.u_coates.s7_l
+cfinv: connect -set f_cc_q7 dut.g_coates.u_coates.fv_s7
+cfinv: connect -set f_cc_vo dut.g_coates.u_coates.out_valid
+cfinv: connect -set f_cc_to[1] dut.g_coates.u_coates.out_first
+cfinv: connect -set f_cc_to[0] dut.g_coates.u_coates.out_last
+cfinv: connect -set f_cc_qo dut.g_coates.u_coates.fv_out
+cfinv: connect -set f_cc_in_cnt dut.g_coates.u_coates.fv_in_cnt
+cfinv: connect -set f_cc_in_tog dut.g_coates.u_coates.fv_in_tog
+cfinv: connect -set f_cc_out_tog dut.g_coates.u_coates.fv_out_tog
+cfinv: connect -set f_cc_slot_pend dut.g_coates.u_coates.slot_pend
+cfinv: connect -set f_cc_ofirst_pend dut.g_coates.u_coates.ofirst_pend
+cfinv: connect -set f_cc_dbg_q dut.g_coates.dbg_q
+cfinv: cd ..
+# FOURIER_P = 1: fourier_unit hand-over state (group FOURIER of dtof_streams_fv.sv, asserted)
+fourier: cd dtof_streams_fv
+fourier: connect -set f_f_inflight dut.g_fourier.u_fourier.inflight
+fourier: connect -set f_f_rf_cnt dut.g_fourier.u_fourier.u_rf.cnt
+fourier: connect -set f_f_rf_wp dut.g_fourier.u_fourier.u_rf.wp
+fourier: connect -set f_f_rf_rp dut.g_fourier.u_fourier.u_rf.rp
+fourier: connect -set f_f_st dut.g_fourier.u_fourier.st
+fourier: connect -set f_f_h0_busy dut.g_fourier.u_fourier.h0_busy
+fourier: connect -set f_f_rec_hold dut.g_fourier.u_fourier.rec_hold
+fourier: connect -set f_f_rf_push dut.g_fourier.u_fourier.rf_push
+fourier: connect -set f_f_pop dut.g_fourier.u_fourier.res_pop
+fourier: connect -set f_f_first_q dut.first_q
+fourier: connect -set f_f_av dut.g_fourier.u_fourier.a_v
+fourier: connect -set f_f_al dut.g_fourier.u_fourier.a_last
+fourier: connect -set f_f_bv dut.g_fourier.u_fourier.b_v
+fourier: connect -set f_f_bl dut.g_fourier.u_fourier.b_last
+fourier: connect -set f_f_cv dut.g_fourier.u_fourier.c_v
+fourier: connect -set f_f_cl dut.g_fourier.u_fourier.c_last
+fourier: connect -set f_f_hu_ready dut.hu_in_ready
+fourier: connect -set f_f_first_ok dut.f_first_ok
+fourier: connect -set f_f_h_en dut.g_fourier.u_fourier.h_en
+fourier: cd ..
+# stretch 3 (peak_unit4 path, tasks *_x4 / *_t2): data path of peak_unit4 (results, found flag) and of
+# hist_unit4 (bank read data, scan data, saturation pulse) cut; control exact
+pk4: cutpoint w:dut.g_peak4.u_peak.c_valid w:dut.g_peak4.u_peak.c_conf w:dut.g_peak4.u_peak.h_depth w:dut.g_peak4.u_peak.g_found
+pk4: cutpoint w:dut.g_peak4.u_peak.i_k w:dut.g_peak4.u_peak.i_y0 w:dut.g_peak4.u_peak.i_ym1 w:dut.g_peak4.u_peak.i_yp1 w:dut.g_peak4.u_peak.i_found
+x4: cutpoint w:dut.g_hist4.u_hist.rd_all w:dut.g_hist4.u_hist.sc_data w:dut.g_hist4.u_hist.sat_pulse
+# INV helper wires for the peak_unit4 path (output FIFO of peak_unit4; no debug FIFO there)
+inv4: cd dtof_streams_fv
+inv4: connect -set f_inv_of_wp dut.g_peak4.u_peak.u_ofifo.wp
+inv4: connect -set f_inv_of_rp dut.g_peak4.u_peak.u_ofifo.rp
+inv4: connect -set f_inv_of_cnt dut.g_peak4.u_peak.u_ofifo.cnt
+inv4: connect -set f_inv_aw_have dut.u_regs.aw_have
+inv4: connect -set f_inv_w_have dut.u_regs.w_have
+inv4: cd ..
+# INV helper wires of the wrapper -> RTL nets (they are asserted, not assumed)
+inv: cd dtof_streams_fv
+inv: connect -set f_inv_of_wp dut.g_peak1.u_peak.u_ofifo.wp
+inv: connect -set f_inv_of_rp dut.g_peak1.u_peak.u_ofifo.rp
+inv: connect -set f_inv_of_cnt dut.g_peak1.u_peak.u_ofifo.cnt
+inv: connect -set f_inv_hf_wp dut.g_peak1.u_peak.u_hfifo.wp
+inv: connect -set f_inv_hf_rp dut.g_peak1.u_peak.u_hfifo.rp
+inv: connect -set f_inv_hf_cnt dut.g_peak1.u_peak.u_hfifo.cnt
+inv: connect -set f_inv_aw_have dut.u_regs.aw_have
+inv: connect -set f_inv_w_have dut.u_regs.w_have
+inv: cd ..
+# data-path abstraction (sound over-approximation): histogram counts / RMW read data, CNT_SAT
+# pulse, depth/valid/conf results, the AXI read mux and the data-only config fields become free
+# inputs; all control (handshakes, pixel/frame tracking, W/L/DBG registers, scan, pipeline valid
+# bits, FIFOs) is exact
+cutpoint w:dut.g_hist1.u_hist.rd0 w:dut.g_hist1.u_hist.rd1 w:dut.g_hist1.u_hist.sc_data w:dut.g_hist1.u_hist.sat_pulse
+cutpoint w:dut.g_peak1.u_peak.c_valid w:dut.g_peak1.u_peak.c_conf w:dut.g_peak1.u_peak.h_depth
+coates: cutpoint w:dut.pk_data
+cutpoint w:dut.u_regs.rmux w:dut.cur_taps w:dut.cur_tdet w:dut.cur_mm w:dut.cur_off w:dut.cur_cs
+opt_clean
+opt -fast
+memory_map
+opt -fast
+check -assert
+
+[files]
+../rtl/dtof_fifo.sv
+../rtl/frac_div.sv
+../rtl/hist_unit.sv
+../rtl/peak_unit.sv
+../rtl/axil_regs.sv
+../rtl/dtof_top.sv
+../rtl/coates_unit.sv
+../rtl/coates_ln_rom.sv
+../rtl/fourier_unit.sv
+../rtl/fourier_rom.sv
+../rtl/fourier_drom.sv
+../rtl/hist_unit4.sv
+../rtl/peak_unit4.sv
+../rtl/frac_divp.sv
+../rtl/scan_gb14.sv
+dtof_streams_fv.sv

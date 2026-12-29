@@ -1,0 +1,12 @@
+# fbe_orb_desc (v2 per-level back end) out of context, Yosys 0.33 synth_ecp5, at MAX_W = 1280 and 640.
+# Run from the project root:  mkdir -p build/orb_syn && yosys -l build/orb_syn/yosys.log syn/orb_only.ys
+# Stats: build/orb_syn/stat_w1280.txt, build/orb_syn/stat_w640.txt
+read_verilog -sv -DSYNTHESIS -I rtl rtl/fbe_fifo.sv rtl/fbe_orb_lb.sv rtl/fbe_orb_colproc.sv rtl/fbe_orb_bin.sv rtl/fbe_orb_steer.sv rtl/fbe_orb_desc.sv
+hierarchy -top fbe_orb_desc -chparam MAX_W 1280
+synth_ecp5 -top fbe_orb_desc -json build/orb_syn/orb_w1280.json
+tee -o build/orb_syn/stat_w1280.txt stat
+design -reset
+read_verilog -sv -DSYNTHESIS -I rtl rtl/fbe_fifo.sv rtl/fbe_orb_lb.sv rtl/fbe_orb_colproc.sv rtl/fbe_orb_bin.sv rtl/fbe_orb_steer.sv rtl/fbe_orb_desc.sv
+hierarchy -top fbe_orb_desc -chparam MAX_W 640
+synth_ecp5 -top fbe_orb_desc -json build/orb_syn/orb_w640.json
+tee -o build/orb_syn/stat_w640.txt stat

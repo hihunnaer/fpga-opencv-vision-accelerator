@@ -1,0 +1,6 @@
+# Generic cocotb simulation makefile, invoked by ./Makefile with COCOTB_TOPLEVEL etc. set.
+TOPLEVEL_LANG    ?= verilog
+COCOTB_HDL_TIMEUNIT      ?= 1ns
+COCOTB_HDL_TIMEPRECISION ?= 1ps
+COMPILE_ARGS     += $(EXTRA_PARAMS)
+include $(shell cocotb-config --makefiles)/Makefile.sim

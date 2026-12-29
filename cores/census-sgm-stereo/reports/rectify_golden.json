@@ -1,0 +1,63 @@
+{
+ "cv2": "5.1.0",
+ "cv2_pinned": "5.1.0",
+ "interpolation": "INTER_LINEAR, CV_16SC2 + CV_16UC1",
+ "border": "BORDER_CONSTANT 0",
+ "images": 26,
+ "pixels_per_map_kind": 3727093,
+ "mismatch_cv_dense_map": 0,
+ "mismatch_hw_map": 0,
+ "mismatch_random_map": 0,
+ "map_error": [
+  {
+   "cell": 16,
+   "cameras": "eval camera",
+   "max_err_32nds": 1,
+   "mean_err_32nds": 0.184,
+   "max_err_px": 0.03125,
+   "nodes_741x500": 1584,
+   "bits_per_camera": 50688,
+   "dense_map_bits": 15561000,
+   "U": 12,
+   "Dn": 15
+  },
+  {
+   "cell": 16,
+   "cameras": "20 random cameras",
+   "max_err_32nds": 1,
+   "mean_err_32nds": 0.177,
+   "max_err_px": 0.03125,
+   "nodes_741x500": 1584,
+   "bits_per_camera": 50688,
+   "dense_map_bits": 15561000,
+   "U": 20,
+   "Dn": 17
+  },
+  {
+   "cell": 32,
+   "cameras": "eval camera",
+   "max_err_32nds": 2,
+   "mean_err_32nds": 0.3927,
+   "max_err_px": 0.0625,
+   "nodes_741x500": 425,
+   "bits_per_camera": 13600,
+   "dense_map_bits": 15561000,
+   "U": 12,
+   "Dn": 15
+  },
+  {
+   "cell": 32,
+   "cameras": "20 random cameras",
+   "max_err_32nds": 3,
+   "mean_err_32nds": 0.3099,
+   "max_err_px": 0.09375,
+   "nodes_741x500": 425,
+   "bits_per_camera": 13600,
+   "dense_map_bits": 15561000,
+   "U": 20,
+   "Dn": 17
+  }
+ ],
+ "gate_map_error_le_1_8_px": true,
+ "pass": true
+}

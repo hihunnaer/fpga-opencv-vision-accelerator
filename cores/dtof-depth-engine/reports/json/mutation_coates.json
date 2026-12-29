@@ -1,0 +1,34 @@
+{
+ "mutants": {
+  "en_ignores_ready": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 1 passed, 1 failed (0.6 s)"
+  },
+  "inready_no_slot": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 0 passed, 2 failed (47.6 s)"
+  },
+  "s6v_no_prod_gate": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 0 passed, 2 failed (0.6 s)"
+  },
+  "ofirst_no_ev_guard": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 1 passed, 1 failed (0.9 s)"
+  },
+  "acc_ignores_ready": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 0 passed, 3 failed (0.3 s)"
+  },
+  "slot_pend_kept": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 0 passed, 2 failed (0.8 s)"
+  },
+  "n_every_beat": {
+   "detected": true,
+   "summary": "coates_unit cocotb: 0 passed, 2 failed (0.9 s)"
+  }
+ },
+ "killed": 7,
+ "total": 7
+}

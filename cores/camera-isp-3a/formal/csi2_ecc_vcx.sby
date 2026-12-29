@@ -1,0 +1,22 @@
+# v2.6: VCX (26-bit header) ECC is SEC-DED for every header, with the INFERRED (unverified) D24 / D25
+# columns; and what happens if the real assignment is swapped (combinational, all inputs).
+[options]
+mode prove
+aigsmt z3
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -sv csi2_ecc.sv
+read -formal csi2_ecc_vcx_props.sv
+prep -top csi2_ecc_vcx_props
+flatten
+techmap
+opt -fast
+aigmap
+opt_clean
+
+[files]
+../rtl/csi2_ecc.sv
+csi2_ecc_vcx_props.sv

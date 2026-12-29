@@ -1,0 +1,892 @@
+{
+ "hist_unit": {
+  "block": "hist_unit",
+  "harness": "formal/hist_conservation.sby + formal/hist_unit_fv.svh",
+  "generated_unix": 1796716424.2,
+  "params": {
+   "base": {
+    "LOG2B_P": 4,
+    "B": 16,
+    "CNT_W": 4,
+    "CFG_W": 1,
+    "L": "4 (clamped; = LOG2B_P)"
+   },
+   "l5": {
+    "LOG2B_P": 5,
+    "B_P": 32,
+    "CNT_W": 4,
+    "CFG_W": 1,
+    "L": "in_l free, clamped to {4,5}; constant within a pixel (assumed)"
+   }
+  },
+  "assumptions_l5": [
+   "L constant within a pixel (dtof_top: cur_l changes only on a SOF first beat)",
+   "accepted photon bin < 1<<L (dtof_top: bin = tdc >> (10-L))"
+  ],
+  "properties": [
+   "P1 conservation: scanned Hc[t] == min(#photons in bin t, 2^CNT_W-1), t = anyconst bin",
+   "P2 one scan per completed pixel, in order, exactly 1<<L beats, sc_first/sc_last exact, <=2 outstanding pixels",
+   "P3 in_ready never low mid-pixel, low during init",
+   "P4 sc_l (and sc_pc in *_pc tasks) match the pixel",
+   "(l5) INV: tracked bin outside 0..(1<<L)-1 of a pixel has count 0 and its bank word is 0 (no stale count after a partial scan)"
+  ],
+  "pass_rule": "every task run must PASS (an explicitly requested pdr task may TIMEOUT); required: kind kind_pc bmc cover kind_l5 bmc_l5 cover_l5 kind4 bmc4 cover4",
+  "required": [
+   "kind",
+   "kind_pc",
+   "bmc",
+   "cover",
+   "kind_l5",
+   "bmc_l5",
+   "cover_l5",
+   "kind4",
+   "bmc4",
+   "cover4"
+  ],
+  "required_ok": true,
+  "proved_unbounded_by": [
+   "kind",
+   "kind_pc",
+   "kind_l5",
+   "kind4"
+  ],
+  "not_run": {
+   "cover_l5_deep": "not run by default (smtbmc needs > 10 min to step ~70); the deep cover was reached once, see docs/bug_log_hist.md #10; HIST_FV_TASKS=cover_l5_deep",
+   "prove": "not run by default (abc pdr does not converge, see docs/bug_log_hist.md #8); HIST_FV_TASKS=prove to run",
+   "prove_pc": "not run by default (abc pdr does not converge, see docs/bug_log_hist.md #8); HIST_FV_TASKS=prove_pc to run"
+  },
+  "tasks": [
+   {
+    "task": "kind",
+    "status": "PASS",
+    "wall_s": 7.4,
+    "limit_s": 900,
+    "what": "unbounded, smtbmc z3 k-induction (P1-P4 + invariants)",
+    "bmc_depth_checked": 1,
+    "method": "k-induction"
+   },
+   {
+    "task": "kind_pc",
+    "status": "PASS",
+    "wall_s": 10.1,
+    "limit_s": 900,
+    "what": "unbounded, smtbmc z3 k-induction, incl. 20-bit sc_pc shadow",
+    "bmc_depth_checked": 1,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc",
+    "status": "PASS",
+    "wall_s": 336.1,
+    "limit_s": 1800,
+    "what": "bounded, smtbmc z3",
+    "bmc_depth_checked": 39
+   },
+   {
+    "task": "cover",
+    "status": "PASS",
+    "wall_s": 331.2,
+    "limit_s": 1800,
+    "what": "reachability, smtbmc z3",
+    "covers_reached": [
+     {
+      "svh_line": 271,
+      "label": "cover (f_pop && pend);",
+      "step": 35
+     },
+     {
+      "svh_line": 270,
+      "label": "cover (sc_fire && f_idx == f_t && sc_data == CMAX);",
+      "step": 36
+     },
+     {
+      "svh_line": 272,
+      "label": "cover (sc_fire && sc_last && f_q0 == CNT_W'(3));",
+      "step": 39
+     }
+    ]
+   },
+   {
+    "task": "kind_l5",
+    "status": "PASS",
+    "wall_s": 15.9,
+    "limit_s": 900,
+    "what": "LOG2B_P=5, L free in {4,5}: unbounded, smtbmc z3 k-induction (P1-P4 + invariants incl. partial-scan / stale-bin invariants)",
+    "bmc_depth_checked": 1,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc_l5",
+    "status": "PASS",
+    "wall_s": 681.0,
+    "limit_s": 1800,
+    "what": "LOG2B_P=5, L free in {4,5}: bounded, abc bmc3",
+    "abc_frames_clean": 120,
+    "abc_last_frame_at_s": 676.34
+   },
+   {
+    "task": "cover_l5",
+    "status": "PASS",
+    "wall_s": 857.1,
+    "limit_s": 1800,
+    "what": "LOG2B_P=5, L free in {4,5}: reachability of the base covers and of a completed partial (L=4) scan, smtbmc z3",
+    "covers_reached": [
+     {
+      "svh_line": 275,
+      "label": "cover (sc_fire && sc_last && sc_l == 4'd4);",
+      "step": 51
+     },
+     {
+      "svh_line": 271,
+      "label": "cover (f_pop && pend);",
+      "step": 51
+     },
+     {
+      "svh_line": 270,
+      "label": "cover (sc_fire && f_idx == f_t && sc_data == CMAX);",
+      "step": 52
+     },
+     {
+      "svh_line": 272,
+      "label": "cover (sc_fire && sc_last && f_q0 == CNT_W'(3));",
+      "step": 55
+     }
+    ]
+   },
+   {
+    "task": "kind4",
+    "status": "PASS",
+    "wall_s": 8.8,
+    "limit_s": 900,
+    "what": "hist_unit4, LOG2B_P=4: unbounded, smtbmc z3 k-induction (P1-P4 + invariants incl. H1/H2 forwarding with bank id, H5 drain, H6 clear, H7 swap)",
+    "bmc_depth_checked": 1,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc4",
+    "status": "PASS",
+    "wall_s": 313.3,
+    "limit_s": 1800,
+    "what": "hist_unit4, LOG2B_P=4: bounded, smtbmc z3",
+    "bmc_depth_checked": 29
+   },
+   {
+    "task": "cover4",
+    "status": "PASS",
+    "wall_s": 532.8,
+    "limit_s": 1800,
+    "what": "hist_unit4, LOG2B_P=4: reachability (saturated tracked bin scanned, pend / last-pop overlap), smtbmc z3"
+   }
+  ],
+  "passed": 10,
+  "failed": 0,
+  "unknown": 0
+ },
+ "streams": {
+  "block": "dtof_top streams (s_axis_evt, m_axis_depth, m_axis_hist, AXI4-Lite)",
+  "harness": "formal/dtof_streams.sby + formal/dtof_streams_fv.sv",
+  "generated_unix": 1796717397.5,
+  "params": {
+   "LOG2B_P": 4,
+   "B": 16,
+   "OFIFO_LOG2": 3,
+   "registers": "runtime (free AXI4-Lite master)",
+   "reset": "high in cycle 0; may re-assert at any time in prove*, single reset (FV_RST_ONCE) in bmc*/cover"
+  },
+  "abstraction": "cutpoint (free $anyseq) on dut.g_hist1.u_hist.sc_data (hist_unit4: rd_all, sc_data) and on the peak_unit / peak_unit4 result wires c_valid, c_conf, h_depth: histogram counts and depth/conf values are unconstrained; control is exact. Over-approximation, so PASS of a safety property carries over to the RTL. Data values are covered by the Verilator bit-exact regressions; histogram counts by the conservation proofs of formal/hist_conservation.sby: hist_unit by task kind (A4a), hist_unit4 by task kind4 (T13). The hist_unit proof does not cover hist_unit4.",
+  "assumptions": [
+   "A1 rst in cycle 0",
+   "A2 s_axis_evt: no TVALID in reset; TVALID held and TDATA/TUSER/TLAST stable until TREADY",
+   "A3 AXI-Lite master: no VALID in reset; AW/W/AR VALID held with stable payload until READY",
+   "all TREADY/BREADY/RREADY of the environment free"
+  ],
+  "properties": [
+   "S1 m_axis_depth: TVALID && !TREADY -> next cycle TVALID, TDATA/TUSER/TLAST unchanged",
+   "S2 m_axis_hist: TVALID && !TREADY -> next cycle TVALID, TDATA/TLAST unchanged",
+   "S3 cycle after rst: no TVALID (depth, hist), no BVALID/RVALID, s_axis_evt TREADY=0",
+   "L1 BVALID held until BREADY; BRESP=OKAY",
+   "L2 RVALID held until RREADY with RDATA stable; RRESP=OKAY",
+   "L3 BVALID only with exactly one accepted AW and one accepted W outstanding; never >1 outstanding AW/W/AR",
+   "L4 RVALID <-> exactly one accepted, unanswered AR",
+   "L5 AWREADY/WREADY = !held && !BVALID, ARREADY = !RVALID, B issued the cycle after AW+W held",
+   "F1 depth TVALID only with a completed, not yet emitted input pixel; <= OD+2 such pixels; n-th depth beat only after the n-th pixel's TLAST (tracked pixel = anyconst)",
+   "F2 TUSER of the n-th depth beat == SOF on the first beat of the n-th input pixel",
+   "F3 TLAST of the n-th depth beat == (column == W_eff-1) of the n-th pixel, reference model incl. the shadowed W register",
+   "F4 m_axis_hist TLAST exactly on every 16th beat",
+   "FINV (prove_framing) wrapper reference model == RTL state (first_q, col, W staging/active, held AW/W payload); pixel count f_in_n-f_out_n == pend + waiting scan + used_q; used_q == FE + flush + FIR end tokens + done5 + back end + FIFO; SOF/EOL of the tracked pixel in hold_cfg / sc_cfg / FE / argmax / back end / o_word / FIFO word; hist_unit scan engine vs FE position; debug FIFO TLAST vs beat count",
+   "(bmc_deep, FV_NO_DSTAB: S1/S2/L2 without the TDATA/RDATA equality; those are in prove)",
+   "INV dtof_fifo cnt <= D, wp-rp == cnt mod D, out_valid == (cnt != 0) (output/debug FIFOs); axil_regs aw_have/w_have clear while BVALID"
+  ],
+  "unbounded": "PROTO (S1-S3, L1-L5) + INV by prove / prove_coates; PROTO + FRAMING (F1-F4) + INV + FINV by prove_framing (COATES_P = 0) / prove_framing_c (COATES_P = 1); all required",
+  "timeline": "cycle 0 reset, cycles 1-16 post-reset clear sweep (TREADY=0, 1<<LOG2B_P cycles, fixed by the RTL); earliest depth beats at the C1 / C2 cover steps (~58 / ~77), then every ~19 cycles",
+  "earliest_depth_beat_steps": {
+   "C1": 58,
+   "C2": 77
+  },
+  "earliest_depth_beat_steps_coates": {
+   "C1": 69,
+   "C2": 88
+  },
+  "coates_p": "tasks *_c and prove_coates: COATES_P = 1 (the default build, coates_unit in the scan path, its data output cut); the other tasks: COATES_P = 0",
+  "depth_beats_within_bmc_depth": {
+   "bmc_abc": 1,
+   "bmc": 0,
+   "bmc_f": 0,
+   "bmc_abc_f": 1,
+   "bmc_abc_x4": 0,
+   "bmc_abc_t2": 2,
+   "bmc_c": 0,
+   "bmc_abc_c": 1
+  },
+  "pass_rule": "every task run must PASS (no TIMEOUT/UNKNOWN, every cover reached); required: prove prove_framing cover reach_c2 prove_coates prove_framing_c bmc_c bmc_abc_c cover_c reach_c2_c prove_fourier prove_framing_f bmc_f cover_f bmc_abc_f prove_x4 prove_t2 bmc_abc_x4 bmc_abc_t2 cover_x4 reach_t2a_x4 reach_t2b_x4 reach_t2c_t2",
+  "required": [
+   "prove",
+   "prove_framing",
+   "cover",
+   "reach_c2",
+   "prove_coates",
+   "prove_framing_c",
+   "bmc_c",
+   "bmc_abc_c",
+   "cover_c",
+   "reach_c2_c",
+   "prove_fourier",
+   "prove_framing_f",
+   "bmc_f",
+   "cover_f",
+   "bmc_abc_f",
+   "prove_x4",
+   "prove_t2",
+   "bmc_abc_x4",
+   "bmc_abc_t2",
+   "cover_x4",
+   "reach_t2a_x4",
+   "reach_t2b_x4",
+   "reach_t2c_t2"
+  ],
+  "required_ok": true,
+  "proved_unbounded_by": [
+   "prove",
+   "prove_framing",
+   "prove_coates",
+   "prove_framing_c",
+   "prove_fourier",
+   "prove_framing_f",
+   "prove_x4",
+   "prove_t2"
+  ],
+  "not_run": {
+   "reach_fpush_f": "not run by default: a completed Fourier decode needs ~190 steps from reset (L = 4: 16 coarse candidates x 8 harmonics + final pair + pipeline); in development abc bmc3 reached frame 105 in 33 min with growing per-frame cost and was stopped. Completed decodes are covered by simulation only (F1, F3, F10); STREAMS_FV_TASKS=reach_fpush_f to run",
+   "prove_nounr": "not run by default: plain `smtbmc z3` (no --unroll) stalls on this model and only times out (z3 4.8.12, docs/bug_log_hist.md #5); same proof as `prove`",
+   "bmc_nounr": "not run by default: plain `smtbmc z3` stalls on this model (as prove_nounr)",
+   "bmc_deep": "not run by default: abc bmc3 to depth 100 (3 depth beats) is superseded by the unbounded prove_framing and costs ~80 s per frame beyond frame 60 (measured: 70 frames in 957 s, with FV_NO_DSTAB); STREAMS_FV_TASKS=bmc_deep to run"
+  },
+  "tasks": [
+   {
+    "task": "prove",
+    "status": "PASS",
+    "wall_s": 2.1,
+    "limit_s": 300,
+    "what": "unbounded, k-induction, smtbmc --unroll z3; PROTO + INV, reset free",
+    "depth": 4,
+    "bmc_steps_checked": 4,
+    "induction_steps_tried": 2,
+    "method": "k-induction"
+   },
+   {
+    "task": "prove_framing",
+    "status": "PASS",
+    "wall_s": 100.9,
+    "limit_s": 1200,
+    "what": "unbounded, k-induction, smtbmc --unroll z3; PROTO + INV + FRAMING + FINV, reset free",
+    "depth": 24,
+    "bmc_steps_checked": 24,
+    "induction_steps_tried": 20,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc_abc",
+    "status": "PASS",
+    "wall_s": 201.9,
+    "limit_s": 900,
+    "what": "bounded, abc bmc3; PROTO + INV + FRAMING, single reset",
+    "depth": 64,
+    "abc_frames_clean": 64,
+    "abc_last_frame_at_s": 197.68
+   },
+   {
+    "task": "bmc",
+    "status": "PASS",
+    "wall_s": 213.3,
+    "limit_s": 900,
+    "what": "bounded, smtbmc --unroll z3; PROTO + INV + FRAMING, single reset",
+    "depth": 42,
+    "bmc_steps_checked": 42
+   },
+   {
+    "task": "cover",
+    "status": "PASS",
+    "wall_s": 70.0,
+    "limit_s": 1800,
+    "what": "reachability, smtbmc --unroll z3, single reset",
+    "depth": 64,
+    "covers_reached": [
+     {
+      "line": 820,
+      "label": "C7 register read response",
+      "step": 2
+     },
+     {
+      "line": 821,
+      "label": "C8 write response",
+      "step": 3
+     },
+     {
+      "line": 818,
+      "label": "C5 debug-hist beat",
+      "step": 21
+     },
+     {
+      "line": 819,
+      "label": "C6 last beat of a debug-hist burst",
+      "step": 36
+     },
+     {
+      "line": 817,
+      "label": "C4 depth beat with TUSER (SOF)",
+      "step": 58
+     },
+     {
+      "line": 816,
+      "label": "C3 depth beat with TLAST (EOL)",
+      "step": 58
+     },
+     {
+      "line": 812,
+      "label": "C1 first depth beat",
+      "step": 58
+     },
+     {
+      "line": 822,
+      "label": "C9 stalled depth after a hist burst",
+      "step": 58
+     }
+    ]
+   },
+   {
+    "task": "reach_c2",
+    "status": "PASS",
+    "wall_s": 14.0,
+    "limit_s": 1800,
+    "what": "reachability of C2 (second depth beat) as an abc bmc3 witness search on the negated cover, single reset",
+    "depth": 100,
+    "abc_frames_clean": 78,
+    "abc_last_frame_at_s": 11.18,
+    "sby_status": "FAIL",
+    "covers_reached": [
+     {
+      "line": 850,
+      "label": "C2 second depth beat",
+      "step": 77
+     }
+    ],
+    "note": "sby FAIL of the negated cover = reachability witness (trace.vcd)"
+   },
+   {
+    "task": "prove_coates",
+    "status": "PASS",
+    "wall_s": 2.5,
+    "limit_s": 300,
+    "what": "COATES_P = 1 (default build): unbounded, k-induction, smtbmc --unroll z3; PROTO + INV, reset free",
+    "depth": 4,
+    "bmc_steps_checked": 4,
+    "induction_steps_tried": 2,
+    "method": "k-induction"
+   },
+   {
+    "task": "prove_framing_c",
+    "status": "PASS",
+    "wall_s": 987.1,
+    "limit_s": 2400,
+    "what": "COATES_P = 1 (default build): unbounded, k-induction (k=24), smtbmc --unroll z3; PROTO + INV + FRAMING + FINV incl. the coates_unit event-chain invariants, reset free",
+    "depth": 24,
+    "bmc_steps_checked": 24,
+    "induction_steps_tried": 20,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc_c",
+    "status": "PASS",
+    "wall_s": 45.0,
+    "limit_s": 900,
+    "what": "COATES_P = 1: bounded, smtbmc --unroll z3; PROTO + INV + FRAMING, single reset (shallow: ends before the first depth beat; the depth beats are covered by prove_framing_c / cover_c)",
+    "depth": 42,
+    "bmc_steps_checked": 42
+   },
+   {
+    "task": "bmc_abc_c",
+    "status": "PASS",
+    "wall_s": 472.1,
+    "limit_s": 2400,
+    "what": "COATES_P = 1: bounded, abc bmc3, depth 72 (steps 0-71: includes the first depth beat at step 69); PROTO + INV + FRAMING, single reset",
+    "depth": 72,
+    "abc_frames_clean": 72,
+    "abc_last_frame_at_s": 465.83
+   },
+   {
+    "task": "cover_c",
+    "status": "PASS",
+    "wall_s": 165.4,
+    "limit_s": 1800,
+    "what": "COATES_P = 1: reachability of covers C1, C3-C9, smtbmc --unroll z3, single reset",
+    "depth": 80,
+    "covers_reached": [
+     {
+      "line": 820,
+      "label": "C7 register read response",
+      "step": 2
+     },
+     {
+      "line": 821,
+      "label": "C8 write response",
+      "step": 3
+     },
+     {
+      "line": 818,
+      "label": "C5 debug-hist beat",
+      "step": 32
+     },
+     {
+      "line": 819,
+      "label": "C6 last beat of a debug-hist burst",
+      "step": 47
+     },
+     {
+      "line": 812,
+      "label": "C1 first depth beat",
+      "step": 69
+     },
+     {
+      "line": 822,
+      "label": "C9 stalled depth after a hist burst",
+      "step": 69
+     },
+     {
+      "line": 817,
+      "label": "C4 depth beat with TUSER (SOF)",
+      "step": 69
+     },
+     {
+      "line": 816,
+      "label": "C3 depth beat with TLAST (EOL)",
+      "step": 69
+     }
+    ]
+   },
+   {
+    "task": "reach_c2_c",
+    "status": "PASS",
+    "wall_s": 27.0,
+    "limit_s": 1800,
+    "what": "COATES_P = 1: reachability of C2 (second depth beat) as an abc bmc3 witness search",
+    "depth": 110,
+    "abc_frames_clean": 89,
+    "abc_last_frame_at_s": 23.75,
+    "sby_status": "FAIL",
+    "covers_reached": [
+     {
+      "line": 850,
+      "label": "C2 second depth beat",
+      "step": 88
+     }
+    ],
+    "note": "sby FAIL of the negated cover = reachability witness (trace.vcd)"
+   },
+   {
+    "task": "prove_fourier",
+    "status": "PASS",
+    "wall_s": 6.1,
+    "limit_s": 300,
+    "what": "FOURIER_P = 1, COATES_P = 1 (stretch 2): unbounded, k-induction, smtbmc --unroll z3; PROTO + INV + FOURIER (result FIFO never full on push, no record collision, in-flight conservation, depth word <-> result pairing), fourier_unit data path cut, reset free",
+    "depth": 4,
+    "bmc_steps_checked": 4,
+    "induction_steps_tried": 4,
+    "method": "k-induction"
+   },
+   {
+    "task": "prove_framing_f",
+    "status": "PASS",
+    "wall_s": 241.0,
+    "limit_s": 2400,
+    "what": "FOURIER_P = 1, COATES_P = 0: unbounded, k-induction (k=24), smtbmc --unroll z3; PROTO + INV + FRAMING + FINV + FOURIER, reset free",
+    "depth": 24,
+    "bmc_steps_checked": 24,
+    "induction_steps_tried": 20,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc_f",
+    "status": "PASS",
+    "wall_s": 151.3,
+    "limit_s": 900,
+    "what": "FOURIER_P = 1, COATES_P = 1: bounded, smtbmc --unroll z3, depth 42; PROTO + INV + FRAMING + FOURIER, single reset (shallow: ends before the first depth beat)",
+    "depth": 42,
+    "bmc_steps_checked": 42
+   },
+   {
+    "task": "cover_f",
+    "status": "PASS",
+    "wall_s": 232.2,
+    "limit_s": 1800,
+    "what": "FOURIER_P = 1, COATES_P = 0: reachability of C1, C3-C13 (C10-C13: record held, first beat held by the Fourier gate, H0 searching a Fourier record, >= 3 pixels in flight), smtbmc --unroll z3, single reset. A completed Fourier decode (~170 clk at L = 4) is beyond this depth: simulation only",
+    "depth": 64,
+    "covers_reached": [
+     {
+      "line": 820,
+      "label": "C7 register read response",
+      "step": 2
+     },
+     {
+      "line": 821,
+      "label": "C8 write response",
+      "step": 3
+     },
+     {
+      "line": 818,
+      "label": "C5 debug-hist beat",
+      "step": 21
+     },
+     {
+      "line": 780,
+      "label": "C10 Fourier: record held while H0 decodes",
+      "step": 22
+     },
+     {
+      "line": 782,
+      "label": "C12 Fourier: H0 searching a Fourier record",
+      "step": 22
+     },
+     {
+      "line": 784,
+      "label": "C14 Fourier: result pushed into the result FIFO",
+      "step": 23
+     },
+     {
+      "line": 781,
+      "label": "C11 Fourier: first beat held by the Fourier gate alone",
+      "step": 36
+     },
+     {
+      "line": 819,
+      "label": "C6 last beat of a debug-hist burst",
+      "step": 36
+     },
+     {
+      "line": 783,
+      "label": "C13 Fourier: >= 3 pixels in flight",
+      "step": 37
+     },
+     {
+      "line": 812,
+      "label": "C1 first depth beat",
+      "step": 58
+     },
+     {
+      "line": 822,
+      "label": "C9 stalled depth after a hist burst",
+      "step": 58
+     },
+     {
+      "line": 817,
+      "label": "C4 depth beat with TUSER (SOF)",
+      "step": 58
+     },
+     {
+      "line": 816,
+      "label": "C3 depth beat with TLAST (EOL)",
+      "step": 58
+     }
+    ]
+   },
+   {
+    "task": "bmc_abc_f",
+    "status": "PASS",
+    "wall_s": 563.0,
+    "limit_s": 5400,
+    "what": "FOURIER_P = 1, COATES_P = 1: bounded, abc bmc3, depth 72 (steps 0-71: past the first depth beat at step 69 with both optional units); PROTO + INV + FRAMING + FOURIER, single reset",
+    "depth": 72,
+    "abc_frames_clean": 72,
+    "abc_last_frame_at_s": 554.23
+   },
+   {
+    "task": "prove_x4",
+    "status": "PASS",
+    "wall_s": 3.0,
+    "limit_s": 300,
+    "what": "BPC_P = 4, TOP2_P = 1, COATES_P = 0 (hist_unit4 + peak_unit4): unbounded, k-induction, smtbmc --unroll z3; PROTO + INV (peak_unit4 output FIFO), data path cut, reset free",
+    "depth": 4,
+    "bmc_steps_checked": 4,
+    "induction_steps_tried": 2,
+    "method": "k-induction"
+   },
+   {
+    "task": "prove_t2",
+    "status": "PASS",
+    "wall_s": 3.6,
+    "limit_s": 300,
+    "what": "BPC_P = 1, TOP2_P = 1, COATES_P = 1 (hist_unit + coates_unit + scan_gb14 + peak_unit4): unbounded, k-induction, smtbmc --unroll z3; PROTO + INV, data path cut, reset free",
+    "depth": 4,
+    "bmc_steps_checked": 4,
+    "induction_steps_tried": 2,
+    "method": "k-induction"
+   },
+   {
+    "task": "bmc_abc_x4",
+    "status": "PASS",
+    "wall_s": 111.1,
+    "limit_s": 3600,
+    "what": "BPC_P = 4, TOP2_P = 1: bounded, abc bmc3, depth 46 (steps 0-45: first depth beat at step 35, the C17 / C19 witnesses at 40 / 42; the per-frame time doubles beyond frame 46: 300 s at 47, 550 s at 48); PROTO + INV + FRAMING with the top-2 model (second word iff the pixel's CTRL.bit2, TUSER on the primary, TLAST on the pixel's last word), single reset",
+    "depth": 46,
+    "abc_frames_clean": 46,
+    "abc_last_frame_at_s": 105.94
+   },
+   {
+    "task": "bmc_abc_t2",
+    "status": "PASS",
+    "wall_s": 462.8,
+    "limit_s": 3600,
+    "what": "BPC_P = 1, TOP2_P = 1, COATES_P = 1: bounded, abc bmc3, depth 80 (steps 0-79; the per-frame time grows past ~150 s from frame 75); PROTO + INV + FRAMING with the top-2 model, single reset",
+    "depth": 80,
+    "abc_frames_clean": 80,
+    "abc_last_frame_at_s": 454.63
+   },
+   {
+    "task": "cover_x4",
+    "status": "PASS",
+    "wall_s": 54.2,
+    "limit_s": 1800,
+    "what": "BPC_P = 4, TOP2_P = 1: reachability of C1, C3-C9, smtbmc --unroll z3, single reset",
+    "depth": 40,
+    "covers_reached": [
+     {
+      "line": 820,
+      "label": "C7 register read response",
+      "step": 2
+     },
+     {
+      "line": 821,
+      "label": "C8 write response",
+      "step": 3
+     },
+     {
+      "line": 818,
+      "label": "C5 debug-hist beat",
+      "step": 9
+     },
+     {
+      "line": 819,
+      "label": "C6 last beat of a debug-hist burst",
+      "step": 27
+     },
+     {
+      "line": 817,
+      "label": "C4 depth beat with TUSER (SOF)",
+      "step": 35
+     },
+     {
+      "line": 812,
+      "label": "C1 first depth beat",
+      "step": 35
+     },
+     {
+      "line": 822,
+      "label": "C9 stalled depth after a hist burst",
+      "step": 35
+     },
+     {
+      "line": 816,
+      "label": "C3 depth beat with TLAST (EOL)",
+      "step": 36
+     }
+    ]
+   },
+   {
+    "task": "reach_t2a_x4",
+    "status": "PASS",
+    "wall_s": 5.6,
+    "limit_s": 1800,
+    "what": "BPC_P = 4, TOP2_P = 1: witness search (abc bmc3, negated cover asserted) for C17, a second (top-2) word with TLAST",
+    "depth": 60,
+    "abc_frames_clean": 41,
+    "abc_last_frame_at_s": 1.3,
+    "sby_status": "FAIL",
+    "covers_reached": [
+     {
+      "line": 835,
+      "label": "C17 top-2 second word with TLAST",
+      "step": 40
+     }
+    ],
+    "note": "sby FAIL of the negated cover = reachability witness (trace.vcd)"
+   },
+   {
+    "task": "reach_t2b_x4",
+    "status": "PASS",
+    "wall_s": 6.5,
+    "limit_s": 1800,
+    "what": "BPC_P = 4, TOP2_P = 1: witness search (abc bmc3) for C19, the next pixel's primary word after a second word (third depth beat)",
+    "depth": 60,
+    "abc_frames_clean": 43,
+    "abc_last_frame_at_s": 1.89,
+    "sby_status": "FAIL",
+    "covers_reached": [
+     {
+      "line": 839,
+      "label": "C19 top-2: next pixel's primary after a second word",
+      "step": 42
+     }
+    ],
+    "note": "sby FAIL of the negated cover = reachability witness (trace.vcd)"
+   },
+   {
+    "task": "reach_t2c_t2",
+    "status": "PASS",
+    "wall_s": 12.6,
+    "limit_s": 3600,
+    "what": "BPC_P = 1, TOP2_P = 1, COATES_P = 1: witness search (abc bmc3, negated cover asserted) for C16, the first second (top-2) word of that build (shows that bmc_abc_t2's depth covers it)",
+    "depth": 86,
+    "abc_frames_clean": 73,
+    "abc_last_frame_at_s": 6.53,
+    "sby_status": "FAIL",
+    "covers_reached": [
+     {
+      "line": 844,
+      "label": "C16 top-2 second word (BPC_P = 1, COATES_P = 1)",
+      "step": 72
+     }
+    ],
+    "note": "sby FAIL of the negated cover = reachability witness (trace.vcd)"
+   }
+  ],
+  "passed": 25,
+  "failed": 0,
+  "unknown": 0
+ },
+ "equiv_nocoates": {
+  "task": "equiv_nocoates",
+  "status": "PASS",
+  "wall_s": 58.1,
+  "proven": 5024,
+  "unproven": 0,
+  "reference": "formal/ref_pre_coates (commit f03d328)",
+  "LOG2B_P": 4,
+  "method": "yosys equiv_make + equiv_simple -seq 5 + equiv_induct -seq 5, equiv_status -assert",
+  "generated_unix": 1796718638.8166323,
+  "required_ok": true
+ },
+ "equiv_nofourier": {
+  "task": "equiv_nofourier",
+  "status": "PASS",
+  "configs": [
+   {
+    "LOG2B_P": 4,
+    "COATES_P": 1,
+    "FOURIER_P": 0,
+    "status": "PASS",
+    "proven": 6345,
+    "unproven": 0,
+    "wall_s": 116.9,
+    "log": "reports/formal_equiv_fourier.log"
+   },
+   {
+    "LOG2B_P": 4,
+    "COATES_P": 0,
+    "FOURIER_P": 0,
+    "status": "PASS",
+    "proven": 5304,
+    "unproven": 0,
+    "wall_s": 61.1,
+    "log": "reports/formal_equiv_fourier_c0.log"
+   }
+  ],
+  "proven": 11649,
+  "unproven": 0,
+  "reference": "formal/ref_pre_fourier (commit 3a45055, v1.1)",
+  "limitation": "LOG2B_P = 4 only (LOG2B_P = 10 not attempted: 2 x 1024 x 16 banks as flip-flops)",
+  "method": "yosys equiv_make + equiv_simple -seq 5 + equiv_induct -seq 5, equiv_status -assert",
+  "negative_control": "not run (set EQUIV_NEGATIVE=1)",
+  "generated_unix": 1796718820.0286655,
+  "required_ok": true
+ },
+ "equiv_notop2": {
+  "task": "equiv_notop2",
+  "status": "PASS",
+  "configs": [
+   {
+    "LOG2B_P": 4,
+    "COATES_P": 1,
+    "FOURIER_P": 0,
+    "BPC_P": 1,
+    "TOP2_P": 0,
+    "status": "PASS",
+    "proven": 6387,
+    "unproven": 0,
+    "wall_s": 107.2,
+    "log": "reports/formal_equiv_top2.log"
+   },
+   {
+    "LOG2B_P": 4,
+    "COATES_P": 0,
+    "FOURIER_P": 0,
+    "BPC_P": 1,
+    "TOP2_P": 0,
+    "status": "PASS",
+    "proven": 5346,
+    "unproven": 0,
+    "wall_s": 56.4,
+    "log": "reports/formal_equiv_top2_c0.log"
+   }
+  ],
+  "proven": 11733,
+  "unproven": 0,
+  "reference": "formal/ref_pre_top2 (commit 5fb1589, v1.2)",
+  "limitation": "LOG2B_P = 4 and FOURIER_P = 0 only (LOG2B_P = 10 not attempted: 2 x 1024 x 16 banks as flip-flops; FOURIER_P = 1 not re-proven: simulated, F1)",
+  "method": "yosys equiv_make + equiv_simple -seq 5 + equiv_induct -seq 5, equiv_status -assert",
+  "negative_control": "not run (set EQUIV_NEGATIVE=1)",
+  "generated_unix": 1796718985.784187,
+  "required_ok": true
+ },
+ "hist_unit4_mutants": {
+  "mutants": {
+   "h1_off": {
+    "status": "FAIL",
+    "killed": true,
+    "wall_s": 18.2
+   },
+   "h2_off": {
+    "status": "FAIL",
+    "killed": true,
+    "wall_s": 20.7
+   },
+   "h1_no_bank": {
+    "status": "FAIL",
+    "killed": true,
+    "wall_s": 17.8
+   },
+   "h2_no_bank": {
+    "status": "FAIL",
+    "killed": true,
+    "wall_s": 21.0
+   },
+   "no_drain": {
+    "status": "FAIL",
+    "killed": true,
+    "wall_s": 15.2
+   }
+  },
+  "killed": 5,
+  "total": 5,
+  "required_ok": true,
+  "generated_unix": 1796717397.4748833
+ }
+}

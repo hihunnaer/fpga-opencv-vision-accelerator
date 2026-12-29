@@ -1,0 +1,186 @@
+ccl:
+  cover_percentage: 68.49
+  coverage: 50
+  size: 73
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+ccl.cfg:
+  cover_percentage: 100.0
+  coverage: 5
+  size: 5
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+ccl.cfg.mode:
+  at_least: 1
+  bins:_hits:
+    mask_mode: 109
+    min_area: 211
+    morph: 181
+    thresh_pol0: 203
+    thresh_pol1: 88
+  cover_percentage: 100.0
+  coverage: 5
+  size: 5
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame:
+  cover_percentage: 81.25
+  coverage: 39
+  size: 48
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+ccl.frame.backpressure:
+  at_least: 1
+  bins:_hits:
+    high: 138
+    low: 141
+    none: 121
+  cover_percentage: 100.0
+  coverage: 3
+  size: 3
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame.blobs:
+  at_least: 1
+  bins:_hits:
+    '0': 124
+    '1': 120
+    11-100: 55
+    2-10: 96
+    '>100': 5
+  cover_percentage: 100.0
+  coverage: 5
+  size: 5
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame.border:
+  at_least: 1
+  bins:_hits:
+    none: 127
+    some: 273
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame.chain_depth:
+  at_least: 1
+  bins:_hits:
+    '0': 197
+    '1': 175
+    '2': 28
+    '3': 0
+    '>=4': 0
+  cover_percentage: 60.0
+  coverage: 3
+  size: 5
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame.depth_x_bp:
+  at_least: 1
+  bins:_hits:
+    ('0', 'high'): 70
+    ('0', 'low'): 78
+    ('0', 'none'): 49
+    ('1', 'high'): 58
+    ('1', 'low'): 55
+    ('1', 'none'): 62
+    ('2', 'high'): 10
+    ('2', 'low'): 8
+    ('2', 'none'): 10
+    ('3', 'high'): 0
+    ('3', 'low'): 0
+    ('3', 'none'): 0
+    ('>=4', 'high'): 0
+    ('>=4', 'low'): 0
+    ('>=4', 'none'): 0
+  cover_percentage: 60.0
+  coverage: 9
+  size: 15
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+ccl.frame.label_occupancy:
+  at_least: 1
+  bins:_hits:
+    d0: 303
+    d1: 36
+    d2: 23
+    d3: 16
+    d4: 7
+    d5: 8
+    d6: 2
+    d7: 2
+    d8: 2
+    d9: 1
+    overflow: 0
+  cover_percentage: 90.91
+  coverage: 10
+  size: 11
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame.merges_row_max:
+  at_least: 1
+  bins:_hits:
+    '0': 165
+    '1': 78
+    2-3: 80
+    '>=4': 77
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.frame.size:
+  at_least: 1
+  bins:_hits:
+    max: 13
+    min: 21
+    odd: 284
+  cover_percentage: 100.0
+  coverage: 3
+  size: 3
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.framing:
+  cover_percentage: 0.0
+  coverage: 0
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+ccl.framing.kind:
+  at_least: 1
+  bins:_hits:
+    early_eol: 0
+    late_eol: 0
+    mid_sof: 0
+    stray: 0
+  cover_percentage: 0.0
+  coverage: 0
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+ccl.regs:
+  cover_percentage: 37.5
+  coverage: 6
+  size: 16
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+ccl.regs.access:
+  at_least: 1
+  bins:_hits:
+    rd_BLOB_COUNT: 401
+    rd_FRAME_COUNT: 401
+    rd_HEIGHT: 0
+    rd_LABELS_USED: 401
+    rd_MASK_MODE: 0
+    rd_MIN_AREA: 0
+    rd_MORPH_EN: 0
+    rd_POLARITY: 0
+    rd_STALL_CYCLES: 401
+    rd_STATUS: 401
+    rd_THRESH: 0
+    rd_VERSION: 0
+    rd_WIDTH: 0
+    rd_unmapped: 0
+    w1c_status: 81
+    wr_ro_ignored: 0
+  cover_percentage: 37.5
+  coverage: 6
+  size: 16
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1

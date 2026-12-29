@@ -1,0 +1,15 @@
+{
+ "cases": 56,
+ "windows": 552110,
+ "mismatches": 0,
+ "stage_limits": [
+  1,
+  2,
+  3,
+  5,
+  9,
+  15,
+  24
+ ],
+ "images": 8
+}

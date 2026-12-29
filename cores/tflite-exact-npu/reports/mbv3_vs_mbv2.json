@@ -1,0 +1,39 @@
+{
+ "MobileNetV2-0.35": {
+  "total": 584508,
+  "macs": 10659248,
+  "util": 0.28494178009539645,
+  "dram": 1938096,
+  "by_kind": {
+   "stem 3x3": 42747,
+   "depthwise 3x3": 271730,
+   "1x1": 239577,
+   "ADD": 22732,
+   "MEAN": 6036,
+   "classifier": 1686
+  },
+  "descriptors": 598,
+  "dma": 441,
+  "layers": 64
+ },
+ "MobileNetV3-Small-0.75": {
+  "total": 684990,
+  "macs": 8375600,
+  "util": 0.19105205915414825,
+  "dram": 2496480,
+  "by_kind": {
+   "stem 3x3": 42727,
+   "HARD_SWISH / tables": 46837,
+   "depthwise 3x3": 51870,
+   "MEAN": 38357,
+   "1x1": 303326,
+   "SE scale MUL": 33769,
+   "ADD": 20558,
+   "depthwise 5x5": 146137,
+   "classifier": 1409
+  },
+  "descriptors": 691,
+  "dma": 510,
+  "layers": 107
+ }
+}

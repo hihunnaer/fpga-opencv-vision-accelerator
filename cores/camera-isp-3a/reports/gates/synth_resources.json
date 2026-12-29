@@ -1,0 +1,54 @@
+{
+ "gate": "synth_resources",
+ "passed": true,
+ "metrics": {
+  "full_design": {
+   "LUT4": 7422,
+   "FF": 7158,
+   "CCU2C": 1591,
+   "PFUMX": 1362,
+   "L6MUX21": 288,
+   "DP16KD": 30,
+   "MULT18X18D": 20,
+   "LUT-RAM (DPR16X4)": 128
+  },
+  "expected_dp16kd": 30,
+  "lut4_limit": 20000,
+  "per_stage_dp16kd": {
+   "frame_guard": 0,
+   "blc": 0,
+   "lsc": 0,
+   "win5": 8,
+   "dpc": 0,
+   "awb_stats": 0,
+   "wb": 0,
+   "demosaic": 0,
+   "ccm": 0,
+   "gamma": 12,
+   "csc": 0,
+   "ae_hist": 2,
+   "af_stats": 0,
+   "skid_buffer": 0,
+   "axil_regs": 0
+  },
+  "latches_full": 0,
+  "latches_stages": 0,
+  "unknown_cells": [],
+  "missing_stage_results": [],
+  "checks": {
+   "dp16kd_total": true,
+   "dp16kd_per_stage": true,
+   "lut4_below_limit": true,
+   "lut_ram_only_af": true,
+   "no_latches": true,
+   "only_mapped_cells": true
+  },
+  "spec_estimate": {
+   "LUT4": "6-10k",
+   "MULT18X18D": "10-15",
+   "DP16KD": "~30"
+  }
+ },
+ "note": "LUT4 7422, FF 7158, DP16KD 30/30 expected, MULT18X18D 20, latches 0",
+ "time": "2026-12-22T12:33:18"
+}

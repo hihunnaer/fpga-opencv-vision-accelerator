@@ -1,0 +1,12 @@
+date: 2026-12-22T12:05Z
+Yosys 0.33 (git sha1 2584903a060)
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+"nextpnr-ecp5" -- Next Generation Place and Route (Version 0.6-3build5)
+ecppack (prjtrellis): 1.4-2build4
+Z3 version 4.8.12 - 64 bit
+sby: yosys-0.33 (yosys-0.33 tag)
+python 3.13.18 numpy 2.5.5 opencv 5.1.0 skimage 0.26.0 sklearn 1.9.1 cocotb 2.1.0 scipy 1.18.1 matplotlib 3.11.2
+colour-demosaicing     0.2.7
+yowasp-yosys           0.71.0.0.post1285
+Infinite-ISP commit: c620b32adaa77566735143341bdf197797b238e1

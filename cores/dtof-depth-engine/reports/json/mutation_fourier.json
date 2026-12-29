@@ -1,0 +1,50 @@
+{
+ "mutants": {
+  "first_ok_no_pending": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 4 failed (0.3 s)"
+  },
+  "first_ok_ignores_h0": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 4 failed (0.4 s)"
+  },
+  "no_inflight_limit": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 2 passed, 1 failed (16.6 s)"
+  },
+  "inflight_dec_push": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 2 passed, 1 failed (16.4 s)"
+  },
+  "no_rec_hold": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 3 failed (41.3 s)"
+  },
+  "mv_direct_ignores_busy": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 4 failed (0.3 s)"
+  },
+  "rec_cfg_not_kept": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 3 failed (0.4 s)"
+  },
+  "acc_no_restart": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 3 failed (0.4 s)"
+  },
+  "cfg_every_beat": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 3 failed (26.8 s)"
+  },
+  "mr_v_no_reset": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 2 passed, 1 failed (36.7 s)"
+  },
+  "batch_no_drain": {
+   "detected": true,
+   "summary": "fourier_unit cocotb: 0 passed, 3 failed (4.5 s)"
+  }
+ },
+ "killed": 11,
+ "total": 11
+}

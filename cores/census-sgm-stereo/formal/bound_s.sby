@@ -1,0 +1,46 @@
+# bound_s: S adder of sgm_core fits in 8 bits (see bound_s_wrap.sv / README.md)
+#   ok      required (smtbmc z3 k-induction)
+#   ok_pdr  required (abc pdr)
+#   neg   sanity mutation (assert S <= 251): must FAIL
+[tasks]
+ok smt
+ok_pdr
+neg smt
+
+[options]
+ok: mode prove
+ok_pdr: mode prove
+# bmc, not prove: in prove mode the induction engine also fails and races the base case for the status
+neg: mode bmc
+smt: depth 2
+
+[engines]
+smt: smtbmc z3
+ok_pdr: abc pdr
+
+[script]
+ok: read -formal -I. sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv bound_s_wrap.sv
+ok_pdr: read -formal -I. sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv bound_s_wrap.sv
+neg: read -formal -I. -DNEG_S sdp_ram.sv sdp_banked.sv min_tree.sv argmin_tree.sv cost_unit.sv path_h.sv path_diag.sv post_wta.sv sgm_core.sv bound_s_wrap.sv
+prep -top bound_s_wrap
+# the four path instances become free 6-bit outputs (their bound is proven elsewhere)
+cutpoint */u_tl */u_t */u_tr */hpath.u_h
+flatten
+connect -set probe_S u_core.S
+opt_clean
+smt: techmap
+smt: aigmap
+smt: opt -fast
+
+[files]
+../rtl/sgm_step.svh
+../rtl/sdp_ram.sv
+../rtl/sdp_banked.sv
+../rtl/min_tree.sv
+../rtl/argmin_tree.sv
+../rtl/cost_unit.sv
+../rtl/path_h.sv
+../rtl/path_diag.sv
+../rtl/post_wta.sv
+../rtl/sgm_core.sv
+bound_s_wrap.sv

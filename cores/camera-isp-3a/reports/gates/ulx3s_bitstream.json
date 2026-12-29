@@ -1,0 +1,16 @@
+{
+ "gate": "ulx3s_bitstream",
+ "passed": true,
+ "metrics": {
+  "fmax_per_clock": {
+   "$glbnet$clk_pixel": 45.77,
+   "$glbnet$clk_shift": 253.68
+  },
+  "bitstream_sha256": "08363ecd24c4b48cb09caa9adada518f309722156d5aee08d65aa492bf4cc269",
+  "nextpnr_warnings": 0,
+  "bitstream_bytes": 424524,
+  "hardware_tested": false
+ },
+ "note": "ULX3S DVI demo P&R met (pixel 25 MHz, shift 125 MHz, Fmax 45.8, 253.7 MHz, 0 nextpnr warnings); bitstream generated - NOT tested on hardware",
+ "time": "2026-12-22T12:55:51"
+}

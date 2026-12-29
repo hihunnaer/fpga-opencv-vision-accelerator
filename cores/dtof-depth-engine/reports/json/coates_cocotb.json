@@ -1,0 +1,18 @@
+{
+ "block": "coates_unit",
+ "simulator": "icarus",
+ "passed": 2,
+ "failed": 0,
+ "sim_assert_errors": 0,
+ "tests": [
+  {
+   "name": "test_full_speed",
+   "status": "pass"
+  },
+  {
+   "name": "test_gaps_and_backpressure",
+   "status": "pass"
+  }
+ ],
+ "wall_s": 3.4
+}

@@ -1,0 +1,80 @@
+# v2.3 proofs P1 / P2: sd_in_stage, the AXI4-Stream input stage + protocol checker (contract §4.2), in the
+# grey-scale configuration (PXW 8) and in the PCB configuration (PXW 16, TDATA = {test, ref}) -- before
+# v2.3 the input stage had no formal proof at all (docs/formal.md §5).
+#   lanes        P2: sd_in_stage #(16) == two sd_in_stage #(8), one per byte lane (fv_in_stage_lanes.sv),
+#                all inputs free, frame size free: unbounded (abc pdr)
+#   bmc_p16      P1: sd_in_stage #(16) vs the beat-level reference of contract §4.2 (fv_in_stage.sv):
+#                free source incl. every protocol error, frame size 2..3 x 1..3, bmc depth 30
+#   bmc_p8       P1 for PXW 8 (every other top), depth 30
+#   bmc_p16_w3h3 P1, PXW 16, 3x3 frames only (both counters wrap, errors in rows 1/2), depth 36        (slow)
+#   reach_k      P1 witnesses (FV_REACH, EXPECTED FAIL = witness found): 0 a dropped 3x2 frame closes,
+#                1 a second clean frame closes, 2 SOF inside an open frame, 3 counters checked after 3 errors
+#   mut_*        one-line mutants of sd_in_stage (build/formal/mut/, run_formal.sh): EXPECTED FAIL
+# No z3 replay of the ABC traces (aigsmt none): yosys-smtbmc/z3 grew past 7 GB replaying 6-step traces of this
+# design, so the FAIL / REACH status comes from abc bmc3 alone and no failing source line is reported.
+# Every task has a solver time limit (option timeout; run_formal.sh adds an outer limit).
+[tasks]
+lanes lnp ln
+bmc_p16 ref p16 bmc
+bmc_p8 ref p8 bmc
+bmc_p16_w3h3 ref p16 w3h3 bmc long
+reach_0 rch p16 reach
+reach_1 rch p16 reach
+reach_2 rch p16 reach
+reach_3 rch p16 reach
+mut_pxw_last ref p16 mut
+mut_pxw_last_lanes ln mut
+mut_missing_eol ref p16 mut
+mut_fill_value ref p16 mut
+mut_midsof_drop ref p16 mut
+mut_junk_count ref p16 mut
+mut_skid_overrun ref p16 mut
+mut_tready_reset ref p16 mut
+
+[options]
+~long: timeout 2400
+long: timeout 10800
+aigsmt none
+lnp: mode prove
+bmc: mode bmc
+bmc_p16: depth 30
+bmc_p8: depth 30
+bmc_p16_w3h3: depth 36
+reach: mode bmc
+reach: depth 30
+mut: mode bmc
+mut: depth 30
+
+[engines]
+lnp: abc pdr
+bmc: abc bmc3
+reach: abc bmc3
+mut: abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_in_stage.sv
+ref: read -formal fv_in_stage.sv
+rch: read -formal -DFV_REACH fv_in_stage.sv
+ln: read -formal fv_in_stage_lanes.sv
+p16: chparam -set PXW 16 fv_in_stage
+p8: chparam -set PXW 8 fv_in_stage
+w3h3: chparam -set FIX_W 3 -set FIX_H 3 fv_in_stage
+reach_0: chparam -set REACH 0 fv_in_stage
+reach_1: chparam -set REACH 1 fv_in_stage
+reach_2: chparam -set REACH 2 fv_in_stage
+reach_3: chparam -set REACH 3 fv_in_stage
+~ln: prep -top fv_in_stage
+ln: prep -top fv_in_stage_lanes
+
+[files]
+~mut: sd_in_stage.sv ../rtl/sd_in_stage.sv
+mut_pxw_last: sd_in_stage.sv ../build/formal/mut/sd_in_stage_pxw_last.sv
+mut_pxw_last_lanes: sd_in_stage.sv ../build/formal/mut/sd_in_stage_pxw_last.sv
+mut_missing_eol: sd_in_stage.sv ../build/formal/mut/sd_in_stage_missing_eol.sv
+mut_fill_value: sd_in_stage.sv ../build/formal/mut/sd_in_stage_fill_value.sv
+mut_midsof_drop: sd_in_stage.sv ../build/formal/mut/sd_in_stage_midsof_drop.sv
+mut_junk_count: sd_in_stage.sv ../build/formal/mut/sd_in_stage_junk_count.sv
+mut_skid_overrun: sd_in_stage.sv ../build/formal/mut/sd_in_stage_skid_overrun.sv
+mut_tready_reset: sd_in_stage.sv ../build/formal/mut/sd_in_stage_tready_reset.sv
+fv_in_stage.sv
+fv_in_stage_lanes.sv

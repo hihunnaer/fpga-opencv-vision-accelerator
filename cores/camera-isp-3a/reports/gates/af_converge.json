@@ -1,0 +1,51 @@
+{
+ "gate": "af_converge",
+ "passed": true,
+ "metrics": {
+  "scenes": 60,
+  "within_1": 60,
+  "rate": 1.0,
+  "exact": 57,
+  "error_histogram": {
+   "-1": 1,
+   "0": 57,
+   "1": 2
+  },
+  "frames_histogram": {
+   "8": 2,
+   "9": 6,
+   "10": 9,
+   "11": 8,
+   "12": 9,
+   "13": 10,
+   "14": 7,
+   "15": 7,
+   "16": 1,
+   "17": 1
+  },
+  "frames_mean": 12.03,
+  "frames_median": 12.0,
+  "frames_p95": 15.0,
+  "frames_max": 17,
+  "per_plane": {
+   "near": 20,
+   "mid": 20,
+   "far": 20
+  },
+  "lens": {
+   "n_pos": 33,
+   "d_inf": 0.1,
+   "d_near": 3.5,
+   "k_blur_px_per_diopter": 9.0
+  },
+  "failures": [],
+  "heldout": {
+   "scenes": 150,
+   "within_1": 146,
+   "rate": 0.9733,
+   "note": "scene/start seeds disjoint from the tuning set (firmware constants fixed before)"
+  }
+ },
+ "note": "AF hill climb within +-1 of the true best lens_pos on 60/60 synthetic scenes; held-out set 146/150 (57 exact); frames mean 12.03, median 12, p95 15, max 17",
+ "time": "2026-12-22T12:26:04"
+}

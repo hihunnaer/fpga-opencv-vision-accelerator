@@ -1,0 +1,1305 @@
+{
+ "images": 100,
+ "distinct_logit_rows": 100,
+ "distinct_logit_fraction": 1.0,
+ "min_distinct_int8_per_tensor": 88,
+ "ops": 108,
+ "passes": true,
+ "layers": [
+  {
+   "op_index": 0,
+   "op": "CONV_2D",
+   "tensor": 112,
+   "shape": [
+    1,
+    48,
+    48,
+    16
+   ],
+   "distinct_int8": 191
+  },
+  {
+   "op_index": 1,
+   "op": "HARD_SWISH",
+   "tensor": 113,
+   "shape": [
+    1,
+    48,
+    48,
+    16
+   ],
+   "distinct_int8": 102
+  },
+  {
+   "op_index": 2,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 114,
+   "shape": [
+    1,
+    24,
+    24,
+    16
+   ],
+   "distinct_int8": 150
+  },
+  {
+   "op_index": 3,
+   "op": "MEAN",
+   "tensor": 115,
+   "shape": [
+    1,
+    1,
+    1,
+    16
+   ],
+   "distinct_int8": 125
+  },
+  {
+   "op_index": 4,
+   "op": "CONV_2D",
+   "tensor": 116,
+   "shape": [
+    1,
+    1,
+    1,
+    8
+   ],
+   "distinct_int8": 93
+  },
+  {
+   "op_index": 5,
+   "op": "CONV_2D",
+   "tensor": 117,
+   "shape": [
+    1,
+    1,
+    1,
+    16
+   ],
+   "distinct_int8": 109
+  },
+  {
+   "op_index": 6,
+   "op": "MUL",
+   "tensor": 118,
+   "shape": [
+    1,
+    1,
+    1,
+    16
+   ],
+   "distinct_int8": 109
+  },
+  {
+   "op_index": 7,
+   "op": "MUL",
+   "tensor": 119,
+   "shape": [
+    1,
+    24,
+    24,
+    16
+   ],
+   "distinct_int8": 153
+  },
+  {
+   "op_index": 8,
+   "op": "CONV_2D",
+   "tensor": 120,
+   "shape": [
+    1,
+    24,
+    24,
+    16
+   ],
+   "distinct_int8": 196
+  },
+  {
+   "op_index": 9,
+   "op": "CONV_2D",
+   "tensor": 121,
+   "shape": [
+    1,
+    24,
+    24,
+    72
+   ],
+   "distinct_int8": 179
+  },
+  {
+   "op_index": 10,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 122,
+   "shape": [
+    1,
+    12,
+    12,
+    72
+   ],
+   "distinct_int8": 178
+  },
+  {
+   "op_index": 11,
+   "op": "CONV_2D",
+   "tensor": 123,
+   "shape": [
+    1,
+    12,
+    12,
+    24
+   ],
+   "distinct_int8": 210
+  },
+  {
+   "op_index": 12,
+   "op": "CONV_2D",
+   "tensor": 124,
+   "shape": [
+    1,
+    12,
+    12,
+    88
+   ],
+   "distinct_int8": 210
+  },
+  {
+   "op_index": 13,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 125,
+   "shape": [
+    1,
+    12,
+    12,
+    88
+   ],
+   "distinct_int8": 156
+  },
+  {
+   "op_index": 14,
+   "op": "CONV_2D",
+   "tensor": 126,
+   "shape": [
+    1,
+    12,
+    12,
+    24
+   ],
+   "distinct_int8": 132
+  },
+  {
+   "op_index": 15,
+   "op": "ADD",
+   "tensor": 127,
+   "shape": [
+    1,
+    12,
+    12,
+    24
+   ],
+   "distinct_int8": 206
+  },
+  {
+   "op_index": 16,
+   "op": "CONV_2D",
+   "tensor": 128,
+   "shape": [
+    1,
+    12,
+    12,
+    96
+   ],
+   "distinct_int8": 205
+  },
+  {
+   "op_index": 17,
+   "op": "HARD_SWISH",
+   "tensor": 129,
+   "shape": [
+    1,
+    12,
+    12,
+    96
+   ],
+   "distinct_int8": 117
+  },
+  {
+   "op_index": 18,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 130,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 200
+  },
+  {
+   "op_index": 19,
+   "op": "HARD_SWISH",
+   "tensor": 131,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 109
+  },
+  {
+   "op_index": 20,
+   "op": "MEAN",
+   "tensor": 132,
+   "shape": [
+    1,
+    1,
+    1,
+    96
+   ],
+   "distinct_int8": 178
+  },
+  {
+   "op_index": 21,
+   "op": "CONV_2D",
+   "tensor": 133,
+   "shape": [
+    1,
+    1,
+    1,
+    24
+   ],
+   "distinct_int8": 128
+  },
+  {
+   "op_index": 22,
+   "op": "CONV_2D",
+   "tensor": 134,
+   "shape": [
+    1,
+    1,
+    1,
+    96
+   ],
+   "distinct_int8": 247
+  },
+  {
+   "op_index": 23,
+   "op": "MUL",
+   "tensor": 135,
+   "shape": [
+    1,
+    1,
+    1,
+    96
+   ],
+   "distinct_int8": 247
+  },
+  {
+   "op_index": 24,
+   "op": "MUL",
+   "tensor": 136,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 160
+  },
+  {
+   "op_index": 25,
+   "op": "CONV_2D",
+   "tensor": 137,
+   "shape": [
+    1,
+    6,
+    6,
+    32
+   ],
+   "distinct_int8": 207
+  },
+  {
+   "op_index": 26,
+   "op": "CONV_2D",
+   "tensor": 138,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 213
+  },
+  {
+   "op_index": 27,
+   "op": "HARD_SWISH",
+   "tensor": 139,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 118
+  },
+  {
+   "op_index": 28,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 140,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 193
+  },
+  {
+   "op_index": 29,
+   "op": "HARD_SWISH",
+   "tensor": 141,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 108
+  },
+  {
+   "op_index": 30,
+   "op": "MEAN",
+   "tensor": 142,
+   "shape": [
+    1,
+    1,
+    1,
+    192
+   ],
+   "distinct_int8": 137
+  },
+  {
+   "op_index": 31,
+   "op": "CONV_2D",
+   "tensor": 143,
+   "shape": [
+    1,
+    1,
+    1,
+    48
+   ],
+   "distinct_int8": 186
+  },
+  {
+   "op_index": 32,
+   "op": "CONV_2D",
+   "tensor": 144,
+   "shape": [
+    1,
+    1,
+    1,
+    192
+   ],
+   "distinct_int8": 240
+  },
+  {
+   "op_index": 33,
+   "op": "MUL",
+   "tensor": 145,
+   "shape": [
+    1,
+    1,
+    1,
+    192
+   ],
+   "distinct_int8": 240
+  },
+  {
+   "op_index": 34,
+   "op": "MUL",
+   "tensor": 146,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 168
+  },
+  {
+   "op_index": 35,
+   "op": "CONV_2D",
+   "tensor": 147,
+   "shape": [
+    1,
+    6,
+    6,
+    32
+   ],
+   "distinct_int8": 120
+  },
+  {
+   "op_index": 36,
+   "op": "ADD",
+   "tensor": 148,
+   "shape": [
+    1,
+    6,
+    6,
+    32
+   ],
+   "distinct_int8": 214
+  },
+  {
+   "op_index": 37,
+   "op": "CONV_2D",
+   "tensor": 149,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 212
+  },
+  {
+   "op_index": 38,
+   "op": "HARD_SWISH",
+   "tensor": 150,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 121
+  },
+  {
+   "op_index": 39,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 151,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 193
+  },
+  {
+   "op_index": 40,
+   "op": "HARD_SWISH",
+   "tensor": 152,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 105
+  },
+  {
+   "op_index": 41,
+   "op": "MEAN",
+   "tensor": 153,
+   "shape": [
+    1,
+    1,
+    1,
+    192
+   ],
+   "distinct_int8": 110
+  },
+  {
+   "op_index": 42,
+   "op": "CONV_2D",
+   "tensor": 154,
+   "shape": [
+    1,
+    1,
+    1,
+    48
+   ],
+   "distinct_int8": 192
+  },
+  {
+   "op_index": 43,
+   "op": "CONV_2D",
+   "tensor": 155,
+   "shape": [
+    1,
+    1,
+    1,
+    192
+   ],
+   "distinct_int8": 254
+  },
+  {
+   "op_index": 44,
+   "op": "MUL",
+   "tensor": 156,
+   "shape": [
+    1,
+    1,
+    1,
+    192
+   ],
+   "distinct_int8": 254
+  },
+  {
+   "op_index": 45,
+   "op": "MUL",
+   "tensor": 157,
+   "shape": [
+    1,
+    6,
+    6,
+    192
+   ],
+   "distinct_int8": 137
+  },
+  {
+   "op_index": 46,
+   "op": "CONV_2D",
+   "tensor": 158,
+   "shape": [
+    1,
+    6,
+    6,
+    32
+   ],
+   "distinct_int8": 97
+  },
+  {
+   "op_index": 47,
+   "op": "ADD",
+   "tensor": 159,
+   "shape": [
+    1,
+    6,
+    6,
+    32
+   ],
+   "distinct_int8": 207
+  },
+  {
+   "op_index": 48,
+   "op": "CONV_2D",
+   "tensor": 160,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 203
+  },
+  {
+   "op_index": 49,
+   "op": "HARD_SWISH",
+   "tensor": 161,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 114
+  },
+  {
+   "op_index": 50,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 162,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 178
+  },
+  {
+   "op_index": 51,
+   "op": "HARD_SWISH",
+   "tensor": 163,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 98
+  },
+  {
+   "op_index": 52,
+   "op": "MEAN",
+   "tensor": 164,
+   "shape": [
+    1,
+    1,
+    1,
+    96
+   ],
+   "distinct_int8": 121
+  },
+  {
+   "op_index": 53,
+   "op": "CONV_2D",
+   "tensor": 165,
+   "shape": [
+    1,
+    1,
+    1,
+    24
+   ],
+   "distinct_int8": 204
+  },
+  {
+   "op_index": 54,
+   "op": "CONV_2D",
+   "tensor": 166,
+   "shape": [
+    1,
+    1,
+    1,
+    96
+   ],
+   "distinct_int8": 148
+  },
+  {
+   "op_index": 55,
+   "op": "MUL",
+   "tensor": 167,
+   "shape": [
+    1,
+    1,
+    1,
+    96
+   ],
+   "distinct_int8": 148
+  },
+  {
+   "op_index": 56,
+   "op": "MUL",
+   "tensor": 168,
+   "shape": [
+    1,
+    6,
+    6,
+    96
+   ],
+   "distinct_int8": 189
+  },
+  {
+   "op_index": 57,
+   "op": "CONV_2D",
+   "tensor": 169,
+   "shape": [
+    1,
+    6,
+    6,
+    40
+   ],
+   "distinct_int8": 209
+  },
+  {
+   "op_index": 58,
+   "op": "CONV_2D",
+   "tensor": 170,
+   "shape": [
+    1,
+    6,
+    6,
+    120
+   ],
+   "distinct_int8": 219
+  },
+  {
+   "op_index": 59,
+   "op": "HARD_SWISH",
+   "tensor": 171,
+   "shape": [
+    1,
+    6,
+    6,
+    120
+   ],
+   "distinct_int8": 129
+  },
+  {
+   "op_index": 60,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 172,
+   "shape": [
+    1,
+    6,
+    6,
+    120
+   ],
+   "distinct_int8": 234
+  },
+  {
+   "op_index": 61,
+   "op": "HARD_SWISH",
+   "tensor": 173,
+   "shape": [
+    1,
+    6,
+    6,
+    120
+   ],
+   "distinct_int8": 144
+  },
+  {
+   "op_index": 62,
+   "op": "MEAN",
+   "tensor": 174,
+   "shape": [
+    1,
+    1,
+    1,
+    120
+   ],
+   "distinct_int8": 120
+  },
+  {
+   "op_index": 63,
+   "op": "CONV_2D",
+   "tensor": 175,
+   "shape": [
+    1,
+    1,
+    1,
+    32
+   ],
+   "distinct_int8": 163
+  },
+  {
+   "op_index": 64,
+   "op": "CONV_2D",
+   "tensor": 176,
+   "shape": [
+    1,
+    1,
+    1,
+    120
+   ],
+   "distinct_int8": 151
+  },
+  {
+   "op_index": 65,
+   "op": "MUL",
+   "tensor": 177,
+   "shape": [
+    1,
+    1,
+    1,
+    120
+   ],
+   "distinct_int8": 151
+  },
+  {
+   "op_index": 66,
+   "op": "MUL",
+   "tensor": 178,
+   "shape": [
+    1,
+    6,
+    6,
+    120
+   ],
+   "distinct_int8": 208
+  },
+  {
+   "op_index": 67,
+   "op": "CONV_2D",
+   "tensor": 179,
+   "shape": [
+    1,
+    6,
+    6,
+    40
+   ],
+   "distinct_int8": 143
+  },
+  {
+   "op_index": 68,
+   "op": "ADD",
+   "tensor": 180,
+   "shape": [
+    1,
+    6,
+    6,
+    40
+   ],
+   "distinct_int8": 221
+  },
+  {
+   "op_index": 69,
+   "op": "CONV_2D",
+   "tensor": 181,
+   "shape": [
+    1,
+    6,
+    6,
+    240
+   ],
+   "distinct_int8": 216
+  },
+  {
+   "op_index": 70,
+   "op": "HARD_SWISH",
+   "tensor": 182,
+   "shape": [
+    1,
+    6,
+    6,
+    240
+   ],
+   "distinct_int8": 127
+  },
+  {
+   "op_index": 71,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 183,
+   "shape": [
+    1,
+    3,
+    3,
+    240
+   ],
+   "distinct_int8": 187
+  },
+  {
+   "op_index": 72,
+   "op": "HARD_SWISH",
+   "tensor": 184,
+   "shape": [
+    1,
+    3,
+    3,
+    240
+   ],
+   "distinct_int8": 109
+  },
+  {
+   "op_index": 73,
+   "op": "MEAN",
+   "tensor": 185,
+   "shape": [
+    1,
+    1,
+    1,
+    240
+   ],
+   "distinct_int8": 171
+  },
+  {
+   "op_index": 74,
+   "op": "CONV_2D",
+   "tensor": 186,
+   "shape": [
+    1,
+    1,
+    1,
+    64
+   ],
+   "distinct_int8": 180
+  },
+  {
+   "op_index": 75,
+   "op": "CONV_2D",
+   "tensor": 187,
+   "shape": [
+    1,
+    1,
+    1,
+    240
+   ],
+   "distinct_int8": 256
+  },
+  {
+   "op_index": 76,
+   "op": "MUL",
+   "tensor": 188,
+   "shape": [
+    1,
+    1,
+    1,
+    240
+   ],
+   "distinct_int8": 256
+  },
+  {
+   "op_index": 77,
+   "op": "MUL",
+   "tensor": 189,
+   "shape": [
+    1,
+    3,
+    3,
+    240
+   ],
+   "distinct_int8": 169
+  },
+  {
+   "op_index": 78,
+   "op": "CONV_2D",
+   "tensor": 190,
+   "shape": [
+    1,
+    3,
+    3,
+    72
+   ],
+   "distinct_int8": 178
+  },
+  {
+   "op_index": 79,
+   "op": "CONV_2D",
+   "tensor": 191,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 198
+  },
+  {
+   "op_index": 80,
+   "op": "HARD_SWISH",
+   "tensor": 192,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 118
+  },
+  {
+   "op_index": 81,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 193,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 192
+  },
+  {
+   "op_index": 82,
+   "op": "HARD_SWISH",
+   "tensor": 194,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 120
+  },
+  {
+   "op_index": 83,
+   "op": "MEAN",
+   "tensor": 195,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 174
+  },
+  {
+   "op_index": 84,
+   "op": "CONV_2D",
+   "tensor": 196,
+   "shape": [
+    1,
+    1,
+    1,
+    112
+   ],
+   "distinct_int8": 127
+  },
+  {
+   "op_index": 85,
+   "op": "CONV_2D",
+   "tensor": 197,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 256
+  },
+  {
+   "op_index": 86,
+   "op": "MUL",
+   "tensor": 198,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 256
+  },
+  {
+   "op_index": 87,
+   "op": "MUL",
+   "tensor": 199,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 151
+  },
+  {
+   "op_index": 88,
+   "op": "CONV_2D",
+   "tensor": 200,
+   "shape": [
+    1,
+    3,
+    3,
+    72
+   ],
+   "distinct_int8": 148
+  },
+  {
+   "op_index": 89,
+   "op": "ADD",
+   "tensor": 201,
+   "shape": [
+    1,
+    3,
+    3,
+    72
+   ],
+   "distinct_int8": 173
+  },
+  {
+   "op_index": 90,
+   "op": "CONV_2D",
+   "tensor": 202,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 234
+  },
+  {
+   "op_index": 91,
+   "op": "HARD_SWISH",
+   "tensor": 203,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 129
+  },
+  {
+   "op_index": 92,
+   "op": "DEPTHWISE_CONV_2D",
+   "tensor": 204,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 188
+  },
+  {
+   "op_index": 93,
+   "op": "HARD_SWISH",
+   "tensor": 205,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 114
+  },
+  {
+   "op_index": 94,
+   "op": "MEAN",
+   "tensor": 206,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 142
+  },
+  {
+   "op_index": 95,
+   "op": "CONV_2D",
+   "tensor": 207,
+   "shape": [
+    1,
+    1,
+    1,
+    112
+   ],
+   "distinct_int8": 109
+  },
+  {
+   "op_index": 96,
+   "op": "CONV_2D",
+   "tensor": 208,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 253
+  },
+  {
+   "op_index": 97,
+   "op": "MUL",
+   "tensor": 209,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 253
+  },
+  {
+   "op_index": 98,
+   "op": "MUL",
+   "tensor": 210,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 139
+  },
+  {
+   "op_index": 99,
+   "op": "CONV_2D",
+   "tensor": 211,
+   "shape": [
+    1,
+    3,
+    3,
+    72
+   ],
+   "distinct_int8": 122
+  },
+  {
+   "op_index": 100,
+   "op": "ADD",
+   "tensor": 212,
+   "shape": [
+    1,
+    3,
+    3,
+    72
+   ],
+   "distinct_int8": 187
+  },
+  {
+   "op_index": 101,
+   "op": "CONV_2D",
+   "tensor": 213,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 206
+  },
+  {
+   "op_index": 102,
+   "op": "HARD_SWISH",
+   "tensor": 214,
+   "shape": [
+    1,
+    3,
+    3,
+    432
+   ],
+   "distinct_int8": 100
+  },
+  {
+   "op_index": 103,
+   "op": "MEAN",
+   "tensor": 215,
+   "shape": [
+    1,
+    1,
+    1,
+    432
+   ],
+   "distinct_int8": 193
+  },
+  {
+   "op_index": 104,
+   "op": "CONV_2D",
+   "tensor": 216,
+   "shape": [
+    1,
+    1,
+    1,
+    1024
+   ],
+   "distinct_int8": 168
+  },
+  {
+   "op_index": 105,
+   "op": "HARD_SWISH",
+   "tensor": 217,
+   "shape": [
+    1,
+    1,
+    1,
+    1024
+   ],
+   "distinct_int8": 88
+  },
+  {
+   "op_index": 106,
+   "op": "CONV_2D",
+   "tensor": 218,
+   "shape": [
+    1,
+    1,
+    1,
+    4
+   ],
+   "distinct_int8": 130
+  },
+  {
+   "op_index": 107,
+   "op": "RESHAPE",
+   "tensor": 219,
+   "shape": [
+    1,
+    4
+   ],
+   "distinct_int8": 130
+  }
+ ],
+ "output_scale": 0.21663933992385864
+}

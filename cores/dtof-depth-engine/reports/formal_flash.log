@@ -1,0 +1,39 @@
+==== prove_glue4: {"task": "prove_glue4", "status": "PASS", "wall_s": 1.0, "fail_step": null, "abc_frames": null}
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] summary: engine_0 did not produce any traces
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] summary: successful proof by k-induction.
+SBY  7:48:43 [<repo>/formal/flash_prove_glue4] DONE (PASS, rc=0)
+==== prove_glue3: {"task": "prove_glue3", "status": "PASS", "wall_s": 0.8, "fail_step": null, "abc_frames": null}
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] summary: engine_0 did not produce any traces
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] summary: successful proof by k-induction.
+SBY  7:48:42 [<repo>/formal/flash_prove_glue3] DONE (PASS, rc=0)
+==== bmc_lanes: {"task": "bmc_lanes", "status": "PASS", "wall_s": 291.9, "fail_step": null, "abc_frames": 62}
+SBY  7:53:33 [<repo>/formal/flash_bmc_lanes] summary: Elapsed clock time [H:MM:SS (secs)]: 0:04:51 (291)
+SBY  7:53:33 [<repo>/formal/flash_bmc_lanes] summary: Elapsed process time [H:MM:SS (secs)]: 0:04:50 (290)
+SBY  7:53:33 [<repo>/formal/flash_bmc_lanes] summary: engine_0 (abc bmc3) returned PASS
+SBY  7:53:33 [<repo>/formal/flash_bmc_lanes] summary: engine_0 did not produce any traces
+SBY  7:53:33 [<repo>/formal/flash_bmc_lanes] DONE (PASS, rc=0)
+==== reach_lanes: {"task": "reach_lanes", "status": "FAIL", "wall_s": 220.6, "fail_step": 58, "abc_frames": 59}
+SBY  7:52:22 [<repo>/formal/flash_reach_lanes] summary: Elapsed clock time [H:MM:SS (secs)]: 0:03:40 (220)
+SBY  7:52:22 [<repo>/formal/flash_reach_lanes] summary: Elapsed process time [H:MM:SS (secs)]: 0:03:39 (219)
+SBY  7:52:22 [<repo>/formal/flash_reach_lanes] summary: engine_0 (abc bmc3) returned FAIL
+SBY  7:52:22 [<repo>/formal/flash_reach_lanes] summary: counterexample trace: <repo>/formal/flash_reach_lanes/engine_0/trace.vcd
+SBY  7:52:22 [<repo>/formal/flash_reach_lanes] summary:   failed assertion flash_fv.$assert$flash_fv.sv:209$8854 at flash_fv.sv:209.33-209.87 in step 58
+SBY  7:52:22 [<repo>/formal/flash_reach_lanes] DONE (FAIL, rc=2)
+==== mutant join_off: FAIL
+==== mutant valid_l0: FAIL
+==== mutant in_swap: FAIL
+==== mutant last_l0: FAIL
+==== mutant out_rev: FAIL
+==== mutant user_rev: FAIL
+==== mutant tlast_rev: FAIL
+==== mutant hready_sw: FAIL
+==== mutant rsel_live: FAIL
+==== mutant rsel_l0: FAIL

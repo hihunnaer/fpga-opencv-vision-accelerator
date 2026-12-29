@@ -1,0 +1,402 @@
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:      6234/83640     7%
+Info:         logic LUTs:   4324/83640     5%
+Info:         carry LUTs:   1718/83640     2%
+Info:           RAM LUTs:    128/10455     1%
+Info:          RAMW LUTs:     64/20910     0%
+
+Info:      Total DFFs:      4428/83640     5%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     1221 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0x9bf48a40
+
+Info: Annotating ports with timing budgets for target frequency 75.00 MHz
+Info: Checksum: 0xbef58211
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:   199/  365    54%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:    17/  208     8%
+Info: 	          MULT18X18D:    13/  156     8%
+Info: 	              ALU54B:     0/   78     0%
+Info: 	             EHXPLLL:     0/    4     0%
+Info: 	             EXTREFB:     0/    2     0%
+Info: 	                DCUA:     0/    2     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  224     0%
+Info: 	            SIOLOGIC:     0/  141     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:  4428/83640     5%
+Info: 	        TRELLIS_COMB:  6658/83640     7%
+Info: 	        TRELLIS_RAMW:    32/10455     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 6769 cells, random placement wirelen = 801469.
+Info:     at initial placer iter 0, wirelen = 23140
+Info:     at initial placer iter 1, wirelen = 18847
+Info:     at initial placer iter 2, wirelen = 17866
+Info:     at initial placer iter 3, wirelen = 17532
+Info: Running main analytical placer, max placement attempts per cell = 16097138.
+Info:     at iteration #1, type ALL: wirelen solved = 17332, spread = 122888, legal = 125557; time = 0.26s
+Info:     at iteration #2, type ALL: wirelen solved = 24353, spread = 90266, legal = 96408; time = 0.34s
+Info:     at iteration #3, type ALL: wirelen solved = 27948, spread = 76501, legal = 83469; time = 0.33s
+Info:     at iteration #4, type ALL: wirelen solved = 29810, spread = 68931, legal = 79142; time = 0.32s
+Info:     at iteration #5, type ALL: wirelen solved = 31661, spread = 67334, legal = 73349; time = 0.27s
+Info:     at iteration #6, type ALL: wirelen solved = 33117, spread = 66079, legal = 73578; time = 0.23s
+Info:     at iteration #7, type ALL: wirelen solved = 33775, spread = 65992, legal = 72196; time = 0.22s
+Info:     at iteration #8, type ALL: wirelen solved = 34429, spread = 63775, legal = 69636; time = 0.24s
+Info:     at iteration #9, type ALL: wirelen solved = 35040, spread = 61642, legal = 67637; time = 0.27s
+Info:     at iteration #10, type ALL: wirelen solved = 36292, spread = 58728, legal = 65012; time = 0.23s
+Info:     at iteration #11, type ALL: wirelen solved = 37048, spread = 57873, legal = 66854; time = 0.23s
+Info:     at iteration #12, type ALL: wirelen solved = 37352, spread = 58895, legal = 66534; time = 0.22s
+Info:     at iteration #13, type ALL: wirelen solved = 38149, spread = 58893, legal = 66258; time = 0.23s
+Info:     at iteration #14, type ALL: wirelen solved = 38701, spread = 60879, legal = 68422; time = 0.21s
+Info:     at iteration #15, type ALL: wirelen solved = 38453, spread = 57931, legal = 65917; time = 0.24s
+Info: HeAP Placer Time: 6.18s
+Info:   of which solving equations: 3.60s
+Info:   of which spreading cells: 0.57s
+Info:   of which strict legalisation: 0.30s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1775, wirelen = 65012
+Info:   at iteration #5: temp = 0.000000, timing cost = 716, wirelen = 54665
+Info:   at iteration #10: temp = 0.000000, timing cost = 1780, wirelen = 52398
+Info:   at iteration #15: temp = 0.000000, timing cost = 1094, wirelen = 50777
+Info:   at iteration #20: temp = 0.000000, timing cost = 1319, wirelen = 50238
+Info:   at iteration #22: temp = 0.000000, timing cost = 1034, wirelen = 50147 
+Info: SA placement time 20.12s
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 63.54 MHz (FAIL at 75.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 24.46 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 18.28 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 24 endpoint(s)
+Info:          + represents [1,24) endpoint(s)
+Info: [-11131,  -9945) |*+
+Info: [ -9945,  -8759) |****+
+Info: [ -8759,  -7573) |*+
+Info: [ -7573,  -6387) |+
+Info: [ -6387,  -5201) |*+
+Info: [ -5201,  -4015) |*******+
+Info: [ -4015,  -2829) |*******************+
+Info: [ -2829,  -1643) |****************************+
+Info: [ -1643,   -457) |********************************+
+Info: [  -457,    729) |***************************************+
+Info: [   729,   1915) |************************************+
+Info: [  1915,   3101) |*******************************+
+Info: [  3101,   4287) |******************************+
+Info: [  4287,   5473) |**************************************+
+Info: [  5473,   6659) |************************************************************ 
+Info: [  6659,   7845) |******************************************************+
+Info: [  7845,   9031) |******************************************+
+Info: [  9031,  10217) |************************************+
+Info: [ 10217,  11403) |****************************************+
+Info: [ 11403,  12589) |**************************************************+
+Info: Checksum: 0x83fe3390
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 0
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 31975 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      227        772 |  227   772 |     31355|       0.84       0.84|
+Info:       2000 |      473       1526 |  246   754 |     30734|       0.20       1.04|
+Info:       3000 |      667       2332 |  194   806 |     30247|       0.23       1.28|
+Info:       4000 |      874       3125 |  207   793 |     29829|       0.21       1.49|
+Info:       5000 |     1046       3953 |  172   828 |     29323|       0.19       1.68|
+Info:       6000 |     1285       4714 |  239   761 |     28740|       0.25       1.93|
+Info:       7000 |     1486       5513 |  201   799 |     28103|       0.27       2.20|
+Info:       8000 |     1714       6285 |  228   772 |     27441|       0.22       2.42|
+Info:       9000 |     1926       7073 |  212   788 |     26817|       0.21       2.63|
+Info:      10000 |     2210       7789 |  284   716 |     26297|       0.20       2.83|
+Info:      11000 |     2525       8474 |  315   685 |     25727|       0.19       3.02|
+Info:      12000 |     2823       9176 |  298   702 |     25215|       0.22       3.24|
+Info:      13000 |     3031       9968 |  208   792 |     24535|       0.19       3.43|
+Info:      14000 |     3320      10679 |  289   711 |     23974|       0.20       3.63|
+Info:      15000 |     3566      11433 |  246   754 |     23440|       0.20       3.83|
+Info:      16000 |     3884      12115 |  318   682 |     22848|       0.19       4.02|
+Info:      17000 |     4240      12759 |  356   644 |     22379|       0.25       4.27|
+Info:      18000 |     4539      13460 |  299   701 |     21867|       0.17       4.43|
+Info:      19000 |     4884      14115 |  345   655 |     21368|       0.22       4.65|
+Info:      20000 |     5209      14790 |  325   675 |     20823|       0.22       4.88|
+Info:      21000 |     5593      15406 |  384   616 |     20446|       0.24       5.12|
+Info:      22000 |     5906      16091 |  313   685 |     19919|       0.22       5.34|
+Info:      23000 |     6260      16735 |  354   644 |     19410|       0.22       5.56|
+Info:      24000 |     6647      17344 |  387   609 |     18982|       0.21       5.77|
+Info:      25000 |     7090      17891 |  443   547 |     18540|       0.21       5.98|
+Info:      26000 |     7504      18458 |  414   567 |     18141|       0.30       6.28|
+Info:      27000 |     7930      18996 |  426   538 |     17700|       0.21       6.49|
+Info:      28000 |     8396      19500 |  466   504 |     17415|       0.26       6.75|
+Info:      29000 |     8794      20056 |  398   556 |     16974|       0.23       6.99|
+Info:      30000 |     9167      20635 |  373   579 |     16522|       0.21       7.19|
+Info:      31000 |     9522      21182 |  355   547 |     16025|       0.21       7.41|
+Info:      32000 |     9895      21738 |  373   556 |     15604|       0.26       7.66|
+Info:      33000 |    10272      22275 |  377   537 |     15091|       0.20       7.87|
+Info:      34000 |    10641      22879 |  369   604 |     14874|       0.31       8.18|
+Info:      35000 |    11117      23335 |  476   456 |     14522|       0.31       8.48|
+Info:      36000 |    11533      23855 |  416   520 |     14061|       0.28       8.76|
+Info:      37000 |    12026      24339 |  493   484 |     13751|       0.33       9.09|
+Info:      38000 |    12539      24810 |  513   471 |     13424|       0.38       9.48|
+Info:      39000 |    12970      25329 |  431   519 |     13062|       0.30       9.78|
+Info:      40000 |    13354      25903 |  384   574 |     12839|       0.27      10.05|
+Info:      41000 |    13764      26426 |  410   523 |     12374|       0.32      10.37|
+Info:      42000 |    14202      26912 |  438   486 |     11993|       0.33      10.70|
+Info:      43000 |    14704      27396 |  502   484 |     11670|       0.39      11.09|
+Info:      44000 |    15141      27909 |  437   513 |     11268|       0.25      11.34|
+Info:      45000 |    15530      28482 |  389   573 |     10766|       0.23      11.57|
+Info:      46000 |    15943      29001 |  413   519 |     10315|       0.26      11.83|
+Info:      47000 |    16361      29535 |  418   534 |      9855|       0.27      12.10|
+Info:      48000 |    16812      30058 |  451   523 |      9640|       0.41      12.50|
+Info:      49000 |    17352      30502 |  540   444 |      9440|       0.41      12.91|
+Info:      50000 |    17749      31059 |  397   557 |      8959|       0.28      13.19|
+Info:      51000 |    18106      31652 |  357   593 |      8436|       0.32      13.51|
+Info:      52000 |    18449      32288 |  343   636 |      7850|       0.26      13.77|
+Info:      53000 |    18908      32795 |  459   507 |      7558|       0.38      14.15|
+Info:      54000 |    19215      33405 |  307   610 |      7026|       0.30      14.45|
+Info:      55000 |    19560      34027 |  345   622 |      6486|       0.26      14.71|
+Info:      56000 |    19887      34678 |  327   651 |      5941|       0.31      15.03|
+Info:      57000 |    20292      35255 |  405   577 |      5555|       0.40      15.42|
+Info:      58000 |    20721      35811 |  429   556 |      5251|       0.35      15.77|
+Info:      59000 |    21025      36503 |  304   692 |      4883|       0.28      16.04|
+Info:      60000 |    21358      37170 |  333   667 |      4316|       0.27      16.31|
+Info:      61000 |    21811      37703 |  453   533 |      4024|       0.34      16.65|
+Info:      62000 |    22259      38219 |  448   516 |      3635|       0.41      17.07|
+Info:      63000 |    22657      38789 |  398   570 |      3230|       0.45      17.51|
+Info:      64000 |    23038      39367 |  381   578 |      2781|       0.50      18.02|
+Info:      65000 |    23378      39989 |  340   622 |      2310|       0.61      18.63|
+Info:      66000 |    23824      40517 |  446   528 |      1971|       0.52      19.15|
+Info:      67000 |    24312      41011 |  488   494 |      1829|       0.57      19.72|
+Info:      68000 |    24789      41519 |  477   508 |      1614|       0.68      20.41|
+Info:      69000 |    25101      42164 |  312   645 |      1053|       0.61      21.02|
+Info:      70000 |    25560      42683 |  459   519 |       763|       0.61      21.63|
+Info:      71000 |    26006      43221 |  446   538 |       448|       0.59      22.22|
+Info:      71996 |    26335      43861 |  329   640 |         0|       0.69      22.91|
+Info: Routing complete.
+Info: Router1 time 22.91s
+Info: Checksum: 0xcfbd458d
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_core.u_loq_TRELLIS_FF_Q_141.Q
+Info:  1.6  2.2    Net u_core.u_loq[96] budget 0.000000 ns (59,18) -> (58,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:138.27-138.32
+Info:  0.4  2.6  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB0.FCO
+Info:  0.0  2.6    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_FCI_INT budget 0.000000 ns (58,15) -> (58,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB1.FCI
+Info:  0.0  2.6  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_6$CCU2_COMB1.FCO
+Info:  0.0  2.6    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[1] budget 0.000000 ns (58,15) -> (58,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.7  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB0.FCO
+Info:  0.0  2.7    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_FCI_INT budget 0.000000 ns (58,15) -> (58,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCI
+Info:  0.0  2.7  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0  2.7    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[3] budget 0.000000 ns (58,15) -> (58,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.7  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  2.7    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (58,15) -> (58,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  2.7  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  2.7    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[5] budget 0.000000 ns (58,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.8  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[7] budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.9  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  2.9    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  2.9  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  2.9    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[9] budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.0  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB0.FCO
+Info:  0.0  3.0    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_FCI_INT budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB1.FCI
+Info:  0.0  3.0  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_5$CCU2_COMB1.FCO
+Info:  0.0  3.0    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[11] budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.0  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB0.FCO
+Info:  0.0  3.0    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_FCI_INT budget 0.000000 ns (59,15) -> (59,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB1.FCI
+Info:  0.0  3.0  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_4$CCU2_COMB1.FCO
+Info:  0.0  3.0    Net $nextpnr_CCU2C_72$CIN budget 0.000000 ns (59,15) -> (60,15)
+Info:                Sink $nextpnr_CCU2C_72$CCU2_COMB0.FCI
+Info:  0.4  3.5  Source $nextpnr_CCU2C_72$CCU2_COMB0.F
+Info:  0.8  4.3    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[13] budget 0.000000 ns (60,15) -> (60,15)
+Info:                Sink $nextpnr_CCU2C_72$CCU2_COMB1.A
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4  4.7  Source $nextpnr_CCU2C_72$CCU2_COMB1.FCO
+Info:  0.0  4.7    Net $nextpnr_CCU2C_72$COUT budget 0.000000 ns (60,15) -> (60,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:  0.1  4.8  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  4.8    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT budget 0.000000 ns (60,15) -> (60,15)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  4.8  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  4.8    Net $nextpnr_CCU2C_73$CIN budget 0.000000 ns (60,15) -> (60,15)
+Info:                Sink $nextpnr_CCU2C_73$CCU2_COMB0.FCI
+Info:  0.4  5.2  Source $nextpnr_CCU2C_73$CCU2_COMB0.F
+Info:  0.7  5.9    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z_D[15] budget 2.343000 ns (60,15) -> (60,14)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z.D
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/v2/cca_link_core.sv:100.32-100.83
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.2  6.2  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C_LUT4_Z.F
+Info:  0.9  7.0    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z_C[1] budget 2.343000 ns (60,14) -> (60,16)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.3  Source u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C_LUT4_Z.F
+Info:  1.1  8.4    Net u_core.u_ft.wd_LUT4_Z_33_A_LUT4_Z_1_C[2] budget 1.561000 ns (60,16) -> (57,14)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_30_A_LUT4_Z_1.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.6  Source u_core.u_ft.wd_LUT4_Z_30_A_LUT4_Z_1.F
+Info:  0.7  9.3    Net u_core.u_ft.wd_LUT4_Z_30_A[0] budget 1.561000 ns (57,14) -> (59,14)
+Info:                Sink u_core.u_ft.wd_LUT4_Z_30.A
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.5  Source u_core.u_ft.wd_LUT4_Z_30.F
+Info:  1.5 11.0    Net u_core.ft_wd[99] budget 1.561000 ns (59,14) -> (60,22)
+Info:                Sink u_core.u_ft.mem.0.5.DIA9
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:124.74-129.70
+Info:                  rtl/sdp_ram.sv:12.27-12.29
+Info:                  rtl/v2/cca_link_core.sv:124.44-125.90
+Info:  0.2 11.2  Setup u_core.u_ft.mem.0.5.DIA9
+Info: 4.0 ns logic, 7.2 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source s_axil_awaddr[4]$tr_io.O
+Info:  7.5  7.5    Net s_axil_awaddr[4]$TRELLIS_IO_IN budget 2.284000 ns (96,95) -> (30,31)
+Info:                Sink u_regs.aw_hold_LUT4_D.C
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:59.109-64.147
+Info:                  rtl/v2/rimg_regs.sv:14.25-14.38
+Info:  0.2  7.7  Source u_regs.aw_hold_LUT4_D.F
+Info:  1.1  8.9    Net u_regs.aw_hold_LUT4_D_Z[3] budget 2.340000 ns (30,31) -> (29,30)
+Info:                Sink u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_Z_D_LUT4_Z.B
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.1  Source u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_Z_D_LUT4_Z.F
+Info:  1.2 10.3    Net u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_Z_D[3] budget 2.340000 ns (29,30) -> (29,27)
+Info:                Sink u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_Z.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.5  Source u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_Z.F
+Info:  1.9 12.4    Net u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D[3] budget 2.340000 ns (29,27) -> (34,17)
+Info:                Sink u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D.D
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.6  Source u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D.F
+Info:  0.8 13.4    Net u_regs.reg_tan_TRELLIS_FF_Q_CE_LUT4_Z_D_LUT4_D_Z budget 2.339000 ns (34,17) -> (34,15)
+Info:                Sink u_regs.reg_tan_TRELLIS_FF_Q_7.CE
+Info:  0.0 13.4  Setup u_regs.reg_tan_TRELLIS_FF_Q_7.CE
+Info: 0.9 ns logic, 12.4 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source u_regs.s_axil_bvalid_TRELLIS_FF_Q.Q
+Info:  1.6  2.1    Net s_axil_bvalid$TRELLIS_IO_OUT budget 3.025000 ns (27,20) -> (29,31)
+Info:                Sink s_axil_awready_LUT4_Z.C
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:59.109-64.147
+Info:                  rtl/v2/rimg_regs.sv:22.25-22.38
+Info:  0.2  2.4  Source s_axil_awready_LUT4_Z.F
+Info:  6.4  8.8    Net s_axil_awready$TRELLIS_IO_OUT budget 6.286000 ns (29,31) -> (126,44)
+Info:                Sink s_axil_awready$tr_io.I
+Info:                Defined in:
+Info:                  rtl/v2/rimg_top.sv:59.109-64.147
+Info:                  rtl/v2/rimg_regs.sv:16.25-16.39
+Info: 0.8 ns logic, 8.0 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 89.26 MHz (PASS at 75.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 13.39 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 8.77 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 29 endpoint(s)
+Info:          + represents [1,29) endpoint(s)
+Info: [   -61,    562) |*+
+Info: [   562,   1185) |**+
+Info: [  1185,   1808) |**+
+Info: [  1808,   2431) |+
+Info: [  2431,   3054) |**+
+Info: [  3054,   3677) |****+
+Info: [  3677,   4300) |*****+
+Info: [  4300,   4923) |********+
+Info: [  4923,   5546) |**************************+
+Info: [  5546,   6169) |********************************************************+
+Info: [  6169,   6792) |************************************************************ 
+Info: [  6792,   7415) |********************************************+
+Info: [  7415,   8038) |*********************************+
+Info: [  8038,   8661) |******************************+
+Info: [  8661,   9284) |******************************+
+Info: [  9284,   9907) |**********************************+
+Info: [  9907,  10530) |********************************+
+Info: [ 10530,  11153) |**********************+
+Info: [ 11153,  11776) |**************************************+
+Info: [ 11776,  12399) |**************************************+
+
+Info: Program finished normally.

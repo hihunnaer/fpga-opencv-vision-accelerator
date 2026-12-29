@@ -1,0 +1,38 @@
+{
+ "mutants": {
+  "no_credit": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 1 passed, 3 failed (1.2 s)"
+  },
+  "no_flush_wait": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 0 passed, 4 failed (0.3 s)"
+  },
+  "pop_ignores_ready": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 1 passed, 3 failed (0.8 s)"
+  },
+  "hs_always_ready": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 0 passed, 3 failed (47.3 s)"
+  },
+  "hs_cnt_stall": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 2 passed, 1 failed (1.5 s)"
+  },
+  "second_always": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 0 passed, 4 failed (0.4 s)"
+  },
+  "tuser_second": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 0 passed, 3 failed (2.0 s)"
+  },
+  "credit_one": {
+   "detected": true,
+   "summary": "peak_unit4 cocotb: 1 passed, 3 failed (2.1 s)"
+  }
+ },
+ "killed": 8,
+ "total": 8
+}

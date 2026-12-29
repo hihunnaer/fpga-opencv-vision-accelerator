@@ -1,0 +1,381 @@
+{
+ "lane_memories": [
+  {
+   "name": "hist_unit.mem0",
+   "src": "hist_unit.sv",
+   "depth": 1024,
+   "width": 16,
+   "bits": 16384,
+   "bram": true,
+   "ramb18": 1
+  },
+  {
+   "name": "hist_unit.mem1",
+   "src": "hist_unit.sv",
+   "depth": 1024,
+   "width": 16,
+   "bits": 16384,
+   "bram": true,
+   "ramb18": 1
+  },
+  {
+   "name": "coates_ln_rom.rom",
+   "src": "coates_ln_rom.sv",
+   "depth": 256,
+   "width": 25,
+   "bits": 6400,
+   "bram": true,
+   "ramb18": 1
+  },
+  {
+   "name": "coates_ln_rom.9289",
+   "src": "coates_ln_rom.sv",
+   "depth": 16,
+   "width": 20,
+   "bits": 320,
+   "bram": false,
+   "ramb18": 0
+  },
+  {
+   "name": "dtof_fifo.mem",
+   "src": "dtof_fifo.sv",
+   "depth": 8,
+   "width": 34,
+   "bits": 272,
+   "bram": false,
+   "ramb18": 0
+  },
+  {
+   "name": "dtof_fifo.mem",
+   "src": "dtof_fifo.sv",
+   "depth": 2,
+   "width": 17,
+   "bits": 34,
+   "bram": false,
+   "ramb18": 0
+  }
+ ],
+ "ramb18_per_lane_est": 3,
+ "runs": {
+  "8": {
+   "P": 8,
+   "synth_s": null,
+   "from_max": true,
+   "yosys": {
+    "DP16KD": 24,
+    "MULT18X18D": 56,
+    "LUT4": 15739,
+    "TRELLIS_FF": 22026,
+    "CCU2C": 4344
+   },
+   "LFE5U-85F": {
+    "rc": 0,
+    "seconds": null,
+    "fits": true,
+    "fmax_mhz": 61.06,
+    "util": {
+     "TRELLIS_COMB": [
+      26797,
+      83640
+     ],
+     "TRELLIS_FF": [
+      22026,
+      83640
+     ],
+     "DP16KD": [
+      24,
+      208
+     ],
+     "MULT18X18D": [
+      56,
+      156
+     ]
+    },
+    "source_date": "2026-12-07",
+    "source_log": "reports/pnr_logs/ecp5_85f_8_flash.log"
+   }
+  },
+  "16": {
+   "P": 16,
+   "synth_s": null,
+   "from_max": true,
+   "yosys": {
+    "DP16KD": 48,
+    "MULT18X18D": 112,
+    "LUT4": 29158,
+    "TRELLIS_FF": 43988,
+    "CCU2C": 8688
+   },
+   "LFE5U-85F": {
+    "rc": null,
+    "seconds": null,
+    "fits": false,
+    "fmax_mhz": null,
+    "util": {
+     "TRELLIS_COMB": [
+      51272,
+      83640
+     ],
+     "TRELLIS_FF": [
+      43988,
+      83640
+     ],
+     "DP16KD": [
+      48,
+      208
+     ],
+     "MULT18X18D": [
+      112,
+      156
+     ]
+    },
+    "source_date": "2026-12-07",
+    "source_log": "reports/pnr_logs/ecp5_85f_16_flash.log",
+    "note": "routing NOT completed: the run was stopped (container restart) with 3556 overused wires after 4260 s of router1"
+   }
+  },
+  "1": {
+   "P": 1,
+   "synth_s": 8.9,
+   "from_max": false,
+   "yosys": {
+    "DP16KD": 3,
+    "MULT18X18D": 7,
+    "LUT4": 2100,
+    "TRELLIS_FF": 2805,
+    "CCU2C": 543
+   },
+   "LFE5U-85F": {
+    "rc": 0,
+    "seconds": 16.8,
+    "fits": true,
+    "fmax_mhz": 91.21,
+    "source_date": "2026-12-08",
+    "source_log": "reports/pnr_logs/ecp5_85f_1_flash.log",
+    "util": {
+     "TRELLIS_COMB": [
+      3484,
+      83640
+     ],
+     "TRELLIS_FF": [
+      2805,
+      83640
+     ],
+     "DP16KD": [
+      3,
+      208
+     ],
+     "MULT18X18D": [
+      7,
+      156
+     ]
+    }
+   },
+   "LFE5U-25F": {
+    "rc": 0,
+    "seconds": 13.3,
+    "fits": true,
+    "fmax_mhz": 95.16,
+    "source_date": "2026-12-08",
+    "source_log": "reports/pnr_logs/ecp5_25f_1_flash.log",
+    "util": {
+     "TRELLIS_COMB": [
+      3484,
+      24288
+     ],
+     "TRELLIS_FF": [
+      2805,
+      24288
+     ],
+     "DP16KD": [
+      3,
+      56
+     ],
+     "MULT18X18D": [
+      7,
+      28
+     ]
+    }
+   }
+  },
+  "2": {
+   "P": 2,
+   "synth_s": 16.2,
+   "from_max": false,
+   "yosys": {
+    "DP16KD": 6,
+    "MULT18X18D": 14,
+    "LUT4": 4320,
+    "TRELLIS_FF": 5552,
+    "CCU2C": 1050
+   },
+   "LFE5U-85F": {
+    "rc": 0,
+    "seconds": 48.4,
+    "fits": true,
+    "fmax_mhz": 90.76,
+    "source_date": "2026-12-08",
+    "source_log": "reports/pnr_logs/ecp5_85f_2_flash.log",
+    "util": {
+     "TRELLIS_COMB": [
+      7006,
+      83640
+     ],
+     "TRELLIS_FF": [
+      5552,
+      83640
+     ],
+     "DP16KD": [
+      6,
+      208
+     ],
+     "MULT18X18D": [
+      14,
+      156
+     ]
+    }
+   },
+   "LFE5U-25F": {
+    "rc": 0,
+    "seconds": 92.3,
+    "fits": true,
+    "fmax_mhz": 89.9,
+    "source_date": "2026-12-08",
+    "source_log": "reports/pnr_logs/ecp5_25f_2_flash.log",
+    "util": {
+     "TRELLIS_COMB": [
+      7006,
+      24288
+     ],
+     "TRELLIS_FF": [
+      5552,
+      24288
+     ],
+     "DP16KD": [
+      6,
+      56
+     ],
+     "MULT18X18D": [
+      14,
+      28
+     ]
+    }
+   }
+  },
+  "4": {
+   "P": 4,
+   "synth_s": 34.1,
+   "from_max": false,
+   "yosys": {
+    "DP16KD": 12,
+    "MULT18X18D": 28,
+    "LUT4": 8546,
+    "TRELLIS_FF": 11044,
+    "CCU2C": 2172
+   },
+   "LFE5U-85F": {
+    "rc": 0,
+    "seconds": 114.7,
+    "fits": true,
+    "fmax_mhz": 82.23,
+    "source_date": "2026-12-08",
+    "source_log": "reports/pnr_logs/ecp5_85f_4_flash.log",
+    "util": {
+     "TRELLIS_COMB": [
+      14076,
+      83640
+     ],
+     "TRELLIS_FF": [
+      11044,
+      83640
+     ],
+     "DP16KD": [
+      12,
+      208
+     ],
+     "MULT18X18D": [
+      28,
+      156
+     ]
+    }
+   },
+   "LFE5U-25F": {
+    "rc": 0,
+    "seconds": 174.2,
+    "fits": true,
+    "fmax_mhz": 73.99,
+    "source_date": "2026-12-08",
+    "source_log": "reports/pnr_logs/ecp5_25f_4_flash.log",
+    "util": {
+     "TRELLIS_COMB": [
+      14076,
+      24288
+     ],
+     "TRELLIS_FF": [
+      11044,
+      24288
+     ],
+     "DP16KD": [
+      12,
+      56
+     ],
+     "MULT18X18D": [
+      28,
+      28
+     ]
+    }
+   }
+  }
+ },
+ "pixel_period_clk": {
+  "4": 261.29,
+  "2": 518.01,
+  "8": 132.98,
+  "1": 1031.5
+ },
+ "xc7z020_estimate": {
+  "ramb18_per_lane": 3,
+  "ramb36_per_lane": 1.5,
+  "pmax_bram": 93,
+  "pmax_dsp_at_least": 31,
+  "per_p": {
+   "1": {
+    "RAMB18": 3,
+    "RAMB36_sites": 2
+   },
+   "2": {
+    "RAMB18": 6,
+    "RAMB36_sites": 3
+   },
+   "4": {
+    "RAMB18": 12,
+    "RAMB36_sites": 6
+   },
+   "8": {
+    "RAMB18": 24,
+    "RAMB36_sites": 12
+   },
+   "16": {
+    "RAMB18": 48,
+    "RAMB36_sites": 24
+   }
+  }
+ },
+ "ecp5_pmax_by_counts": {
+  "LFE5U-25F": 4,
+  "LFE5U-85F": 22
+ },
+ "ecp5_ebr_only_pmax": {
+  "LFE5U-25F": 18,
+  "LFE5U-85F": 69
+ },
+ "ecp5_ebr_predicted_per_lane": 3,
+ "ecp5_ebr_prediction_matches": true,
+ "largest_p_routed_85f": 8,
+ "pixel_rate_mpx_s": {
+  "1": 0.0884,
+  "2": 0.1752,
+  "4": 0.3147,
+  "8": 0.4592
+ }
+}

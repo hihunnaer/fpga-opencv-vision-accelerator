@@ -1,0 +1,34 @@
+--- a/rtl/gamma.sv
++++ b/rtl/gamma.sv
+@@ -27,6 +27,8 @@
+     logic [23:0] lut_q;
+     logic [23:0] rd_b;
+     logic [1:0]  sel_r;
++    logic        v0;
++    logic [SBW-1:0] sb0;
+ 
+     genvar c;
+     generate
+@@ -45,18 +47,18 @@
+     endgenerate
+ 
+     always_ff @(posedge clk) begin
+-        if (rst)     out_valid <= 1'b0;
+-        else if (ce) out_valid <= in_valid;
++        if (rst)     begin v0 <= 1'b0; out_valid <= 1'b0; end
++        else if (ce) begin v0 <= in_valid; out_valid <= v0; end
+     end
+     always_ff @(posedge clk) begin
+         if (ce) begin
+-            out_sb <= in_sb;
++            sb0 <= in_sb; out_sb <= sb0;
++            out_rgb <= byp_r ? shr_r : lut_q;
+             byp_r  <= bypass;
+             shr_r  <= {in_rgb[35:28], in_rgb[23:16], in_rgb[11:4]};
+         end
+         sel_r <= lut_sel;
+     end
+-    assign out_rgb   = byp_r ? shr_r : lut_q;
+     assign lut_rdata = (sel_r == 2'd0) ? rd_b[23:16] : (sel_r == 2'd1) ? rd_b[15:8] : rd_b[7:0];
+ endmodule
+ 

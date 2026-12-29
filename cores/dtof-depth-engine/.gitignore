@@ -1,0 +1,45 @@
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build tree (data, Verilator objects, P&R outputs) and fetched tools (SymbiYosys is cloned by `make`)
+build/
+tools/
+obj_dir/
+sim_build/
+results.xml
+
+# Waveforms
+*.vcd
+*.fst
+*.fst.hier
+*.ghw
+
+# Bitstreams and P&R outputs written outside build/
+*.bit
+*.bin
+*.svf
+*.asc
+*.dcp
+*.xpr
+.Xil/
+vivado*.jou
+vivado*.log
+
+# SymbiYosys work directories (formal/<sby name>_<task>/)
+formal/hist_conservation_*/
+formal/dtof_streams_*/
+formal/ccl_blob_*/
+formal/flash_*/
+formal/.dtof_streams_run.sby
+
+# Clean-room runs, packaging, local logs
+cleanroom/
+run_all.log
+dist/
+*.zip
+
+# Local pre-upload check report (kept outside the published tree)
+/PUBLISH_CHECK.md

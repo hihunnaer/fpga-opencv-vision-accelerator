@@ -1,0 +1,361 @@
+{
+  "frames": 10368,
+  "markers": 10373,
+  "blobs": 1839973,
+  "mism_opencv": 0,
+  "mism_model": 0,
+  "stall_mismatch": 0,
+  "stall_compared": 10358,
+  "sva_or_harness_fail": 0,
+  "malformed_ok": 20,
+  "malformed": 20,
+  "overflow_frames": 0,
+  "max_peak_live": 768,
+  "max_peak_over_bound": 1.0,
+  "max_blobs_frame": 262144,
+  "recycled_allocs": 1881573,
+  "early_records": 1789758,
+  "by_tag": {
+    "rand64": {
+      "frames": 9000,
+      "blobs": 800966,
+      "bad": 0
+    },
+    "gray64": {
+      "frames": 1000,
+      "blobs": 10024,
+      "bad": 0
+    },
+    "vga": {
+      "frames": 200,
+      "blobs": 604077,
+      "bad": 0
+    },
+    "skimage:coins:morph0": {
+      "frames": 1,
+      "blobs": 96,
+      "bad": 0
+    },
+    "skimage:coins:morph1": {
+      "frames": 1,
+      "blobs": 35,
+      "bad": 0
+    },
+    "skimage:coins:minarea20": {
+      "frames": 1,
+      "blobs": 33,
+      "bad": 0
+    },
+    "skimage:hubble_deep_field:morph0": {
+      "frames": 1,
+      "blobs": 1531,
+      "bad": 0
+    },
+    "skimage:hubble_deep_field:morph1": {
+      "frames": 1,
+      "blobs": 359,
+      "bad": 0
+    },
+    "skimage:hubble_deep_field:minarea20": {
+      "frames": 1,
+      "blobs": 198,
+      "bad": 0
+    },
+    "skimage:cell:morph0": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "skimage:cell:morph1": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "skimage:cell:minarea20": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "skimage:microaneurysms:morph0": {
+      "frames": 1,
+      "blobs": 14,
+      "bad": 0
+    },
+    "skimage:microaneurysms:morph1": {
+      "frames": 1,
+      "blobs": 7,
+      "bad": 0
+    },
+    "skimage:microaneurysms:minarea20": {
+      "frames": 1,
+      "blobs": 6,
+      "bad": 0
+    },
+    "skimage:page:morph0": {
+      "frames": 1,
+      "blobs": 230,
+      "bad": 0
+    },
+    "skimage:page:morph1": {
+      "frames": 1,
+      "blobs": 88,
+      "bad": 0
+    },
+    "skimage:page:minarea20": {
+      "frames": 1,
+      "blobs": 34,
+      "bad": 0
+    },
+    "skimage:text:morph0": {
+      "frames": 1,
+      "blobs": 143,
+      "bad": 0
+    },
+    "skimage:text:morph1": {
+      "frames": 1,
+      "blobs": 103,
+      "bad": 0
+    },
+    "skimage:text:minarea20": {
+      "frames": 1,
+      "blobs": 59,
+      "bad": 0
+    },
+    "pcb": {
+      "frames": 100,
+      "blobs": 429,
+      "bad": 0
+    },
+    "deep_chain_k20": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "deep_chain_k100": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "deep_chain_k300": {
+      "frames": 1,
+      "blobs": 1,
+      "bad": 0
+    },
+    "malformed1": {
+      "frames": 5,
+      "blobs": 0,
+      "bad": 0
+    },
+    "after_malformed": {
+      "frames": 20,
+      "blobs": 78,
+      "bad": 0
+    },
+    "malformed2": {
+      "frames": 5,
+      "blobs": 0,
+      "bad": 0
+    },
+    "malformed3": {
+      "frames": 5,
+      "blobs": 110,
+      "bad": 0
+    },
+    "malformed4": {
+      "frames": 5,
+      "blobs": 116,
+      "bad": 0
+    },
+    "lattice_1024x64_16384": {
+      "frames": 1,
+      "blobs": 16384,
+      "bad": 0
+    },
+    "lattice_640x480_76800": {
+      "frames": 1,
+      "blobs": 76800,
+      "bad": 0
+    },
+    "after_lattice": {
+      "frames": 1,
+      "blobs": 11,
+      "bad": 0
+    },
+    "lattice_1024x1024_262144": {
+      "frames": 1,
+      "blobs": 262144,
+      "bad": 0
+    },
+    "salt_1024x1024": {
+      "frames": 1,
+      "blobs": 65464,
+      "bad": 0
+    },
+    "bound_witness_1024": {
+      "frames": 1,
+      "blobs": 259,
+      "bad": 0
+    },
+    "bound_witness_640": {
+      "frames": 1,
+      "blobs": 169,
+      "bad": 0
+    }
+  },
+  "malformed_uncompared": 10,
+  "uncompared": 0,
+  "unexpected_markers": 0,
+  "result_read_errors": 0,
+  "many_blob": {
+    "lattice_1024x64_16384": {
+      "blobs": 16384,
+      "marker_blob_count": 16384,
+      "reg_blob_count": 16384,
+      "peak_live": 512,
+      "bound": 768,
+      "allocs": 16384,
+      "overflow": 0,
+      "ok": true
+    },
+    "lattice_640x480_76800": {
+      "blobs": 76800,
+      "marker_blob_count": 65535,
+      "reg_blob_count": 76800,
+      "peak_live": 320,
+      "bound": 480,
+      "allocs": 76800,
+      "overflow": 0,
+      "ok": true
+    },
+    "after_lattice": {
+      "blobs": 11,
+      "marker_blob_count": 11,
+      "reg_blob_count": 11,
+      "peak_live": 5,
+      "bound": 768,
+      "allocs": 28,
+      "overflow": 0,
+      "ok": true
+    },
+    "lattice_1024x1024_262144": {
+      "blobs": 262144,
+      "marker_blob_count": 65535,
+      "reg_blob_count": 262144,
+      "peak_live": 512,
+      "bound": 768,
+      "allocs": 262144,
+      "overflow": 0,
+      "ok": true
+    },
+    "salt_1024x1024": {
+      "blobs": 65464,
+      "marker_blob_count": 65464,
+      "reg_blob_count": 65464,
+      "peak_live": 300,
+      "bound": 768,
+      "allocs": 83218,
+      "overflow": 0,
+      "ok": true
+    },
+    "bound_witness_1024": {
+      "blobs": 259,
+      "marker_blob_count": 259,
+      "reg_blob_count": 259,
+      "peak_live": 768,
+      "bound": 768,
+      "allocs": 1283,
+      "overflow": 0,
+      "ok": true
+    },
+    "bound_witness_640": {
+      "blobs": 169,
+      "marker_blob_count": 169,
+      "reg_blob_count": 169,
+      "peak_live": 480,
+      "bound": 480,
+      "allocs": 1769,
+      "overflow": 0,
+      "ok": true
+    }
+  },
+  "seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054,
+    2055,
+    2056,
+    2057,
+    2058,
+    2059,
+    2060,
+    2061,
+    2062,
+    2063,
+    2064,
+    2065,
+    2066,
+    2067,
+    2068,
+    2069,
+    2070,
+    2071,
+    2072
+  ],
+  "bound_witness_reached": true,
+  "stall_compared_expected": 10358,
+  "all_frames_compared": true,
+  "seconds": 55.6,
+  "fails": []
+}

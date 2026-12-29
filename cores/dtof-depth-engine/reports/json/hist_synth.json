@@ -1,0 +1,71 @@
+{
+ "pass_": true,
+ "runs": [
+  {
+   "family": "ice40",
+   "LOG2B_P": 10,
+   "CFG_W": 64,
+   "cells": {
+    "SB_CARRY": 58,
+    "SB_DFF": 160,
+    "SB_DFFE": 54,
+    "SB_DFFESR": 199,
+    "SB_DFFESS": 15,
+    "SB_DFFSR": 60,
+    "SB_DFFSS": 1,
+    "SB_LUT4": 475,
+    "SB_RAM40_4K": 8
+   },
+   "ffs": 489,
+   "warnings": []
+  },
+  {
+   "family": "ice40",
+   "LOG2B_P": 6,
+   "CFG_W": 64,
+   "cells": {
+    "SB_CARRY": 46,
+    "SB_DFF": 132,
+    "SB_DFFE": 54,
+    "SB_DFFESR": 191,
+    "SB_DFFESS": 11,
+    "SB_DFFSR": 60,
+    "SB_DFFSS": 1,
+    "SB_LUT4": 403,
+    "SB_RAM40_4K": 2
+   },
+   "ffs": 449,
+   "warnings": []
+  },
+  {
+   "family": "ecp5",
+   "LOG2B_P": 10,
+   "CFG_W": 64,
+   "cells": {
+    "CCU2C": 33,
+    "DP16KD": 2,
+    "L6MUX21": 12,
+    "LUT4": 492,
+    "PFUMX": 79,
+    "TRELLIS_FF": 489
+   },
+   "ffs": 489,
+   "warnings": []
+  },
+  {
+   "family": "ecp5",
+   "LOG2B_P": 6,
+   "CFG_W": 64,
+   "cells": {
+    "CCU2C": 27,
+    "L6MUX21": 26,
+    "LUT4": 556,
+    "PFUMX": 105,
+    "TRELLIS_DPR16X4": 32,
+    "TRELLIS_FF": 401
+   },
+   "ffs": 401,
+   "warnings": []
+  }
+ ]
+}

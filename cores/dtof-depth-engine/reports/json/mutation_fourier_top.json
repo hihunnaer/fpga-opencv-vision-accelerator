@@ -1,0 +1,117 @@
+{
+ "mutants": {
+  "m_search_ge": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 178,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_nb_swap": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 232,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_frac_sign": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 94,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_frac_clamp": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_y_shift": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 358,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_tdet_ge": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 20,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_conf_sat": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 22,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_depth_clamp": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 2,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_ovf_ge": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_coarse_step": {
+   "file": "fourier_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 110,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "m_drom_word": {
+   "file": "fourier_drom.sv",
+   "equivalent": false,
+   "detected": true,
+   "runs": 10,
+   "mismatches": 70,
+   "violations": 0,
+   "harness_failures": 0
+  }
+ },
+ "cases": [
+  "fourier_corners",
+  "fourier_ovf",
+  "fourier_toggle",
+  "fourier_burst",
+  "fourier_rand"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "killed": 11,
+ "total": 11,
+ "equivalent": []
+}

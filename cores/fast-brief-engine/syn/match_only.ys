@@ -1,0 +1,8 @@
+# fbe_match (Hamming 2-NN matcher, MAX_REF=512, LANES=8) out of context, Yosys 0.33 synth_ecp5.
+# Top = syn/match_syn_wrap.sv (all I/O registered so nextpnr times every path reg-to-reg).
+# Run from the project root:  yosys -l build/match_syn/yosys.log syn/match_only.ys
+# P&R + report:              python3 tb/match_unit/synth.py   (runs this script too)
+read_verilog -sv -DSYNTHESIS rtl/fbe_match_ram.sv rtl/fbe_match_popcnt.sv rtl/fbe_match.sv syn/match_syn_wrap.sv
+hierarchy -top match_syn_wrap
+synth_ecp5 -top match_syn_wrap -json build/match_syn/match_only.json
+tee -o build/match_syn/stat.txt stat

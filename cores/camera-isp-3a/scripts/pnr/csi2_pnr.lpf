@@ -1,0 +1,3 @@
+# pnr_csi2: two unrelated clocks (CSI-2 byte clock, ISP clock); I/O placed by nextpnr.
+FREQUENCY PORT "byte_clk" 100 MHZ;
+FREQUENCY PORT "clk" 74.25 MHZ;

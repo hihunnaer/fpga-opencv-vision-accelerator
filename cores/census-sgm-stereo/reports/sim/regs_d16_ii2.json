@@ -1,0 +1,289 @@
+{
+ "summary": {
+  "name": "regs_d16",
+  "jobs": 1,
+  "passed": 1,
+  "frames": 1,
+  "pixels_checked": 128,
+  "pixel_mismatches": 0,
+  "framing_errors": 0,
+  "axis_violations": 0,
+  "shadow_reads": 322,
+  "shadow_violations": 0,
+  "profiles": [
+   "full"
+  ],
+  "cycles": 4537,
+  "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+  "wall_s": 0.0,
+  "all_pass": true,
+  "D": 16,
+  "paths": 4
+ },
+ "runs": [
+  {
+   "tag": "regs",
+   "seed": 42,
+   "profile": "full",
+   "wall_s": 0.01,
+   "rc": 0,
+   "cycles": 4537,
+   "in_beats": 128,
+   "out_beats": 128,
+   "expect_out": 128,
+   "axis_violations": 0,
+   "ready_cycles": 4537,
+   "valid_cycles": 256,
+   "in_stall_cycles": 128,
+   "valid_pct": 100,
+   "ready_mode": 2,
+   "ready_pct": 100,
+   "reads": [
+    "R 0x00 0x53474d01",
+    "R 0x1c 0x00000010",
+    "R 0x30 0x00000004",
+    "R 0x1c 0x00000010",
+    "R 0x18 0x00000027",
+    "R 0x08 0x00000020",
+    "R 0x14 0x0000003f",
+    "R 0x0c 0x00000010",
+    "R 0x0c 0x00000400",
+    "R 0x10 0x00000001",
+    "R 0x08 0x00000030",
+    "R 0x18 0x00000027",
+    "R 0x08 0x00000000",
+    "R 0x18 0x00000027",
+    "R 0x08 0x00000020",
+    "R 0x14 0x0000003f",
+    "R 0x08 0x00000000",
+    "R 0x14 0x0000003f",
+    "R 0x08 0x00000020",
+    "R 0x0c 0x00000010",
+    "R 0x08 0x00000000",
+    "R 0x0c 0x00000010",
+    "R 0x08 0x00000010",
+    "R 0x0c 0x00000400",
+    "R 0x08 0x00000000",
+    "R 0x0c 0x00000400",
+    "R 0x08 0x00000010",
+    "R 0x10 0x000007ff",
+    "R 0x08 0x00000000",
+    "R 0x10 0x000007ff",
+    "R 0x08 0x00000010",
+    "R 0x08 0x00000000",
+    "R 0x28 0x00000001",
+    "R 0x2c 0x00000180",
+    "R 0x04 0x00000000",
+    "R 0x20 0x00000001",
+    "R 0x24 0x00000000",
+    "R 0x3c 0x00000000"
+   ],
+   "shadow_reads": 322,
+   "shadow_violations": 0,
+   "sim_errors": [],
+   "out_beats_file": 128,
+   "extra_beats": 0,
+   "pixel_mismatches": 0,
+   "framing_errors": 0,
+   "pixels_checked": 128,
+   "pass": true,
+   "checks": {
+    "VERSION": {
+     "value": 1397181697,
+     "expect": 1397181697,
+     "ok": true
+    },
+    "D": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "PATHS": {
+     "value": 4,
+     "expect": 4,
+     "ok": true
+    },
+    "D_after_write": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "P2_clamped": {
+     "value": 39,
+     "expect": 39,
+     "ok": true
+    },
+    "STATUS_P2": {
+     "value": 32,
+     "expect": 32,
+     "ok": true
+    },
+    "P1_clamped": {
+     "value": 63,
+     "expect": 63,
+     "ok": true
+    },
+    "WIDTH_min": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "WIDTH_max": {
+     "value": 1024,
+     "expect": 1024,
+     "ok": true
+    },
+    "HEIGHT_min": {
+     "value": 1,
+     "expect": 1,
+     "ok": true
+    },
+    "STATUS_after": {
+     "value": 48,
+     "expect": 48,
+     "ok": true
+    },
+    "P2=39": {
+     "value": 39,
+     "expect": 39,
+     "ok": true
+    },
+    "STATUS_after_P2=39": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "P2=40": {
+     "value": 39,
+     "expect": 39,
+     "ok": true
+    },
+    "STATUS_after_P2=40": {
+     "value": 32,
+     "expect": 32,
+     "ok": true
+    },
+    "P1=63": {
+     "value": 63,
+     "expect": 63,
+     "ok": true
+    },
+    "STATUS_after_P1=63": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "P1=64": {
+     "value": 63,
+     "expect": 63,
+     "ok": true
+    },
+    "STATUS_after_P1=64": {
+     "value": 32,
+     "expect": 32,
+     "ok": true
+    },
+    "WIDTH=16": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "STATUS_after_WIDTH=16": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "WIDTH=15": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "STATUS_after_WIDTH=15": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "WIDTH=1024": {
+     "value": 1024,
+     "expect": 1024,
+     "ok": true
+    },
+    "STATUS_after_WIDTH=1024": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "WIDTH=1025": {
+     "value": 1024,
+     "expect": 1024,
+     "ok": true
+    },
+    "STATUS_after_WIDTH=1025": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "HEIGHT=2047": {
+     "value": 2047,
+     "expect": 2047,
+     "ok": true
+    },
+    "STATUS_after_HEIGHT=2047": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "HEIGHT=2048": {
+     "value": 2047,
+     "expect": 2047,
+     "ok": true
+    },
+    "STATUS_after_HEIGHT=2048": {
+     "value": 16,
+     "expect": 16,
+     "ok": true
+    },
+    "STATUS_cleared": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "FRAMES": {
+     "value": 1,
+     "expect": 1,
+     "ok": true
+    },
+    "CYCLES": {
+     "value": 384,
+     "expect": null,
+     "ok": true
+    },
+    "CTRL": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "MEDIAN_EN": {
+     "value": 1,
+     "expect": 1,
+     "ok": true
+    },
+    "INVALIDATE_LEFT": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "UNMAPPED": {
+     "value": 0,
+     "expect": 0,
+     "ok": true
+    },
+    "CYCLES_vs_pixels": {
+     "value": 384,
+     "note": "first tick -> last output; includes 3W+3+latency drain"
+    }
+   },
+   "frames": 1
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# Overflow cover, MAX_LABELS=8, same frame as ovf8_bmc: allocation refused, then marker with overflow=1.
+[options]
+mode cover
+depth 108
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DML=8 -DCOVER_OVF -DFRAME_PAT=30'b010101000000010101000000010101 -DPAT_W=6 -DPAT_H=5 -DNO_ABORT -DR_READY_ONE
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

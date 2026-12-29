@@ -1,0 +1,21 @@
+[tasks]
+bmc
+prove
+
+[options]
+bmc: mode bmc
+bmc: depth 24
+prove: mode prove
+
+[engines]
+bmc: smtbmc z3
+prove: abc pdr
+
+[script]
+read_verilog -sv -formal axil_regs.sv
+read_verilog -sv -formal axil_formal.sv
+prep -top axil_formal
+
+[files]
+../rtl/axil_regs.sv
+axil_formal.sv

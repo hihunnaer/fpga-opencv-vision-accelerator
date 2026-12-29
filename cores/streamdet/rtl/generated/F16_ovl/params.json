@@ -1,0 +1,241 @@
+{
+  "F": 16,
+  "max_w": 128,
+  "source": "model/streamdet_int.npz",
+  "fold_cfg": "0x01020201",
+  "pkt": 2,
+  "head_channels": 14,
+  "csr_version": "0x00020000",
+  "layers": [
+    {
+      "name": "L1",
+      "cin": 1,
+      "cout": 8,
+      "k": 3,
+      "pool": true,
+      "out_kind": "u8",
+      "interval": 16,
+      "simd": 1,
+      "pe": 1,
+      "p": 1,
+      "fold": 8,
+      "util": 0.5,
+      "macs_per_clk": 9,
+      "rom_depth": 8,
+      "rom_width": 36,
+      "rom_bits": 288,
+      "qrom_depth": 8,
+      "qrom_width": 64
+    },
+    {
+      "name": "L2",
+      "cin": 8,
+      "cout": 16,
+      "k": 3,
+      "pool": true,
+      "out_kind": "u8",
+      "interval": 64,
+      "simd": 2,
+      "pe": 1,
+      "p": 2,
+      "fold": 64,
+      "util": 1.0,
+      "macs_per_clk": 18,
+      "rom_depth": 64,
+      "rom_width": 72,
+      "rom_bits": 4608,
+      "qrom_depth": 16,
+      "qrom_width": 64
+    },
+    {
+      "name": "L3",
+      "cin": 16,
+      "cout": 32,
+      "k": 3,
+      "pool": true,
+      "out_kind": "u8",
+      "interval": 256,
+      "simd": 2,
+      "pe": 1,
+      "p": 2,
+      "fold": 256,
+      "util": 1.0,
+      "macs_per_clk": 18,
+      "rom_depth": 256,
+      "rom_width": 72,
+      "rom_bits": 18432,
+      "qrom_depth": 32,
+      "qrom_width": 64
+    },
+    {
+      "name": "L4",
+      "cin": 32,
+      "cout": 32,
+      "k": 3,
+      "pool": false,
+      "out_kind": "u8",
+      "interval": 1024,
+      "simd": 1,
+      "pe": 1,
+      "p": 1,
+      "fold": 1024,
+      "util": 1.0,
+      "macs_per_clk": 9,
+      "rom_depth": 1024,
+      "rom_width": 36,
+      "rom_bits": 36864,
+      "qrom_depth": 32,
+      "qrom_width": 64
+    },
+    {
+      "name": "L5",
+      "cin": 32,
+      "cout": 14,
+      "k": 1,
+      "pool": false,
+      "out_kind": "s16",
+      "interval": 1024,
+      "simd": 1,
+      "pe": 1,
+      "p": 1,
+      "fold": 448,
+      "util": 0.4375,
+      "macs_per_clk": 1,
+      "rom_depth": 448,
+      "rom_width": 4,
+      "rom_bits": 1792,
+      "qrom_depth": 14,
+      "qrom_width": 64
+    }
+  ],
+  "total_macs_per_clk": 55,
+  "fifos": {
+    "L1->L2": {
+      "depth": 3,
+      "expected_max_level": {
+        "at_min_w": 2,
+        "at_max_w": 1
+      },
+      "producer_fold": 8,
+      "producer_interval": 16,
+      "consumer_fold": 64,
+      "consumer_interval": 64,
+      "pooled": true,
+      "burst_ratio_a": 0.25,
+      "consumer_w_min": 8,
+      "peak_D_at_min_w": 16,
+      "linebuf_cap_at_min_w": 15,
+      "consumer_w_max": 64,
+      "peak_D_at_max_w": 114,
+      "linebuf_cap_at_max_w": 127
+    },
+    "L2->L3": {
+      "depth": 3,
+      "expected_max_level": {
+        "at_min_w": 2,
+        "at_max_w": 1
+      },
+      "producer_fold": 64,
+      "producer_interval": 64,
+      "consumer_fold": 256,
+      "consumer_interval": 256,
+      "pooled": true,
+      "burst_ratio_a": 0.5,
+      "consumer_w_min": 4,
+      "peak_D_at_min_w": 8,
+      "linebuf_cap_at_min_w": 7,
+      "consumer_w_max": 32,
+      "peak_D_at_max_w": 50,
+      "linebuf_cap_at_max_w": 63
+    },
+    "L3->L4": {
+      "depth": 4,
+      "expected_max_level": {
+        "at_min_w": 3,
+        "at_max_w": 1
+      },
+      "producer_fold": 256,
+      "producer_interval": 256,
+      "consumer_fold": 1024,
+      "consumer_interval": 1024,
+      "pooled": true,
+      "burst_ratio_a": 0.5,
+      "consumer_w_min": 2,
+      "peak_D_at_min_w": 5,
+      "linebuf_cap_at_min_w": 3,
+      "consumer_w_max": 16,
+      "peak_D_at_max_w": 26,
+      "linebuf_cap_at_max_w": 31
+    },
+    "L4->L5": {
+      "depth": 2,
+      "expected_max_level": {
+        "at_min_w": 1,
+        "at_max_w": 1
+      },
+      "producer_fold": 1024,
+      "producer_interval": 1024,
+      "consumer_fold": 448,
+      "consumer_interval": 1024,
+      "pooled": false,
+      "burst_ratio_a": null,
+      "consumer_w_min": 1,
+      "peak_D_at_min_w": 1,
+      "linebuf_cap_at_min_w": 1,
+      "consumer_w_max": 8,
+      "peak_D_at_max_w": 1,
+      "linebuf_cap_at_max_w": 1
+    }
+  },
+  "det_out_fifo": {
+    "depth": 16,
+    "max_dets_per_grid_row": 8,
+    "max_dets_per_frame": 256
+  },
+  "frame_info_fifo": {
+    "depth": 8,
+    "frames_in_flight_free_flowing": 2
+  },
+  "rom_files": {
+    "L1": {
+      "weights": "rtl/generated/F16_ovl/l1_w.hex",
+      "qparams": "rtl/generated/F16_ovl/l1_q.hex"
+    },
+    "L2": {
+      "weights": "rtl/generated/F16_ovl/l2_w.hex",
+      "qparams": "rtl/generated/F16_ovl/l2_q.hex"
+    },
+    "L3": {
+      "weights": "rtl/generated/F16_ovl/l3_w.hex",
+      "qparams": "rtl/generated/F16_ovl/l3_q.hex"
+    },
+    "L4": {
+      "weights": "rtl/generated/F16_ovl/l4_w.hex",
+      "qparams": "rtl/generated/F16_ovl/l4_q.hex"
+    },
+    "L5": {
+      "weights": "rtl/generated/F16_ovl/l5_w.hex",
+      "qparams": "rtl/generated/F16_ovl/l5_q.hex"
+    }
+  },
+  "rom_bits_total": 68512,
+  "overlay": {
+    "hmax_half": 32,
+    "input_rows_needed_for_grid_row_K": "8K+30",
+    "l4_row_lines": 8.0,
+    "lat_const_px": 256,
+    "dl_rows_deadlock_free": 63,
+    "dl_rows_no_stall": 73,
+    "dl_depth_min": 8064,
+    "dl_depth_no_stall": 9600,
+    "dl_depth": 9600,
+    "dl_bits": 86400,
+    "frame_bits_max_w_x_max_h": 524288,
+    "frame_bits_max_w_sq": 131072,
+    "ring_live_records_bound": 162,
+    "ring_aw": 8,
+    "ring_depth": 256,
+    "ring_bits": 8960,
+    "row_bank_bits": 1280
+  }
+}

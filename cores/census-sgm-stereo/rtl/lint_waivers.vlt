@@ -1,0 +1,57 @@
+`verilator_config
+// Intentional, reviewed waivers for verilator -Wall (everything else must be clean).
+// Unused high bits of padded RAM banks (banks are 18 b wide).
+lint_off -rule UNUSEDSIGNAL -file "*/sdp_banked.sv" -match "*'rpad'*"
+lint_off -rule UNUSEDSIGNAL -file "*/census5x5.sv" -match "*'rd'*"
+lint_off -rule UNUSEDSIGNAL -file "*/census_win.sv" -match "*'rd'*"
+lint_off -rule UNUSEDSIGNAL -file "*/median3x3.sv" -match "*'rd'*"
+// Row-select value is an integer; only the low JB bits index the window row.
+lint_off -rule UNUSEDSIGNAL -file "*/census_win.sv" -match "*'jv'*"
+// Overflow guard bits: kept so FORMAL / SIM_ASSERT can check them (proved zero).
+lint_off -rule UNUSEDSIGNAL -file "*/path_h.sv" -match "*'st'*"
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'st'*"
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_core.sv" -match "*'sum'*"
+// Row-buffer read/write addresses use only AW bits of the 11-bit coordinate.
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'ra_full'*"
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'xc'*"
+// ya / va only feed the testbench row-buffer shadow model (bound in simulation).
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'ya'*"
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'va'*"
+// Oldest delay-line slot shifts out; root node 0 of heap trees is a placeholder.
+lint_off -rule UNUSEDSIGNAL -file "*/cost_unit.sv" -match "*'dl'*"
+lint_off -rule UNUSEDSIGNAL -file "*/argmin_tree.sv" -match "*'node'*"
+lint_off -rule UNUSEDSIGNAL -file "*/min_tree.sv" -match "*'node'*"
+// Combinational min tree (REG_EVERY=0) leaves clk/ce unused.
+lint_off -rule UNUSEDSIGNAL -file "*/min_tree.sv" -match "*'clk'*"
+lint_off -rule UNUSEDSIGNAL -file "*/min_tree.sv" -match "*'ce'*"
+// Minimum S and the H-path min are observability-only outputs.
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_core.sv" -match "*'smin'*"
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_core.sv" -match "*'m_h'*"
+// AXI4-Lite: word-aligned addresses, full-word writes (wstrb ignored, documented).
+lint_off -rule UNUSEDSIGNAL -file "*/axil_regs.sv" -match "*'awaddr'*"
+lint_off -rule UNUSEDSIGNAL -file "*/axil_regs.sv" -match "*'araddr'*"
+lint_off -rule UNUSEDSIGNAL -file "*/axil_regs.sv" -match "*'wstrb'*"
+// yc only feeds the testbench row-buffer shadow model.
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'yc'*"
+// ce_b / slot are only used by the II=2 configuration.
+lint_off -rule UNUSEDSIGNAL -file "*/path_h.sv" -match "*'ce_b'*"
+lint_off -rule UNUSEDSIGNAL -file "*/path_diag.sv" -match "*'ce_b'*"
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_core.sv" -match "*'ce_b'*"
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_top.sv" -match "*'slot'*"
+// post_wta: unused when LRU/SUBPIX are 0
+lint_off -rule UNUSEDSIGNAL -file "*/post_wta.sv"
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_top.sv" -match "*'lr_*"
+lint_off -rule UNUSEDSIGNAL -file "*/sgm_top.sv" -match "*'uniq'*"
+// post_wta compares DB-bit disparities with integer loop indices on purpose (exact integer semantics)
+lint_off -rule WIDTHEXPAND -file "*/post_wta.sv"
+lint_off -rule WIDTHTRUNC -file "*/post_wta.sv"
+// rectification: fraction bits dropped after rounding, bank-parity bits, word-aligned AXI4-Lite addresses
+lint_off -rule UNUSEDSIGNAL -file "*/rect_core.sv" -match "*'acc'*"
+lint_off -rule UNUSEDSIGNAL -file "*/rect_mapgen.sv" -match "*'a'*"
+lint_off -rule UNUSEDSIGNAL -file "*/rect_line_buf.sv" -match "*'rrow1'*"
+lint_off -rule UNUSEDSIGNAL -file "*/rect_line_buf.sv" -match "*'rcol1'*"
+lint_off -rule UNUSEDSIGNAL -file "*/rect_regs.sv" -match "*'awaddr'*"
+lint_off -rule UNUSEDSIGNAL -file "*/rect_regs.sv" -match "*'araddr'*"
+lint_off -rule UNUSEDSIGNAL -file "*/stereo_top.sv" -match "*'s_axil_wstrb'*"
+// median flag register unused when FW = 0
+lint_off -rule UNUSEDSIGNAL -file "*/median3x3.sv" -match "*'f0'*"

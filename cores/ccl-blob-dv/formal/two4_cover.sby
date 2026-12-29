@@ -1,0 +1,23 @@
+# Cover traces for the two-frame ML=4 run: overflow refused allocation, overflow marker, second marker.
+[options]
+mode cover
+depth 116
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DML=4 -DCOVER_OVF -DCOVER_TWO -DMIN_AREA_ZERO -DFRAME_PAT=12'b010100000101 -DFRAME_PAT2=12'b100000100101 -DPAT_W=4 -DPAT_H=3 -DNO_ABORT -DR_READY_ONE
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

@@ -1,0 +1,206 @@
+// dtof_top — dToF photon-to-depth engine (docs/spec.md).
+//
+//   s_axis_evt -> [binning, pixel/frame tracking, per-pixel cfg packing] -> hist_unit (ping-pong
+//   histogram) -> scan stream -> peak_unit (FIR, argmax, divider, scaler) -> m_axis_depth / m_axis_hist
+//   axil_regs: register map, shadow (staging/active) registers, counters, sticky error flags.
+//
+// The input path has no buffering: s_axis_evt_tready = hist_unit.in_ready, so back-pressure appears
+// only on the first beat of a pixel (bank swap) and during the post-reset clear. The register values
+// applied to the beat on the bus are the *staging* values when that beat is a SOF first beat (the
+// active copy is loaded when it is accepted), otherwise the active ones; hist_unit samples the
+// per-pixel cfg with the TLAST beat, so each pixel carries its own frame's parameters downstream.
+module dtof_top #(
+  parameter int LOG2B_P    = 10,
+  parameter int OFIFO_LOG2 = 3
+) (
+  input  logic        clk,
+  input  logic        rst,
+  // AXI4-Lite slave
+  input  logic        s_axil_awvalid,
+  output logic        s_axil_awready,
+  input  logic [7:0]  s_axil_awaddr,
+  input  logic        s_axil_wvalid,
+  output logic        s_axil_wready,
+  input  logic [31:0] s_axil_wdata,
+  input  logic [3:0]  s_axil_wstrb,
+  output logic        s_axil_bvalid,
+  input  logic        s_axil_bready,
+  output logic [1:0]  s_axil_bresp,
+  input  logic        s_axil_arvalid,
+  output logic        s_axil_arready,
+  input  logic [7:0]  s_axil_araddr,
+  output logic        s_axil_rvalid,
+  input  logic        s_axil_rready,
+  output logic [31:0] s_axil_rdata,
+  output logic [1:0]  s_axil_rresp,
+  // event input
+  input  logic [15:0] s_axis_evt_tdata,
+  input  logic        s_axis_evt_tuser,
+  input  logic        s_axis_evt_tlast,
+  input  logic        s_axis_evt_tvalid,
+  output logic        s_axis_evt_tready,
+  // depth output
+  output logic [31:0] m_axis_depth_tdata,
+  output logic        m_axis_depth_tuser,
+  output logic        m_axis_depth_tlast,
+  output logic        m_axis_depth_tvalid,
+  input  logic        m_axis_depth_tready,
+  // debug histogram output
+  output logic [15:0] m_axis_hist_tdata,
+  output logic        m_axis_hist_tlast,
+  output logic        m_axis_hist_tvalid,
+  input  logic        m_axis_hist_tready
+);
+  localparam int CFG_W = 104;
+
+  // ---------------------------------------------------------------- input handshake
+  logic first_q;                  // next accepted beat is the first beat of a pixel
+  logic hu_in_ready, acc, sel_stg, load;
+  assign s_axis_evt_tready = hu_in_ready;
+  assign acc     = s_axis_evt_tvalid && hu_in_ready;
+  assign sel_stg = s_axis_evt_tvalid && first_q && s_axis_evt_tuser;
+  assign load    = acc && first_q && s_axis_evt_tuser;
+
+  // ---------------------------------------------------------------- registers
+  logic [11:0] cur_wm1, cur_hm1;
+  logic [3:0]  cur_l;
+  logic [31:0] cur_taps, cur_tdet;
+  logic [15:0] cur_mm, cur_off;
+  logic [4:0]  cur_cs;
+  logic [23:0] cur_dbg;
+  logic        sat_pulse, pix_out;
+  logic [2:0]  ev_err;
+
+  axil_regs #(.LOG2B_P(LOG2B_P), .AW(8)) u_regs (
+    .clk(clk), .rst(rst),
+    .s_axil_awvalid(s_axil_awvalid), .s_axil_awready(s_axil_awready), .s_axil_awaddr(s_axil_awaddr),
+    .s_axil_wvalid(s_axil_wvalid), .s_axil_wready(s_axil_wready), .s_axil_wdata(s_axil_wdata),
+    .s_axil_wstrb(s_axil_wstrb),
+    .s_axil_bvalid(s_axil_bvalid), .s_axil_bready(s_axil_bready), .s_axil_bresp(s_axil_bresp),
+    .s_axil_arvalid(s_axil_arvalid), .s_axil_arready(s_axil_arready), .s_axil_araddr(s_axil_araddr),
+    .s_axil_rvalid(s_axil_rvalid), .s_axil_rready(s_axil_rready), .s_axil_rdata(s_axil_rdata),
+    .s_axil_rresp(s_axil_rresp),
+    .sel_stg(sel_stg), .load(load),
+    .cur_wm1(cur_wm1), .cur_hm1(cur_hm1), .cur_l(cur_l), .cur_taps(cur_taps), .cur_tdet(cur_tdet),
+    .cur_mm(cur_mm), .cur_off(cur_off), .cur_cs(cur_cs), .cur_dbg(cur_dbg),
+    .ev_frame(load), .ev_photon(acc && s_axis_evt_tdata[15]), .ev_sat(sat_pulse),
+    .ev_stall(s_axis_evt_tvalid && !hu_in_ready), .ev_pixel(pix_out), .ev_err(ev_err)
+  );
+
+  // ---------------------------------------------------------------- binning
+  logic [9:0]         tdc;
+  logic [9:0]         bin10;
+  logic [LOG2B_P-1:0] bin;
+  assign tdc   = s_axis_evt_tdata[9:0];
+  assign bin10 = tdc >> (4'd10 - cur_l);
+  assign bin   = bin10[LOG2B_P-1:0];
+
+  // ---------------------------------------------------------------- pixel / frame tracking
+  // per-pixel state (valid while the pixel's beats are being accepted)
+  logic [11:0] col_q, col_nxt_q;      // column of current pixel / of the next non-SOF pixel
+  logic [24:0] ras_q, ras_nxt_q;      // raster index (bit 24 = beyond 2^24, saturating)
+  logic        sof_q;
+  // frame state for the error flags
+  logic [11:0] frow_q;                // completed rows in the frame (saturates at H-1 + full)
+  logic        full_q;                // pixels_in_frame == W_eff*H_eff
+  logic        nonempty_q;            // pixels_in_frame > 0
+
+  logic        fsof;                  // offered beat is a SOF first beat
+  logic [11:0] cur_col;
+  logic [24:0] cur_ras;
+  logic        cur_sof, eol, dbg_hit;
+  logic [11:0] b_frow;
+  logic        b_full, b_nonempty;
+
+  assign fsof       = first_q && s_axis_evt_tuser;
+  assign cur_col    = first_q ? (s_axis_evt_tuser ? 12'd0 : col_nxt_q) : col_q;
+  assign cur_ras    = first_q ? (s_axis_evt_tuser ? 25'd0 : ras_nxt_q) : ras_q;
+  assign cur_sof    = first_q ? s_axis_evt_tuser : sof_q;
+  assign eol        = (cur_col == cur_wm1);
+  assign dbg_hit    = (cur_ras == {1'b0, cur_dbg});
+  assign b_frow     = fsof ? 12'd0 : frow_q;
+  assign b_full     = fsof ? 1'b0  : full_q;
+  assign b_nonempty = fsof ? 1'b0  : nonempty_q;
+
+  assign ev_err[0] = load && nonempty_q && !full_q;          // short frame
+  assign ev_err[1] = acc && s_axis_evt_tlast && b_full;      // overrun
+  assign ev_err[2] = acc && !first_q && s_axis_evt_tuser;    // SOF on a non-first beat
+
+  always_ff @(posedge clk) begin
+    if (rst) begin
+      first_q    <= 1'b1;
+      col_q      <= '0;
+      col_nxt_q  <= '0;
+      ras_q      <= '0;
+      ras_nxt_q  <= '0;
+      sof_q      <= 1'b0;
+      frow_q     <= '0;
+      full_q     <= 1'b0;
+      nonempty_q <= 1'b0;
+    end else if (acc) begin
+      first_q <= s_axis_evt_tlast;
+      col_q   <= cur_col;
+      ras_q   <= cur_ras;
+      sof_q   <= cur_sof;
+      frow_q     <= b_frow;
+      full_q     <= b_full;
+      nonempty_q <= b_nonempty;
+      if (s_axis_evt_tlast) begin
+        col_nxt_q  <= eol ? 12'd0 : cur_col + 12'd1;
+        ras_nxt_q  <= cur_ras[24] ? cur_ras : cur_ras + 25'd1;
+        nonempty_q <= 1'b1;
+        if (eol && !b_full) begin
+          if (b_frow == cur_hm1) full_q <= 1'b1;
+          else                         frow_q <= b_frow + 12'd1;
+        end
+      end
+    end
+  end
+
+  // per-pixel cfg, sampled by hist_unit with the TLAST beat
+  logic [CFG_W-1:0] cfg;
+  assign cfg = {dbg_hit, eol, cur_sof, cur_cs, cur_off, cur_mm, cur_tdet, cur_taps};
+
+  // ---------------------------------------------------------------- histogram unit
+  logic               sc_valid, sc_ready, sc_first, sc_last;
+  logic [15:0]        sc_data;
+  logic [19:0]        sc_pc;
+  logic [CFG_W-1:0]   sc_cfg;
+  logic [3:0]         sc_l;
+  logic               init_busy;
+
+  hist_unit #(.LOG2B_P(LOG2B_P), .CFG_W(CFG_W), .CNT_W(16)) u_hist (
+    .clk(clk), .rst(rst),
+    .in_valid(s_axis_evt_tvalid), .in_ready(hu_in_ready), .in_photon(s_axis_evt_tdata[15]),
+    .in_bin(bin), .in_last(s_axis_evt_tlast), .in_l(cur_l), .in_cfg(cfg),
+    .sc_valid(sc_valid), .sc_ready(sc_ready), .sc_data(sc_data), .sc_first(sc_first),
+    .sc_last(sc_last), .sc_pc(sc_pc), .sc_cfg(sc_cfg), .sc_l(sc_l),
+    .sat_pulse(sat_pulse), .init_busy(init_busy)
+  );
+
+  // ---------------------------------------------------------------- peak unit
+  peak_unit #(.LOG2B_P(LOG2B_P), .CFG_W(CFG_W), .OFIFO_LOG2(OFIFO_LOG2)) u_peak (
+    .clk(clk), .rst(rst),
+    .sc_valid(sc_valid), .sc_ready(sc_ready), .sc_data(sc_data), .sc_first(sc_first),
+    .sc_last(sc_last), .sc_pc(sc_pc), .sc_cfg(sc_cfg), .sc_l(sc_l),
+    .m_depth_tdata(m_axis_depth_tdata), .m_depth_tuser(m_axis_depth_tuser),
+    .m_depth_tlast(m_axis_depth_tlast), .m_depth_tvalid(m_axis_depth_tvalid),
+    .m_depth_tready(m_axis_depth_tready),
+    .m_hist_tdata(m_axis_hist_tdata), .m_hist_tlast(m_axis_hist_tlast),
+    .m_hist_tvalid(m_axis_hist_tvalid), .m_hist_tready(m_axis_hist_tready)
+  );
+  assign pix_out = m_axis_depth_tvalid && m_axis_depth_tready;
+
+`ifdef SIM_ASSERT
+  always @(posedge clk) begin
+    if (!rst) begin
+      assert (!(init_busy && hu_in_ready)) else $fatal(1, "dtof_top: input accepted during init");
+    end
+  end
+`endif
+
+  /* verilator lint_off UNUSEDSIGNAL */
+  logic unused_ok;
+  assign unused_ok = ^{s_axis_evt_tdata[14:10], init_busy};   // reserved TDATA bits
+  /* verilator lint_on UNUSEDSIGNAL */
+endmodule

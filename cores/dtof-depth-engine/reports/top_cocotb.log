@@ -1,0 +1,61 @@
+dtof_top cocotb: 9 passed, 0 failed (2.5 s)
+  PASS test_reset_and_ids
+  PASS test_axil_write_orders
+  PASS test_random_full_speed
+  PASS test_random_gaps_stalls
+  PASS test_coates_random
+  PASS test_shadow_timing
+  PASS test_counters_and_backpressure
+  PASS test_error_flags
+  PASS test_debug_hist_and_edges
+
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714488
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_top.test_reset_and_ids (1/9)
+                                                            ID/VERSION/PARAMS, reset values, unmapped reads, TREADY low during the post-reset clear.
+   570.00ns INFO     cocotb.regression                  test_top.test_reset_and_ids passed
+   570.00ns INFO     cocotb.regression                  running test_top.test_axil_write_orders (2/9)
+                                                            AW before W, W before AW, simultaneous; byte strobes; masks of used bits; read-only/unmapped writes.
+  3880.00ns INFO     cocotb.regression                  test_top.test_axil_write_orders passed
+  3880.00ns INFO     cocotb.regression                  running test_top.test_random_full_speed (3/9)
+                                                            4x2 frames, random registers and LOG2B, no gaps/stalls: bit-exact vs golden.
+ 53310.00ns INFO     cocotb.regression                  test_top.test_random_full_speed passed
+ 53310.00ns INFO     cocotb.regression                  running test_top.test_random_gaps_stalls (4/9)
+                                                            Random TVALID gaps, TREADY stalls on both outputs, random AW/W order: bit-exact vs golden.
+170510.00ns INFO     cocotb.regression                  test_top.test_random_gaps_stalls passed
+170510.00ns INFO     cocotb.regression                  running test_top.test_coates_random (5/9)
+                                                            Coates correction toggled per frame (CTRL / SHOTS shadowed), random registers, gaps and
+227440.00ns INFO     cocotb.regression                  test_top.test_coates_random passed
+227440.00ns INFO     cocotb.regression                  running test_top.test_shadow_timing (6/9)
+                                                            A register write performed mid-frame lands in staging (read back at once) but only takes effect
+238460.01ns INFO     cocotb.regression                  test_top.test_shadow_timing passed
+238460.01ns INFO     cocotb.regression                  running test_top.test_counters_and_backpressure (7/9)
+                                                            CNT_FRAMES/PHOTONS/PIXELS/SAT, CNT_STALL > 0 while scans are unfinished, m_axis_depth held off
+279930.01ns INFO     cocotb.regression                  test_top.test_counters_and_backpressure passed
+279930.01ns INFO     cocotb.regression                  running test_top.test_error_flags (8/9)
+                                                            ERR_FLAGS: bit2 SOF on a non-first beat, bit0 short frame, bit1 overrun; sticky until CNT_CLR.
+285310.01ns INFO     cocotb.regression                  test_top.test_error_flags passed
+285310.01ns INFO     cocotb.regression                  running test_top.test_debug_hist_and_edges (9/9)
+                                                            Debug histogram for several DBG_PIXEL values incl. out-of-frame, peaks at the edge bins,
+330580.01ns INFO     cocotb.regression                  test_top.test_debug_hist_and_edges passed
+330580.01ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_top.test_reset_and_ids               PASS         570.00           0.00     149057.33  **
+                                                        ** test_top.test_axil_write_orders           PASS        3310.00           0.02     198518.50  **
+                                                        ** test_top.test_random_full_speed           PASS       49430.00           0.35     142069.44  **
+                                                        ** test_top.test_random_gaps_stalls          PASS      117200.00           0.83     140632.61  **
+                                                        ** test_top.test_coates_random               PASS       56930.00           0.42     137034.98  **
+                                                        ** test_top.test_shadow_timing               PASS       11020.00           0.07     166372.93  **
+                                                        ** test_top.test_counters_and_backpressure   PASS       41470.00           0.22     188803.26  **
+                                                        ** test_top.test_error_flags                 PASS        5380.00           0.03     180516.73  **
+                                                        ** test_top.test_debug_hist_and_edges        PASS       45270.00           0.24     187598.03  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=9 PASS=9 FAIL=0 SKIP=0                        330580.01           2.18     151811.50  **
+                                                        *************************************************************************************************

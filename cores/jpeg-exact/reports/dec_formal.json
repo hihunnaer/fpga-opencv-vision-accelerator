@@ -1,0 +1,61 @@
+{
+ "ns": 256,
+ "bits_width": 8,
+ "engine": "abc bmc3",
+ "depth": {
+  "A": 37,
+  "B": 1
+ },
+ "runs": [
+  {
+   "proof": "A",
+   "design": "real RTL",
+   "expect": "PASS",
+   "result": "PASS",
+   "seconds": 152
+  },
+  {
+   "proof": "B",
+   "design": "real RTL",
+   "expect": "PASS",
+   "result": "PASS",
+   "seconds": 24
+  },
+  {
+   "proof": "A",
+   "design": "mutant: builder: valptr - mincode off by one",
+   "expect": "FAIL",
+   "result": "FAIL",
+   "seconds": 21
+  },
+  {
+   "proof": "A",
+   "design": "mutant: builder: maxcode one too large",
+   "expect": "FAIL",
+   "result": "FAIL",
+   "seconds": 8
+  },
+  {
+   "proof": "B",
+   "design": "mutant: lookup: longest instead of shortest match",
+   "expect": "FAIL",
+   "result": "FAIL",
+   "seconds": 9
+  },
+  {
+   "proof": "B",
+   "design": "mutant: lookup: prefix < maxcode instead of <=",
+   "expect": "FAIL",
+   "result": "FAIL",
+   "seconds": 7
+  },
+  {
+   "proof": "B",
+   "design": "mutant: lookup: HUFFVAL index off by one",
+   "expect": "FAIL",
+   "result": "FAIL",
+   "seconds": 27
+  }
+ ],
+ "pass_": true
+}

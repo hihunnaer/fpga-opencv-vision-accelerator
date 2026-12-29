@@ -1,0 +1,21 @@
+# G1: CSI-2 header ECC is SEC-DED for every header (combinational, all inputs).
+[options]
+mode prove
+aigsmt z3
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -sv csi2_ecc.sv
+read -formal csi2_ecc_props.sv
+prep -top csi2_ecc_props
+flatten
+techmap
+opt -fast
+aigmap
+opt_clean
+
+[files]
+../rtl/csi2_ecc.sv
+csi2_ecc_props.sv

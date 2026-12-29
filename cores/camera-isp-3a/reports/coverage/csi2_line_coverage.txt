@@ -1,0 +1,10 @@
+CSI-2 receiver line coverage: 305/309 points = 98.71 % over 1197 runs
+  rtl/csi2_afifo.sv                16/16   100.00 %  holes: 
+  rtl/csi2_aligner.sv              16/16   100.00 %  holes: 
+  rtl/csi2_crc.sv                  10/10   100.00 %  holes: 
+  rtl/csi2_ecc.sv                   6/6    100.00 %  holes: 
+  rtl/csi2_gcnt.sv                  9/9    100.00 %  holes: 
+  rtl/csi2_merge.sv                36/36   100.00 %  holes: 
+  rtl/csi2_packet.sv               66/68    97.06 %  holes: 232:if 243:if
+  rtl/csi2_rx.sv                  111/112   99.11 %  holes: 377:if
+  rtl/csi2_unpack.sv               35/36    97.22 %  holes: 45:if

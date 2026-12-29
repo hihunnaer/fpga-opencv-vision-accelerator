@@ -1,0 +1,1136 @@
+{
+ "gates": {
+  "model_vs_opencv": {
+   "images": 300,
+   "blobs": 44694,
+   "mismatching_images": 0,
+   "max_chain": 6,
+   "max_find_depth": 3,
+   "unions": 5325
+  },
+  "morph_vs_opencv": {
+   "masks": 500,
+   "mismatches": 0
+  },
+  "bfs_vs_opencv": {
+   "frames": 1000,
+   "blobs": 34179,
+   "mismatches": 0,
+   "morph_frames": 131,
+   "gray_threshold_frames": 388,
+   "min_area_frames": 303,
+   "seed": 3084,
+   "max_size": [
+    128,
+    128
+   ],
+   "bfs_seconds": 0.042
+  }
+ },
+ "exhaustive": {
+  "3x3": {
+   "frames": 512,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 656,
+   "cycles": 25836,
+   "total_frames": 512,
+   "start": 0,
+   "wall_s": 0.0,
+   "frames_per_s": 115493,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "4x4": {
+   "frames": 65536,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 103696,
+   "cycles": 4997420,
+   "total_frames": 65536,
+   "start": 0,
+   "wall_s": 0.25,
+   "frames_per_s": 257783,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "5x4": {
+   "frames": 1048576,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 1809744,
+   "cycles": 92096140,
+   "total_frames": 1048576,
+   "start": 0,
+   "wall_s": 4.8,
+   "frames_per_s": 218647,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "1x20": {
+   "frames": 1048576,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 5505024,
+   "cycles": 208928988,
+   "total_frames": 1048576,
+   "start": 0,
+   "wall_s": 11.16,
+   "frames_per_s": 93995,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "20x1": {
+   "frames": 1048576,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 5505024,
+   "cycles": 84410588,
+   "total_frames": 1048576,
+   "start": 0,
+   "wall_s": 4.35,
+   "frames_per_s": 241119,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "7x3": {
+   "frames": 2097152,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 4033808,
+   "cycles": 179075244,
+   "total_frames": 2097152,
+   "start": 0,
+   "wall_s": 9.62,
+   "frames_per_s": 217958,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "8x3": {
+   "frames": 16777216,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 34966800,
+   "cycles": 1580946028,
+   "total_frames": 16777216,
+   "start": 0,
+   "wall_s": 89.95,
+   "frames_per_s": 186514,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "5x5": {
+   "frames": 33554432,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 62299552,
+   "cycles": 3622921692,
+   "total_frames": 33554432,
+   "start": 0,
+   "wall_s": 214.15,
+   "frames_per_s": 156688,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  },
+  "6x4": {
+   "frames": 16777216,
+   "mismatches": 0,
+   "errors": 0,
+   "blobs": 31375888,
+   "cycles": 1667706988,
+   "total_frames": 16777216,
+   "start": 0,
+   "wall_s": 107.07,
+   "frames_per_s": 156688,
+   "procs": 4,
+   "build": "build/vl_product_sva",
+   "gap": 0.0,
+   "bp": 0.0,
+   "pass": true,
+   "first_mismatches": []
+  }
+ },
+ "volume": {
+  "frames": 10365,
+  "markers": 10370,
+  "blobs": 825483,
+  "mism_opencv": 0,
+  "mism_model": 0,
+  "stall_mismatch": 0,
+  "sva_or_harness_fail": 0,
+  "overflow_ok": true,
+  "after_overflow_ok": true,
+  "malformed_ok": 20,
+  "malformed": 20,
+  "by_tag": {
+   "rand64": {
+    "frames": 9000,
+    "blobs": 800966,
+    "bad": 0
+   },
+   "gray64": {
+    "frames": 1000,
+    "blobs": 10024,
+    "bad": 0
+   },
+   "vga": {
+    "frames": 200,
+    "blobs": 6822,
+    "bad": 0
+   },
+   "skimage:coins:morph0": {
+    "frames": 1,
+    "blobs": 96,
+    "bad": 0
+   },
+   "skimage:coins:morph1": {
+    "frames": 1,
+    "blobs": 35,
+    "bad": 0
+   },
+   "skimage:coins:minarea20": {
+    "frames": 1,
+    "blobs": 33,
+    "bad": 0
+   },
+   "skimage:hubble_deep_field:morph0": {
+    "frames": 1,
+    "blobs": 1531,
+    "bad": 0
+   },
+   "skimage:hubble_deep_field:morph1": {
+    "frames": 1,
+    "blobs": 359,
+    "bad": 0
+   },
+   "skimage:hubble_deep_field:minarea20": {
+    "frames": 1,
+    "blobs": 198,
+    "bad": 0
+   },
+   "skimage:cell:morph0": {
+    "frames": 1,
+    "blobs": 1,
+    "bad": 0
+   },
+   "skimage:cell:morph1": {
+    "frames": 1,
+    "blobs": 1,
+    "bad": 0
+   },
+   "skimage:cell:minarea20": {
+    "frames": 1,
+    "blobs": 1,
+    "bad": 0
+   },
+   "skimage:microaneurysms:morph0": {
+    "frames": 1,
+    "blobs": 14,
+    "bad": 0
+   },
+   "skimage:microaneurysms:morph1": {
+    "frames": 1,
+    "blobs": 7,
+    "bad": 0
+   },
+   "skimage:microaneurysms:minarea20": {
+    "frames": 1,
+    "blobs": 6,
+    "bad": 0
+   },
+   "skimage:page:morph0": {
+    "frames": 1,
+    "blobs": 230,
+    "bad": 0
+   },
+   "skimage:page:morph1": {
+    "frames": 1,
+    "blobs": 88,
+    "bad": 0
+   },
+   "skimage:page:minarea20": {
+    "frames": 1,
+    "blobs": 34,
+    "bad": 0
+   },
+   "skimage:text:morph0": {
+    "frames": 1,
+    "blobs": 143,
+    "bad": 0
+   },
+   "skimage:text:morph1": {
+    "frames": 1,
+    "blobs": 103,
+    "bad": 0
+   },
+   "skimage:text:minarea20": {
+    "frames": 1,
+    "blobs": 59,
+    "bad": 0
+   },
+   "pcb": {
+    "frames": 100,
+    "blobs": 429,
+    "bad": 0
+   },
+   "overflow_lattice": {
+    "frames": 1,
+    "blobs": 0,
+    "bad": 0
+   },
+   "after_overflow": {
+    "frames": 1,
+    "blobs": 11,
+    "bad": 0
+   },
+   "capacity_4095": {
+    "frames": 1,
+    "blobs": 4095,
+    "bad": 0
+   },
+   "capacity_4096_overflow": {
+    "frames": 1,
+    "blobs": 0,
+    "bad": 0
+   },
+   "deep_chain_k20": {
+    "frames": 1,
+    "blobs": 1,
+    "bad": 0
+   },
+   "deep_chain_k100": {
+    "frames": 1,
+    "blobs": 1,
+    "bad": 0
+   },
+   "deep_chain_k300": {
+    "frames": 1,
+    "blobs": 1,
+    "bad": 0
+   },
+   "malformed1": {
+    "frames": 5,
+    "blobs": 0,
+    "bad": 0
+   },
+   "after_malformed": {
+    "frames": 20,
+    "blobs": 78,
+    "bad": 0
+   },
+   "malformed2": {
+    "frames": 5,
+    "blobs": 0,
+    "bad": 0
+   },
+   "malformed3": {
+    "frames": 5,
+    "blobs": 0,
+    "bad": 0
+   },
+   "malformed4": {
+    "frames": 5,
+    "blobs": 116,
+    "bad": 0
+   }
+  },
+  "seconds": 32.8
+ },
+ "code_coverage": {
+  "toggle": {
+   "hit": 3704,
+   "points": 4001,
+   "pct": 92.58
+  },
+  "line": {
+   "hit": 277,
+   "points": 282,
+   "pct": 98.23
+  }
+ },
+ "sva_covers_unhit": [],
+ "pyuvm": {
+  "runs": 6,
+  "coverage": 100.0
+ },
+ "ppa": {
+  "lut4": 2853,
+  "ff": 1238,
+  "dp16kd": 34,
+  "mult": 0,
+  "latches": 0,
+  "resource_gate": true,
+  "timing_gate": true,
+  "gate_mhz": 75,
+  "target_mhz": 100,
+  "xc7z020": {
+   "lut": 1879,
+   "ff": 1241,
+   "ramb36": 14,
+   "ramb18": 4
+  }
+ },
+ "formal": {
+  "sha256_16": {
+   "cca_core.sv": "e0ccfd0e4cc65697",
+   "eof_scanner.sv": "d96bf51a60ccb1bb",
+   "sdp_ram.sv": "85a38aa9b3a41008",
+   "ccl_formal.sv": "95853daec42533b4"
+  },
+  "results": [
+   {
+    "task": "p1_order",
+    "group": "P1",
+    "checks": "MT writes in the pixel phase link downwards (wd<=wa, wd!=0); scanner MT writes only clear; tracked label l (anyconst): allocated => 1<=MT[l]<=l; next_label in 1..MAX_LABELS",
+    "mode": "prove",
+    "engine": "abc pdr",
+    "depth_cfg": null,
+    "env": "-DFORMAL -DCHECK_P1 -DMIN_AREA_ZERO",
+    "status": "UNKNOWN (budget)",
+    "time_s": 900,
+    "depth": 25,
+    "detail": "inconclusive (budget): PDR working on frame 26, no convergence, no counterexample => no violation within 25 steps from reset (BMC-equivalent bound 25)",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "p12_strong",
+    "group": "P1+P2",
+    "checks": "P1 + P2 together plus auxiliary invariants (find unit f_cur<=f_orig, f_q==MT[f_cur], speculative-chase read consistency, union registers, legal FSM encoding)",
+    "mode": "prove",
+    "engine": "abc pdr",
+    "depth_cfg": null,
+    "env": "-DFORMAL -DCHECK_P1 -DCHECK_P2 -DAUX -DMIN_AREA_ZERO",
+    "status": "UNKNOWN (budget)",
+    "time_s": 900,
+    "depth": 24,
+    "detail": "inconclusive (budget): PDR working on frame 25, no convergence, no counterexample => no violation within 24 steps from reset (BMC-equivalent bound 24)",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "p12_ml4",
+    "group": "P1+P2 (ML=4)",
+    "checks": "as p12_strong with MAX_LABELS=4: overflow reachable",
+    "mode": "prove",
+    "engine": "abc pdr",
+    "depth_cfg": null,
+    "env": "-DFORMAL -DML=4 -DCHECK_P1 -DCHECK_P2 -DAUX -DMIN_AREA_ZERO",
+    "status": "UNKNOWN (budget)",
+    "time_s": 900,
+    "depth": 41,
+    "detail": "inconclusive (budget): PDR working on frame 42, no convergence, no counterexample => no violation within 41 steps from reset (BMC-equivalent bound 41)",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "p2_ftroot",
+    "group": "P2",
+    "checks": "FT writes in the pixel phase hit roots (tracked label, same-cycle MT write respected) and allocated labels; window regs allocated and roots (tracked); union links root below root",
+    "mode": "prove",
+    "engine": "abc pdr",
+    "depth_cfg": null,
+    "env": "-DFORMAL -DCHECK_P2 -DMIN_AREA_ZERO",
+    "status": "NOT RUN",
+    "time_s": null,
+    "depth": null,
+    "detail": "",
+    "trace": null
+   },
+   {
+    "task": "p4_stream_pdr",
+    "group": "P4",
+    "checks": "all P4 assertions, fully free environment (frames <=4x4, bubbles, aborts, back-pressure, MIN_AREA free)",
+    "mode": "prove",
+    "engine": "abc pdr",
+    "depth_cfg": null,
+    "env": "-DFORMAL -DCHECK_P4 -DWMAX=4 -DHMAX=4",
+    "status": "UNKNOWN (budget)",
+    "time_s": 900,
+    "depth": 28,
+    "detail": "inconclusive (budget): PDR working on frame 29, no convergence, no counterexample => no violation within 28 steps from reset (BMC-equivalent bound 28)",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "p34_worst",
+    "group": "P3+P4",
+    "checks": "P3 + all P4 assertions on the worst-case 4x4 frame, every r_ready back-pressure pattern, complete frame + scan + marker (needs 93 steps)",
+    "mode": "bmc",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 94,
+    "env": "-DFORMAL -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DWMAX=4 -DHMAX=4 -DFRAME_PAT=16'b1010001101001001 -DPAT_W=4 -DPAT_H=4 -DNO_ABORT",
+    "status": "PASS",
+    "time_s": 557,
+    "depth": 94,
+    "detail": "no violation in steps 0..93",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "ovf8_bmc",
+    "group": "P1-P4 (ML=8, overflow)",
+    "checks": "P1..P4 on a 6x5 frame that overflows a MAX_LABELS=8 table",
+    "mode": "bmc",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 108,
+    "env": "-DFORMAL -DML=8 -DCHECK_P1 -DCHECK_P2 -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DFRAME_PAT=30'b010101000000010101000000010101 -DPAT_W=6 -DPAT_H=5 -DNO_ABORT -DR_READY_ONE",
+    "status": "PASS",
+    "time_s": 55,
+    "depth": 108,
+    "detail": "no violation in steps 0..107",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "ovf8_cover",
+    "group": "overflow cover (ML=8)",
+    "checks": "refused allocation + marker with overflow flag",
+    "mode": "cover",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 108,
+    "env": "-DFORMAL -DML=8 -DCOVER_OVF -DFRAME_PAT=30'b010101000000010101000000010101 -DPAT_W=6 -DPAT_H=5 -DNO_ABORT -DR_READY_ONE",
+    "status": "PASS",
+    "time_s": 62,
+    "depth": 103,
+    "detail": "reached ccl_formal.sv:210 at step 83; reached ccl_formal.sv:211 at step 103",
+    "trace": [
+     "formal/work/ovf8_cover/engine_0/trace0.vcd",
+     "formal/work/ovf8_cover/engine_0/trace1.vcd"
+    ],
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    },
+    "trace_copy": [
+     "reports/formal/ovf8_cover_trace0.vcd",
+     "reports/formal/ovf8_cover_trace1.vcd"
+    ]
+   },
+   {
+    "task": "two4_bmc",
+    "group": "P1-P4 (ML=4, 2 frames)",
+    "checks": "frame 1 overflows, frame 2 (after MT/FT clear) must be exact",
+    "mode": "bmc",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 116,
+    "env": "-DFORMAL -DML=4 -DCHECK_P1 -DCHECK_P2 -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DFRAME_PAT=12'b010100000101 -DFRAME_PAT2=12'b100000100101 -DPAT_W=4 -DPAT_H=3 -DNO_ABORT -DR_READY_ONE",
+    "status": "PASS",
+    "time_s": 67,
+    "depth": 116,
+    "detail": "no violation in steps 0..115",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "two4_cover",
+    "group": "overflow + 2-frame cover (ML=4)",
+    "checks": "refused allocation, overflow marker, second marker",
+    "mode": "cover",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 116,
+    "env": "-DFORMAL -DML=4 -DCOVER_OVF -DCOVER_TWO -DMIN_AREA_ZERO -DFRAME_PAT=12'b010100000101 -DFRAME_PAT2=12'b100000100101 -DPAT_W=4 -DPAT_H=3 -DNO_ABORT -DR_READY_ONE",
+    "status": "PASS",
+    "time_s": 48,
+    "depth": 110,
+    "detail": "reached ccl_formal.sv:210 at step 35; reached ccl_formal.sv:211 at step 45; reached ccl_formal.sv:217 at step 110",
+    "trace": [
+     "formal/work/two4_cover/engine_0/trace0.vcd",
+     "formal/work/two4_cover/engine_0/trace1.vcd",
+     "formal/work/two4_cover/engine_0/trace2.vcd"
+    ],
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    },
+    "trace_copy": [
+     "reports/formal/two4_cover_trace0.vcd",
+     "reports/formal/two4_cover_trace1.vcd",
+     "reports/formal/two4_cover_trace2.vcd"
+    ]
+   },
+   {
+    "task": "c1a_cover",
+    "group": "C1",
+    "checks": "cover: find of depth 2 (MT chain 3->2->1) ending in first-hop compression, directed 6x4 frame",
+    "mode": "cover",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 90,
+    "env": "-DFORMAL -DCOVER_C1 -DC1_A -DFRAME_PAT=24'b111110111110101000100000 -DPAT_W=6 -DPAT_H=4 -DNO_ABORT -DR_READY_ONE",
+    "status": "PASS",
+    "time_s": 44,
+    "depth": 65,
+    "detail": "reached ccl_formal.sv:361 at step 65",
+    "trace": [
+     "formal/work/c1a_cover/engine_0/trace0.vcd"
+    ],
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    },
+    "trace_copy": [
+     "reports/formal/c1a_cover_trace0.vcd"
+    ]
+   },
+   {
+    "task": "c1b_pdr",
+    "group": "C1",
+    "checks": "cover as assert(!c): find of depth >=3 (MT chain l->p->q->root), symbolic frames <=6x6",
+    "mode": "prove",
+    "engine": "abc pdr",
+    "depth_cfg": null,
+    "env": "-DFORMAL -DCOVER_C1 -DCOVER_AS_ASSERT -DC1_B -DNO_ABORT -DVALID_ONE -DR_READY_ONE",
+    "status": "UNKNOWN (budget)",
+    "time_s": 600,
+    "depth": 17,
+    "detail": "inconclusive (budget): PDR working on frame 18, no convergence, no counterexample => no violation within 17 steps from reset (BMC-equivalent bound 17)",
+    "trace": null,
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    }
+   },
+   {
+    "task": "c4_worst",
+    "group": "P4 depth",
+    "checks": "cover: worst-case 4x4 frame reaches its marker; validates frame_depth.py (expect 92+1)",
+    "mode": "cover",
+    "engine": "smtbmc --nopresat --unroll z3",
+    "depth_cfg": 95,
+    "env": "-DFORMAL -DCOVER_C1 -DC4_WORST -DMIN_AREA_ZERO -DFRAME_PAT=16'b1010001101001001 -DPAT_W=4 -DPAT_H=4 -DR_READY_ONE -DNO_ABORT",
+    "status": "PASS",
+    "time_s": 78,
+    "depth": 93,
+    "detail": "reached ccl_formal.sv:361 at step 93",
+    "trace": [
+     "formal/work/c4_worst/engine_0/trace0.vcd"
+    ],
+    "src_sha256_16": {
+     "cca_core.sv": "e0ccfd0e4cc65697",
+     "ccl_formal.sv": "95853daec42533b4",
+     "eof_scanner.sv": "d96bf51a60ccb1bb",
+     "sdp_ram.sv": "85a38aa9b3a41008"
+    },
+    "trace_copy": [
+     "reports/formal/c4_worst_trace0.vcd"
+    ]
+   }
+  ]
+ },
+ "mutation": {
+  "total": 80,
+  "killed": 72,
+  "equivalent": 8,
+  "score_pct": 100.0,
+  "per_method": {
+   "directed": 58,
+   "exhaustive4x4": 38,
+   "vl_random": 55,
+   "sva": 29,
+   "pyuvm": 0,
+   "formal": 0
+  }
+ },
+ "acceptance": [
+  {
+   "criterion": "Model (a) == OpenCV on 300 images",
+   "measured": "300 images, 44694 blobs, 0 mismatching",
+   "status": "PASS"
+  },
+  {
+   "criterion": "BFS oracle == OpenCV on 1,000 frames",
+   "measured": "1000 frames, 34179 blobs, 0 mismatches",
+   "status": "PASS"
+  },
+  {
+   "criterion": "3x3 opening == cv2 MORPH_OPEN on 500 masks",
+   "measured": "500 masks, 0 mismatches",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 4x4 back-to-back, no reset, vs BFS",
+   "measured": "65,536 frames, 0 mismatches, 0.25 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 5x4 back-to-back, no reset, vs BFS",
+   "measured": "1,048,576 frames, 0 mismatches, 4.8 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 5x5 back-to-back, no reset, vs BFS",
+   "measured": "33,554,432 frames, 0 mismatches, 214.15 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 6x4 back-to-back, no reset, vs BFS",
+   "measured": "16,777,216 frames, 0 mismatches, 107.07 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 1x20 back-to-back, no reset, vs BFS",
+   "measured": "1,048,576 frames, 0 mismatches, 11.16 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 20x1 back-to-back, no reset, vs BFS",
+   "measured": "1,048,576 frames, 0 mismatches, 4.35 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 7x3 back-to-back, no reset, vs BFS",
+   "measured": "2,097,152 frames, 0 mismatches, 9.62 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Exhaustive 8x3 back-to-back, no reset, vs BFS",
+   "measured": "16,777,216 frames, 0 mismatches, 89.95 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Volume vs OpenCV + model (random TVALID/TREADY, SVA on)",
+   "measured": "10365 frames, 825483 blobs, OpenCV mism 0, model mism 0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Overflow lattice 1024x64 flagged; next frame correct",
+   "measured": "overflow_ok=True, next=True",
+   "status": "PASS"
+  },
+  {
+   "criterion": "STALL_CYCLES == model on all volume frames",
+   "measured": "0 differences",
+   "status": "PASS"
+  },
+  {
+   "criterion": "pyuvm functional coverage closure (MAX_LABELS=256), >=3 seeded tests",
+   "measured": "6 runs, 2376 frames, 0 mismatches, merged coverage 100.0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "SVA: 0 failures in all Verilator regressions; every cover hit",
+   "measured": "unhit covers: []",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Line coverage >= 98%, toggle >= 90%",
+   "measured": "line 98.23%, toggle 92.58%",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Formal (SymbiYosys): PASS by pdr/induction, or BMC >= one full 4x4 frame with stalls",
+   "measured": "p1_order: UNKNOWN (budget) (depth 25); p12_strong: UNKNOWN (budget) (depth 24); p12_ml4: UNKNOWN (budget) (depth 41); p2_ftroot: NOT RUN (depth None); p4_stream_pdr: UNKNOWN (budget) (depth 28); p34_worst: PASS (depth 94); ovf8_bmc: PASS (depth 108); ovf8_cover: PASS (depth 103); two4_bmc: PASS (depth 116); two4_cover: PASS (depth 110); c1a_cover: PASS (depth 65); c1b_pdr: UNKNOWN (budget) (depth 17); c4_worst: PASS (depth 93)",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Mutation: >=50 mutants, >=95% of non-equivalent killed",
+   "measured": "80 mutants, 72 killed, 8 equivalent, score 100.0%",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Synthesis: DP16KD 35+-5, LUT4 < 6k, no latches",
+   "measured": "34 DP16KD, 2853 LUT4, 0 latches",
+   "status": "PASS"
+  },
+  {
+   "criterion": "nextpnr-ecp5 75 MHz on 5 seeds (no --timing-allow-fail)",
+   "measured": "gate pass=True",
+   "status": "PASS"
+  },
+  {
+   "criterion": "PCB AOI demo: RTL boxes == cv2 flow on every board; every injected defect found once and classified",
+   "measured": "100 boards, 535 defects (7 types), RTL==cv2 on 100, found 535, classified 535, false alarms 0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "verilator -Wall lint clean",
+   "measured": "reports/lint.txt",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: live-label bound max T+A+A == floor((3W+1)/4) (DP W<=1024 + certificate for all W)",
+   "measured": "DP mismatches 0, certificate violations 0, phi(start) <= 1/4",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: model == OpenCV (>=300 images, one persistent model), per-row lemma, bound tight W=1..10, many-blob frames",
+   "measured": "320 images, 39371 blobs, 0 mismatching; row-lemma checks 5592970; tight 10/10; lattice_1024x64_s2: 16384 blobs ovf=False, lattice_1024x1024_s2: 262144 blobs ovf=False",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 4x4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 1.23 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 4x4 cap3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 0.71 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 5x4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 18.42 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 5x4 cap4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 10.41 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 1x20 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 35.84 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 20x1 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 20.36 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 3x3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "512 frames, 0 mismatches, 0 errors, 0.01 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 4x4 cap2 undersized back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 0.7 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 4x4 gap0.3 bp0.3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 1.06 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 5x5 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "33,554,432 frames, 0 mismatches, 0 errors, 630.62 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: exhaustive 6x4 cap4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "16,777,216 frames, 0 mismatches, 0 errors, 155.46 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: volume vs OpenCV + model (exact order, peak, allocs, STALL_CYCLES), random TVALID/TREADY, SVA on",
+   "measured": "10368 frames, 1839973 blobs, OpenCV mism 0, model mism 0, stall mism 0/10358 compared (expected 10358 = frames - 10 aborted malformed), uncompared 0, unreadable results 0, overflow 0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: frames with far more than 4,096 blobs, no overflow; bound reached in RTL (peak 768 at W=1024)",
+   "measured": "lattice_1024x64_16384: 16384 blobs, peak 512/768; lattice_640x480_76800: 76800 blobs, peak 320/480; after_lattice: 11 blobs, peak 5/768; lattice_1024x1024_262144: 262144 blobs, peak 512/768; salt_1024x1024: 65464 blobs, peak 300/768; bound_witness_1024: 259 blobs, peak 768/768; bound_witness_640: 169 blobs, peak 480/480",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: new modules line >= 98 %; every rc SVA cover hit",
+   "measured": "line 98.89 %, unhit covers []",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: new modules toggle >= 90 %",
+   "measured": "toggle 87.42 %; 459 of the unhit points are bits of over-wide status counters (excluding them 97.01 %, informational)",
+   "status": "NOT MET"
+  },
+  {
+   "criterion": "rc: formal BMC over a complete frame with label reuse (R1-R5) + covers",
+   "measured": "rc_bmc_frame: UNKNOWN (depth 71); rc_bmc_reuse: PASS (depth 66); rc_bmc_w2: PASS (depth 100); rc_bmc_w3: PASS (depth 110); rc_bmc_w4: UNKNOWN (depth 63); rc_bmc_free: UNKNOWN (depth 45); rc_c_reuse: REACHED (depth 59); rc_c_early: REACHED (depth 45); rc_c_rel: REACHED (depth 57)",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: mutation >= 40 mutants, >= 95 % of non-equivalent killed, equivalents argued",
+   "measured": "54 mutants, 47 killed, 7 equivalent, score 100.0 %, surviving non-equivalent []",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rc: verilator -Wall lint clean, 0 latches",
+   "measured": "reports/lint_rc.txt",
+   "status": "PASS"
+  },
+  {
+   "criterion": "iCE40 UP5K: P&R at 25.125 MHz on every seed (no --timing-allow-fail), icetime, 0 latches",
+   "measured": "3159 LUT4, 1288 FF, 29 EBR, 4 SPRAM; Fmax [29.11, 29.35, 29.68, 29.95, 29.5] MHz; icetime 29.27 MHz",
+   "status": "PASS"
+  },
+  {
+   "criterion": "iCE40 VGA sim: records == model, overlay == previous frame's boxes, moving shapes real time (>= 300 frame periods), every fed frame has its marker, PNG",
+   "measured": "shapes_long: 301 frames, markers 301, overlay 300/300, drop 0, skip 0, late 0, line stall max 70, FIFO peak 45 (start-up transient 510); stress runs: blocks drop 3, lattice drop 3, stripes drop 3",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: per-pixel class stream == independent golden, >= 20 simulator scenes, random TVALID/TREADY, SVA on",
+   "measured": "48 scenes, class mismatches 0 px, link-bit mismatches 0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: partition (RTL parent-table dump) == independent BFS; sorted object records == BFS; streams == model",
+   "measured": "126 frames (48 scenes), frames with any error 0, objects 15150, overflow frames 8 (refinement + exact model)",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: synchronous reset with frames in flight (pixels, pipeline, wrap pass, dump, records, footer); every later frame == model + BFS; register writes in flight, partial WSTRB, W1C == register model",
+   "measured": "7 resets, phases hit ['pixels', 'pixels', 'pixels', 'pre_dump', 'dump', 'records', 'footer'], frames after a reset exact 8/8; mid-frame config frames 18",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: stress (spiral, nested U/W, comb, checkerboard, full frame, azimuth-wrap joins, > MAX_LABELS fragments)",
+   "measured": "34 patterns, failing none, missing none, overflow (drop new labels, flag) on 5",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: invariants (every box contains its points; object + filtered + dropped points == obstacle pixels)",
+   "measured": "15044 boxes checked, frames with any error 0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: cca_link_core every contract-valid small link frame (11 geometries), SVA on: streams == model; RTL partition == BFS components (refinement + dropped count on the overflow builds)",
+   "measured": "243950 frames, partition equal on 8 geometries, refinement on 3, wall 125.7 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: quality vs ground truth (RTL output): ground precision / recall >= 0.95; object recall, over / under segmentation, fixed-vs-float flips reported",
+   "measured": "50 test scenes: ground P 0.9909 R 0.9945; object recall@IoU0.5 0.8904, cluster precision 0.6985, over-seg 0.0806, under-seg 0.002; flips (obstacle pairs) left 2/94650, up 6/105256, wrap 0/217",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: demo figures from RTL output (range image clusters, bird's-eye boxes, moving-car GIF), RTL == model",
+   "measured": "scene exact True, moving frames exact 12/12 fed (footers 12, dumps 12, FRAME_COUNT 12)",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: SVA 0 failures (every run above) and every v2 SVA cover hit; line >= 98 %",
+   "measured": "29 covers, unhit []; line 100.0 %",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: toggle >= 90 % (reported, not gating)",
+   "measured": "toggle 94.17 %",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: formal BMC of cca_link_core (no back-pressure, debug off, N_MIN = 1 or symbolic, no overflow except lk_bmc_ovf): lk_bmc_2x2 (every 2x2 frame complete, K1-K5) PASS required + covers REACHED; no property checks feature values or the partition",
+   "measured": "lk_bmc_2x2: PASS (depth 110); lk_bmc_2x2_d160: PASS (depth 160); lk_bmc_2x2_nmin: PASS (depth 82); lk_bmc_3x2: UNKNOWN = not proven (no violation to step 69); lk_bmc_2x3: UNKNOWN = not proven (no violation to step 78); lk_bmc_ovf: UNKNOWN = not proven (no violation to step 82); lk_bmc_3x3: UNKNOWN = not proven (no violation to step 49); lk_bmc_free: UNKNOWN = not proven (no violation to step 39); lk_bmc_pix: PASS (depth 60); lk_c_wrap: REACHED (depth 52); lk_c_drop: REACHED (depth 64); lk_c_compress: REACHED (depth 79); sources == current",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: mutation >= 95 % of non-equivalent mutants killed, equivalents argued (mutation/equivalent_v2.md)",
+   "measured": "177 mutants, 170 killed, 7 equivalent, score 100.0 %, surviving non-equivalent []; RTL == current",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: verilator -Wall lint clean (content + sha256 of every linted file == current sources)",
+   "measured": "clean; 9 files, hashes match the current sources",
+   "status": "PASS"
+  },
+  {
+   "criterion": "v2: ECP5 LFE5U-85F nextpnr >= 75 MHz on 5 seeds (no --timing-allow-fail), 0 latches; 100 MHz reported",
+   "measured": "4324 LUT4, 4428 FF, 17 DP16KD, 13 MULT18; Fmax [88.07, 82.67, 89.26, 82.77, 86.65] MHz; 100 MHz met on all seeds: False (judged from the 75 MHz runs' Fmax, no separate 100 MHz P&R)",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: model == OpenCV (>= 300 images, odd widths); emission order == v1 model; labels_used == run-label count",
+   "measured": "400 images (195 odd widths), 51774 blobs, cv2 mismatches 0, order != v1 0, label-count mismatches 0; run labels 62031 vs v1 labels 66984",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 3x3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "512 frames, 0 mismatches, 0 errors, 0.01 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 3x5 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "32,768 frames, 0 mismatches, 0 errors, 0.17 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 4x4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 0.34 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 4x4 ML4 undersized back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 0.24 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 4x4 fifo4 gap0.2 bp0.5 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 0.42 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 4x4 gap0.3 bp0.3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "65,536 frames, 0 mismatches, 0 errors, 0.35 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 5x4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 8.07 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 5x4 fifo4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 5.51 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 6x4 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "16,777,216 frames, 0 mismatches, 0 errors, 112.42 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 6x4 fifo4 gap0.1 bp0.3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "16,777,216 frames, 0 mismatches, 0 errors, 82.8 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 1x20 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 12.66 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 20x1 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "1,048,576 frames, 0 mismatches, 0 errors, 5.52 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 5x5 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "33,554,432 frames, 0 mismatches, 0 errors, 239.93 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 7x3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "2,097,152 frames, 0 mismatches, 0 errors, 12.3 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: exhaustive 8x3 back-to-back, no reset, vs BFS (SVA on)",
+   "measured": "16,777,216 frames, 0 mismatches, 0 errors, 106.02 s",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: volume vs OpenCV + model (exact order, labels_used, overflow, STALL_CYCLES), random TVALID/TREADY, SVA on; malformed frames; no frame uncompared",
+   "measured": "10674 frames, 917404 blobs, OpenCV mism 0, model mism 0, STALL mism 0/10659, overflow frames 56 (run capacity 6/6), malformed ok 20/20, uncompared 0, unreadable 0, harness failures 0",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: throughput, every well-formed volume frame back to back: input stalls and accept span == cycle model; stall statistics reported",
+   "measured": "10654/10654 frames compared, stall mismatches 0, span mismatches 0; stall-free (2 px/clk) frames 6102; overall 0.7973 px/clk over the accept spans, 86787786 stall cycles",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: synchronous reset with a frame in flight (random point up to the end of the scan): later frames == BFS, register reset values; product build (incl. a stream) and the undersized build, SVA on",
+   "measured": "386 resets, 346 next frames, bad 0; 8 resets, 7 next frames, bad 0; 247 resets, 245 next frames, bad 0; runs: 3000 frames 0 mism 0 err, 2000 frames 0 mism 0 err, 5000 frames 0 mism 0 err",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: SVA 0 failures, every rle SVA cover hit; line >= 98 % (rtl/rle/; documented waiver of unreachable points, raw % shown)",
+   "measured": "26 covers, unhit []; line raw 98.36 % (raw target met), after waiving 2 unreachable points 100.0 %",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: toggle >= 90 % (reported, not gating)",
+   "measured": "toggle 92.55 %",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: formal BMC (rle_runs -> run FIFO -> cca_rle_core + eof_scanner, MAX_W 4): rle_bmc_4x3 (every 4x3 image, complete frame, R1-R4) PASS required, no FAIL / ERROR, covers REACHED",
+   "measured": "rle_bmc_4x3: PASS (depth 90); rle_bmc_3x3: PASS (depth 90); rle_bmc_4x2_2fr: UNKNOWN (depth 94); rle_bmc_ovf: PASS (depth 90); rle_bmc_4x4: UNKNOWN (depth 58); rle_bmc_free: UNKNOWN (depth 38); rle_c_union: REACHED (depth 49); rle_c_ovf: REACHED (depth 31); rle_c_stall: REACHED (depth 6); sources == current",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: mutation >= 95 % of non-equivalent mutants killed, equivalents argued (mutation/equivalent_rle.md)",
+   "measured": "80 mutants, 76 killed, 4 equivalent, score 100.0 %, surviving non-equivalent [], not run []; RTL == current",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: verilator -Wall lint clean, 0 latches (sha256 of every linted file == current sources)",
+   "measured": "10 files, changed since lint: none",
+   "status": "PASS"
+  },
+  {
+   "criterion": "rle: ECP5 LFE5U-85F nextpnr >= 75 MHz on 5 seeds (no --timing-allow-fail), 0 latches; 100 MHz reported",
+   "measured": "2587 LUT4, 1242 FF, 35 DP16KD, 0 MULT18; Fmax [77.23, 80.65, 81.41, 80.24, 80.95] MHz; 100 MHz met on all seeds: False",
+   "status": "PASS"
+  },
+  {
+   "criterion": "Every report regenerated in this run (no stale file from an earlier run or the zip)",
+   "measured": "stale: none",
+   "status": "PASS"
+  }
+ ]
+}

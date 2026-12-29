@@ -1,0 +1,528 @@
+{
+ "control_passes": true,
+ "controls": 4,
+ "mutants": 38,
+ "caught": 38,
+ "near_equivalent": [
+  "lr_no_row_mask"
+ ],
+ "results": [
+  {
+   "mutant": "control_unmutated",
+   "file": "sgm_top.sv",
+   "caught": false,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "control_unmutated_lru_subpix",
+   "file": "sgm_top.sv",
+   "caught": false,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "control_unmutated_ii2",
+   "file": "sgm_top.sv",
+   "caught": false,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "control_unmutated_c7",
+   "file": "sgm_top.sv",
+   "caught": false,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "wta_tie_high_index",
+   "file": "argmin_tree.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 351,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "census_le",
+   "file": "census5x5.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 1028,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "cost_x_le_d",
+   "file": "cost_unit.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 243,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "no_tl_restart",
+   "file": "path_diag.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 2,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "no_tr_restart",
+   "file": "path_diag.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 85,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "p1_p2_swapped_diag",
+   "file": "path_diag.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 12,
+    "shadow_violations": 0,
+    "rc": -6,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "h_p2_replaced_by_p1",
+   "file": "path_h.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 12,
+    "shadow_violations": 0,
+    "rc": -6,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "h_lp1_off_by_one",
+   "file": "path_h.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 352,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "median_stage_b_skip_swap",
+   "file": "median3x3.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 178,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "h_no_restart",
+   "file": "sgm_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 38,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "median_no_bottom_clamp",
+   "file": "median3x3.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 22,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "median_no_top_clamp",
+   "file": "median3x3.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 35,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "census_no_right_clamp",
+   "file": "census5x5.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 30,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "median_flag_wrong",
+   "file": "median3x3.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 19,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "rowbuf_write_wrong_addr",
+   "file": "path_diag.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 2114,
+    "framing_errors": 0,
+    "shadow_violations": 10351,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "inval_off_by_one",
+   "file": "sgm_top.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 112,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "skid_drop_second",
+   "file": "sgm_top.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 230,
+    "framing_errors": 3,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "census_bottom_clamp_only_tall",
+   "file": "census5x5.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 537,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "census_top_clamp_row1_wrong",
+   "file": "census5x5.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 558,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "short_line_check_skips_first_pixel",
+   "file": "frame_guard.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "p2_clamp_off_by_one",
+   "file": "axil_regs.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "lr_diff_off_by_one",
+   "file": "post_wta.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 337,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "lr_no_row_mask",
+   "file": "post_wta.sv",
+   "caught": false,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   },
+   "near_equivalent": "Removing the same-row mask lets a right-view entry of the previous row take candidates (S(x,k), k) with k > x from the next row. For k > x the cost is C = 24 on every path, so S >= 4*24 = 96, and it only wins if the previous row's partial minimum is above 96. No such case occurred in any test frame or on Motorcycle; the mask is kept because the golden definition (xr + d < W) requires it."
+  },
+  {
+   "mutant": "lr_tie_high",
+   "file": "post_wta.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 122,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "uniq_le",
+   "file": "post_wta.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 18,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "uniq_adjacent_not_excluded",
+   "file": "post_wta.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 566,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "subpix_round_down",
+   "file": "post_wta.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 2355,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "median_flag_dropped",
+   "file": "median3x3.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 3540,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "ii2_cp2_uses_p1",
+   "file": "path_h.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 12,
+    "shadow_violations": 0,
+    "rc": -6,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "ii2_min_before_p1_wrong_side",
+   "file": "path_h.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 1876,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "ii2_uc_from_tick_cycle",
+   "file": "path_h.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 3249,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "ii2_diag_captured_on_tick",
+   "file": "path_diag.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 2123,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "ii2_diag_p2_not_added",
+   "file": "path_diag.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 12,
+    "shadow_violations": 0,
+    "rc": -6,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "ii2_median_split_ctr_skew",
+   "file": "median3x3.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 4017,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "c7_cost_round_up",
+   "file": "cost_unit.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 988,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "c7_right_clamp_off_by_one",
+   "file": "census_win.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 66,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "c7_left_clamp_missing",
+   "file": "census_win.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 137,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0,
+    "status_ok": true
+   }
+  },
+  {
+   "mutant": "c7_flush_live_one_row_short",
+   "file": "frame_guard.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 5601,
+    "framing_errors": 12,
+    "shadow_violations": 0,
+    "rc": 1,
+    "status_ok": false
+   }
+  },
+  {
+   "mutant": "flush_ticks_always_live",
+   "file": "frame_guard.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 2800,
+    "framing_errors": 10,
+    "shadow_violations": 105,
+    "rc": 1,
+    "status_ok": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "gate": "quality_report",
+ "passed": true,
+ "metrics": {
+  "psnr_mhc_mean_db": 27.62,
+  "psnr_bilinear_mean_db": 26.45,
+  "psnr_mhc_min_db": 12.34,
+  "de2000_mean_mhc": 0.191,
+  "de2000_max_mhc": 1.176,
+  "zoneplate_clean_psnr_mhc_db": 12.97,
+  "zoneplate_clean_psnr_bilinear_db": 9.4,
+  "int_vs_float_psnr_min_db": 56.95,
+  "int_vs_float_psnr_mean_db": 58.43
+ },
+ "note": "reported, not gated",
+ "time": "2026-12-22T12:06:47"
+}

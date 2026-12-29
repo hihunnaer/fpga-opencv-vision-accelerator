@@ -1,0 +1,28 @@
+build/
+__pycache__/
+*.pyc
+obj_dir/
+*.vcd
+*.fst
+sim_build/
+results.xml
+*.vvp
+
+# publish: never commit build products, bitstreams, P&R / tool reports, waveforms, environments
+*.bit
+*.svf
+*.config
+*.dcp
+*.rpt
+*.jou
+*.ghw
+*.wlf
+*.gch
+*.npz
+vivado/reports/
+.Xil/
+venv/
+.venv/
+cleanroom/
+# README figure: contains LFW faces (no explicit license); regenerate with `make figures`
+docs/img/pipeline.png

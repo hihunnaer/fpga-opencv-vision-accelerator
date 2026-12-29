@@ -1,0 +1,109 @@
+{
+ "block": "rtl/dtof_flash_top.sv (flash-array glue, stretch 4)",
+ "harness": "formal/flash.sby + flash_fv.sv",
+ "tasks": {
+  "prove_glue4": {
+   "task": "prove_glue4",
+   "status": "PASS",
+   "wall_s": 1.0,
+   "fail_step": null,
+   "abc_frames": null,
+   "kind": "unbounded (k-induction), lanes abstracted"
+  },
+  "prove_glue3": {
+   "task": "prove_glue3",
+   "status": "PASS",
+   "wall_s": 0.8,
+   "fail_step": null,
+   "abc_frames": null,
+   "kind": "unbounded (k-induction), lanes abstracted"
+  },
+  "bmc_lanes": {
+   "task": "bmc_lanes",
+   "status": "PASS",
+   "wall_s": 291.9,
+   "fail_step": null,
+   "abc_frames": 62,
+   "kind": "bounded, depth 62, 2 real lanes"
+  },
+  "reach_lanes": {
+   "task": "reach_lanes",
+   "status": "FAIL",
+   "wall_s": 220.6,
+   "fail_step": 58,
+   "abc_frames": 59,
+   "kind": "witness search (FAIL expected)",
+   "failed_lines": [
+    209
+   ],
+   "witness_line": 209,
+   "reached": true,
+   "cover_step": 58
+  }
+ },
+ "mutants": [
+  {
+   "id": "join_off",
+   "desc": "output join removed: every lane pops when TREADY",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "valid_l0",
+   "desc": "P-wide TVALID from lane 0 only",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "in_swap",
+   "desc": "lane k gets the TDATA of lane k+1",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "last_l0",
+   "desc": "every lane uses lane 0's TLAST",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "out_rev",
+   "desc": "output lanes in reverse order",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "user_rev",
+   "desc": "TUSER lanes in reverse order",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "tlast_rev",
+   "desc": "TLAST lanes in reverse order",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "hready_sw",
+   "desc": "lane k's hist uses lane k+1's TREADY",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "rsel_live",
+   "desc": "read data selected by the live ARADDR, not the one captured at the AR handshake",
+   "status": "FAIL",
+   "killed": true
+  },
+  {
+   "id": "rsel_l0",
+   "desc": "reads always return lane 0",
+   "status": "FAIL",
+   "killed": true
+  }
+ ],
+ "mutants_killed": "10/10",
+ "pass": true,
+ "honesty": "G1-G5 (join, per-lane order, P-wide hold, read routing, lane routing) are proven UNBOUNDED for FLASH_P = 3 and 4 with abstract lanes (assumed to obey the stream rules proven for dtof_top in formal/dtof_streams.sby). Per-lane framing through the join with REAL lanes (L1-L4) is only BOUNDED: FLASH_P = 2, B = 16, 62 steps, in which only the first P-wide beat (beat 0, step 58) is reachable, so L3 is exercised only with TLAST = 0 (W = 32, no register writes); data path cut. G4's lane agreement holds by construction of the stub and its lane select restates the RTL expression. Depth values are covered by the bit-exact simulation, not by formal."
+}

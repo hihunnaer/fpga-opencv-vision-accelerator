@@ -1,0 +1,47 @@
+{
+ "gate": "csi2_vcx",
+ "passed": true,
+ "metrics": {
+  "wire_format_verified": false,
+  "e2e_runs": 15,
+  "error_seeds": 1000,
+  "runs": 1019,
+  "failed": [],
+  "lanes": [
+   1,
+   2,
+   4
+  ],
+  "clock_setups": 5,
+  "raw_bits": [
+   8,
+   10,
+   12,
+   16
+  ],
+  "ready_profiles": [
+   0,
+   50,
+   70,
+   90
+  ],
+  "other_vc_packets_skipped": 392,
+  "swapped_sender_ok": true,
+  "timeouts": 0,
+  "wall_s": 49.4,
+  "mutants": {
+   "filter_ignores_vcx": {
+    "runs": 15,
+    "failing": 10,
+    "killed": true
+   },
+   "default_uses_26bit_ecc": {
+    "runs": 60,
+    "failing": 60,
+    "killed": true
+   }
+  }
+ },
+ "note": "VCX mode as built (D24 / D25 ECC columns INFERRED, wire format NOT VERIFIED against the CSI-2 specification): 15/15 e2e runs with two interleaved 4-bit VCs bit-exact (lanes [1, 2, 4], 5 clock setups, 392 foreign packets skipped), 1000/1000 error seeds == reference, 0 hangs; sender with the opposite column assignment: VCX 0 / 3 received, VCX 1 / 2 all counted in ECC_BAD: True; 2/2 receiver mutants killed",
+ "time": "2026-12-22T13:02:14"
+}

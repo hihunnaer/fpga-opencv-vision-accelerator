@@ -1,0 +1,15 @@
+{
+ "rsqrt": {
+  "n": 200013,
+  "mismatches": 0
+ },
+ "fmul_cmp": {
+  "n": 378651,
+  "mul_mismatches": 0,
+  "cmp_mismatches": 0
+ },
+ "leaf_fixed": {
+  "n": 5826,
+  "mismatches": 0
+ }
+}

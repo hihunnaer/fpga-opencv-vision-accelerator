@@ -1,0 +1,28 @@
+# P3+P4 at complete-frame depth: worst-case 4x4 frame (frame_depth.py: marker accepted at step 92 with r_ready=1)
+#   #..#
+#   ..#.
+#   ##..
+#   .#.#
+# driven with i_valid=1, r_ready completely free (every back-pressure pattern), depth 94 = frame + scan + marker + 1.
+[options]
+mode bmc
+depth 94
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DCHECK_P3 -DCHECK_P4 -DMIN_AREA_ZERO -DWMAX=4 -DHMAX=4 -DFRAME_PAT=16'b1010001101001001 -DPAT_W=4 -DPAT_H=4 -DNO_ABORT
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

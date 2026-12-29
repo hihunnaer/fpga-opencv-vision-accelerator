@@ -1,0 +1,160 @@
+{
+ "total_cycles": 584508,
+ "macs": 10659248,
+ "util": 0.28494178009539645,
+ "dram_rd_bytes": 1395880,
+ "dram_wr_bytes": 542216,
+ "fmax_mhz": 53.14,
+ "inf_per_s": 90.91406789984055,
+ "dram_lat": 20,
+ "dram_ival": 1,
+ "n_desc": 598,
+ "n_dma": 441,
+ "by_kind": {
+  "CONV3": {
+   "cycles": 42747,
+   "macs": 995328,
+   "stall": 235,
+   "n": 1
+  },
+  "DW3": {
+   "cycles": 271730,
+   "macs": 1579824,
+   "stall": 52120,
+   "n": 17
+  },
+  "PW": {
+   "cycles": 239577,
+   "macs": 8078976,
+   "stall": 85235,
+   "n": 34
+  },
+  "ADD": {
+   "cycles": 22732,
+   "macs": 0,
+   "stall": 18373,
+   "n": 10
+  },
+  "MEAN": {
+   "cycles": 6036,
+   "macs": 0,
+   "stall": 4567,
+   "n": 1
+  },
+  "FC": {
+   "cycles": 1686,
+   "macs": 5120,
+   "stall": 360,
+   "n": 1
+  }
+ },
+ "bottleneck_layers": [
+  1,
+  0,
+  4,
+  61,
+  7
+ ],
+ "db_off_cycles": 668879,
+ "db_speedup": 1.1443453297474115,
+ "stall_cycles": 160890,
+ "sweep": [
+  {
+   "db": true,
+   "lat": 20,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 584508
+  },
+  {
+   "db": true,
+   "lat": 20,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 775471
+  },
+  {
+   "db": true,
+   "lat": 20,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1209359
+  },
+  {
+   "db": true,
+   "lat": 100,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 663917
+  },
+  {
+   "db": true,
+   "lat": 100,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 868499
+  },
+  {
+   "db": true,
+   "lat": 100,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1312541
+  },
+  {
+   "db": false,
+   "lat": 20,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 668879
+  },
+  {
+   "db": false,
+   "lat": 20,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 901646
+  },
+  {
+   "db": false,
+   "lat": 20,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1367180
+  },
+  {
+   "db": false,
+   "lat": 100,
+   "ival": 1,
+   "bytes_per_cycle": 8.0,
+   "cycles": 764159
+  },
+  {
+   "db": false,
+   "lat": 100,
+   "ival": 2,
+   "bytes_per_cycle": 4.0,
+   "cycles": 996926
+  },
+  {
+   "db": false,
+   "lat": 100,
+   "ival": 4,
+   "bytes_per_cycle": 2.0,
+   "cycles": 1462460
+  }
+ ],
+ "cfg": {
+  "db": true,
+  "capA": 1024,
+  "capB": 1024,
+  "wcap": 4096,
+  "pcap": 1024
+ },
+ "tag": "mbv2",
+ "se_blocks": 0,
+ "se_cycles": 0,
+ "se_dram_bytes": 0,
+ "hswish_cycles": 0,
+ "hswish_dram_bytes": 0
+}

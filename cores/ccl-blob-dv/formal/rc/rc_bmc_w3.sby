@@ -1,0 +1,27 @@
+# R1-R5 on every frame <= 3x3 on the MAX_W=4 build (unions, pending release, reuse, early emission possible): one
+# symbolic image + geometry per run, input always valid, no back-pressure, no aborts. Depth 110 = steps 0..109:
+# the longest 3x3 frame (rows 101/101/101) hands over its marker (R4 check) at step 103 (102 core cycles after
+# reset, measured over all 512 3x3 images with tb/core_rc on the 4/4/3 build; step = cycles + 1, confirmed with a
+# fixed-image probe), so the end-of-frame check of EVERY frame <= 3x3 is reached (depth 90 missed 20/512 3x3 frames).
+[options]
+mode bmc
+depth 110
+timeout 3600
+vcd off
+
+[engines]
+abc bmc3
+
+[script]
+verilog_defines -DFORMAL -DCHECK_R -DFRAME_ANYCONST -DVALID_ONE -DNO_ABORT -DR_READY_ONE -DWMAX=3 -DHMAX=3
+read -formal sdp_ram.sv cca_core_rc.sv ccl_formal_rc.sv
+hierarchy -top ccl_formal_rc
+prep -top ccl_formal_rc
+flatten
+memory_map
+opt -fast
+
+[files]
+../../rtl/sdp_ram.sv
+../../rtl/cca_core_rc.sv
+ccl_formal_rc.sv

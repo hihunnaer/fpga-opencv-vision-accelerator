@@ -1,0 +1,31 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+[... trimmed: COLS 16 with DSP_COLS = 16 (every multiplier in a DSP), synthesis only ...]
+13. Printing statistics.
+
+=== pnr_wrapper ===
+
+   Number of wires:              12059
+   Number of wire bits:         116561
+   Number of public wires:       12059
+   Number of public wire bits:  116561
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              47997
+     CCU2C                        5096
+     DP16KD                         79
+     L6MUX21                       244
+     LUT4                        12516
+     MULT18X18D                    193
+     PFUMX                        1583
+     TRELLIS_DPR16X4                48
+     TRELLIS_FF                  28238
+
+Warnings: 2 unique messages, 4 total
+End of script. Logfile hash: b62032d309, CPU: user 83.30s system 0.62s, MEM: 881.22 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 23% 1x autoname (20 sec), 16% 27x opt_clean (14 sec), ...

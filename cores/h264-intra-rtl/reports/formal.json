@@ -1,0 +1,109 @@
+{
+ "checks": [
+  {
+   "check": "ep_insert_induction",
+   "ok": true,
+   "seconds": 0,
+   "what": "UNBOUNDED (k-induction): no 00 00 00/01/02 on the output; every 00 00 03 followed by a byte <= 3; de-emulated output == input bytes (+ TLAST on the same byte); <= 2 bytes in flight",
+   "command": "sat -tempinduct -prove-asserts -verify -set-init-zero -seq 1 -maxsteps 12"
+  },
+  {
+   "check": "ep_insert_bmc40",
+   "ok": true,
+   "seconds": 13,
+   "what": "bounded, 40 cycles from reset (same properties, any valid/ready/data/last sequence)",
+   "command": "sat -seq 40 -prove-asserts -verify -set-init-zero"
+  },
+  {
+   "check": "bit_packer_bmc",
+   "ok": true,
+   "seconds": 192,
+   "what": "bounded, 10 cycles from reset, symbolic bit position K: every output bit == the command bit (or alignment zero) at that stream position, out_ep of the completing command, out_last on the final byte, no premature byte; any 0..32-bit commands, any valid/ready",
+   "command": "sat -seq 10 -prove-asserts -set-assumes -verify -set-init-zero"
+  },
+  {
+   "check": "expgolomb_all",
+   "ok": true,
+   "seconds": 0,
+   "what": "complete (combinational): ue(v) codeword correct for all 2^17 code_num",
+   "command": "sat -prove-asserts -verify"
+  },
+  {
+   "check": "cavlc_bmc",
+   "ok": true,
+   "seconds": 425,
+   "what": "bounded: every block with <= 4 nonzero coefficients (any positions, any level within the contract |level| <= 2063, incl. escapes), max_num 4/15/16, any nC: codeword lengths 1..32, terminates within 24 cycles, TotalCoeff, number of codewords == token + levels + total_zeros + run_befores",
+   "command": "sat -seq 25 -prove-asserts -set-assumes -verify -set-init-zero"
+  },
+  {
+   "check": "cabac_arith_complete",
+   "ok": true,
+   "seconds": 52,
+   "what": "COMPLETE (combinational, every state with 256 <= codIRange <= 510, codILow + codIRange <= 1024, every context state / bin kind / value, bitsOutstanding 0..7 in, firstBitFlag): the per-bin datapath of h264_cabac_engine (S2 range/low/RenormE, S3 PutBit events; EncodeFlush in two cycles) writes the same bits as one EncodeDecision / EncodeBypass / EncodeTerminate / EncodeFlush of the standard, same bitsOutstanding / firstBitFlag / codIRange / codILow afterwards; the invariant is inductive",
+   "command": "sat -prove-asserts -set-assumes -verify"
+  },
+  {
+   "check": "cabac_out_bmc",
+   "ok": true,
+   "seconds": 174,
+   "what": "bounded, 9 cycles (7 after the preload; depth 11 did not finish in 100 min) from ANY bitsOutstanding (OSW = 10 instance) / firstBitFlag, symbolic bit position K: the command stream of h264_cabac_out (bitsOutstanding accumulation, record FIFO, expander, output register) == the PutBit expansion of its event summaries; same bit count when idle; no FIFO / counter overflow; any summaries the engine protocol allows, any back-pressure, re-initialisation",
+   "command": "sat -seq 9 -prove-asserts -set-assumes -verify -set-init-zero"
+  }
+ ],
+ "mutants": [
+  {
+   "check": "cabac_arith_complete",
+   "rtl": "rtl/h264_cabac_arith.svh",
+   "mutation": "                else if (l[8]) l[8] = 1'b0; ->                 else if (l[8]) l[8] = 1'b1;",
+   "caught": true
+  },
+  {
+   "check": "cabac_arith_complete",
+   "rtl": "rtl/h264_cabac_arith.svh",
+   "mutation": "hp = 1'b1; b0 = bt[i]; pre = ol; -> hp = 1'b1; b0 = bt[i]; pre = 3'd0;",
+   "caught": true
+  },
+  {
+   "check": "cabac_out_bmc",
+   "rtl": "rtl/h264_cabac_out.sv",
+   "mutation": "os_n  = hp4 ? OSW'(post4) : sum4[OSW-1:0]; -> os_n  = hp4 ? OSW'(0) : sum4[OSW-1:0];",
+   "caught": true
+  },
+  {
+   "check": "cabac_out_bmc",
+   "rtl": "rtl/h264_cabac_out.sv",
+   "mutation": "if (reinit) begin os <= '0; first <= 1'b1; end -> if (reinit) begin os <= '0; first <= 1'b0; end",
+   "caught": true
+  },
+  {
+   "check": "cabac_out_bmc",
+   "rtl": "rtl/h264_cabac_out.sv",
+   "mutation": "                if (e_run >= OSW'(32)) begin x_len = 6'd32; x_bits = e_b0 ? 32'd0 : 32'hffff_ffff; end ->                 if (1'b1) begin x_len = 6'd32; x_bits = e_b0 ? 32'd0 : 32'hffff_ffff; end",
+   "caught": true
+  },
+  {
+   "check": "ep_insert_bmc40",
+   "rtl": "rtl/h264_ep_insert.sv",
+   "mutation": "(in_data <= 8'd3) -> (in_data <= 8'd2)",
+   "caught": true
+  },
+  {
+   "check": "ep_insert_bmc40",
+   "rtl": "rtl/h264_ep_insert.sv",
+   "mutation": "zc        <= (pend_d == 8'd0) ? 2'd1 : 2'd0; -> zc        <= 2'd0;",
+   "caught": true
+  },
+  {
+   "check": "bit_packer_bmc",
+   "rtl": "rtl/h264_bit_packer.sv",
+   "mutation": "if (src_align && rem_n == 6'd0) cnt_sum = (cnt_sum + 5'd7) & 5'h18; -> if (src_align && rem_n == 6'd0) cnt_sum = (cnt_sum + 5'd8) & 5'h18;",
+   "caught": true
+  },
+  {
+   "check": "expgolomb_all",
+   "rtl": "rtl/h264_expgolomb.sv",
+   "mutation": "for (int i = 1; i < 18; i++) -> for (int i = 1; i < 17; i++)",
+   "caught": true
+  }
+ ]
+}

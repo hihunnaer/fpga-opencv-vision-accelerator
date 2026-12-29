@@ -1,0 +1,53 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     4379 LCs used as LUT4 only
+Info:     1895 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:     2498 LCs used as DFF only
+Info: Packing carries..
+Info:      326 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:      223 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 4493)
+Info: promoting rst$SB_IO_IN [reset] (fanout 869)
+Info: promoting u_dut.g_peak1.u_peak.first_fire [reset] (fanout 96)
+Info: promoting u_dut.g_coates.u_coates.en [cen] (fanout 416)
+Info: promoting u_dut.g_fourier.u_fourier.h0_load [cen] (fanout 416)
+Info: promoting u_dut.g_fourier.u_fourier.c_v [cen] (fanout 398)
+Info: promoting u_dut.acc_SB_LUT4_I1_O[0] [cen] (fanout 133)
+Info: promoting $PACKER_GND_NET (fanout 58)
+Info: Constraining chains...
+Info:       70 LCs used to legalise carry chains.
+Info: Checksum: 0x3836dfbd
+
+Info: Annotating ports with timing budgets for target frequency 24.00 MHz
+Info: Checksum: 0x63d85b60
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:  8949/ 5280   169%
+Info: 	        ICESTORM_RAM:    72/   30   240%
+Info: 	               SB_IO:     4/   96     4%
+Info: 	               SB_GB:     8/    8   100%
+Info: 	        ICESTORM_PLL:     0/    1     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+Info: 	        ICESTORM_DSP:    14/    8   175%
+Info: 	      ICESTORM_HFOSC:     0/    1     0%
+Info: 	      ICESTORM_LFOSC:     0/    1     0%
+Info: 	              SB_I2C:     0/    2     0%
+Info: 	              SB_SPI:     0/    2     0%
+Info: 	              IO_I3C:     0/    2     0%
+Info: 	         SB_LEDDA_IP:     0/    1     0%
+Info: 	         SB_RGBA_DRV:     0/    1     0%
+Info: 	      ICESTORM_SPRAM:     0/    4     0%
+
+Info: Placed 0 cells based on constraints.
+ERROR: Unable to place cell 'u_dut.g_peak1.u_peak.m0_SB_MAC16_O_DSP', no BELs remaining to implement cell type 'ICESTORM_DSP'
+1 warning, 1 error

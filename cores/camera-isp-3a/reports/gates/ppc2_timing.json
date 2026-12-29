@@ -1,0 +1,32 @@
+{
+ "gate": "ppc2_timing",
+ "passed": true,
+ "metrics": {
+  "resources": {
+   "LUT4": 14994,
+   "TRELLIS_FF": 15258,
+   "DP16KD": 54,
+   "MULT18X18D": 40,
+   "CCU2C": 3532,
+   "TRELLIS_DPR16X4": 256
+  },
+  "seeds": {
+   "1": {
+    "fmax": 82.25,
+    "rc": 0
+   },
+   "2": {
+    "fmax": 79.01,
+    "rc": 0
+   },
+   "3": {
+    "fmax": 84.85,
+    "rc": 0
+   }
+  },
+  "median_fmax": 82.25,
+  "min_fmax": 79.01
+ },
+ "note": "2 px/clk: 74.25 MHz (1080p60) met on 3/3 seeds; Fmax 82.25, 79.01, 84.85 MHz; LUT4 14994, DP16KD 54, MULT18X18D 40",
+ "time": "2026-12-22T12:54:28"
+}

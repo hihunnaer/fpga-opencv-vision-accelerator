@@ -1,0 +1,17 @@
+{
+ "results": {
+  "LOGISTIC": {
+   "cases": 1000,
+   "elements": 330700,
+   "mismatches": 0,
+   "refused_by_tflite": 0
+  },
+  "TANH": {
+   "cases": 1000,
+   "elements": 331001,
+   "mismatches": 0,
+   "refused_by_tflite": 0
+  }
+ },
+ "all_exact": true
+}

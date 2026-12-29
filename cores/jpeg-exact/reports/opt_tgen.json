@@ -1,0 +1,14 @@
+{
+ "distributions": 12000,
+ "mismatches": 0,
+ "over16": 2892,
+ "overflow_jobs": 6,
+ "err_flag_ok": true,
+ "cycles_4_tables": {
+  "min": 2174,
+  "median": 55067,
+  "max": 200222
+ },
+ "seconds": 23.4,
+ "pass_": true
+}

@@ -1,0 +1,64 @@
+# v2.3 proof B320: sd_peak with a NON-power-of-two MAX_WG, as instantiated by the 320x240 top
+# rtl/generated/F4_320 (MAX_WG = 40: cell memory {row parity, 6-bit col}, 128 words for 80 cells). Proof B
+# runs MAX_WG = 4 only, where 2*MAX_WG is already a power of two, so the v1.4 addressing bug (docs/bug_log.md
+# S5-1: memory depth 2*MAX_WG, the odd-row half {1, col} overflowed) is invisible there. Same harness
+# (formal/fv_peak.sv) with the index widths derived from MAX_WG; FV_V2 (NCH 14, WH_MAX 511 = the F4_320
+# configuration). Bounded (abc bmc3), symbolic cell + tagged frame, eager timing unless noted.
+#   bmc_m3e32   MAX_WG 3, grid 3x2 (full width: the last odd-row cell is word {1, 2}), depth 55
+#   bmc_m3e33   MAX_WG 3, grid 3x3, depth 75
+#   bmc_m5e52   MAX_WG 5, grid 5x2 (memory {parity, 3-bit col}: 16 words for 10 cells), depth 90
+#   bmc_m6e62   MAX_WG 6, grid 6x2, depth 105                                                  (slow)
+#   bmc_m3f32   MAX_WG 3, grid 3x2, free valid/ready, 3 free classes, depth 60                  (slow)
+#   mut_md2x    the S5-1 bug re-introduced (memory depth 2*MAX_WG), MAX_WG 3, 3x2: EXPECTED FAIL
+#               (equivalent for every power-of-two MAX_WG, i.e. for every other generated top)
+# Every task has a solver time limit (option timeout; run_formal.sh adds an outer limit).
+[tasks]
+bmc_m3e32 bmc ve m3 g32
+bmc_m3e33 bmc ve m3 g33
+bmc_m5e52 bmc ve m5 g52
+bmc_m6e62 bmc ve m6 g62
+bmc_m3f32 bmc vf c3 m3 g32 long
+mut_md2x mut ve m3 g32
+
+[options]
+aigsmt z3
+~long: timeout 2400
+long: timeout 10800
+bmc: mode bmc
+bmc_m3e32: depth 55
+bmc_m3e33: depth 75
+bmc_m5e52: depth 90
+bmc_m6e62: depth 105
+bmc_m3f32: depth 60
+mut: mode bmc
+mut: depth 55
+
+[engines]
+bmc: abc bmc3
+mut: abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_peak.sv
+ve: read -formal -DFV_NARROW -DFV_EAGER -DFV_V2 fv_peak.sv
+vf: read -formal -DFV_NARROW -DFV_V2 fv_peak.sv
+m3: chparam -set MAX_WG 3 fv_peak
+m5: chparam -set MAX_WG 5 fv_peak
+m6: chparam -set MAX_WG 6 fv_peak
+g32: chparam -set FIX_WG 3 -set FIX_HG 2 fv_peak
+g33: chparam -set FIX_WG 3 -set FIX_HG 3 fv_peak
+g52: chparam -set FIX_WG 5 -set FIX_HG 2 fv_peak
+g62: chparam -set FIX_WG 6 -set FIX_HG 2 fv_peak
+c3: chparam -set NCLS 3 fv_peak
+prep -top fv_peak
+flatten
+memory_map
+opt
+techmap
+opt -fast
+abc -g AND
+opt_clean
+
+[files]
+~mut: sd_peak.sv ../rtl/sd_peak.sv
+mut_md2x: sd_peak.sv ../build/formal/mut/sd_peak_md2x.sv
+fv_peak.sv

@@ -1,0 +1,25 @@
+# Cover C_REUSE on cca_core_rc (MAX_W=4, MAX_LABELS=4, LABEL_CAP=3) as assert(!cover) for abc bmc3: a FAIL is the
+# witness trace (decoded with yosys sim by run_formal_rc.sh). Frames <= 2x3 (anyconst image + geometry), input
+# always valid, no back-pressure.
+[options]
+mode bmc
+depth 120
+timeout 1500
+vcd off
+
+[engines]
+abc bmc3
+
+[script]
+verilog_defines -DFORMAL -DCOVER_AS_ASSERT -DC_REUSE -DFRAME_ANYCONST -DVALID_ONE -DR_READY_ONE -DNO_ABORT -DWMAX=2 -DHMAX=3
+read -formal sdp_ram.sv cca_core_rc.sv ccl_formal_rc.sv
+hierarchy -top ccl_formal_rc
+prep -top ccl_formal_rc
+flatten
+memory_map
+opt -fast
+
+[files]
+../../rtl/sdp_ram.sv
+../../rtl/cca_core_rc.sv
+ccl_formal_rc.sv

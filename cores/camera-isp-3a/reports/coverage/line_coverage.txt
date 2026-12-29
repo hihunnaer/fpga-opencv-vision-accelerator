@@ -1,0 +1,19 @@
+rtl/ line coverage: 615/615 points = 100.00 % over 201 runs
+  rtl/ae_hist.sv             22/22   100.00 %  holes: 
+  rtl/af_stats.sv            66/66   100.00 %  holes: 
+  rtl/awb_stats.sv           24/24   100.00 %  holes: 
+  rtl/axil_regs.sv          208/208  100.00 %  holes: 
+  rtl/blc.sv                 12/12   100.00 %  holes: 
+  rtl/ccm.sv                 18/18   100.00 %  holes: 
+  rtl/csc.sv                 14/14   100.00 %  holes: 
+  rtl/demosaic.sv            38/38   100.00 %  holes: 
+  rtl/dpc.sv                 27/27   100.00 %  holes: 
+  rtl/frame_guard.sv         46/46   100.00 %  holes: 
+  rtl/gamma.sv               13/13   100.00 %  holes: 
+  rtl/isp_top.sv             14/14   100.00 %  holes: 
+  rtl/lsc.sv                 18/18   100.00 %  holes: 
+  rtl/pipe_track.sv           5/5    100.00 %  holes: 
+  rtl/shadow_regs.sv          4/4    100.00 %  holes: 
+  rtl/skid_buffer.sv         16/16   100.00 %  holes: 
+  rtl/wb.sv                  10/10   100.00 %  holes: 
+  rtl/win5.sv                60/60   100.00 %  holes: 

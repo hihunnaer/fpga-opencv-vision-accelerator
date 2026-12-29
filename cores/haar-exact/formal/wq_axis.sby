@@ -1,0 +1,44 @@
+# G5 property 2: haar_wq output AXI4-Stream protocol + reset behaviour (wq_axis_harness.sv).
+#   prove     : unbounded proof, abc pdr
+#   sanity    : false mutant assertion, EXPECTED TO FAIL (vacuity check), abc bmc3
+#   reach_<k> : cover point k as assert(!cond), EXPECTED TO FAIL = reachable, abc bmc3
+[tasks]
+prove prv std
+sanity bmcg
+reach_1 bmcg
+reach_2 bmcg
+reach_3 bmcg
+reach_4 bmcg
+reach_5 bmcg
+
+[options]
+prv: mode prove
+bmcg: mode bmc
+bmcg: depth 40
+# counterexamples are replayed by run_formal.sh with `yosys sim`
+aigsmt none
+
+[engines]
+prv: abc pdr
+bmcg: abc bmc3
+
+[script]
+# -D SYNTHESIS: skip haar_wq's simulation-only $error checks (Yosys cannot parse $error);
+# both are covered formally (push-into-full = assumption, dispatch-of-skipped = assertion
+# 3d in wq_cons_harness.sv)
+read_verilog -sv -formal -D FORMAL -D SYNTHESIS haar_wq.sv
+chparam -set NENG 2 -set QD 8 -set TW 3 haar_wq
+proc
+expose haar_wq/w:of_wp haar_wq/w:of_rp
+std: read_verilog -sv -formal -D FORMAL wq_axis_harness.sv
+sanity: read_verilog -sv -formal -D FORMAL -D SANITY wq_axis_harness.sv
+reach_1: read_verilog -sv -formal -D FORMAL -D REACH=1 wq_axis_harness.sv
+reach_2: read_verilog -sv -formal -D FORMAL -D REACH=2 wq_axis_harness.sv
+reach_3: read_verilog -sv -formal -D FORMAL -D REACH=3 wq_axis_harness.sv
+reach_4: read_verilog -sv -formal -D FORMAL -D REACH=4 wq_axis_harness.sv
+reach_5: read_verilog -sv -formal -D FORMAL -D REACH=5 wq_axis_harness.sv
+prep -top wq_axis_harness
+
+[files]
+../rtl/haar_wq.sv
+wq_axis_harness.sv

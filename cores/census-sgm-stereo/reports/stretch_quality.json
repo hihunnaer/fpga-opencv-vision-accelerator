@@ -1,0 +1,122 @@
+{
+ "rows": {
+  "MVP (no LR, integer)": {
+   "invalid_pct": 0.0,
+   "bad0.5_all": 31.95,
+   "bad0.5_valid": 31.95,
+   "bad1_all": 14.79,
+   "bad1_valid": 14.79,
+   "bad2_all": 10.3,
+   "bad2_valid": 10.3,
+   "bad4_all": 8.11,
+   "bad4_valid": 8.11,
+   "rms_valid": 6.07
+  },
+  "OpenCV StereoSGBM (5,200,800), its own LR/uniqueness defaults": {
+   "invalid_pct": 3.45,
+   "bad0.5_all": 20.16,
+   "bad0.5_valid": 17.31,
+   "bad1_all": 12.64,
+   "bad1_valid": 9.52,
+   "bad2_all": 10.49,
+   "bad2_valid": 7.29,
+   "bad4_all": 9.16,
+   "bad4_valid": 5.91,
+   "rms_valid": 5.01
+  },
+  "RTL lr1": {
+   "invalid_pct": 7.3,
+   "bad0.5_all": 32.78,
+   "bad0.5_valid": 27.49,
+   "bad1_all": 16.17,
+   "bad1_valid": 9.57,
+   "bad2_all": 12.52,
+   "bad2_valid": 5.63,
+   "bad4_all": 11.23,
+   "bad4_valid": 4.24,
+   "rms_valid": 4.24
+  },
+  "RTL u10": {
+   "invalid_pct": 4.2,
+   "bad0.5_all": 32.52,
+   "bad0.5_valid": 29.56,
+   "bad1_all": 15.75,
+   "bad1_valid": 12.06,
+   "bad2_all": 11.77,
+   "bad2_valid": 7.9,
+   "bad4_all": 10.02,
+   "bad4_valid": 6.08,
+   "rms_valid": 5.17
+  },
+  "RTL lr1_u10": {
+   "invalid_pct": 8.89,
+   "bad0.5_all": 33.16,
+   "bad0.5_valid": 26.64,
+   "bad1_all": 16.82,
+   "bad1_valid": 8.7,
+   "bad2_all": 13.43,
+   "bad2_valid": 4.98,
+   "bad4_all": 12.27,
+   "bad4_valid": 3.71,
+   "rms_valid": 3.91
+  },
+  "RTL lr1_med": {
+   "invalid_pct": 7.3,
+   "bad0.5_all": 28.81,
+   "bad0.5_valid": 23.2,
+   "bad1_all": 14.79,
+   "bad1_valid": 8.08,
+   "bad2_all": 12.34,
+   "bad2_valid": 5.43,
+   "bad4_all": 11.16,
+   "bad4_valid": 4.17,
+   "rms_valid": 4.14
+  },
+  "RTL subpix": {
+   "invalid_pct": 0.0,
+   "bad0.5_all": 23.73,
+   "bad0.5_valid": 23.73,
+   "bad1_all": 13.79,
+   "bad1_valid": 13.79,
+   "bad2_all": 10.18,
+   "bad2_valid": 10.18,
+   "bad4_all": 8.1,
+   "bad4_valid": 8.1,
+   "rms_valid": 6.07
+  },
+  "RTL subpix_med": {
+   "invalid_pct": 0.0,
+   "bad0.5_all": 18.62,
+   "bad0.5_valid": 18.62,
+   "bad1_all": 12.22,
+   "bad1_valid": 12.22,
+   "bad2_all": 9.53,
+   "bad2_valid": 9.53,
+   "bad4_all": 7.71,
+   "bad4_valid": 7.71,
+   "rms_valid": 5.73
+  },
+  "RTL subpix_lr1": {
+   "invalid_pct": 7.3,
+   "bad0.5_all": 24.62,
+   "bad0.5_valid": 18.69,
+   "bad1_all": 15.24,
+   "bad1_valid": 8.57,
+   "bad2_all": 12.44,
+   "bad2_valid": 5.55,
+   "bad4_all": 11.23,
+   "bad4_valid": 4.23,
+   "rms_valid": 4.23
+  }
+ },
+ "rtl_equals_golden": {
+  "lr1": 0,
+  "u10": 0,
+  "lr1_u10": 0,
+  "lr1_med": 0,
+  "subpix": 0,
+  "subpix_med": 0,
+  "subpix_lr1": 0
+ },
+ "all_rtl_equal": true
+}

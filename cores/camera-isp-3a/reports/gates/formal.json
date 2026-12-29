@@ -1,0 +1,412 @@
+{
+ "gate": "formal",
+ "passed": true,
+ "metrics": {
+  "frame_guard": {
+   "bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 24,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 62.3
+   },
+   "emb_bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 20,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 58.8
+   },
+   "cover": {
+    "role": "cover",
+    "mode": "cover",
+    "depth": 40,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 10.3
+   },
+   "prove": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 8.6
+   },
+   "prove_bb": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 9.7
+   },
+   "kind": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": 6,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 3.7
+   },
+   "emb_prove": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 10.7
+   },
+   "rst_quiet": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 12,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 1.1
+   },
+   "drop_ready": {
+    "role": "xfail",
+    "mode": "bmc",
+    "depth": 16,
+    "engine": "smtbmc z3",
+    "status": "FAIL",
+    "expected": "FAIL",
+    "seconds": 1.5
+   },
+   "cfg_oob": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 36.5
+   },
+   "cfg_big": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 32.8
+   }
+  },
+  "skid_buffer": {
+   "emb_bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 20,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 35.7
+   },
+   "bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 24,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 1.7
+   },
+   "prove": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.8
+   },
+   "kind": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": 8,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.6
+   },
+   "cover": {
+    "role": "cover",
+    "mode": "cover",
+    "depth": 16,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.5
+   }
+  },
+  "shadow_regs": {
+   "bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 24,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.4
+   },
+   "prove": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.4
+   },
+   "kind": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": 4,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.3
+   },
+   "cover": {
+    "role": "cover",
+    "mode": "cover",
+    "depth": 8,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.3
+   },
+   "emb_bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 20,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 0.4
+   }
+  },
+  "shadow_top": {
+   "prove": {
+    "role": "proof",
+    "mode": "prove",
+    "depth": null,
+    "engine": "abc pdr",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 1.7
+   },
+   "bmc": {
+    "role": "proof",
+    "mode": "bmc",
+    "depth": 24,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 3.4
+   },
+   "cover": {
+    "role": "cover",
+    "mode": "cover",
+    "depth": 30,
+    "engine": "smtbmc z3",
+    "status": "PASS",
+    "expected": "PASS",
+    "seconds": 1.4
+   }
+  },
+  "mutation": {
+   "total": 24,
+   "applied": 24,
+   "killed": 24,
+   "survived": [],
+   "stale": [],
+   "per_mutant": {
+    "skid_reorder": {
+     "result": "killed",
+     "killed_by": [
+      "skid_buffer_props.sv:126",
+      "skid_buffer_props.sv:119"
+     ]
+    },
+    "skid_passthru": {
+     "result": "killed",
+     "killed_by": [
+      "skid_buffer_props.sv:119"
+     ]
+    },
+    "skid_overflow": {
+     "result": "killed",
+     "killed_by": [
+      "skid_buffer.sv:67",
+      "skid_buffer_props.sv:108"
+     ]
+    },
+    "skid_dup": {
+     "result": "killed",
+     "killed_by": [
+      "skid_buffer_props.sv:119"
+     ]
+    },
+    "skid_stall_corrupt": {
+     "result": "killed",
+     "killed_by": [
+      "skid_buffer_props.sv:126",
+      "skid_buffer_props.sv:119"
+     ]
+    },
+    "skid_valid_drop": {
+     "result": "killed",
+     "killed_by": [
+      "skid_buffer.sv:69",
+      "skid_buffer_props.sv:125",
+      "skid_buffer_props.sv:109"
+     ]
+    },
+    "guard_start_busy": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:317"
+     ]
+    },
+    "guard_short_frame": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:358",
+      "frame_guard_props.sv:310",
+      "frame_guard_props.sv:305"
+     ]
+    },
+    "guard_eol_check": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:364",
+      "frame_guard_props.sv:347",
+      "frame_guard_props.sv:345",
+      "frame_guard_props.sv:310",
+      "frame_guard_props.sv:309",
+      "frame_guard_props.sv:307",
+      "frame_guard_props.sv:305"
+     ]
+    },
+    "guard_fill_data": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:335"
+     ]
+    },
+    "guard_fill_flag": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:336"
+     ]
+    },
+    "guard_sticky_mid": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:375"
+     ]
+    },
+    "guard_missing_in_drop": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:305"
+     ]
+    },
+    "guard_hold_data": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:335"
+     ]
+    },
+    "guard_no_hold": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:358",
+      "frame_guard_props.sv:311",
+      "frame_guard_props.sv:310",
+      "frame_guard_props.sv:309",
+      "frame_guard_props.sv:307",
+      "frame_guard_props.sv:305"
+     ]
+    },
+    "guard_ready_in_fill": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:329",
+      "frame_guard_props.sv:324",
+      "frame_guard_props.sv:323",
+      "frame_guard_props.sv:311",
+      "frame_guard_props.sv:310",
+      "frame_guard_props.sv:309",
+      "frame_guard_props.sv:305"
+     ]
+    },
+    "guard_hold_enable": {
+     "result": "killed",
+     "killed_by": [
+      "frame_guard_props.sv:317"
+     ]
+    },
+    "top_start_busy": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_top_props.sv:122"
+     ]
+    },
+    "top_empty_no_count": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_top_props.sv:122"
+     ]
+    },
+    "top_empty_no_w2": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_top_props.sv:122"
+     ]
+    },
+    "top_count_lost": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_top_props.sv:126"
+     ]
+    },
+    "shadow_transparent": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_regs_props.sv:44",
+      "shadow_regs_props.sv:42"
+     ]
+    },
+    "shadow_rst_value": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_regs_props.sv:40"
+     ]
+    },
+    "shadow_lsb": {
+     "result": "killed",
+     "killed_by": [
+      "shadow_regs_props.sv:41"
+     ]
+    }
+   },
+   "mutants_run": true
+  },
+  "total_seconds": 174.3
+ },
+ "note": "24/24 tasks as expected; mutants killed 24/24; expected-FAIL findings: frame_guard.drop_ready",
+ "time": "2026-12-22T12:32:22"
+}

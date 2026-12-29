@@ -1,0 +1,94 @@
+{
+ "generated_unix": 1796716122.0101328,
+ "pass_": true,
+ "tasks": [
+  {
+   "task": "bmc",
+   "status": "PASS",
+   "required": true,
+   "secs": 70.8,
+   "depth": 32,
+   "method": "bounded (abc bmc3)",
+   "covers_reached": [],
+   "covers_unreached": 0
+  },
+  {
+   "task": "bmc_ovf",
+   "status": "PASS",
+   "required": true,
+   "secs": 48.4,
+   "depth": 32,
+   "method": "bounded (abc bmc3)",
+   "covers_reached": [],
+   "covers_unreached": 0
+  },
+  {
+   "task": "cover",
+   "status": "PASS",
+   "required": true,
+   "secs": 69.6,
+   "depth": 32,
+   "method": "cover (smtbmc z3)",
+   "covers_reached": [
+    {
+     "src": "ccl_blob_fv.sv:120.60-121.57",
+     "step": 9
+    },
+    {
+     "src": "ccl_blob_fv.sv:121.58-122.74",
+     "step": 12
+    },
+    {
+     "src": "ccl_blob_fv.sv:115.10-120.59",
+     "step": 22
+    }
+   ],
+   "covers_unreached": 0
+  },
+  {
+   "task": "cover_ovf",
+   "status": "PASS",
+   "required": true,
+   "secs": 44.2,
+   "depth": 32,
+   "method": "cover (smtbmc z3)",
+   "covers_reached": [
+    {
+     "src": "ccl_blob_fv.sv:117.58-118.74",
+     "step": 19
+    },
+    {
+     "src": "ccl_blob_fv.sv:115.10-117.57",
+     "step": 19
+    }
+   ],
+   "covers_unreached": 0
+  },
+  {
+   "task": "reach_union",
+   "status": "WITNESS",
+   "required": true,
+   "secs": 49.5,
+   "depth": 40,
+   "method": "witness (abc bmc3)",
+   "covers_reached": [
+    {
+     "src": "rtl/ccl_blob.sv FV_REACH_UNION (st == S_UPD2)",
+     "step": 29
+    }
+   ],
+   "covers_unreached": 0
+  },
+  {
+   "task": "prove",
+   "status": "PASS",
+   "required": false,
+   "secs": 217.8,
+   "depth": null,
+   "method": "unbounded attempt (abc pdr)",
+   "covers_reached": [],
+   "covers_unreached": 0
+  }
+ ],
+ "unbounded": true
+}

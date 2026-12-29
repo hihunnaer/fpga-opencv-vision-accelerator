@@ -1,0 +1,102 @@
+ccl_top functional coverage (pyuvm + cocotb-coverage), build MAX_W=64 MAX_LABELS=256
+merged runs: ConstrainedTest_s1, ConstrainedTest_s2, DirectedTest_s1, DirectedTest_s2, RandomTest_s1, RandomTest_s2
+TOTAL: 73/73 bins = 100.00 %   (excluded bins: 0)
+
+ccl: 73/73 = 100.0 %
+  ccl.cfg: 5/5 = 100.0 %
+    ccl.cfg.mode: 5/5 = 100.0 %
+        bin mask_mode              hits=597
+        bin min_area               hits=594
+        bin morph                  hits=525
+        bin thresh_pol0            hits=1182
+        bin thresh_pol1            hits=597
+  ccl.frame: 48/48 = 100.0 %
+    ccl.frame.backpressure: 3/3 = 100.0 %
+        bin high                   hits=661
+        bin low                    hits=835
+        bin none                   hits=828
+    ccl.frame.blobs: 5/5 = 100.0 %
+        bin 0                      hits=548
+        bin 1                      hits=951
+        bin 11-100                 hits=246
+        bin 2-10                   hits=489
+        bin >100                   hits=90
+    ccl.frame.border: 2/2 = 100.0 %
+        bin none                   hits=665
+        bin some                   hits=1659
+    ccl.frame.chain_depth: 5/5 = 100.0 %
+        bin 0                      hits=1643
+        bin 1                      hits=490
+        bin 2                      hits=79
+        bin 3                      hits=20
+        bin >=4                    hits=92
+    ccl.frame.depth_x_bp: 15/15 = 100.0 %
+        bin ('0', 'high')          hits=436
+        bin ('0', 'low')           hits=605
+        bin ('0', 'none')          hits=602
+        bin ('1', 'high')          hits=154
+        bin ('1', 'low')           hits=171
+        bin ('1', 'none')          hits=165
+        bin ('2', 'high')          hits=31
+        bin ('2', 'low')           hits=22
+        bin ('2', 'none')          hits=26
+        bin ('3', 'high')          hits=7
+        bin ('3', 'low')           hits=6
+        bin ('3', 'none')          hits=7
+        bin ('>=4', 'high')        hits=33
+        bin ('>=4', 'low')         hits=31
+        bin ('>=4', 'none')        hits=28
+    ccl.frame.label_occupancy: 11/11 = 100.0 %
+        bin d0                     hits=1897
+        bin d1                     hits=144
+        bin d2                     hits=62
+        bin d3                     hits=40
+        bin d4                     hits=32
+        bin d5                     hits=29
+        bin d6                     hits=21
+        bin d7                     hits=18
+        bin d8                     hits=11
+        bin d9                     hits=21
+        bin overflow               hits=49
+    ccl.frame.merges_row_max: 4/4 = 100.0 %
+        bin 0                      hits=1404
+        bin 1                      hits=359
+        bin 2-3                    hits=258
+        bin >=4                    hits=303
+    ccl.frame.size: 3/3 = 100.0 %
+        bin max                    hits=423
+        bin min                    hits=452
+        bin odd                    hits=1350
+  ccl.framing: 4/4 = 100.0 %
+    ccl.framing.kind: 4/4 = 100.0 %
+        bin early_eol              hits=16
+        bin late_eol               hits=17
+        bin mid_sof                hits=19
+        bin stray                  hits=42
+  ccl.regs: 16/16 = 100.0 %
+    ccl.regs.access: 16/16 = 100.0 %
+        bin rd_BLOB_COUNT          hits=1385
+        bin rd_FRAME_COUNT         hits=1385
+        bin rd_HEIGHT              hits=3
+        bin rd_LABELS_USED         hits=1387
+        bin rd_MASK_MODE           hits=5
+        bin rd_MIN_AREA            hits=6
+        bin rd_MORPH_EN            hits=4
+        bin rd_POLARITY            hits=4
+        bin rd_STALL_CYCLES        hits=1384
+        bin rd_STATUS              hits=1389
+        bin rd_THRESH              hits=8
+        bin rd_VERSION             hits=9
+        bin rd_WIDTH               hits=5
+        bin rd_unmapped            hits=12
+        bin w1c_status             hits=276
+        bin wr_ro_ignored          hits=13
+
+Excluded bins: none - every bin is reachable and was hit.
+
+Notes:
+  chain_depth = max find depth in the frame (golden model find_depths); '0' = no chain.
+  Depth 3, 4 and 5 are reached by hand-made constructions (tb/pyuvm/seq_lib.py MOTIFS, found by a
+  hill-climbing search on the golden model); depth >= 4 is therefore reachable, not excluded.
+  backpressure = record-agent TREADY knob active when the frame's marker was accepted.
+  size bins are non-exclusive: min = 1xN/Nx1, odd = an odd dimension > 1, max = 64 wide or tall.

@@ -1,0 +1,60 @@
+# ---- build outputs (every generated intermediate lives under build/)
+build/
+__pycache__/
+*.pyc
+sim_build/
+results.xml
+obj_dir/
+*.egg-info/
+
+# ---- virtual environments
+.venv/
+venv/
+.venv*/
+env/
+
+# ---- clean-room copies and release archives
+cleanroom/
+/streamdet.zip
+*.zip
+
+# ---- waveforms
+*.vcd
+*.fst
+*.ghw
+*.lxt
+*.lxt2
+
+# ---- bitstreams and P&R / synthesis outputs (yosys, nextpnr, icestorm, trellis, Vivado)
+*.bit
+*.bin
+*.asc
+*.svf
+*.config
+*.dcp
+*.rpt
+*.jou
+vivado*.log
+.Xil/
+*.cache/
+*.runs/
+*.hw/
+*.ip_user_files/
+nextpnr*.log
+yosys*.log
+
+# ---- formal verification work directories (sby; formal/run_formal.sh writes to build/formal/)
+formal/*/engine_*/
+
+# ---- training intermediates and checkpoints (the committed model/ files are what make all uses)
+*.ckpt
+model/*_ep[0-9]*.pt
+model/*_ep[0-9]*.npz
+runs/
+lightning_logs/
+wandb/
+
+# ---- third-party data that is downloaded, not committed (see THIRD_PARTY_NOTICES.md)
+third_party/mnist/*.npz
+third_party/mnist/package/
+third_party/mnist/*.tgz

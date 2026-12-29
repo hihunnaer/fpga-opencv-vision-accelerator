@@ -1,0 +1,18 @@
+[tasks]
+prove
+
+[options]
+prove: mode prove
+prove: depth 8
+
+[engines]
+abc pdr
+
+[script]
+read -formal ae_candmux.v
+read -formal candmux_props.sv
+prep -top candmux_props
+
+[files]
+../rtl/ae_candmux.v
+candmux_props.sv

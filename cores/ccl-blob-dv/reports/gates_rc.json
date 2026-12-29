@@ -1,0 +1,116 @@
+{
+  "model_rc_vs_opencv": {
+    "images": 320,
+    "blobs": 39371,
+    "mismatching_images": 0,
+    "max_peak_over_bound": 1.0,
+    "unions": 5444,
+    "recycled_allocs": 43764,
+    "candidates": 290805,
+    "skipped": 244760,
+    "max_find_depth": 6
+  },
+  "bound_tightness": {
+    "1": {
+      "bound": 1,
+      "search_max": 1,
+      "peak": 1,
+      "ok": true
+    },
+    "2": {
+      "bound": 1,
+      "search_max": 1,
+      "peak": 1,
+      "ok": true
+    },
+    "3": {
+      "bound": 2,
+      "search_max": 2,
+      "peak": 2,
+      "ok": true
+    },
+    "4": {
+      "bound": 3,
+      "search_max": 3,
+      "peak": 3,
+      "ok": true
+    },
+    "5": {
+      "bound": 4,
+      "search_max": 4,
+      "peak": 4,
+      "ok": true
+    },
+    "6": {
+      "bound": 4,
+      "search_max": 4,
+      "peak": 4,
+      "ok": true
+    },
+    "7": {
+      "bound": 5,
+      "search_max": 5,
+      "peak": 5,
+      "ok": true
+    },
+    "8": {
+      "bound": 6,
+      "search_max": 6,
+      "peak": 6,
+      "ok": true
+    },
+    "9": {
+      "bound": 7,
+      "search_max": 7,
+      "peak": 7,
+      "ok": true
+    },
+    "10": {
+      "bound": 7,
+      "search_max": 7,
+      "peak": 7,
+      "ok": true
+    }
+  },
+  "exhaustive_tight_cap": {
+    "3x3": {
+      "frames": 512,
+      "mismatches": 0,
+      "cap": 2,
+      "max_peak": 2
+    },
+    "4x4": {
+      "frames": 65536,
+      "mismatches": 0,
+      "cap": 3,
+      "max_peak": 3
+    },
+    "5x4": {
+      "frames": 1048576,
+      "mismatches": 0,
+      "cap": 4,
+      "max_peak": 4
+    }
+  },
+  "many_blobs": {
+    "lattice_1024x64_s2": {
+      "blobs": 16384,
+      "peak_live": 512,
+      "bound": 768,
+      "overflow": false,
+      "ok": true,
+      "seconds": 0.1
+    },
+    "lattice_1024x1024_s2": {
+      "blobs": 262144,
+      "peak_live": 512,
+      "bound": 768,
+      "overflow": false,
+      "ok": true,
+      "seconds": 0.6
+    }
+  },
+  "row_lemma_checks": 5592970,
+  "fails": [],
+  "seconds": 110.8
+}

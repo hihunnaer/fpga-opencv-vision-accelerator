@@ -1,0 +1,2675 @@
+{
+ "yosys_ecp5_cells": {
+  "CCU2C": 531,
+  "DP16KD": 3,
+  "L6MUX21": 93,
+  "LUT4": 2233,
+  "MULT18X18D": 7,
+  "PFUMX": 301,
+  "TRELLIS_DPR16X4": 14,
+  "TRELLIS_FF": 2774
+ },
+ "yosys_up5k_cells": {
+  "SB_CARRY": 958,
+  "SB_DFF": 375,
+  "SB_DFFE": 1005,
+  "SB_DFFESR": 935,
+  "SB_DFFESS": 98,
+  "SB_DFFSR": 116,
+  "SB_DFFSS": 15,
+  "SB_LUT4": 2918,
+  "SB_MAC16": 8,
+  "SB_RAM40_4K": 13
+ },
+ "yosys_ecp5_nocoates_cells": {
+  "CCU2C": 447,
+  "DP16KD": 2,
+  "L6MUX21": 56,
+  "LUT4": 1730,
+  "MULT18X18D": 6,
+  "PFUMX": 213,
+  "TRELLIS_DPR16X4": 14,
+  "TRELLIS_FF": 2147
+ },
+ "yosys_up5k_nocoates_cells": {
+  "SB_CARRY": 837,
+  "SB_DFF": 356,
+  "SB_DFFE": 555,
+  "SB_DFFESR": 841,
+  "SB_DFFESS": 86,
+  "SB_DFFSR": 115,
+  "SB_DFFSS": 14,
+  "SB_LUT4": 2363,
+  "SB_MAC16": 7,
+  "SB_RAM40_4K": 11
+ },
+ "yosys_ecp5_fourier_cells": {
+  "CCU2C": 1102,
+  "DP16KD": 12,
+  "L6MUX21": 87,
+  "LUT4": 4493,
+  "MULT18X18D": 12,
+  "PFUMX": 400,
+  "TRELLIS_DPR16X4": 23,
+  "TRELLIS_FF": 4789
+ },
+ "yosys_up5k_fourier_cells": {
+  "SB_CARRY": 1949,
+  "SB_DFF": 681,
+  "SB_DFFE": 2441,
+  "SB_DFFESR": 1014,
+  "SB_DFFESS": 102,
+  "SB_DFFSR": 140,
+  "SB_DFFSS": 15,
+  "SB_LUT4": 6274,
+  "SB_MAC16": 14,
+  "SB_RAM40_4K": 72
+ },
+ "yosys_ecp5_x4_cells": {
+  "CCU2C": 982,
+  "DP16KD": 8,
+  "L6MUX21": 355,
+  "LUT4": 6147,
+  "MULT18X18D": 18,
+  "PFUMX": 1390,
+  "TRELLIS_DPR16X4": 9,
+  "TRELLIS_FF": 5910
+ },
+ "yosys_up5k_x4_cells": {
+  "SB_CARRY": 1945,
+  "SB_DFF": 2056,
+  "SB_DFFE": 1917,
+  "SB_DFFESR": 970,
+  "SB_DFFESS": 85,
+  "SB_DFFSR": 500,
+  "SB_DFFSS": 17,
+  "SB_LUT4": 6345,
+  "SB_MAC16": 19,
+  "SB_RAM40_4K": 11
+ },
+ "yosys_ecp5_x4n_cells": {
+  "CCU2C": 870,
+  "DP16KD": 8,
+  "L6MUX21": 188,
+  "LUT4": 3149,
+  "MULT18X18D": 18,
+  "PFUMX": 635,
+  "TRELLIS_DPR16X4": 9,
+  "TRELLIS_FF": 4707
+ },
+ "yosys_up5k_x4n_cells": {
+  "SB_CARRY": 1721,
+  "SB_DFF": 1908,
+  "SB_DFFE": 1049,
+  "SB_DFFESR": 774,
+  "SB_DFFESS": 84,
+  "SB_DFFSR": 511,
+  "SB_DFFSS": 15,
+  "SB_LUT4": 4231,
+  "SB_MAC16": 19,
+  "SB_RAM40_4K": 11
+ },
+ "yosys_ecp5_t2_cells": {
+  "CCU2C": 1086,
+  "DP16KD": 3,
+  "L6MUX21": 169,
+  "LUT4": 5733,
+  "MULT18X18D": 19,
+  "PFUMX": 1134,
+  "TRELLIS_DPR16X4": 9,
+  "TRELLIS_FF": 6418
+ },
+ "yosys_up5k_t2_cells": {
+  "SB_CARRY": 2072,
+  "SB_DFF": 1925,
+  "SB_DFFE": 2485,
+  "SB_DFFESR": 1070,
+  "SB_DFFESS": 99,
+  "SB_DFFSR": 406,
+  "SB_DFFSS": 18,
+  "SB_LUT4": 6462,
+  "SB_MAC16": 20,
+  "SB_RAM40_4K": 13
+ },
+ "ecp5_85f_gate75": {
+  "rc": 0,
+  "seconds": 22.0,
+  "fmax_mhz": 90.92,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    3,
+    208
+   ],
+   "MULT18X18D": [
+    7,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    2774,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    3589,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    14,
+    10455
+   ]
+  }
+ },
+ "ecp5_25f_fit75": {
+  "rc": 0,
+  "seconds": 18.9,
+  "fmax_mhz": 96.94,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    197
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    3,
+    56
+   ],
+   "MULT18X18D": [
+    7,
+    28
+   ],
+   "ALU54B": [
+    0,
+    14
+   ],
+   "EHXPLLL": [
+    0,
+    2
+   ],
+   "EXTREFB": [
+    0,
+    1
+   ],
+   "DCUA": [
+    0,
+    1
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    128
+   ],
+   "SIOLOGIC": [
+    0,
+    69
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    8
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    2774,
+    24288
+   ],
+   "TRELLIS_COMB": [
+    3589,
+    24288
+   ],
+   "TRELLIS_RAMW": [
+    14,
+    3036
+   ]
+  }
+ },
+ "up5k_gate24": {
+  "rc": 0,
+  "seconds": 23.1,
+  "fmax_mhz": 29.32,
+  "util": {
+   "ICESTORM_LC": [
+    4489,
+    5280
+   ],
+   "ICESTORM_RAM": [
+    13,
+    30
+   ],
+   "SB_IO": [
+    4,
+    96
+   ],
+   "SB_GB": [
+    8,
+    8
+   ],
+   "ICESTORM_PLL": [
+    0,
+    1
+   ],
+   "SB_WARMBOOT": [
+    0,
+    1
+   ],
+   "ICESTORM_DSP": [
+    8,
+    8
+   ],
+   "ICESTORM_HFOSC": [
+    0,
+    1
+   ],
+   "ICESTORM_LFOSC": [
+    0,
+    1
+   ],
+   "SB_I2C": [
+    0,
+    2
+   ],
+   "SB_SPI": [
+    0,
+    2
+   ],
+   "IO_I3C": [
+    0,
+    2
+   ],
+   "SB_LEDDA_IP": [
+    0,
+    1
+   ],
+   "SB_RGBA_DRV": [
+    0,
+    1
+   ],
+   "ICESTORM_SPRAM": [
+    0,
+    4
+   ]
+  }
+ },
+ "ecp5_85f_nocoates75": {
+  "rc": 0,
+  "seconds": 14.9,
+  "fmax_mhz": 88.9,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    2,
+    208
+   ],
+   "MULT18X18D": [
+    6,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    2147,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    2878,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    14,
+    10455
+   ]
+  }
+ },
+ "up5k_nocoates24": {
+  "rc": 0,
+  "seconds": 14.3,
+  "fmax_mhz": 26.62,
+  "util": {
+   "ICESTORM_LC": [
+    3547,
+    5280
+   ],
+   "ICESTORM_RAM": [
+    11,
+    30
+   ],
+   "SB_IO": [
+    4,
+    96
+   ],
+   "SB_GB": [
+    8,
+    8
+   ],
+   "ICESTORM_PLL": [
+    0,
+    1
+   ],
+   "SB_WARMBOOT": [
+    0,
+    1
+   ],
+   "ICESTORM_DSP": [
+    7,
+    8
+   ],
+   "ICESTORM_HFOSC": [
+    0,
+    1
+   ],
+   "ICESTORM_LFOSC": [
+    0,
+    1
+   ],
+   "SB_I2C": [
+    0,
+    2
+   ],
+   "SB_SPI": [
+    0,
+    2
+   ],
+   "IO_I3C": [
+    0,
+    2
+   ],
+   "SB_LEDDA_IP": [
+    0,
+    1
+   ],
+   "SB_RGBA_DRV": [
+    0,
+    1
+   ],
+   "ICESTORM_SPRAM": [
+    0,
+    4
+   ]
+  }
+ },
+ "ecp5_85f_fourier75": {
+  "rc": 0,
+  "seconds": 56.1,
+  "fmax_mhz": 94.29,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    12,
+    208
+   ],
+   "MULT18X18D": [
+    12,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    4789,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    7253,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    23,
+    10455
+   ]
+  }
+ },
+ "up5k_fourier24": {
+  "rc": 255,
+  "seconds": 1.1,
+  "fmax_mhz": null,
+  "util": {
+   "ICESTORM_LC": [
+    8949,
+    5280
+   ],
+   "ICESTORM_RAM": [
+    72,
+    30
+   ],
+   "SB_IO": [
+    4,
+    96
+   ],
+   "SB_GB": [
+    8,
+    8
+   ],
+   "ICESTORM_PLL": [
+    0,
+    1
+   ],
+   "SB_WARMBOOT": [
+    0,
+    1
+   ],
+   "ICESTORM_DSP": [
+    14,
+    8
+   ],
+   "ICESTORM_HFOSC": [
+    0,
+    1
+   ],
+   "ICESTORM_LFOSC": [
+    0,
+    1
+   ],
+   "SB_I2C": [
+    0,
+    2
+   ],
+   "SB_SPI": [
+    0,
+    2
+   ],
+   "IO_I3C": [
+    0,
+    2
+   ],
+   "SB_LEDDA_IP": [
+    0,
+    1
+   ],
+   "SB_RGBA_DRV": [
+    0,
+    1
+   ],
+   "ICESTORM_SPRAM": [
+    0,
+    4
+   ]
+  }
+ },
+ "ecp5_85f_x475": {
+  "rc": 0,
+  "seconds": 67.9,
+  "fmax_mhz": 90.47,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    8,
+    208
+   ],
+   "MULT18X18D": [
+    18,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    5910,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    8513,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    9,
+    10455
+   ]
+  }
+ },
+ "up5k_x424": {
+  "rc": 255,
+  "seconds": 1.1,
+  "fmax_mhz": null,
+  "util": {
+   "ICESTORM_LC": [
+    9601,
+    5280
+   ],
+   "ICESTORM_RAM": [
+    11,
+    30
+   ],
+   "SB_IO": [
+    4,
+    96
+   ],
+   "SB_GB": [
+    8,
+    8
+   ],
+   "ICESTORM_PLL": [
+    0,
+    1
+   ],
+   "SB_WARMBOOT": [
+    0,
+    1
+   ],
+   "ICESTORM_DSP": [
+    19,
+    8
+   ],
+   "ICESTORM_HFOSC": [
+    0,
+    1
+   ],
+   "ICESTORM_LFOSC": [
+    0,
+    1
+   ],
+   "SB_I2C": [
+    0,
+    2
+   ],
+   "SB_SPI": [
+    0,
+    2
+   ],
+   "IO_I3C": [
+    0,
+    2
+   ],
+   "SB_LEDDA_IP": [
+    0,
+    1
+   ],
+   "SB_RGBA_DRV": [
+    0,
+    1
+   ],
+   "ICESTORM_SPRAM": [
+    0,
+    4
+   ]
+  }
+ },
+ "ecp5_85f_x4n75": {
+  "rc": 0,
+  "seconds": 40.1,
+  "fmax_mhz": 93.91,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    8,
+    208
+   ],
+   "MULT18X18D": [
+    18,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    4707,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    5247,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    9,
+    10455
+   ]
+  }
+ },
+ "up5k_x4n24": {
+  "rc": 255,
+  "seconds": 1.1,
+  "fmax_mhz": null,
+  "util": {
+   "ICESTORM_LC": [
+    7100,
+    5280
+   ],
+   "ICESTORM_RAM": [
+    11,
+    30
+   ],
+   "SB_IO": [
+    4,
+    96
+   ],
+   "SB_GB": [
+    8,
+    8
+   ],
+   "ICESTORM_PLL": [
+    0,
+    1
+   ],
+   "SB_WARMBOOT": [
+    0,
+    1
+   ],
+   "ICESTORM_DSP": [
+    19,
+    8
+   ],
+   "ICESTORM_HFOSC": [
+    0,
+    1
+   ],
+   "ICESTORM_LFOSC": [
+    0,
+    1
+   ],
+   "SB_I2C": [
+    0,
+    2
+   ],
+   "SB_SPI": [
+    0,
+    2
+   ],
+   "IO_I3C": [
+    0,
+    2
+   ],
+   "SB_LEDDA_IP": [
+    0,
+    1
+   ],
+   "SB_RGBA_DRV": [
+    0,
+    1
+   ],
+   "ICESTORM_SPRAM": [
+    0,
+    4
+   ]
+  }
+ },
+ "ecp5_85f_t275": {
+  "rc": 0,
+  "seconds": 84.8,
+  "fmax_mhz": 74.71,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    3,
+    208
+   ],
+   "MULT18X18D": [
+    19,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    6418,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    8351,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    9,
+    10455
+   ]
+  }
+ },
+ "up5k_t224": {
+  "rc": 255,
+  "seconds": 1.1,
+  "fmax_mhz": null,
+  "util": {
+   "ICESTORM_LC": [
+    9959,
+    5280
+   ],
+   "ICESTORM_RAM": [
+    13,
+    30
+   ],
+   "SB_IO": [
+    4,
+    96
+   ],
+   "SB_GB": [
+    8,
+    8
+   ],
+   "ICESTORM_PLL": [
+    0,
+    1
+   ],
+   "SB_WARMBOOT": [
+    0,
+    1
+   ],
+   "ICESTORM_DSP": [
+    20,
+    8
+   ],
+   "ICESTORM_HFOSC": [
+    0,
+    1
+   ],
+   "ICESTORM_LFOSC": [
+    0,
+    1
+   ],
+   "SB_I2C": [
+    0,
+    2
+   ],
+   "SB_SPI": [
+    0,
+    2
+   ],
+   "IO_I3C": [
+    0,
+    2
+   ],
+   "SB_LEDDA_IP": [
+    0,
+    1
+   ],
+   "SB_RGBA_DRV": [
+    0,
+    1
+   ],
+   "ICESTORM_SPRAM": [
+    0,
+    4
+   ]
+  }
+ },
+ "ecp5_85f_100_s1": {
+  "rc": 0,
+  "seconds": 19.7,
+  "fmax_mhz": 90.92,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    3,
+    208
+   ],
+   "MULT18X18D": [
+    7,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    2774,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    3589,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    14,
+    10455
+   ]
+  }
+ },
+ "ecp5_85f_100_s2": {
+  "rc": 0,
+  "seconds": 16.1,
+  "fmax_mhz": 94.53,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    3,
+    208
+   ],
+   "MULT18X18D": [
+    7,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    2774,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    3589,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    14,
+    10455
+   ]
+  }
+ },
+ "ecp5_85f_100_s3": {
+  "rc": 0,
+  "seconds": 12.1,
+  "fmax_mhz": 96.65,
+  "util": {
+   "TRELLIS_IO": [
+    4,
+    365
+   ],
+   "DCCA": [
+    1,
+    56
+   ],
+   "DP16KD": [
+    3,
+    208
+   ],
+   "MULT18X18D": [
+    7,
+    156
+   ],
+   "ALU54B": [
+    0,
+    78
+   ],
+   "EHXPLLL": [
+    0,
+    4
+   ],
+   "EXTREFB": [
+    0,
+    2
+   ],
+   "DCUA": [
+    0,
+    2
+   ],
+   "PCSCLKDIV": [
+    0,
+    2
+   ],
+   "IOLOGIC": [
+    0,
+    224
+   ],
+   "SIOLOGIC": [
+    0,
+    141
+   ],
+   "GSR": [
+    0,
+    1
+   ],
+   "JTAGG": [
+    0,
+    1
+   ],
+   "OSCG": [
+    0,
+    1
+   ],
+   "SEDGA": [
+    0,
+    1
+   ],
+   "DTR": [
+    0,
+    1
+   ],
+   "USRMCLK": [
+    0,
+    1
+   ],
+   "CLKDIVF": [
+    0,
+    4
+   ],
+   "ECLKSYNCB": [
+    0,
+    10
+   ],
+   "DLLDELD": [
+    0,
+    8
+   ],
+   "DDRDLL": [
+    0,
+    4
+   ],
+   "DQSBUFM": [
+    0,
+    14
+   ],
+   "TRELLIS_ECLKBUF": [
+    0,
+    8
+   ],
+   "ECLKBRIDGECS": [
+    0,
+    2
+   ],
+   "DCSC": [
+    0,
+    2
+   ],
+   "TRELLIS_FF": [
+    2774,
+    83640
+   ],
+   "TRELLIS_COMB": [
+    3589,
+    83640
+   ],
+   "TRELLIS_RAMW": [
+    14,
+    10455
+   ]
+  }
+ },
+ "bit_ecp5": 1934679,
+ "bin_up5k": 104090,
+ "gate_pass": true,
+ "ecp5_85f_fmax_100_seeds": [
+  90.92,
+  94.53,
+  96.65
+ ],
+ "fourier": {
+  "ecp5_85f": {
+   "rc": 0,
+   "fmax_mhz": 94.29,
+   "util": {
+    "TRELLIS_IO": [
+     4,
+     365
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DP16KD": [
+     12,
+     208
+    ],
+    "MULT18X18D": [
+     12,
+     156
+    ],
+    "ALU54B": [
+     0,
+     78
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "TRELLIS_FF": [
+     4789,
+     83640
+    ],
+    "TRELLIS_COMB": [
+     7253,
+     83640
+    ],
+    "TRELLIS_RAMW": [
+     23,
+     10455
+    ]
+   },
+   "meets_75": true
+  },
+  "up5k": {
+   "rc": 255,
+   "fmax_mhz": null,
+   "util": {
+    "ICESTORM_LC": [
+     8949,
+     5280
+    ],
+    "ICESTORM_RAM": [
+     72,
+     30
+    ],
+    "SB_IO": [
+     4,
+     96
+    ],
+    "SB_GB": [
+     8,
+     8
+    ],
+    "ICESTORM_PLL": [
+     0,
+     1
+    ],
+    "SB_WARMBOOT": [
+     0,
+     1
+    ],
+    "ICESTORM_DSP": [
+     14,
+     8
+    ],
+    "ICESTORM_HFOSC": [
+     0,
+     1
+    ],
+    "ICESTORM_LFOSC": [
+     0,
+     1
+    ],
+    "SB_I2C": [
+     0,
+     2
+    ],
+    "SB_SPI": [
+     0,
+     2
+    ],
+    "IO_I3C": [
+     0,
+     2
+    ],
+    "SB_LEDDA_IP": [
+     0,
+     1
+    ],
+    "SB_RGBA_DRV": [
+     0,
+     1
+    ],
+    "ICESTORM_SPRAM": [
+     0,
+     4
+    ]
+   },
+   "fits": false,
+   "error": "ERROR: Unable to place cell 'u_dut.g_peak1.u_peak.m0_SB_MAC16_O_DSP', no BELs remaining to implement cell type 'ICESTORM_DSP'",
+   "yosys_ram": 72,
+   "yosys_dsp": 14,
+   "yosys_lut4": 6274
+  }
+ },
+ "top2": {
+  "x4": {
+   "ecp5_85f": {
+    "rc": 0,
+    "fmax_mhz": 90.47,
+    "util": {
+     "TRELLIS_IO": [
+      4,
+      365
+     ],
+     "DCCA": [
+      1,
+      56
+     ],
+     "DP16KD": [
+      8,
+      208
+     ],
+     "MULT18X18D": [
+      18,
+      156
+     ],
+     "ALU54B": [
+      0,
+      78
+     ],
+     "EHXPLLL": [
+      0,
+      4
+     ],
+     "EXTREFB": [
+      0,
+      2
+     ],
+     "DCUA": [
+      0,
+      2
+     ],
+     "PCSCLKDIV": [
+      0,
+      2
+     ],
+     "IOLOGIC": [
+      0,
+      224
+     ],
+     "SIOLOGIC": [
+      0,
+      141
+     ],
+     "GSR": [
+      0,
+      1
+     ],
+     "JTAGG": [
+      0,
+      1
+     ],
+     "OSCG": [
+      0,
+      1
+     ],
+     "SEDGA": [
+      0,
+      1
+     ],
+     "DTR": [
+      0,
+      1
+     ],
+     "USRMCLK": [
+      0,
+      1
+     ],
+     "CLKDIVF": [
+      0,
+      4
+     ],
+     "ECLKSYNCB": [
+      0,
+      10
+     ],
+     "DLLDELD": [
+      0,
+      8
+     ],
+     "DDRDLL": [
+      0,
+      4
+     ],
+     "DQSBUFM": [
+      0,
+      14
+     ],
+     "TRELLIS_ECLKBUF": [
+      0,
+      8
+     ],
+     "ECLKBRIDGECS": [
+      0,
+      2
+     ],
+     "DCSC": [
+      0,
+      2
+     ],
+     "TRELLIS_FF": [
+      5910,
+      83640
+     ],
+     "TRELLIS_COMB": [
+      8513,
+      83640
+     ],
+     "TRELLIS_RAMW": [
+      9,
+      10455
+     ]
+    },
+    "meets_75": true
+   },
+   "up5k": {
+    "rc": 255,
+    "fmax_mhz": null,
+    "util": {
+     "ICESTORM_LC": [
+      9601,
+      5280
+     ],
+     "ICESTORM_RAM": [
+      11,
+      30
+     ],
+     "SB_IO": [
+      4,
+      96
+     ],
+     "SB_GB": [
+      8,
+      8
+     ],
+     "ICESTORM_PLL": [
+      0,
+      1
+     ],
+     "SB_WARMBOOT": [
+      0,
+      1
+     ],
+     "ICESTORM_DSP": [
+      19,
+      8
+     ],
+     "ICESTORM_HFOSC": [
+      0,
+      1
+     ],
+     "ICESTORM_LFOSC": [
+      0,
+      1
+     ],
+     "SB_I2C": [
+      0,
+      2
+     ],
+     "SB_SPI": [
+      0,
+      2
+     ],
+     "IO_I3C": [
+      0,
+      2
+     ],
+     "SB_LEDDA_IP": [
+      0,
+      1
+     ],
+     "SB_RGBA_DRV": [
+      0,
+      1
+     ],
+     "ICESTORM_SPRAM": [
+      0,
+      4
+     ]
+    },
+    "fits": false,
+    "meets_24": false,
+    "error": "ERROR: Unable to place cell 'u_dut.g_peak4.u_peak.m1[3]_SB_MAC16_O_DSP', no BELs remaining to implement cell type 'ICESTORM_DSP'",
+    "yosys_ram": 11,
+    "yosys_dsp": 19,
+    "yosys_lut4": 6345,
+    "yosys_carry": 1945
+   }
+  },
+  "x4n": {
+   "ecp5_85f": {
+    "rc": 0,
+    "fmax_mhz": 93.91,
+    "util": {
+     "TRELLIS_IO": [
+      4,
+      365
+     ],
+     "DCCA": [
+      1,
+      56
+     ],
+     "DP16KD": [
+      8,
+      208
+     ],
+     "MULT18X18D": [
+      18,
+      156
+     ],
+     "ALU54B": [
+      0,
+      78
+     ],
+     "EHXPLLL": [
+      0,
+      4
+     ],
+     "EXTREFB": [
+      0,
+      2
+     ],
+     "DCUA": [
+      0,
+      2
+     ],
+     "PCSCLKDIV": [
+      0,
+      2
+     ],
+     "IOLOGIC": [
+      0,
+      224
+     ],
+     "SIOLOGIC": [
+      0,
+      141
+     ],
+     "GSR": [
+      0,
+      1
+     ],
+     "JTAGG": [
+      0,
+      1
+     ],
+     "OSCG": [
+      0,
+      1
+     ],
+     "SEDGA": [
+      0,
+      1
+     ],
+     "DTR": [
+      0,
+      1
+     ],
+     "USRMCLK": [
+      0,
+      1
+     ],
+     "CLKDIVF": [
+      0,
+      4
+     ],
+     "ECLKSYNCB": [
+      0,
+      10
+     ],
+     "DLLDELD": [
+      0,
+      8
+     ],
+     "DDRDLL": [
+      0,
+      4
+     ],
+     "DQSBUFM": [
+      0,
+      14
+     ],
+     "TRELLIS_ECLKBUF": [
+      0,
+      8
+     ],
+     "ECLKBRIDGECS": [
+      0,
+      2
+     ],
+     "DCSC": [
+      0,
+      2
+     ],
+     "TRELLIS_FF": [
+      4707,
+      83640
+     ],
+     "TRELLIS_COMB": [
+      5247,
+      83640
+     ],
+     "TRELLIS_RAMW": [
+      9,
+      10455
+     ]
+    },
+    "meets_75": true
+   },
+   "up5k": {
+    "rc": 255,
+    "fmax_mhz": null,
+    "util": {
+     "ICESTORM_LC": [
+      7100,
+      5280
+     ],
+     "ICESTORM_RAM": [
+      11,
+      30
+     ],
+     "SB_IO": [
+      4,
+      96
+     ],
+     "SB_GB": [
+      8,
+      8
+     ],
+     "ICESTORM_PLL": [
+      0,
+      1
+     ],
+     "SB_WARMBOOT": [
+      0,
+      1
+     ],
+     "ICESTORM_DSP": [
+      19,
+      8
+     ],
+     "ICESTORM_HFOSC": [
+      0,
+      1
+     ],
+     "ICESTORM_LFOSC": [
+      0,
+      1
+     ],
+     "SB_I2C": [
+      0,
+      2
+     ],
+     "SB_SPI": [
+      0,
+      2
+     ],
+     "IO_I3C": [
+      0,
+      2
+     ],
+     "SB_LEDDA_IP": [
+      0,
+      1
+     ],
+     "SB_RGBA_DRV": [
+      0,
+      1
+     ],
+     "ICESTORM_SPRAM": [
+      0,
+      4
+     ]
+    },
+    "fits": false,
+    "meets_24": false,
+    "error": "ERROR: Unable to place cell 'u_dut.g_peak4.u_peak.m3[2]_SB_MAC16_O_DSP', no BELs remaining to implement cell type 'ICESTORM_DSP'",
+    "yosys_ram": 11,
+    "yosys_dsp": 19,
+    "yosys_lut4": 4231,
+    "yosys_carry": 1721
+   }
+  },
+  "t2": {
+   "ecp5_85f": {
+    "rc": 0,
+    "fmax_mhz": 74.71,
+    "util": {
+     "TRELLIS_IO": [
+      4,
+      365
+     ],
+     "DCCA": [
+      1,
+      56
+     ],
+     "DP16KD": [
+      3,
+      208
+     ],
+     "MULT18X18D": [
+      19,
+      156
+     ],
+     "ALU54B": [
+      0,
+      78
+     ],
+     "EHXPLLL": [
+      0,
+      4
+     ],
+     "EXTREFB": [
+      0,
+      2
+     ],
+     "DCUA": [
+      0,
+      2
+     ],
+     "PCSCLKDIV": [
+      0,
+      2
+     ],
+     "IOLOGIC": [
+      0,
+      224
+     ],
+     "SIOLOGIC": [
+      0,
+      141
+     ],
+     "GSR": [
+      0,
+      1
+     ],
+     "JTAGG": [
+      0,
+      1
+     ],
+     "OSCG": [
+      0,
+      1
+     ],
+     "SEDGA": [
+      0,
+      1
+     ],
+     "DTR": [
+      0,
+      1
+     ],
+     "USRMCLK": [
+      0,
+      1
+     ],
+     "CLKDIVF": [
+      0,
+      4
+     ],
+     "ECLKSYNCB": [
+      0,
+      10
+     ],
+     "DLLDELD": [
+      0,
+      8
+     ],
+     "DDRDLL": [
+      0,
+      4
+     ],
+     "DQSBUFM": [
+      0,
+      14
+     ],
+     "TRELLIS_ECLKBUF": [
+      0,
+      8
+     ],
+     "ECLKBRIDGECS": [
+      0,
+      2
+     ],
+     "DCSC": [
+      0,
+      2
+     ],
+     "TRELLIS_FF": [
+      6418,
+      83640
+     ],
+     "TRELLIS_COMB": [
+      8351,
+      83640
+     ],
+     "TRELLIS_RAMW": [
+      9,
+      10455
+     ]
+    },
+    "meets_75": false
+   },
+   "up5k": {
+    "rc": 255,
+    "fmax_mhz": null,
+    "util": {
+     "ICESTORM_LC": [
+      9959,
+      5280
+     ],
+     "ICESTORM_RAM": [
+      13,
+      30
+     ],
+     "SB_IO": [
+      4,
+      96
+     ],
+     "SB_GB": [
+      8,
+      8
+     ],
+     "ICESTORM_PLL": [
+      0,
+      1
+     ],
+     "SB_WARMBOOT": [
+      0,
+      1
+     ],
+     "ICESTORM_DSP": [
+      20,
+      8
+     ],
+     "ICESTORM_HFOSC": [
+      0,
+      1
+     ],
+     "ICESTORM_LFOSC": [
+      0,
+      1
+     ],
+     "SB_I2C": [
+      0,
+      2
+     ],
+     "SB_SPI": [
+      0,
+      2
+     ],
+     "IO_I3C": [
+      0,
+      2
+     ],
+     "SB_LEDDA_IP": [
+      0,
+      1
+     ],
+     "SB_RGBA_DRV": [
+      0,
+      1
+     ],
+     "ICESTORM_SPRAM": [
+      0,
+      4
+     ]
+    },
+    "fits": false,
+    "meets_24": false,
+    "error": "ERROR: Unable to place cell 'u_dut.g_peak4.u_peak.m3[1]_SB_MAC16_O_DSP', no BELs remaining to implement cell type 'ICESTORM_DSP'",
+    "yosys_ram": 13,
+    "yosys_dsp": 20,
+    "yosys_lut4": 6462,
+    "yosys_carry": 2072
+   }
+  }
+ },
+ "pixel_overhead_clk": 4,
+ "pixel_rate": [
+  {
+   "clock": "ECP5-85F gate",
+   "f": 75.0,
+   "B": 256,
+   "bpc": 1,
+   "period": 259,
+   "measured": true,
+   "kpx": 289.57528957528956
+  },
+  {
+   "clock": "ECP5-85F gate",
+   "f": 75.0,
+   "B": 512,
+   "bpc": 1,
+   "period": 515,
+   "measured": true,
+   "kpx": 145.63106796116503
+  },
+  {
+   "clock": "ECP5-85F gate",
+   "f": 75.0,
+   "B": 1024,
+   "bpc": 1,
+   "period": 1027,
+   "measured": true,
+   "kpx": 73.0282375851996
+  },
+  {
+   "clock": "ECP5-85F best of 3 seeds",
+   "f": 96.65,
+   "B": 256,
+   "bpc": 1,
+   "period": 259,
+   "measured": true,
+   "kpx": 373.1660231660232
+  },
+  {
+   "clock": "ECP5-85F best of 3 seeds",
+   "f": 96.65,
+   "B": 512,
+   "bpc": 1,
+   "period": 515,
+   "measured": true,
+   "kpx": 187.66990291262135
+  },
+  {
+   "clock": "ECP5-85F best of 3 seeds",
+   "f": 96.65,
+   "B": 1024,
+   "bpc": 1,
+   "period": 1027,
+   "measured": true,
+   "kpx": 94.10905550146056
+  },
+  {
+   "clock": "iCE40 UP5K gate",
+   "f": 24.0,
+   "B": 256,
+   "bpc": 1,
+   "period": 259,
+   "measured": true,
+   "kpx": 92.66409266409266
+  },
+  {
+   "clock": "iCE40 UP5K gate",
+   "f": 24.0,
+   "B": 512,
+   "bpc": 1,
+   "period": 515,
+   "measured": true,
+   "kpx": 46.601941747572816
+  },
+  {
+   "clock": "iCE40 UP5K gate",
+   "f": 24.0,
+   "B": 1024,
+   "bpc": 1,
+   "period": 1027,
+   "measured": true,
+   "kpx": 23.369036027263874
+  },
+  {
+   "clock": "iCE40 UP5K Fmax",
+   "f": 29.32,
+   "B": 256,
+   "bpc": 1,
+   "period": 259,
+   "measured": true,
+   "kpx": 113.20463320463321
+  },
+  {
+   "clock": "iCE40 UP5K Fmax",
+   "f": 29.32,
+   "B": 512,
+   "bpc": 1,
+   "period": 515,
+   "measured": true,
+   "kpx": 56.932038834951456
+  },
+  {
+   "clock": "iCE40 UP5K Fmax",
+   "f": 29.32,
+   "B": 1024,
+   "bpc": 1,
+   "period": 1027,
+   "measured": true,
+   "kpx": 28.549172346640702
+  },
+  {
+   "clock": "ECP5-85F, BPC_P = 4 + top-2 build Fmax",
+   "f": 90.47,
+   "B": 256,
+   "bpc": 4,
+   "period": 66,
+   "measured": true,
+   "kpx": 1370.7575757575758
+  },
+  {
+   "clock": "ECP5-85F, BPC_P = 4 + top-2 build Fmax",
+   "f": 90.47,
+   "B": 512,
+   "bpc": 4,
+   "period": 130,
+   "measured": true,
+   "kpx": 695.9230769230769
+  },
+  {
+   "clock": "ECP5-85F, BPC_P = 4 + top-2 build Fmax",
+   "f": 90.47,
+   "B": 1024,
+   "bpc": 4,
+   "period": 258,
+   "measured": true,
+   "kpx": 350.6589147286822
+  },
+  {
+   "clock": "ECP5-85F, BPC_P = 4 build at the 75 MHz gate clock",
+   "f": 75.0,
+   "B": 256,
+   "bpc": 4,
+   "period": 66,
+   "measured": true,
+   "kpx": 1136.3636363636365
+  },
+  {
+   "clock": "ECP5-85F, BPC_P = 4 build at the 75 MHz gate clock",
+   "f": 75.0,
+   "B": 512,
+   "bpc": 4,
+   "period": 130,
+   "measured": true,
+   "kpx": 576.9230769230769
+  },
+  {
+   "clock": "ECP5-85F, BPC_P = 4 build at the 75 MHz gate clock",
+   "f": 75.0,
+   "B": 1024,
+   "bpc": 4,
+   "period": 258,
+   "measured": true,
+   "kpx": 290.69767441860466
+  }
+ ]
+}

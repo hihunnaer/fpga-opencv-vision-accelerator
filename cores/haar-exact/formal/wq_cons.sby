@@ -1,0 +1,52 @@
+# G5 property 3: haar_wq window-queue conservation / ordering / kill safety
+# (wq_cons_harness.sv, abstract engines).
+#   prove     : unbounded proof, abc pdr
+#   sanity    : false mutant assertion, EXPECTED TO FAIL (vacuity check), abc bmc3
+#   reach_<k> : cover point k as assert(!cond), EXPECTED TO FAIL = reachable, abc bmc3
+[tasks]
+prove prv std
+sanity bmcg
+reach_1 bmcg
+reach_2 bmcg
+reach_3 bmcg
+reach_4 bmcg
+reach_5 bmcg
+reach_6 bmcg
+reach_7 bmcg
+reach_8 bmcg
+reach_9 bmcg
+
+[options]
+prv: mode prove
+bmcg: mode bmc
+bmcg: depth 30
+# counterexamples are replayed by run_formal.sh with `yosys sim`
+aigsmt none
+
+[engines]
+prv: abc pdr
+bmcg: abc bmc3
+
+[script]
+# -D SYNTHESIS: skip haar_wq's simulation-only $error checks (Yosys cannot parse $error);
+# both are covered here (push-into-full = assumption, dispatch-of-skipped = assertion 3d)
+read_verilog -sv -formal -D FORMAL -D SYNTHESIS haar_wq.sv
+chparam -set NENG 2 -set QD 8 -set TW 3 haar_wq
+proc
+expose haar_wq/w:pp haar_wq/w:rp haar_wq/w:dp haar_wq/w:rt haar_wq/w:ri haar_wq/w:di haar_wq/w:ti haar_wq/w:res_now haar_wq/w:skip_now haar_wq/w:d_go haar_wq/w:d_drop haar_wq/w:t_go haar_wq/w:t_emit
+std: read_verilog -sv -formal -D FORMAL wq_cons_harness.sv
+sanity: read_verilog -sv -formal -D FORMAL -D SANITY wq_cons_harness.sv
+reach_1: read_verilog -sv -formal -D FORMAL -D REACH=1 wq_cons_harness.sv
+reach_2: read_verilog -sv -formal -D FORMAL -D REACH=2 wq_cons_harness.sv
+reach_3: read_verilog -sv -formal -D FORMAL -D REACH=3 wq_cons_harness.sv
+reach_4: read_verilog -sv -formal -D FORMAL -D REACH=4 wq_cons_harness.sv
+reach_5: read_verilog -sv -formal -D FORMAL -D REACH=5 wq_cons_harness.sv
+reach_6: read_verilog -sv -formal -D FORMAL -D REACH=6 wq_cons_harness.sv
+reach_7: read_verilog -sv -formal -D FORMAL -D REACH=7 wq_cons_harness.sv
+reach_8: read_verilog -sv -formal -D FORMAL -D REACH=8 wq_cons_harness.sv
+reach_9: read_verilog -sv -formal -D FORMAL -D REACH=9 wq_cons_harness.sv
+prep -top wq_cons_harness
+
+[files]
+../rtl/haar_wq.sv
+wq_cons_harness.sv

@@ -1,0 +1,23 @@
+{
+ "block": "dtof_top",
+ "simulator": "icarus",
+ "LOG2B_P": 6,
+ "FOURIER_P": 1,
+ "passed": 2,
+ "failed": 0,
+ "sim_assert_errors": 0,
+ "tests": [
+  {
+   "name": "test_reset_mid_decode_and_mid_pixel",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  },
+  {
+   "name": "test_inflight_deep_backpressure",
+   "status": "pass",
+   "sim_time_ns": 0.0
+  }
+ ],
+ "wall_s": 2.7,
+ "max_inflight": 10
+}

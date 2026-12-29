@@ -1,0 +1,73 @@
+{
+ "campaign": "full",
+ "filtered": true,
+ "pillow": "13.0.0",
+ "libjpeg_turbo": "3.2.0",
+ "tvalid_gap": 20,
+ "cases_run": 14,
+ "runs": 14,
+ "runs_matched": 14,
+ "cases_matched": 14,
+ "gray_cases_matched": 11,
+ "colour_cases_matched": 3,
+ "rqt_cases_matched": 0,
+ "gray_cases_run": 11,
+ "colour_cases_run": 3,
+ "rqt_cases_run": 0,
+ "groups": {
+  "c444": {
+   "run": 3,
+   "matched": 3
+  },
+  "gray": {
+   "run": 11,
+   "matched": 11
+  }
+ },
+ "profiles_x_seeds_per_case": {
+  "gray_checker_640x480_q1": [
+   "bursty/s1"
+  ],
+  "gray_camera_640x480_q5": [
+   "bursty/s1"
+  ],
+  "gray_moon_640x480_q10": [
+   "bursty/s1"
+  ],
+  "gray_coins_640x480_q25": [
+   "bursty/s1"
+  ],
+  "gray_text_640x480_q50": [
+   "bursty/s1"
+  ],
+  "gray_page_640x480_q75": [
+   "bursty/s1"
+  ],
+  "gray_astronaut_640x480_q90": [
+   "bursty/s1"
+  ],
+  "gray_coffee_640x480_q95": [
+   "bursty/s1"
+  ],
+  "gray_noise_640x480_q100": [
+   "bursty/s1"
+  ],
+  "gray_flat0_640x480_q100": [
+   "bursty/s1"
+  ],
+  "gray_flat255_640x480_q1": [
+   "bursty/s1"
+  ],
+  "c444_checker_640x480_q1": [
+   "bursty/s1"
+  ],
+  "c444_flat_rand_640x480_q10": [
+   "bursty/s1"
+  ],
+  "c444_astronaut_640x480_q25": [
+   "bursty/s1"
+  ]
+ },
+ "failures": [],
+ "wall_seconds": 4.1
+}

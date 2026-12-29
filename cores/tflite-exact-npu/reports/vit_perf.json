@@ -1,0 +1,60 @@
+{
+ "Net-M": {
+  "total": 10879,
+  "measured": true,
+  "per_category": {
+   "CONV / FC / 1x1 (MAC array)": 9535,
+   "depthwise (MAC array)": 0,
+   "max-pool": 1344,
+   "attention Q\u00b7K\u1d40, A\u00b7V (WCOPY + MAC)": 0,
+   "softmax (VPU)": 0,
+   "LayerNorm, residual, GELU (VPU)": 0
+  }
+ },
+ "Net-DS": {
+  "total": 12111,
+  "measured": true,
+  "per_category": {
+   "CONV / FC / 1x1 (MAC array)": 5708,
+   "depthwise (MAC array)": 3606,
+   "max-pool": 1976,
+   "attention Q\u00b7K\u1d40, A\u00b7V (WCOPY + MAC)": 0,
+   "softmax (VPU)": 0,
+   "LayerNorm, residual, GELU (VPU)": 821
+  }
+ },
+ "Net-ViT": {
+  "total": 27625,
+  "measured": true,
+  "per_category": {
+   "CONV / FC / 1x1 (MAC array)": 13430,
+   "depthwise (MAC array)": 0,
+   "max-pool": 0,
+   "attention Q\u00b7K\u1d40, A\u00b7V (WCOPY + MAC)": 3756,
+   "softmax (VPU)": 3360,
+   "LayerNorm, residual, GELU (VPU)": 7079
+  },
+  "groups": {
+   "ViT patch embed": {
+    "useful_macs": 37632,
+    "cycles": 898,
+    "utilization": 0.6547884187082406
+   },
+   "ViT FC (per token)": {
+    "useful_macs": 590304,
+    "cycles": 12532,
+    "utilization": 0.7359958506224067
+   },
+   "ViT Q\u00b7K\u1d40 + A\u00b7V": {
+    "useful_macs": 49152,
+    "cycles": 3756,
+    "utilization": 0.20447284345047922
+   }
+  },
+  "qk_head": {
+   "cycles": 270,
+   "useful_macs": 6144,
+   "utilization": 0.35555555555555557
+  }
+ }
+}

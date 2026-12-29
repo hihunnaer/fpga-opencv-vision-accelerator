@@ -1,0 +1,102 @@
+# v2.3 proof N2: sd_nano_conv (iCE40 nano tap-serial conv + fused max pool) equals a naive contract-§2
+# reference on whole frames (formal/fv_nano_conv.sv; ROMs from formal/nano_conv_roms.py). Bounded (abc bmc3).
+# Tags: e = eager timing (s_valid = m_ready = 1), f = free valid/ready (valid + data held until accepted),
+#       narrow input bytes {0,1,2,7,64,127,128,255} (FV_NARROW) unless noted.
+#   bmc_a22e   cfg a (3x3, CIN 1, COUT 2, no pool), 2x2, eager: whole frame (clock 119), depth 125  (slow: no result in 90 min)
+#   bmc_a22f   cfg a, 2x2, free timing, depth 160                          (slow: no result in 90 min)
+#   bmc_a32e   cfg a, 3x2 (non-power-of-two width), eager, depth 230        (slow: no result in 90 min)
+#   bmc_b22e   cfg b (3x3, COUT 1, fused 2x2 pool), 2x2 -> 1 output, eager, depth 110
+#   bmc_b42e   cfg b, 4x2 -> 2 outputs, eager, depth 200                     (slow: no result in 90 min)
+#   bmc_c22e   cfg c (1x1, CIN 2, COUT 2), 2x2, eager, depth 65 (frame delivered at 58; 8 free bits/byte: no result in 15 min)
+#   reach_*    the tagged frame is completely delivered (FV_REACH; EXPECTED FAIL = witness): the depths
+#              above cover at least one whole frame
+#   mut_*      one-line mutants of sd_nano_conv (the nano system mutants of tb/verilator/mutate_nano.py
+#              + one CIN-specific): EXPECTED FAIL. mut_no_bottom_pad (cfg a) needs ~75 min (slow); mut_overwrite runs
+#              on cfg b (2x2 pool, COUT 1): on cfg a it produced no result within 90 min
+# Every task has a solver time limit (option timeout 5400 s; run_formal.sh adds an outer limit, FORMAL_TLIM).
+[tasks]
+bmc_a22e bmc ca e g22 nar
+bmc_a22f bmc ca f g22 nar
+bmc_a32e bmc ca e g32 nar
+bmc_b22e bmc cb e g22 nar
+bmc_b42e bmc cb e g42 nar
+bmc_c22e bmc cc e g22 nar
+reach_a22e reach ca e g22 nar
+reach_b22e reach cb e g22 nar
+reach_c22e reach cc e g22 nar
+mut_no_left_pad mut ca e g22 nar
+mut_no_bottom_pad mut ca e g22 nar
+mut_row_select mut ca e g22 nar
+mut_dep_early mut ca f g22 nar
+mut_overwrite mut cb e g22 nar
+mut_pool_stale mut cb e g42 nar
+mut_pool_rows mut cb e g42 nar
+mut_no_bias mut ca e g22 nar
+mut_eol mut ca e g22 nar
+mut_k1_chan mut cc e g22 nar
+
+[options]
+aigsmt z3
+timeout 5400
+bmc: mode bmc
+bmc_a22e: depth 125
+bmc_a22f: depth 160
+bmc_a32e: depth 230
+bmc_b22e: depth 110
+bmc_b42e: depth 200
+bmc_c22e: depth 65
+reach: mode bmc
+reach: depth 230
+mut: mode bmc
+mut: depth 200
+
+[engines]
+bmc: abc bmc3
+reach: abc bmc3
+mut: abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_ram_sdp.sv sd_rom.sv sd_conv_mul4x8.sv sd_conv_requant.sv
+read -formal -DSYNTHESIS sd_nano_conv.sv
+nar: verilog_defines -DFV_NARROW
+e: verilog_defines -DFV_EAGER
+reach: verilog_defines -DFV_REACH
+read -formal fv_nano_conv.sv
+ca: chparam -set K 3 -set CIN 1 -set COUT 2 -set POOL 0 -set SH 4 -set W_FILE "nano_conv_a_w.hex" -set Q_FILE "nano_conv_a_q.hex" fv_nano_conv
+cb: chparam -set K 3 -set CIN 1 -set COUT 1 -set POOL 1 -set SH 4 -set W_FILE "nano_conv_b_w.hex" -set Q_FILE "nano_conv_b_q.hex" fv_nano_conv
+cc: chparam -set K 1 -set CIN 2 -set COUT 2 -set POOL 0 -set SH 3 -set W_FILE "nano_conv_c_w.hex" -set Q_FILE "nano_conv_c_q.hex" fv_nano_conv
+g22: chparam -set FIX_W 2 -set FIX_H 2 fv_nano_conv
+g32: chparam -set FIX_W 3 -set FIX_H 2 fv_nano_conv
+g42: chparam -set FIX_W 4 -set FIX_H 2 fv_nano_conv
+prep -top fv_nano_conv
+flatten
+memory_map
+opt
+techmap
+opt -fast
+abc -g AND
+opt_clean
+
+[files]
+sd_ram_sdp.sv ../rtl/sd_ram_sdp.sv
+sd_rom.sv ../rtl/sd_rom.sv
+sd_conv_mul4x8.sv ../rtl/sd_conv_mul4x8.sv
+sd_conv_requant.sv ../rtl/sd_conv_requant.sv
+~mut: sd_nano_conv.sv ../rtl/sd_nano_conv.sv
+mut_no_left_pad: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_no_left_pad.sv
+mut_no_bottom_pad: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_no_bottom_pad.sv
+mut_row_select: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_row_select.sv
+mut_dep_early: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_dep_early.sv
+mut_overwrite: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_overwrite.sv
+mut_pool_stale: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_pool_stale.sv
+mut_pool_rows: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_pool_rows.sv
+mut_no_bias: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_no_bias.sv
+mut_eol: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_eol.sv
+mut_k1_chan: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_k1_chan.sv
+fv_nano_conv.sv
+nano_conv_a_w.hex
+nano_conv_a_q.hex
+nano_conv_b_w.hex
+nano_conv_b_q.hex
+nano_conv_c_w.hex
+nano_conv_c_q.hex

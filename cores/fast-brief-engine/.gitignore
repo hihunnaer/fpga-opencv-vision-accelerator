@@ -1,0 +1,27 @@
+build/
+obj_dir/
+__pycache__/
+*.vcd
+*.fst
+sim_build/
+results.xml
+cleanroom/
+
+# publish: build products, tool outputs, environments, waveforms
+venv/
+.venv/
+*.vcd.gz
+*.ghw
+*.wlf
+*.vvp
+*.bit
+*.bin
+*.config
+*.dcp
+*.xsa
+*.rpt
+*.jou
+*.log
+.Xil/
+vivado/build/
+*.pyc

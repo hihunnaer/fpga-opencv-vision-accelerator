@@ -1,0 +1,112 @@
+# Proof B: sd_peak (MAX_WG=4) equals a naive reference of contract §3 (docs/formal.md).
+# Harness formal/fv_peak.sv (symbolic cell + tagged frame). All tasks: abc bmc3 after a
+# combinational resynthesis of the flattened model (yosys abc -g AND; equivalence preserving).
+# Tags:  ne = narrow logits + eager timing, nf = narrow + free timing, we = wide + eager
+#        eager  = s_valid = m_ready = 1 (timing fixed); free = valid/ready free every clock
+#        narrow = class logits in {-4..3, -32768, 32767} (FV_NARROW); wide = all 192 bits free
+#        c3/c1  = only class logits 0..2 / 0 free (others fixed to -32768); default: all 10 free
+# Eager timing: a WgxHg frame's end-of-frame record is taken at clock 34 (2x2), ~49 (3x2),
+# ~68 (3x3), ~114 (4x4) after reset.
+#   bmc_e22     ne     2x2  depth 45   whole frame + footer + start of the next frame
+#   bmc_e32     ne     3x2  depth 55   whole frame + footer (2 detections possible)
+#   bmc_e33     ne     3x3  depth 75   whole frame + footer
+#   bmc_e44     ne     4x4  depth 120  whole frame + footer                               (slow)
+#   bmc_f22     nf c3  2x2  depth 40   whole frame + footer, arbitrary valid/ready          (slow)
+#   bmc_w22     we     2x2  depth 24   all 192 input bits free: records of grid row 0       (slow)
+#   bmc_w22c1   we c1  2x2  depth 36   full 16-bit score/w/h/THRESH: whole frame + footer   (slow)
+#   reach_k     nf c3  3x2  depth 60   witness search for cover k (FV_REACH: the only assertion is
+#                                      'cover k never reached'; EXPECTED FAIL = witness found)
+#   mut_*       broken copies of sd_peak (build/formal/mut/, made by run_formal.sh): EXPECTED FAIL
+# v2.2 (FV_V2: sd_peak #(NCH=14, WH_MAX=511), packet-v2 configuration; offset codes and the 511 clamp checked):
+#   bmc_v2e22   ve     2x2  depth 45   whole frame + footer + start of the next frame
+#   bmc_v2e32   ve     3x2  depth 55   whole frame + footer
+#   mut_ofs_swap / mut_ofs_clamp / mut_wh1023: dx/dy swapped, offset clamp at +4 instead of +3, w/h clamp
+#               left at 1023 (v1) -- EXPECTED FAIL
+# Every task has a solver time limit (option timeout, seconds; run_formal.sh adds an outer limit).
+[tasks]
+bmc_e22 bmc ne g22
+bmc_e32 bmc ne g32
+bmc_e33 bmc ne g33
+bmc_e44 bmc ne g44
+bmc_f22 bmc nf c3 g22
+bmc_w22 bmc we g22
+bmc_w22c1 bmc we c1 g22
+reach_0 reach nr c3 g32
+reach_1 reach nr c3 g32
+reach_2 reach nr c3 g32
+reach_3 reach nr c3 g32
+reach_4 reach nr c3 g32
+reach_5 reach nr c3 g32
+mut_tie_earlier mut ne g22
+mut_tie_later mut ne g22
+mut_thresh_ge mut ne g22
+mut_argmax_tie mut ne g22
+mut_no_bp mut nf c3 g32
+bmc_v2e22 bmc ve g22
+bmc_v2e32 bmc ve g32
+mut_ofs_swap mut ve g22
+mut_ofs_clamp mut ve g22
+mut_wh1023 mut ve g22
+
+[options]
+aigsmt z3
+timeout 2400
+bmc: mode bmc
+bmc_e22: depth 45
+bmc_e32: depth 55
+bmc_e33: depth 75
+bmc_e44: depth 120
+bmc_f22: depth 40
+bmc_w22: depth 24
+bmc_w22c1: depth 36
+bmc_v2e22: depth 45
+bmc_v2e32: depth 55
+reach: mode bmc
+reach: depth 60
+mut: mode bmc
+mut: depth 50
+
+[engines]
+bmc: abc bmc3
+reach: abc bmc3
+mut: abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_peak.sv
+ne: read -formal -DFV_NARROW -DFV_EAGER fv_peak.sv
+nf: read -formal -DFV_NARROW fv_peak.sv
+we: read -formal -DFV_EAGER fv_peak.sv
+nr: read -formal -DFV_NARROW -DFV_REACH fv_peak.sv
+ve: read -formal -DFV_NARROW -DFV_EAGER -DFV_V2 fv_peak.sv
+g22: chparam -set FIX_WG 2 -set FIX_HG 2 fv_peak
+g32: chparam -set FIX_WG 3 -set FIX_HG 2 fv_peak
+g33: chparam -set FIX_WG 3 -set FIX_HG 3 fv_peak
+g44: chparam -set FIX_WG 4 -set FIX_HG 4 fv_peak
+c3: chparam -set NCLS 3 fv_peak
+c1: chparam -set NCLS 1 fv_peak
+reach_0: chparam -set REACH 0 fv_peak
+reach_1: chparam -set REACH 1 fv_peak
+reach_2: chparam -set REACH 2 fv_peak
+reach_3: chparam -set REACH 3 fv_peak
+reach_4: chparam -set REACH 4 fv_peak
+reach_5: chparam -set REACH 5 fv_peak
+prep -top fv_peak
+flatten
+memory_map
+opt
+techmap
+opt -fast
+abc -g AND
+opt_clean
+
+[files]
+~mut: sd_peak.sv ../rtl/sd_peak.sv
+mut_tie_earlier: sd_peak.sv ../build/formal/mut/sd_peak_tie_earlier.sv
+mut_tie_later: sd_peak.sv ../build/formal/mut/sd_peak_tie_later.sv
+mut_thresh_ge: sd_peak.sv ../build/formal/mut/sd_peak_thresh_ge.sv
+mut_argmax_tie: sd_peak.sv ../build/formal/mut/sd_peak_argmax_tie.sv
+mut_no_bp: sd_peak.sv ../build/formal/mut/sd_peak_no_bp.sv
+mut_ofs_swap: sd_peak.sv ../build/formal/mut/sd_peak_ofs_swap.sv
+mut_ofs_clamp: sd_peak.sv ../build/formal/mut/sd_peak_ofs_clamp.sv
+mut_wh1023: sd_peak.sv ../build/formal/mut/sd_peak_wh1023.sv
+fv_peak.sv

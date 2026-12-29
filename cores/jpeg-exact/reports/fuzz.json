@@ -1,0 +1,6 @@
+{
+ "seeds": 500,
+ "segments_per_seed": 12,
+ "passed": 500,
+ "failures": []
+}

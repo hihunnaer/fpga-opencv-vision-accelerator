@@ -1,0 +1,76 @@
+{
+ "line_pct": 100.0,
+ "toggle_pct": 94.28,
+ "line": [
+  256,
+  256
+ ],
+ "toggle": [
+  7074,
+  7503
+ ],
+ "runs": 81,
+ "failed_runs": 0,
+ "per_file": {
+  "rtl/axil_regs.sv": {
+   "line": [
+    74,
+    74
+   ],
+   "toggle": [
+    784,
+    955
+   ]
+  },
+  "rtl/dtof_fifo.sv": {
+   "toggle": [
+    81,
+    91
+   ],
+   "line": [
+    10,
+    10
+   ]
+  },
+  "rtl/dtof_top.sv": {
+   "toggle": [
+    1059,
+    1150
+   ],
+   "line": [
+    10,
+    10
+   ]
+  },
+  "rtl/frac_divp.sv": {
+   "toggle": [
+    114,
+    150
+   ],
+   "line": [
+    4,
+    4
+   ]
+  },
+  "rtl/hist_unit4.sv": {
+   "toggle": [
+    1145,
+    1145
+   ],
+   "line": [
+    41,
+    41
+   ]
+  },
+  "rtl/peak_unit4.sv": {
+   "toggle": [
+    3891,
+    4012
+   ],
+   "line": [
+    117,
+    117
+   ]
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "mutate -mode const0 -module cca_core -cell u_scan -port mt_wa -portbit 6": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. eof_scanner MT-clear address bit 6 forced to 0: the scanner writes 0 to MT[l & ~64] instead of MT[l]. l & ~64 < l is an already-scanned label, so no unscanned root is destroyed; MT[l] (bit 6 set) stays stale. Stale MT entries are never read: every MT read is find(r) with r taken from LB of the current frame (r < next_label), and MT[L]=L is written when L is allocated, before any read. Corollary: the scanner's MT/FT clear is functionally redundant (FT[L]=0 is also written at allocation), so no test can observe it."
+ },
+ "mutate -mode const0 -module cca_core -cell $add$rtl/cca_core.sv:155$310 -port B -portbit 0": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT (no-op mutation). const0 on bit 0 of the constant 17'd2 in `x17 + 17'd2` (bit 0 is already 0); the mutated netlist computes the identical function."
+ },
+ "mutate -mode const1 -module cca_core -cell $lt$rtl/cca_core.sv:201$353 -port B -portbit 4": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. const1 on bit 4 of {1'b0,cfg_w} in the LB read-enable `x17 + 4 < cfg_w`: extra LB reads are issued for x+4 >= W. The read data reaches lbr, which is only used as raw C' when x+2 < W (rawN gating), i.e. exactly when the unmutated enable would also have read; row prep (S_PR0..3) issues its own reads. lb_q has no other consumer."
+ },
+ "mutate -mode const1 -module cca_core -cell $procmux$1725 -port A -portbit 0": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. const1 on the hold input of the f_tgtB mux in S_PR3 (row prep without any find): f_tgtB becomes 1 instead of holding before returning to S_PIX. f_tgtB is only read in S_FCHK, and every entry into S_FRD assigns it first (pixel accept sets 0, S_PR3 sets 1/0, S_FCHK sets 0 for the C find), so the value written here is dead."
+ },
+ "mutate -mode cnot1 -module cca_core -cell $ne$rtl/cca_core.sv:156$315 -port A -portbit 3 -ctrlbit 7": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. cnot1 inside the reduction `rawN != 0`: rawN[3] is replaced by rawN[3]^rawN[7]. If rawN[7]=1 the OR is 1 via bit 7 anyway; if rawN[7]=0 the bit is unchanged. Combinationally identical."
+ },
+ "mutate -mode cnot1 -module cca_core -cell $ne$rtl/cca_core.sv:151$300 -port A -portbit 1 -ctrlbit 7": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. cnot1 inside `Lpre != 0`: Lpre[1] -> Lpre[1]^Lpre[7]; same argument as m49 (bit 7 is in the same OR)."
+ },
+ "mutate -mode cnot1 -module cca_core -cell $procdff$2905 -port Q -portbit 51 -ctrlbit 11": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. cnot1 on the Q of u_hiq (registered FT[hi] word): consumers see bit 51 (xmax[3]) XOR bit 11 (sum_y[11]). Because the hold path of the register feeds back through the mutated signal, the stored bit toggles on every hold cycle while bit 11 is 1: loaded in S_UN2, flipped once in S_UN3, and in S_UN4 -- the only cycle in which u_hiq is consumed (ft_merge) -- the visible value is flipped twice = the true value. Confirmed with a $display probe on a frame with hi.xmax=9, hi.sum_y=3906 (bit 11 set): merge input xmax=9."
+ },
+ "mutate -mode cnot1 -module eof_scanner -cell $ne$rtl/eof_scanner.sv:114$527 -port A -portbit 1 -ctrlbit 2": {
+  "equivalent": "yes",
+  "note": "EQUIVALENT. cnot1 on `busy = (st != SC_IDLE)`; eof_scanner.busy is unused in cca_core (it only feeds the unused_ok lint sink), so the mutation is in dead logic."
+ }
+}

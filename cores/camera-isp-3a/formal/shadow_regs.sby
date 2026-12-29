@@ -1,0 +1,44 @@
+# shadow_regs: shadow changes only on the latch strobe and then equals live.
+#   bmc    : smtbmc z3, depth 24
+#   prove  : abc pdr (unbounded)
+#   kind   : smtbmc z3 k-induction (unbounded)
+#   cover  : reachability
+#   emb_bmc: bmc incl. the RTL's embedded `ifdef FORMAL properties
+[tasks]
+bmc
+prove
+kind
+cover
+emb_bmc
+
+[options]
+# counterexample replay for abc pdr uses z3 (yices is not installed)
+prove:      aigsmt z3
+bmc:     mode bmc
+bmc:     depth 24
+prove:   mode prove
+kind:    mode prove
+kind:    depth 4
+cover:   mode cover
+cover:   depth 8
+emb_bmc: mode bmc
+emb_bmc: depth 20
+
+[engines]
+bmc:     smtbmc z3
+prove:   abc pdr
+kind:    smtbmc z3
+cover:   smtbmc z3
+emb_bmc: smtbmc z3
+
+[script]
+cover:    read -define SHADOW_COVER
+# RTL read without FORMAL/SYNTHESIS (its `ifdef FORMAL block only in emb_bmc)
+~emb_bmc: read_verilog -sv -nosynthesis shadow_regs.sv
+emb_bmc:  read -formal shadow_regs.sv
+read -formal shadow_regs_props.sv
+prep -top shadow_regs_props
+
+[files]
+../rtl/shadow_regs.sv
+shadow_regs_props.sv

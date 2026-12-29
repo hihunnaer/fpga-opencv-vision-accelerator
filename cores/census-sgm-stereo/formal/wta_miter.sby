@@ -1,0 +1,34 @@
+[tasks]
+re2_prove re2 prove
+re0_prove re0 prove
+re2_bmc re2 bmc
+re0_bmc re0 bmc
+neg re0 bmc mut
+
+[options]
+prove: mode prove
+bmc: mode bmc
+bmc: depth 12
+prove: depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+~mut: read -formal argmin_tree.sv wta_miter_wrap.sv
+mut: read -formal -DNEG_TIE argmin_tree.sv wta_miter_wrap.sv
+re2: chparam -set REG_EVERY 2 wta_miter_wrap
+re0: chparam -set REG_EVERY 0 wta_miter_wrap
+prep -top wta_miter_wrap
+re2: flatten
+re2: cd wta_miter_wrap
+re2: rename u_dut.nd[2].r.q n2q_int
+re2: rename u_dut.nd[3].r.q n3q_int
+re2: cd ..
+re2: connect -set helper.probe_n2 n2q_int
+re2: connect -set helper.probe_n3 n3q_int
+re2: opt_clean
+
+[files]
+../rtl/argmin_tree.sv
+wta_miter_wrap.sv

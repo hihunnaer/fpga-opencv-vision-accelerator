@@ -1,0 +1,35 @@
+{
+  "lut4": 2587,
+  "ff": 1242,
+  "dp16kd": 35,
+  "dpr16x4": 18,
+  "mult": 0,
+  "latches": 0,
+  "seeds": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "timing_gate": true,
+  "gate_mhz": 75,
+  "target_mhz": 100,
+  "fmax_gate_runs": [
+    77.23,
+    80.65,
+    81.41,
+    80.24,
+    80.95
+  ],
+  "target_met_all": false,
+  "target_judged_from": "Fmax of the 75 MHz gate runs (no separate 100 MHz P&R)",
+  "bitstream_seed": "1",
+  "xc7z020": {
+    "lut": 1814,
+    "ff": 1241,
+    "ramb36": 16,
+    "ramb18": 3,
+    "dsp48": 0
+  }
+}

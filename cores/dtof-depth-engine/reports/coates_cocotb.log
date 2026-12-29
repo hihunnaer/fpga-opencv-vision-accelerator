@@ -1,0 +1,31 @@
+coates_unit cocotb: 2 passed, 0 failed (3.4 s)
+  PASS test_full_speed
+  PASS test_gaps_and_backpressure
+
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714380
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_coates.test_full_speed (1/2)
+                                                            No gaps, no back-pressure: back-to-back scans.
+ 51200.00ns INFO     cocotb.coates_unit                 seed 1: 150 pixels, 4928 beats checked (119 with Coates)
+ 51200.00ns INFO     cocotb.regression                  test_coates.test_full_speed passed
+ 51200.00ns INFO     cocotb.regression                  running test_coates.test_gaps_and_backpressure (2/2)
+                                                            Random in_valid gaps and out_ready back-pressure inside scans (several rates).
+116790.00ns INFO     cocotb.coates_unit                 seed 10: 100 pixels, 3440 beats checked (84 with Coates)
+269560.00ns INFO     cocotb.coates_unit                 seed 11: 100 pixels, 2976 beats checked (76 with Coates)
+382050.00ns INFO     cocotb.coates_unit                 seed 12: 100 pixels, 3168 beats checked (83 with Coates)
+473100.00ns INFO     cocotb.coates_unit                 seed 13: 100 pixels, 3024 beats checked (74 with Coates)
+473110.00ns INFO     cocotb.regression                  test_coates.test_gaps_and_backpressure passed
+473110.00ns INFO     cocotb.regression                  ************************************************************************************************
+                                                        ** TEST                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************
+                                                        ** test_coates.test_full_speed              PASS       51200.00           0.29     175128.50  **
+                                                        ** test_coates.test_gaps_and_backpressure   PASS      421910.00           2.52     167732.11  **
+                                                        ************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                       473110.00           2.81     168435.18  **
+                                                        ************************************************************************************************

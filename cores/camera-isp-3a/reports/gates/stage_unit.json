@@ -1,0 +1,9 @@
+{
+ "gate": "stage_unit",
+ "passed": true,
+ "metrics": {
+  "exit_code": 0
+ },
+ "note": "make unit exit 0",
+ "time": "2026-12-22T12:07:24"
+}

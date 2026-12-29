@@ -1,0 +1,16 @@
+{
+  "_note": "Frozen from the golden model BEFORE any RTL was written (see git history). Never edit after RTL.",
+  "frozen_utc": "2026-12-04",
+  "dataset": "skimage.data.stereo_motorcycle (Middlebury 2014 Motorcycle, 741x500, quarter resolution)",
+  "mask": "finite GT and x >= 64; invalid (0xFF / negative) pixels counted bad",
+  "config": {"D": 64, "P1": 4, "P2": 24, "paths": 4, "median": false, "census": "5x5"},
+  "golden_precheck": {"bad2_rtl_recipe": 10.30, "bad2_median": 9.61, "bad4": 8.11, "bad2_3path": 11.78,
+                      "bad2_census_wta": 45.82, "bad2_sgbm": 10.49, "bad2_bm15": 20.34, "max_S": 192, "max_L": 48},
+  "gates": {
+    "bad2_max": 12.0,
+    "points_below_census_wta_min": 30.0,
+    "max_points_above_sgbm": 1.0,
+    "radiometric_bad2_max": 12.0,
+    "sgbm_rise_points_min_offset_gamma": 10.0
+  }
+}

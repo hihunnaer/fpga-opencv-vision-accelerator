@@ -1,0 +1,69 @@
+{
+ "pct": 98.71,
+ "hit": 305,
+ "total": 309,
+ "runs": 1197,
+ "files": {
+  "rtl/csi2_afifo.sv": {
+   "hit": 16,
+   "total": 16,
+   "pct": 100.0,
+   "holes": []
+  },
+  "rtl/csi2_aligner.sv": {
+   "hit": 16,
+   "total": 16,
+   "pct": 100.0,
+   "holes": []
+  },
+  "rtl/csi2_crc.sv": {
+   "hit": 10,
+   "total": 10,
+   "pct": 100.0,
+   "holes": []
+  },
+  "rtl/csi2_ecc.sv": {
+   "hit": 6,
+   "total": 6,
+   "pct": 100.0,
+   "holes": []
+  },
+  "rtl/csi2_gcnt.sv": {
+   "hit": 9,
+   "total": 9,
+   "pct": 100.0,
+   "holes": []
+  },
+  "rtl/csi2_merge.sv": {
+   "hit": 36,
+   "total": 36,
+   "pct": 100.0,
+   "holes": []
+  },
+  "rtl/csi2_packet.sv": {
+   "hit": 66,
+   "total": 68,
+   "pct": 97.06,
+   "holes": [
+    "232:if",
+    "243:if"
+   ]
+  },
+  "rtl/csi2_rx.sv": {
+   "hit": 111,
+   "total": 112,
+   "pct": 99.11,
+   "holes": [
+    "377:if"
+   ]
+  },
+  "rtl/csi2_unpack.sv": {
+   "hit": 35,
+   "total": 36,
+   "pct": 97.22,
+   "holes": [
+    "45:if"
+   ]
+  }
+ }
+}

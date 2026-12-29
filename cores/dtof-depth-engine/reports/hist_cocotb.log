@@ -1,0 +1,374 @@
+hist_unit cocotb: 48 passed, 0 failed, 1 skipped (51.1 s)
+forwarding-stress throughput (accepted beats / valid cycles not waiting on a first-beat swap): {'LOG2B_P=6': 1.0, 'LOG2B_P=10': 1.0}; in_ready low inside a pixel: 0 cycles (all runs)
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} same_bin_every_cycle: beats=562 cycles=759 blocked=129 mid_pixel=0 thr_unblocked=1.0 util=0.740 sat_pulses=0 max_period_overhead=4
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} alternating_bins: beats=701 cycles=829 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.846 sat_pulses=0 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} adjacent_bins: beats=768 cycles=836 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.919 sat_pulses=0 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} distance_patterns: beats=1464 cycles=1532 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.956 sat_pulses=0 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} distance_patterns_gappy: beats=700 cycles=1201 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.583 sat_pulses=0 max_period_overhead=88
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} back_to_back_pixels: beats=574 cycles=2655 blocked=1951 mid_pixel=0 thr_unblocked=1.0 util=0.216 sat_pulses=0 max_period_overhead=4
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} backpressure_stalled_scan: beats=623 cycles=6428 blocked=5401 mid_pixel=0 thr_unblocked=1.0 util=0.097 sat_pulses=0 max_period_overhead=230
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} backpressure_bursty: beats=623 cycles=5914 blocked=4957 mid_pixel=0 thr_unblocked=1.0 util=0.105 sat_pulses=0 max_period_overhead=152
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} empty_pixels: beats=41 cycles=1056 blocked=826 mid_pixel=0 thr_unblocked=1.0 util=0.039 sat_pulses=0 max_period_overhead=47
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} small_L: beats=1246 cycles=1662 blocked=318 mid_pixel=0 thr_unblocked=1.0 util=0.750 sat_pulses=0 max_period_overhead=64
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} l_switch_stale_bins: beats=416 cycles=646 blocked=198 mid_pixel=0 thr_unblocked=1.0 util=0.644 sat_pulses=0 max_period_overhead=52
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} random_s1: beats=1173 cycles=5895 blocked=4319 mid_pixel=0 thr_unblocked=1.0 util=0.199 sat_pulses=0 max_period_overhead=163
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} random_s2: beats=2131 cycles=3649 blocked=1194 mid_pixel=0 thr_unblocked=1.0 util=0.584 sat_pulses=0 max_period_overhead=50
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} random_s3: beats=1150 cycles=2822 blocked=1541 mid_pixel=0 thr_unblocked=1.0 util=0.408 sat_pulses=0 max_period_overhead=34
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} random_s4: beats=1487 cycles=6249 blocked=3123 mid_pixel=0 thr_unblocked=1.0 util=0.238 sat_pulses=0 max_period_overhead=181
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} random_s5: beats=1988 cycles=3595 blocked=1451 mid_pixel=0 thr_unblocked=1.0 util=0.553 sat_pulses=0 max_period_overhead=70
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} random_s6: beats=1320 cycles=2890 blocked=1294 mid_pixel=0 thr_unblocked=1.0 util=0.457 sat_pulses=0 max_period_overhead=42
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} forwarding_stress_throughput: beats=2352 cycles=2420 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.972 sat_pulses=0 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 16, 'CFG_W': 64} saturation_small_counters: beats=198406 cycles=198474 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=1.000 sat_pulses=1 max_period_overhead=0
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} same_bin_every_cycle: beats=370 cycles=423 blocked=33 mid_pixel=0 thr_unblocked=1.0 util=0.875 sat_pulses=0 max_period_overhead=4
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} random_s1: beats=538 cycles=1545 blocked=469 mid_pixel=0 thr_unblocked=1.0 util=0.348 sat_pulses=0 max_period_overhead=56
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} random_s2: beats=344 cycles=1844 blocked=1076 mid_pixel=0 thr_unblocked=1.0 util=0.187 sat_pulses=0 max_period_overhead=52
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} random_s3: beats=390 cycles=1029 blocked=555 mid_pixel=0 thr_unblocked=1.0 util=0.379 sat_pulses=0 max_period_overhead=11
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} random_s4: beats=408 cycles=1206 blocked=347 mid_pixel=0 thr_unblocked=1.0 util=0.338 sat_pulses=0 max_period_overhead=50
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} random_s5: beats=348 cycles=1000 blocked=566 mid_pixel=0 thr_unblocked=1.0 util=0.348 sat_pulses=0 max_period_overhead=17
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} random_s6: beats=396 cycles=1040 blocked=551 mid_pixel=0 thr_unblocked=1.0 util=0.381 sat_pulses=0 max_period_overhead=13
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} saturation_small_counters: beats=198406 cycles=198426 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=1.000 sat_pulses=1 max_period_overhead=0
+  {'LOG2B_P': 4, 'CNT_W': 16, 'CFG_W': 8} saturation_65k: beats=70052 cycles=70087 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=1.000 sat_pulses=4510 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} same_bin_every_cycle: beats=562 cycles=759 blocked=129 mid_pixel=0 thr_unblocked=1.0 util=0.740 sat_pulses=526 max_period_overhead=4
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} alternating_bins: beats=701 cycles=829 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.846 sat_pulses=605 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} distance_patterns: beats=1464 cycles=1532 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.956 sat_pulses=1239 max_period_overhead=0
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} random_s1: beats=1148 cycles=5797 blocked=3315 mid_pixel=0 thr_unblocked=1.0 util=0.198 sat_pulses=239 max_period_overhead=148
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} random_s2: beats=1772 cycles=4672 blocked=1044 mid_pixel=0 thr_unblocked=1.0 util=0.379 sat_pulses=229 max_period_overhead=182
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} random_s3: beats=1821 cycles=6132 blocked=4147 mid_pixel=0 thr_unblocked=1.0 util=0.297 sat_pulses=528 max_period_overhead=190
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} random_s4: beats=1553 cycles=5962 blocked=3904 mid_pixel=0 thr_unblocked=1.0 util=0.260 sat_pulses=282 max_period_overhead=171
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} random_s5: beats=2083 cycles=7328 blocked=3072 mid_pixel=0 thr_unblocked=1.0 util=0.284 sat_pulses=679 max_period_overhead=208
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} random_s6: beats=1539 cycles=5400 blocked=3672 mid_pixel=0 thr_unblocked=1.0 util=0.285 sat_pulses=371 max_period_overhead=167
+  {'LOG2B_P': 6, 'CNT_W': 4, 'CFG_W': 8} saturation_small_counters: beats=346 cycles=566 blocked=104 mid_pixel=0 thr_unblocked=1.0 util=0.611 sat_pulses=211 max_period_overhead=4
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} back_to_back_pixels: beats=14424 cycles=41063 blocked=24590 mid_pixel=0 thr_unblocked=1.0 util=0.351 sat_pulses=0 max_period_overhead=4
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} backpressure_stalled_scan: beats=623 cycles=102341 blocked=94792 mid_pixel=0 thr_unblocked=1.0 util=0.006 sat_pulses=0 max_period_overhead=2524
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} backpressure_bursty: beats=623 cycles=92363 blocked=85564 mid_pixel=0 thr_unblocked=1.0 util=0.007 sat_pulses=0 max_period_overhead=2076
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} empty_pixels: beats=41 cycles=16021 blocked=13064 mid_pixel=0 thr_unblocked=1.0 util=0.003 sat_pulses=0 max_period_overhead=458
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} small_L: beats=18163 cycles=28725 blocked=9251 mid_pixel=0 thr_unblocked=1.0 util=0.632 sat_pulses=0 max_period_overhead=1262
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} random_s1: beats=13880 cycles=22092 blocked=5613 mid_pixel=0 thr_unblocked=1.0 util=0.628 sat_pulses=0 max_period_overhead=996
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} random_s2: beats=3943 cycles=15901 blocked=10204 mid_pixel=0 thr_unblocked=1.0 util=0.248 sat_pulses=0 max_period_overhead=1259
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} random_s3: beats=3790 cycles=26616 blocked=14163 mid_pixel=0 thr_unblocked=1.0 util=0.142 sat_pulses=0 max_period_overhead=2554
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} random_s4: beats=6902 cycles=31013 blocked=20616 mid_pixel=0 thr_unblocked=1.0 util=0.223 sat_pulses=0 max_period_overhead=2640
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} random_s5: beats=9441 cycles=21787 blocked=11012 mid_pixel=0 thr_unblocked=1.0 util=0.433 sat_pulses=0 max_period_overhead=1191
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} random_s6: beats=8725 cycles=36391 blocked=23965 mid_pixel=0 thr_unblocked=1.0 util=0.240 sat_pulses=0 max_period_overhead=2481
+  {'LOG2B_P': 10, 'CNT_W': 16, 'CFG_W': 64} forwarding_stress_throughput: beats=36007 cycles=37035 blocked=0 mid_pixel=0 thr_unblocked=1.0 util=0.972 sat_pulses=0 max_period_overhead=0
+
+[b6_c16] PASS test_same_bin_every_cycle
+[b6_c16] PASS test_alternating_bins
+[b6_c16] PASS test_adjacent_bins
+[b6_c16] PASS test_distance_patterns
+[b6_c16] PASS test_distance_patterns_gappy
+[b6_c16] PASS test_back_to_back_pixels
+[b6_c16] PASS test_backpressure_stalled_scan
+[b6_c16] PASS test_empty_pixels
+[b6_c16] PASS test_small_L
+[b6_c16] PASS test_l_switch_stale_bins
+[b6_c16] PASS test_random/seed=1
+[b6_c16] PASS test_random/seed=2
+[b6_c16] PASS test_random/seed=3
+[b6_c16] PASS test_random/seed=4
+[b6_c16] PASS test_random/seed=5
+[b6_c16] PASS test_random/seed=6
+[b6_c16] PASS test_forwarding_stress_throughput
+[b6_c16] PASS test_saturation_small_counters
+[b6_c16] SKIP test_saturation_65k
+---- b6_c16 sim.log ----
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714437
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_hist.test_same_bin_every_cycle (1/19)
+  8350.00ns INFO     cocotb.hist_unit                   same_bin_every_cycle: {'cycles': 759, 'beats': 562, 'pixels': 5, 'blocked_cycles': 129, 'blocked_first': 129, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 691, 'throughput_unblocked': 1.0, 'utilisation': 0.7404479578392622, 'sat_pulses': 0, 'photons': 562, 'max_period_overhead': 4}
+  8350.00ns INFO     cocotb.regression                  test_hist.test_same_bin_every_cycle passed
+  8350.00ns INFO     cocotb.regression                  running test_hist.test_alternating_bins (2/19)
+ 17410.00ns INFO     cocotb.hist_unit                   alternating_bins: {'cycles': 829, 'beats': 701, 'pixels': 4, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 701, 'throughput_unblocked': 1.0, 'utilisation': 0.8455971049457177, 'sat_pulses': 0, 'photons': 701, 'max_period_overhead': 0}
+ 17410.00ns INFO     cocotb.regression                  test_hist.test_alternating_bins passed
+ 17410.00ns INFO     cocotb.regression                  running test_hist.test_adjacent_bins (3/19)
+ 26540.00ns INFO     cocotb.hist_unit                   adjacent_bins: {'cycles': 836, 'beats': 768, 'pixels': 3, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 768, 'throughput_unblocked': 1.0, 'utilisation': 0.9186602870813397, 'sat_pulses': 0, 'photons': 768, 'max_period_overhead': 0}
+ 26540.00ns INFO     cocotb.regression                  test_hist.test_adjacent_bins passed
+ 26540.00ns INFO     cocotb.regression                  running test_hist.test_distance_patterns (4/19)
+                                                            Repeat distance 1,2,3 (H1/H2/H3) and mixtures, with and without gaps.
+ 42630.00ns INFO     cocotb.hist_unit                   distance_patterns: {'cycles': 1532, 'beats': 1464, 'pixels': 7, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 1464, 'throughput_unblocked': 1.0, 'utilisation': 0.9556135770234987, 'sat_pulses': 0, 'photons': 1464, 'max_period_overhead': 0}
+ 42630.00ns INFO     cocotb.regression                  test_hist.test_distance_patterns passed
+ 42630.00ns INFO     cocotb.regression                  running test_hist.test_distance_patterns_gappy (5/19)
+ 55410.00ns INFO     cocotb.hist_unit                   distance_patterns_gappy: {'cycles': 1201, 'beats': 700, 'pixels': 5, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 700, 'throughput_unblocked': 1.0, 'utilisation': 0.5828476269775187, 'sat_pulses': 0, 'photons': 700, 'max_period_overhead': 88}
+ 55410.00ns INFO     cocotb.regression                  test_hist.test_distance_patterns_gappy passed
+ 55410.00ns INFO     cocotb.regression                  running test_hist.test_back_to_back_pixels (6/19)
+                                                            Many short pixels back to back with sc_ready=1: checks swap/scan/clear and period bound.
+ 82730.01ns INFO     cocotb.hist_unit                   back_to_back_pixels: {'cycles': 2655, 'beats': 574, 'pixels': 40, 'blocked_cycles': 1951, 'blocked_first': 1951, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 2525, 'throughput_unblocked': 1.0, 'utilisation': 0.21619585687382298, 'sat_pulses': 0, 'photons': 574, 'max_period_overhead': 4}
+ 82730.01ns INFO     cocotb.regression                  test_hist.test_back_to_back_pixels passed
+ 82730.01ns INFO     cocotb.regression                  running test_hist.test_backpressure_stalled_scan (7/19)
+                                                            Pixels end while the previous scan is stalled by a random sc_ready: no loss, in_ready drops.
+147780.01ns INFO     cocotb.hist_unit                   backpressure_stalled_scan: {'cycles': 6428, 'beats': 623, 'pixels': 30, 'blocked_cycles': 5401, 'blocked_first': 5401, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 6024, 'throughput_unblocked': 1.0, 'utilisation': 0.09691972619788426, 'sat_pulses': 0, 'photons': 623, 'max_period_overhead': 230}
+207690.01ns INFO     cocotb.hist_unit                   backpressure_bursty: {'cycles': 5914, 'beats': 623, 'pixels': 30, 'blocked_cycles': 4957, 'blocked_first': 4957, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 5580, 'throughput_unblocked': 1.0, 'utilisation': 0.10534325329726074, 'sat_pulses': 0, 'photons': 623, 'max_period_overhead': 152}
+207690.01ns INFO     cocotb.regression                  test_hist.test_backpressure_stalled_scan passed
+207690.01ns INFO     cocotb.regression                  running test_hist.test_empty_pixels (8/19)
+219020.01ns INFO     cocotb.hist_unit                   empty_pixels: {'cycles': 1056, 'beats': 41, 'pixels': 11, 'blocked_cycles': 826, 'blocked_first': 826, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 867, 'throughput_unblocked': 1.0, 'utilisation': 0.038825757575757576, 'sat_pulses': 0, 'photons': 13, 'max_period_overhead': 47}
+219020.01ns INFO     cocotb.regression                  test_hist.test_empty_pixels passed
+219020.01ns INFO     cocotb.regression                  running test_hist.test_small_L (9/19)
+                                                            L < LOG2B_P (and out-of-range in_l values clamped to [4, LOG2B_P]).
+236410.01ns INFO     cocotb.hist_unit                   small_L: {'cycles': 1662, 'beats': 1246, 'pixels': 26, 'blocked_cycles': 318, 'blocked_first': 318, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 1564, 'throughput_unblocked': 1.0, 'utilisation': 0.7496991576413959, 'sat_pulses': 0, 'photons': 1131, 'max_period_overhead': 64}
+236410.01ns INFO     cocotb.regression                  test_hist.test_small_L passed
+236410.01ns INFO     cocotb.regression                  running test_hist.test_l_switch_stale_bins (10/19)
+                                                            Full-L pixel filling high bins, then small-L pixels on the same bank: no stale counts.
+243640.01ns INFO     cocotb.hist_unit                   l_switch_stale_bins: {'cycles': 646, 'beats': 416, 'pixels': 10, 'blocked_cycles': 198, 'blocked_first': 198, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 614, 'throughput_unblocked': 1.0, 'utilisation': 0.6439628482972136, 'sat_pulses': 0, 'photons': 416, 'max_period_overhead': 52}
+243640.01ns INFO     cocotb.regression                  test_hist.test_l_switch_stale_bins passed
+243640.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=1 (11/19)
+303360.01ns INFO     cocotb.hist_unit                   random_s1: {'cycles': 5895, 'beats': 1173, 'pixels': 40, 'blocked_cycles': 4319, 'blocked_first': 4319, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 5492, 'throughput_unblocked': 1.0, 'utilisation': 0.1989821882951654, 'sat_pulses': 0, 'photons': 1035, 'max_period_overhead': 163}
+303360.01ns INFO     cocotb.regression                  test_hist.test_random/seed=1 passed
+303360.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=2 (12/19)
+340620.01ns INFO     cocotb.hist_unit                   random_s2: {'cycles': 3649, 'beats': 2131, 'pixels': 40, 'blocked_cycles': 1194, 'blocked_first': 1194, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 3325, 'throughput_unblocked': 1.0, 'utilisation': 0.5839956152370512, 'sat_pulses': 0, 'photons': 2007, 'max_period_overhead': 50}
+340620.01ns INFO     cocotb.regression                  test_hist.test_random/seed=2 passed
+340620.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=3 (13/19)
+369610.01ns INFO     cocotb.hist_unit                   random_s3: {'cycles': 2822, 'beats': 1150, 'pixels': 40, 'blocked_cycles': 1541, 'blocked_first': 1541, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 2691, 'throughput_unblocked': 1.0, 'utilisation': 0.407512402551382, 'sat_pulses': 0, 'photons': 1008, 'max_period_overhead': 34}
+369610.01ns INFO     cocotb.regression                  test_hist.test_random/seed=3 passed
+369610.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=4 (14/19)
+432870.01ns INFO     cocotb.hist_unit                   random_s4: {'cycles': 6249, 'beats': 1487, 'pixels': 40, 'blocked_cycles': 3123, 'blocked_first': 3123, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 4610, 'throughput_unblocked': 1.0, 'utilisation': 0.23795807329172666, 'sat_pulses': 0, 'photons': 1376, 'max_period_overhead': 181}
+432870.01ns INFO     cocotb.regression                  test_hist.test_random/seed=4 passed
+432870.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=5 (15/19)
+469590.01ns INFO     cocotb.hist_unit                   random_s5: {'cycles': 3595, 'beats': 1988, 'pixels': 40, 'blocked_cycles': 1451, 'blocked_first': 1451, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 3439, 'throughput_unblocked': 1.0, 'utilisation': 0.552990264255911, 'sat_pulses': 0, 'photons': 1841, 'max_period_overhead': 70}
+469590.01ns INFO     cocotb.regression                  test_hist.test_random/seed=5 passed
+469590.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=6 (16/19)
+499260.02ns INFO     cocotb.hist_unit                   random_s6: {'cycles': 2890, 'beats': 1320, 'pixels': 40, 'blocked_cycles': 1294, 'blocked_first': 1294, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 2614, 'throughput_unblocked': 1.0, 'utilisation': 0.45674740484429066, 'sat_pulses': 0, 'photons': 1283, 'max_period_overhead': 42}
+499260.02ns INFO     cocotb.regression                  test_hist.test_random/seed=6 passed
+499260.02ns INFO     cocotb.regression                  running test_hist.test_forwarding_stress_throughput (17/19)
+                                                            Continuous valid, sc_ready=1, long pixels of hazard-dense patterns: 1 beat/clk.
+524230.02ns INFO     cocotb.hist_unit                   forwarding_stress_throughput: {'cycles': 2420, 'beats': 2352, 'pixels': 8, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 2352, 'throughput_unblocked': 1.0, 'utilisation': 0.971900826446281, 'sat_pulses': 0, 'photons': 2352, 'max_period_overhead': 0}
+524230.02ns INFO     cocotb.regression                  test_hist.test_forwarding_stress_throughput passed
+524230.02ns INFO     cocotb.regression                  running test_hist.test_saturation_small_counters (18/19)
+                                                            Meaningful with small CNT_W: saturation + forwarding (sat must stick, sat_pulse counted).
+2509740.02ns INFO     cocotb.hist_unit                   saturation_small_counters: {'cycles': 198474, 'beats': 198406, 'pixels': 6, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 198406, 'throughput_unblocked': 1.0, 'utilisation': 0.9996573858540665, 'sat_pulses': 1, 'photons': 198406, 'max_period_overhead': 0}
+2509740.02ns INFO     cocotb.regression                  test_hist.test_saturation_small_counters passed
+2509740.02ns INFO     cocotb.regression                  skipping test_hist.test_saturation_65k (19/19)
+                                                            >65,535 hits in one bin with CNT_W=16: Hc saturates at 65535, sat_pulse per extra hit.
+2509740.02ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_hist.test_same_bin_every_cycle           PASS        8350.00           0.04     207727.62  **
+                                                        ** test_hist.test_alternating_bins               PASS        9060.00           0.04     222582.47  **
+                                                        ** test_hist.test_adjacent_bins                  PASS        9130.00           0.04     225735.45  **
+                                                        ** test_hist.test_distance_patterns              PASS       16090.00           0.08     208849.49  **
+                                                        ** test_hist.test_distance_patterns_gappy        PASS       12780.00           0.06     212245.91  **
+                                                        ** test_hist.test_back_to_back_pixels            PASS       27320.00           0.15     176315.37  **
+                                                        ** test_hist.test_backpressure_stalled_scan      PASS      124960.00           0.57     217986.81  **
+                                                        ** test_hist.test_empty_pixels                   PASS       11330.00           0.06     195764.35  **
+                                                        ** test_hist.test_small_L                        PASS       17390.00           0.09     192013.15  **
+                                                        ** test_hist.test_l_switch_stale_bins            PASS        7230.00           0.04     198316.95  **
+                                                        ** test_hist.test_random/seed=1                  PASS       59720.00           0.29     204180.38  **
+                                                        ** test_hist.test_random/seed=2                  PASS       37260.00           0.19     191360.06  **
+                                                        ** test_hist.test_random/seed=3                  PASS       28990.00           0.16     185009.88  **
+                                                        ** test_hist.test_random/seed=4                  PASS       63260.00           0.31     203829.15  **
+                                                        ** test_hist.test_random/seed=5                  PASS       36720.00           0.19     191810.65  **
+                                                        ** test_hist.test_random/seed=6                  PASS       29670.00           0.16     185337.33  **
+                                                        ** test_hist.test_forwarding_stress_throughput   PASS       24970.00           0.12     210045.79  **
+                                                        ** test_hist.test_saturation_small_counters      PASS     1985510.00           8.98     221031.82  **
+                                                        ** test_hist.test_saturation_65k                 SKIP           0.00           0.00          -.--  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=19 PASS=18 FAIL=0 SKIP=1                         2509740.02          11.58     216660.68  **
+                                                        *****************************************************************************************************
+[b4_c16_sat] PASS test_same_bin_every_cycle
+[b4_c16_sat] PASS test_random/seed=1
+[b4_c16_sat] PASS test_random/seed=2
+[b4_c16_sat] PASS test_random/seed=3
+[b4_c16_sat] PASS test_random/seed=4
+[b4_c16_sat] PASS test_random/seed=5
+[b4_c16_sat] PASS test_random/seed=6
+[b4_c16_sat] PASS test_saturation_small_counters
+[b4_c16_sat] PASS test_saturation_65k
+---- b4_c16_sat sim.log ----
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714449
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_hist.test_same_bin_every_cycle (1/9)
+  4510.00ns INFO     cocotb.hist_unit                   same_bin_every_cycle: {'cycles': 423, 'beats': 370, 'pixels': 5, 'blocked_cycles': 33, 'blocked_first': 33, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 403, 'throughput_unblocked': 1.0, 'utilisation': 0.8747044917257684, 'sat_pulses': 0, 'photons': 370, 'max_period_overhead': 4}
+  4510.00ns INFO     cocotb.regression                  test_hist.test_same_bin_every_cycle passed
+  4510.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=1 (2/9)
+ 20250.00ns INFO     cocotb.hist_unit                   random_s1: {'cycles': 1545, 'beats': 538, 'pixels': 40, 'blocked_cycles': 469, 'blocked_first': 469, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 1007, 'throughput_unblocked': 1.0, 'utilisation': 0.3482200647249191, 'sat_pulses': 0, 'photons': 505, 'max_period_overhead': 56}
+ 20250.00ns INFO     cocotb.regression                  test_hist.test_random/seed=1 passed
+ 20250.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=2 (3/9)
+ 38980.00ns INFO     cocotb.hist_unit                   random_s2: {'cycles': 1844, 'beats': 344, 'pixels': 40, 'blocked_cycles': 1076, 'blocked_first': 1076, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 1420, 'throughput_unblocked': 1.0, 'utilisation': 0.18655097613882862, 'sat_pulses': 0, 'photons': 313, 'max_period_overhead': 52}
+ 38980.00ns INFO     cocotb.regression                  test_hist.test_random/seed=2 passed
+ 38980.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=3 (4/9)
+ 49560.00ns INFO     cocotb.hist_unit                   random_s3: {'cycles': 1029, 'beats': 390, 'pixels': 40, 'blocked_cycles': 555, 'blocked_first': 555, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 945, 'throughput_unblocked': 1.0, 'utilisation': 0.37900874635568516, 'sat_pulses': 0, 'photons': 347, 'max_period_overhead': 11}
+ 49560.00ns INFO     cocotb.regression                  test_hist.test_random/seed=3 passed
+ 49560.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=4 (5/9)
+ 61910.00ns INFO     cocotb.hist_unit                   random_s4: {'cycles': 1206, 'beats': 408, 'pixels': 40, 'blocked_cycles': 347, 'blocked_first': 347, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 755, 'throughput_unblocked': 1.0, 'utilisation': 0.3383084577114428, 'sat_pulses': 0, 'photons': 367, 'max_period_overhead': 50}
+ 61910.00ns INFO     cocotb.regression                  test_hist.test_random/seed=4 passed
+ 61910.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=5 (6/9)
+ 72200.01ns INFO     cocotb.hist_unit                   random_s5: {'cycles': 1000, 'beats': 348, 'pixels': 40, 'blocked_cycles': 566, 'blocked_first': 566, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 914, 'throughput_unblocked': 1.0, 'utilisation': 0.348, 'sat_pulses': 0, 'photons': 319, 'max_period_overhead': 17}
+ 72200.01ns INFO     cocotb.regression                  test_hist.test_random/seed=5 passed
+ 72200.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=6 (7/9)
+ 82890.01ns INFO     cocotb.hist_unit                   random_s6: {'cycles': 1040, 'beats': 396, 'pixels': 40, 'blocked_cycles': 551, 'blocked_first': 551, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 947, 'throughput_unblocked': 1.0, 'utilisation': 0.38076923076923075, 'sat_pulses': 0, 'photons': 347, 'max_period_overhead': 13}
+ 82890.01ns INFO     cocotb.regression                  test_hist.test_random/seed=6 passed
+ 82890.01ns INFO     cocotb.regression                  running test_hist.test_saturation_small_counters (8/9)
+                                                            Meaningful with small CNT_W: saturation + forwarding (sat must stick, sat_pulse counted).
+2067440.01ns INFO     cocotb.hist_unit                   saturation_small_counters: {'cycles': 198426, 'beats': 198406, 'pixels': 6, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 198406, 'throughput_unblocked': 1.0, 'utilisation': 0.999899206757179, 'sat_pulses': 1, 'photons': 198406, 'max_period_overhead': 0}
+2067440.01ns INFO     cocotb.regression                  test_hist.test_saturation_small_counters passed
+2067440.01ns INFO     cocotb.regression                  running test_hist.test_saturation_65k (9/9)
+                                                            >65,535 hits in one bin with CNT_W=16: Hc saturates at 65535, sat_pulse per extra hit.
+2768600.01ns INFO     cocotb.hist_unit                   saturation_65k: {'cycles': 70087, 'beats': 70052, 'pixels': 2, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 70052, 'throughput_unblocked': 1.0, 'utilisation': 0.9995006206571833, 'sat_pulses': 4510, 'photons': 70052, 'max_period_overhead': 0}
+2768600.01ns INFO     cocotb.regression                  test_hist.test_saturation_65k passed
+2768600.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_hist.test_same_bin_every_cycle        PASS        4510.00           0.02     208855.35  **
+                                                        ** test_hist.test_random/seed=1               PASS       15740.00           0.08     199194.71  **
+                                                        ** test_hist.test_random/seed=2               PASS       18730.00           0.09     211473.54  **
+                                                        ** test_hist.test_random/seed=3               PASS       10580.00           0.05     194751.05  **
+                                                        ** test_hist.test_random/seed=4               PASS       12350.00           0.06     197035.45  **
+                                                        ** test_hist.test_random/seed=5               PASS       10290.00           0.05     193691.73  **
+                                                        ** test_hist.test_random/seed=6               PASS       10690.00           0.05     195663.78  **
+                                                        ** test_hist.test_saturation_small_counters   PASS     1984550.00           8.49     233802.90  **
+                                                        ** test_hist.test_saturation_65k              PASS      701160.00           2.91     241106.66  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=9 PASS=9 FAIL=0 SKIP=0                        2768600.01          11.81     234379.14  **
+                                                        **************************************************************************************************
+[b6_c4] PASS test_same_bin_every_cycle
+[b6_c4] PASS test_alternating_bins
+[b6_c4] PASS test_distance_patterns
+[b6_c4] PASS test_random/seed=1
+[b6_c4] PASS test_random/seed=2
+[b6_c4] PASS test_random/seed=3
+[b6_c4] PASS test_random/seed=4
+[b6_c4] PASS test_random/seed=5
+[b6_c4] PASS test_random/seed=6
+[b6_c4] PASS test_saturation_small_counters
+---- b6_c4 sim.log ----
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714461
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_hist.test_same_bin_every_cycle (1/10)
+  8350.00ns INFO     cocotb.hist_unit                   same_bin_every_cycle: {'cycles': 759, 'beats': 562, 'pixels': 5, 'blocked_cycles': 129, 'blocked_first': 129, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 691, 'throughput_unblocked': 1.0, 'utilisation': 0.7404479578392622, 'sat_pulses': 526, 'photons': 562, 'max_period_overhead': 4}
+  8350.00ns INFO     cocotb.regression                  test_hist.test_same_bin_every_cycle passed
+  8350.00ns INFO     cocotb.regression                  running test_hist.test_alternating_bins (2/10)
+ 17410.00ns INFO     cocotb.hist_unit                   alternating_bins: {'cycles': 829, 'beats': 701, 'pixels': 4, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 701, 'throughput_unblocked': 1.0, 'utilisation': 0.8455971049457177, 'sat_pulses': 605, 'photons': 701, 'max_period_overhead': 0}
+ 17410.00ns INFO     cocotb.regression                  test_hist.test_alternating_bins passed
+ 17410.00ns INFO     cocotb.regression                  running test_hist.test_distance_patterns (3/10)
+                                                            Repeat distance 1,2,3 (H1/H2/H3) and mixtures, with and without gaps.
+ 33500.00ns INFO     cocotb.hist_unit                   distance_patterns: {'cycles': 1532, 'beats': 1464, 'pixels': 7, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 1464, 'throughput_unblocked': 1.0, 'utilisation': 0.9556135770234987, 'sat_pulses': 1239, 'photons': 1464, 'max_period_overhead': 0}
+ 33500.00ns INFO     cocotb.regression                  test_hist.test_distance_patterns passed
+ 33500.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=1 (4/10)
+ 92240.00ns INFO     cocotb.hist_unit                   random_s1: {'cycles': 5797, 'beats': 1148, 'pixels': 40, 'blocked_cycles': 3315, 'blocked_first': 3315, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 4463, 'throughput_unblocked': 1.0, 'utilisation': 0.19803346558564774, 'sat_pulses': 239, 'photons': 1084, 'max_period_overhead': 148}
+ 92240.00ns INFO     cocotb.regression                  test_hist.test_random/seed=1 passed
+ 92240.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=2 (5/10)
+139730.00ns INFO     cocotb.hist_unit                   random_s2: {'cycles': 4672, 'beats': 1772, 'pixels': 40, 'blocked_cycles': 1044, 'blocked_first': 1044, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 2816, 'throughput_unblocked': 1.0, 'utilisation': 0.3792808219178082, 'sat_pulses': 229, 'photons': 1617, 'max_period_overhead': 182}
+139730.00ns INFO     cocotb.regression                  test_hist.test_random/seed=2 passed
+139730.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=3 (6/10)
+201820.01ns INFO     cocotb.hist_unit                   random_s3: {'cycles': 6132, 'beats': 1821, 'pixels': 40, 'blocked_cycles': 4147, 'blocked_first': 4147, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 5968, 'throughput_unblocked': 1.0, 'utilisation': 0.29696673189823874, 'sat_pulses': 528, 'photons': 1704, 'max_period_overhead': 190}
+201820.01ns INFO     cocotb.regression                  test_hist.test_random/seed=3 passed
+201820.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=4 (7/10)
+262210.01ns INFO     cocotb.hist_unit                   random_s4: {'cycles': 5962, 'beats': 1553, 'pixels': 40, 'blocked_cycles': 3904, 'blocked_first': 3904, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 5457, 'throughput_unblocked': 1.0, 'utilisation': 0.2604830593760483, 'sat_pulses': 282, 'photons': 1401, 'max_period_overhead': 171}
+262210.01ns INFO     cocotb.regression                  test_hist.test_random/seed=4 passed
+262210.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=5 (8/10)
+336260.01ns INFO     cocotb.hist_unit                   random_s5: {'cycles': 7328, 'beats': 2083, 'pixels': 40, 'blocked_cycles': 3072, 'blocked_first': 3072, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 5155, 'throughput_unblocked': 1.0, 'utilisation': 0.2842521834061135, 'sat_pulses': 679, 'photons': 1935, 'max_period_overhead': 208}
+336260.01ns INFO     cocotb.regression                  test_hist.test_random/seed=5 passed
+336260.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=6 (9/10)
+391030.01ns INFO     cocotb.hist_unit                   random_s6: {'cycles': 5400, 'beats': 1539, 'pixels': 40, 'blocked_cycles': 3672, 'blocked_first': 3672, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 5211, 'throughput_unblocked': 1.0, 'utilisation': 0.285, 'sat_pulses': 371, 'photons': 1435, 'max_period_overhead': 167}
+391030.01ns INFO     cocotb.regression                  test_hist.test_random/seed=6 passed
+391030.01ns INFO     cocotb.regression                  running test_hist.test_saturation_small_counters (10/10)
+                                                            Meaningful with small CNT_W: saturation + forwarding (sat must stick, sat_pulse counted).
+397460.01ns INFO     cocotb.hist_unit                   saturation_small_counters: {'cycles': 566, 'beats': 346, 'pixels': 6, 'blocked_cycles': 104, 'blocked_first': 104, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 450, 'throughput_unblocked': 1.0, 'utilisation': 0.6113074204946997, 'sat_pulses': 211, 'photons': 346, 'max_period_overhead': 4}
+397460.01ns INFO     cocotb.regression                  test_hist.test_saturation_small_counters passed
+397460.01ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_hist.test_same_bin_every_cycle        PASS        8350.00           0.04     212931.52  **
+                                                        ** test_hist.test_alternating_bins            PASS        9060.00           0.04     225327.69  **
+                                                        ** test_hist.test_distance_patterns           PASS       16090.00           0.08     202876.80  **
+                                                        ** test_hist.test_random/seed=1               PASS       58740.00           0.28     213531.32  **
+                                                        ** test_hist.test_random/seed=2               PASS       47490.00           0.26     182447.52  **
+                                                        ** test_hist.test_random/seed=3               PASS       62090.00           0.32     192332.22  **
+                                                        ** test_hist.test_random/seed=4               PASS       60390.00           0.29     207008.33  **
+                                                        ** test_hist.test_random/seed=5               PASS       74050.00           0.35     211431.46  **
+                                                        ** test_hist.test_random/seed=6               PASS       54770.00           0.26     209283.44  **
+                                                        ** test_hist.test_saturation_small_counters   PASS        6430.00           0.03     204823.40  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=10 PASS=10 FAIL=0 SKIP=0                       397460.01           1.95     203348.71  **
+                                                        **************************************************************************************************
+[b10_c16] PASS test_back_to_back_pixels
+[b10_c16] PASS test_backpressure_stalled_scan
+[b10_c16] PASS test_empty_pixels
+[b10_c16] PASS test_small_L
+[b10_c16] PASS test_random/seed=1
+[b10_c16] PASS test_random/seed=2
+[b10_c16] PASS test_random/seed=3
+[b10_c16] PASS test_random/seed=4
+[b10_c16] PASS test_random/seed=5
+[b10_c16] PASS test_random/seed=6
+[b10_c16] PASS test_forwarding_stress_throughput
+---- b10_c16 sim.log ----
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714463
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_hist.test_back_to_back_pixels (1/11)
+                                                            Many short pixels back to back with sc_ready=1: checks swap/scan/clear and period bound.
+420990.00ns INFO     cocotb.hist_unit                   back_to_back_pixels: {'cycles': 41063, 'beats': 14424, 'pixels': 40, 'blocked_cycles': 24590, 'blocked_first': 24590, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 39014, 'throughput_unblocked': 1.0, 'utilisation': 0.3512651291917298, 'sat_pulses': 0, 'photons': 14424, 'max_period_overhead': 4}
+420990.00ns INFO     cocotb.regression                  test_hist.test_back_to_back_pixels passed
+420990.00ns INFO     cocotb.regression                  running test_hist.test_backpressure_stalled_scan (2/11)
+                                                            Pixels end while the previous scan is stalled by a random sc_ready: no loss, in_ready drops.
+1454770.00ns INFO     cocotb.hist_unit                   backpressure_stalled_scan: {'cycles': 102341, 'beats': 623, 'pixels': 30, 'blocked_cycles': 94792, 'blocked_first': 94792, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 95415, 'throughput_unblocked': 1.0, 'utilisation': 0.006087491816574002, 'sat_pulses': 0, 'photons': 623, 'max_period_overhead': 2524}
+2388770.00ns INFO     cocotb.hist_unit                   backpressure_bursty: {'cycles': 92363, 'beats': 623, 'pixels': 30, 'blocked_cycles': 85564, 'blocked_first': 85564, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 86187, 'throughput_unblocked': 1.0, 'utilisation': 0.0067451252124768575, 'sat_pulses': 0, 'photons': 623, 'max_period_overhead': 2076}
+2388770.00ns INFO     cocotb.regression                  test_hist.test_backpressure_stalled_scan passed
+2388770.00ns INFO     cocotb.regression                  running test_hist.test_empty_pixels (3/11)
+2559350.00ns INFO     cocotb.hist_unit                   empty_pixels: {'cycles': 16021, 'beats': 41, 'pixels': 11, 'blocked_cycles': 13064, 'blocked_first': 13064, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 13105, 'throughput_unblocked': 1.0, 'utilisation': 0.0025591411272704576, 'sat_pulses': 0, 'photons': 13, 'max_period_overhead': 458}
+2559350.00ns INFO     cocotb.regression                  test_hist.test_empty_pixels passed
+2559350.00ns INFO     cocotb.regression                  running test_hist.test_small_L (4/11)
+                                                            L < LOG2B_P (and out-of-range in_l values clamped to [4, LOG2B_P]).
+2856970.00ns INFO     cocotb.hist_unit                   small_L: {'cycles': 28725, 'beats': 18163, 'pixels': 26, 'blocked_cycles': 9251, 'blocked_first': 9251, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 27414, 'throughput_unblocked': 1.0, 'utilisation': 0.6323063533507398, 'sat_pulses': 0, 'photons': 16398, 'max_period_overhead': 1262}
+2856970.00ns INFO     cocotb.regression                  test_hist.test_small_L passed
+2856970.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=1 (5/11)
+3088260.00ns INFO     cocotb.hist_unit                   random_s1: {'cycles': 22092, 'beats': 13880, 'pixels': 14, 'blocked_cycles': 5613, 'blocked_first': 5613, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 19493, 'throughput_unblocked': 1.0, 'utilisation': 0.628281730943328, 'sat_pulses': 0, 'photons': 12828, 'max_period_overhead': 996}
+3088260.00ns INFO     cocotb.regression                  test_hist.test_random/seed=1 passed
+3088260.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=2 (6/11)
+3257640.00ns INFO     cocotb.hist_unit                   random_s2: {'cycles': 15901, 'beats': 3943, 'pixels': 14, 'blocked_cycles': 10204, 'blocked_first': 10204, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 14147, 'throughput_unblocked': 1.0, 'utilisation': 0.24797182567134143, 'sat_pulses': 0, 'photons': 3679, 'max_period_overhead': 1259}
+3257640.00ns INFO     cocotb.regression                  test_hist.test_random/seed=2 passed
+3257640.00ns INFO     cocotb.regression                  running test_hist.test_random/seed=3 (7/11)
+3534170.01ns INFO     cocotb.hist_unit                   random_s3: {'cycles': 26616, 'beats': 3790, 'pixels': 14, 'blocked_cycles': 14163, 'blocked_first': 14163, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 17953, 'throughput_unblocked': 1.0, 'utilisation': 0.1423955515479411, 'sat_pulses': 0, 'photons': 3212, 'max_period_overhead': 2554}
+3534170.01ns INFO     cocotb.regression                  test_hist.test_random/seed=3 passed
+3534170.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=4 (8/11)
+3854670.01ns INFO     cocotb.hist_unit                   random_s4: {'cycles': 31013, 'beats': 6902, 'pixels': 14, 'blocked_cycles': 20616, 'blocked_first': 20616, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 27518, 'throughput_unblocked': 1.0, 'utilisation': 0.22255183310224744, 'sat_pulses': 0, 'photons': 6728, 'max_period_overhead': 2640}
+3854670.01ns INFO     cocotb.regression                  test_hist.test_random/seed=4 passed
+3854670.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=5 (9/11)
+4082910.01ns INFO     cocotb.hist_unit                   random_s5: {'cycles': 21787, 'beats': 9441, 'pixels': 14, 'blocked_cycles': 11012, 'blocked_first': 11012, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 20453, 'throughput_unblocked': 1.0, 'utilisation': 0.4333318033689815, 'sat_pulses': 0, 'photons': 9301, 'max_period_overhead': 1191}
+4082910.01ns INFO     cocotb.regression                  test_hist.test_random/seed=5 passed
+4082910.01ns INFO     cocotb.regression                  running test_hist.test_random/seed=6 (10/11)
+4457190.01ns INFO     cocotb.hist_unit                   random_s6: {'cycles': 36391, 'beats': 8725, 'pixels': 14, 'blocked_cycles': 23965, 'blocked_first': 23965, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 32690, 'throughput_unblocked': 1.0, 'utilisation': 0.2397570827951966, 'sat_pulses': 0, 'photons': 8280, 'max_period_overhead': 2481}
+4457190.01ns INFO     cocotb.regression                  test_hist.test_random/seed=6 passed
+4457190.01ns INFO     cocotb.regression                  running test_hist.test_forwarding_stress_throughput (11/11)
+                                                            Continuous valid, sc_ready=1, long pixels of hazard-dense patterns: 1 beat/clk.
+4837910.01ns INFO     cocotb.hist_unit                   forwarding_stress_throughput: {'cycles': 37035, 'beats': 36007, 'pixels': 8, 'blocked_cycles': 0, 'blocked_first': 0, 'blocked_nonfirst': 0, 'stall_mid_pixel': 0, 'valid_cycles': 36007, 'throughput_unblocked': 1.0, 'utilisation': 0.9722424733360335, 'sat_pulses': 0, 'photons': 36007, 'max_period_overhead': 0}
+4837910.01ns INFO     cocotb.regression                  test_hist.test_forwarding_stress_throughput passed
+4837910.01ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** test_hist.test_back_to_back_pixels            PASS      420990.00           2.59     162245.89  **
+                                                        ** test_hist.test_backpressure_stalled_scan      PASS     1967780.00           9.50     207239.59  **
+                                                        ** test_hist.test_empty_pixels                   PASS      170580.00           0.93     183976.20  **
+                                                        ** test_hist.test_small_L                        PASS      297620.00           1.54     192974.99  **
+                                                        ** test_hist.test_random/seed=1                  PASS      231290.00           1.29     179870.80  **
+                                                        ** test_hist.test_random/seed=2                  PASS      169380.00           0.92     184285.66  **
+                                                        ** test_hist.test_random/seed=3                  PASS      276530.00           1.47     187657.44  **
+                                                        ** test_hist.test_random/seed=4                  PASS      320500.00           1.65     194528.37  **
+                                                        ** test_hist.test_random/seed=5                  PASS      228240.00           1.23     185906.13  **
+                                                        ** test_hist.test_random/seed=6                  PASS      374280.00           1.85     202076.01  **
+                                                        ** test_hist.test_forwarding_stress_throughput   PASS      380720.00           1.91     199523.76  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=11 PASS=11 FAIL=0 SKIP=0                         4837910.01          24.88     194476.41  **
+                                                        *****************************************************************************************************

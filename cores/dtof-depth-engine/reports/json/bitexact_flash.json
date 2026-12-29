@@ -1,0 +1,233 @@
+{
+ "title": "Flash-array mode: dtof_flash_top, FLASH_P lanes (stretch 4)",
+ "wall_s": 53.5,
+ "totals": {
+  "runs": 612,
+  "runs_pass": 612,
+  "depth_words": 665832,
+  "word_mismatch": 0,
+  "hist_words": 2578080,
+  "hist_mismatch": 0,
+  "raster_mismatch": 0,
+  "violations": 0,
+  "readback_ok": 612
+ },
+ "groups": [
+  {
+   "P": 4,
+   "data": "build/flash4",
+   "seeds": [
+    0
+   ],
+   "sets": "all",
+   "n_cases": 145,
+   "skipped": [
+    {
+     "name": "m03",
+     "why": "W=1 not divisible by P=4"
+    }
+   ],
+   "runs": 145,
+   "runs_pass": 145,
+   "depth_words": 261032,
+   "word_mismatch": 0,
+   "hist_words": 599168,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 145,
+   "seed0_cycles": 67448567,
+   "seed0_pixels": 261032,
+   "bulk_seed0_cycles": 12040468,
+   "bulk_seed0_pixels": 46080
+  },
+  {
+   "P": 4,
+   "data": "build/flash4",
+   "seeds": [
+    1
+   ],
+   "sets": [
+    "bulk",
+    "crlb",
+    "emerge",
+    "multiframe",
+    "pileup"
+   ],
+   "n_cases": 85,
+   "skipped": [
+    {
+     "name": "m03",
+     "why": "W=1 not divisible by P=4"
+    }
+   ],
+   "runs": 85,
+   "runs_pass": 85,
+   "depth_words": 76712,
+   "word_mismatch": 0,
+   "hist_words": 353408,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 85,
+   "seed0_cycles": 0,
+   "seed0_pixels": 0,
+   "bulk_seed0_cycles": 0,
+   "bulk_seed0_pixels": 0
+  },
+  {
+   "P": 2,
+   "data": "build/flash2",
+   "seeds": [
+    0
+   ],
+   "sets": "all",
+   "n_cases": 85,
+   "skipped": [
+    {
+     "name": "m03",
+     "why": "W=1 not divisible by P=2"
+    }
+   ],
+   "runs": 85,
+   "runs_pass": 85,
+   "depth_words": 76712,
+   "word_mismatch": 0,
+   "hist_words": 176704,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 85,
+   "seed0_cycles": 39531801,
+   "seed0_pixels": 76712,
+   "bulk_seed0_cycles": 23870077,
+   "bulk_seed0_pixels": 46080
+  },
+  {
+   "P": 8,
+   "data": "build/flash8",
+   "seeds": [
+    0
+   ],
+   "sets": "all",
+   "n_cases": 84,
+   "skipped": [
+    {
+     "name": "m02",
+     "why": "W=12 not divisible by P=8"
+    },
+    {
+     "name": "m03",
+     "why": "W=1 not divisible by P=8"
+    }
+   ],
+   "runs": 84,
+   "runs_pass": 84,
+   "depth_words": 76528,
+   "word_mismatch": 0,
+   "hist_words": 698368,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 84,
+   "seed0_cycles": 10086790,
+   "seed0_pixels": 76528,
+   "bulk_seed0_cycles": 6127503,
+   "bulk_seed0_pixels": 46080
+  },
+  {
+   "P": 1,
+   "data": "build/flash1",
+   "seeds": [
+    0
+   ],
+   "sets": "all",
+   "n_cases": 86,
+   "skipped": [],
+   "runs": 86,
+   "runs_pass": 86,
+   "depth_words": 76904,
+   "word_mismatch": 0,
+   "hist_words": 90400,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 86,
+   "seed0_cycles": 78970020,
+   "seed0_pixels": 76904,
+   "bulk_seed0_cycles": 47531318,
+   "bulk_seed0_pixels": 46080
+  },
+  {
+   "P": 8,
+   "data": "build/flash8",
+   "seeds": [
+    2
+   ],
+   "sets": [
+    "bulk",
+    "multiframe",
+    "pileup"
+   ],
+   "n_cases": 63,
+   "skipped": [
+    {
+     "name": "m02",
+     "why": "W=12 not divisible by P=8"
+    },
+    {
+     "name": "m03",
+     "why": "W=1 not divisible by P=8"
+    }
+   ],
+   "runs": 63,
+   "runs_pass": 63,
+   "depth_words": 48880,
+   "word_mismatch": 0,
+   "hist_words": 526336,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 63,
+   "seed0_cycles": 0,
+   "seed0_pixels": 0,
+   "bulk_seed0_cycles": 0,
+   "bulk_seed0_pixels": 0
+  },
+  {
+   "P": 2,
+   "data": "build/flash2",
+   "seeds": [
+    1
+   ],
+   "sets": [
+    "bulk",
+    "multiframe",
+    "pileup"
+   ],
+   "n_cases": 64,
+   "skipped": [
+    {
+     "name": "m03",
+     "why": "W=1 not divisible by P=2"
+    }
+   ],
+   "runs": 64,
+   "runs_pass": 64,
+   "depth_words": 49064,
+   "word_mismatch": 0,
+   "hist_words": 133696,
+   "hist_mismatch": 0,
+   "raster_mismatch": 0,
+   "violations": 0,
+   "readback_ok": 64,
+   "seed0_cycles": 0,
+   "seed0_pixels": 0,
+   "bulk_seed0_cycles": 0,
+   "bulk_seed0_pixels": 0
+  }
+ ],
+ "failures": [],
+ "note": "lane k of the P-wide output vs lane k golden (golden/dtof_ref.py on the lane stream); raster = re-interleaved lanes vs the single-pixel golden .exp of the whole image",
+ "pass": true
+}

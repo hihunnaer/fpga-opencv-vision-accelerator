@@ -1,0 +1,4 @@
+`verilator_config
+// Requant-parameter ROM words follow romfmt.py: {bias[63:32], M0[31:16], 10 reserved zero bits,
+// shift[5:0]}. The reserved bits [15:6] are read from the ROM but intentionally unused.
+lint_off -rule UNUSEDSIGNAL -file "*/sd_conv_core.sv" -match "*Bits of signal are not used: 'q'*"

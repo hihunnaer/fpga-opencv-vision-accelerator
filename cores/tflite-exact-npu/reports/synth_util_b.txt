@@ -1,0 +1,12 @@
+ECP5 utilization (yosys synth_ecp5, <repo>/reports/synth_ecp5_b.log)
+  MULT18X18D       131
+  DP16KD           137
+  TRELLIS_DPR16X4  46
+  LUT4             18181
+  CCU2C            4840
+  TRELLIS_FF       20157
+  PFUMX            2679
+  L6MUX21          206
+  total cells      46377
+  latches          0
+  check problems   0

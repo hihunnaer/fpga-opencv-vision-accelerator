@@ -1,0 +1,53 @@
+# bound_diag: one row-buffer step of path_diag (see bound_diag_wrap.sv / README.md)
+#   d4_t                  D=4, DX = 0             (required)
+#   d8_t / d8_tl / d8_tr  D=8, DX = 0 / -1 / +1   (required)
+#   d64_t                 D=64, DX = 0            (bonus, full-size)
+#   neg                   sanity mutation p2 <= 40: must FAIL
+[tasks]
+d4_t ok
+d8_t ok
+d8_tl ok
+d8_tr ok
+d64_t ok
+neg
+
+[options]
+ok: mode prove
+neg: mode bmc
+neg: depth 1
+
+[engines]
+ok: abc pdr
+neg: smtbmc z3
+
+[script]
+ok: read -formal -I. min_tree.sv sdp_ram.sv sdp_banked.sv path_diag.sv bound_diag_wrap.sv
+neg: read -formal -I. -DNEG_P2 min_tree.sv sdp_ram.sv sdp_banked.sv path_diag.sv bound_diag_wrap.sv
+d4_t:  chparam -set D 4 -set DXSEL 1 bound_diag_wrap
+d8_t:  chparam -set D 8 -set DXSEL 1 bound_diag_wrap
+d8_tl: chparam -set D 8 -set DXSEL 0 bound_diag_wrap
+d8_tr: chparam -set D 8 -set DXSEL 2 bound_diag_wrap
+d64_t: chparam -set D 64 -set DXSEL 1 bound_diag_wrap
+neg:   chparam -set D 8 -set DXSEL 1 bound_diag_wrap
+hierarchy -top bound_diag_wrap
+proc
+flatten
+opt_clean
+# the previous-row word is a free value constrained only by the wrapper's assumptions
+cutpoint w:u_dut.rdata
+connect -set probe_rdata u_dut.rdata
+connect -set probe_lnew u_dut.lnew
+connect -set probe_restart u_dut.restart
+connect -set probe_wdata u_dut.wdata
+prep -top bound_diag_wrap
+neg: techmap
+neg: aigmap
+neg: opt -fast
+
+[files]
+../rtl/sgm_step.svh
+../rtl/min_tree.sv
+../rtl/sdp_ram.sv
+../rtl/sdp_banked.sv
+../rtl/path_diag.sv
+bound_diag_wrap.sv

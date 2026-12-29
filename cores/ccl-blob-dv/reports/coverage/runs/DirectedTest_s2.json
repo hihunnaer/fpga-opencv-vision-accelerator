@@ -1,0 +1,97 @@
+{
+ "frames": 388,
+ "frames_ok": 379,
+ "frames_aborted": 9,
+ "markers": 388,
+ "mismatches": 0,
+ "reg_checks": 463,
+ "reg_mismatches": 0,
+ "reg_unchecked": 1,
+ "stall_mismatches": 0,
+ "blobs_checked": 2454,
+ "opencv_checks": 377,
+ "opencv_mismatches": 0,
+ "stray_beats": 2,
+ "first_errors": [],
+ "test": "DirectedTest",
+ "strategy": "directed",
+ "seed": 2,
+ "wall_s": 22.6,
+ "sim_cycles": 335256,
+ "cycles_per_s": 14802,
+ "m_axis_stability_errors": 0,
+ "m_axis_stall_beats": 18016,
+ "coverage_pct": 100.0,
+ "coverage_items": {
+  "ccl.frame.blobs": 100.0,
+  "ccl.frame.merges_row_max": 100.0,
+  "ccl.frame.chain_depth": 100.0,
+  "ccl.frame.label_occupancy": 100.0,
+  "ccl.frame.border": 100.0,
+  "ccl.frame.backpressure": 100.0,
+  "ccl.frame.size": 100.0,
+  "ccl.frame.depth_x_bp": 100.0,
+  "ccl.cfg.mode": 100.0,
+  "ccl.framing.kind": 100.0,
+  "ccl.regs.access": 100.0
+ },
+ "aborted_frame_stalls": [
+  {
+   "stall": 0,
+   "frame": 75,
+   "status": "early_eol",
+   "prefix": 0,
+   "bounds": [
+    0,
+    0
+   ]
+  },
+  {
+   "stall": 66,
+   "frame": 76,
+   "status": "early_eol",
+   "prefix": 63,
+   "bounds": [
+    59,
+    82
+   ]
+  },
+  {
+   "stall": 40,
+   "frame": 77,
+   "status": "late_eol",
+   "prefix": 4,
+   "bounds": [
+    30,
+    56
+   ]
+  },
+  {
+   "stall": 128,
+   "frame": 78,
+   "status": "late_eol",
+   "prefix": 119,
+   "bounds": [
+    118,
+    128
+   ]
+  },
+  {
+   "stall": 1690,
+   "frame": 85,
+   "status": "early_eol",
+   "prefix": 2570,
+   "bounds": [
+    1686,
+    1782
+   ]
+  },
+  {
+   "stall": 348,
+   "frame": 86,
+   "status": "late_eol",
+   "prefix": 1343,
+   "bounds": null
+  }
+ ]
+}

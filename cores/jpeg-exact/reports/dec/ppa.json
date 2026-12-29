@@ -1,0 +1,444 @@
+{
+ "bitstream": {
+  "bytes": 2196613,
+  "path": "build/dec_pnr/jpeg_dec.bit",
+  "rc": 0,
+  "seconds": 1.3
+ },
+ "core_cells": {
+  "CCU2C": 2303,
+  "DP16KD": 116,
+  "L6MUX21": 1541,
+  "LUT4": 15095,
+  "MULT18X18D": 39,
+  "PFUMX": 3574,
+  "TRELLIS_DPR16X4": 232,
+  "TRELLIS_FF": 10363
+ },
+ "fmax_median": 56.38,
+ "fmax_min": 56.14,
+ "gate": [
+  {
+   "critical_path": {
+    "cells": 37,
+    "end": "u_dut.u_parse.cnt_TRELLIS_FF_Q_7.CE",
+    "logic_ns": 5.4,
+    "routing_ns": 12.3,
+    "start": "u_dut.u_parse.sos[0]_TRELLIS_FF_Q_7.Q"
+   },
+   "fmax_mhz": 56.45,
+   "rc": 0,
+   "seed": 1,
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     116,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     35,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     21493,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     10530,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     232,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "critical_path": {
+    "cells": 11,
+    "end": "u_dut.u_parse.chk_code_TRELLIS_FF_Q.LSR",
+    "logic_ns": 7.4,
+    "routing_ns": 10.4,
+    "start": "u_dut.u_parse.sof[5]_TRELLIS_FF_Q.Q"
+   },
+   "fmax_mhz": 56.14,
+   "rc": 0,
+   "seed": 2,
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     116,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     35,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     21493,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     10530,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     232,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "critical_path": {
+    "cells": 17,
+    "end": "u_dut.u_huff.mcu_TRELLIS_FF_Q_9.CE",
+    "logic_ns": 4.5,
+    "routing_ns": 13.2,
+    "start": "u_dut.u_huff.vidx_TRELLIS_FF_Q_4.Q"
+   },
+   "fmax_mhz": 56.38,
+   "rc": 0,
+   "seed": 3,
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     116,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     35,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     21493,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     10530,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     232,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "gate_freq": 50.0,
+ "gate_pass": true,
+ "report": [
+  {
+   "fmax_mhz": 56.45,
+   "rc": 0,
+   "seed": 1,
+   "timing": "FAIL"
+  },
+  {
+   "fmax_mhz": 56.14,
+   "rc": 0,
+   "seed": 2,
+   "timing": "FAIL"
+  },
+  {
+   "fmax_mhz": 56.38,
+   "rc": 0,
+   "seed": 3,
+   "timing": "FAIL"
+  }
+ ],
+ "report_freq": 74.25,
+ "report_pass": false,
+ "rtl_sha256": {
+  "rtl/dec/dec_huff.sv": "479a1f16ccf7218f",
+  "rtl/dec/dec_huff_cmp.sv": "ff692bdb88fc89bb",
+  "rtl/dec/dec_huff_lut.sv": "6403f61716b9bfc5",
+  "rtl/dec/dec_idct.sv": "d3ab1c6628f4f01a",
+  "rtl/dec/dec_out.sv": "f59b40e69538951e",
+  "rtl/dec/dec_parser.sv": "ffd49320586a0a93",
+  "rtl/dec/dec_pnr_wrapper.sv": "167f27319a4223c8",
+  "rtl/dec/idct1d.sv": "6f04c84c844fed86",
+  "rtl/dec/jpeg_dec_top.sv": "36d7d8c55cce92f7",
+  "rtl/gen/zigzag.svh": "e4b862359a664f14",
+  "rtl/skid_buf.sv": "91f5382d895c9e68"
+ },
+ "throughput": null,
+ "wrapper_cells": {
+  "DP16KD": 116,
+  "LUT4": 14585,
+  "MULT18X18D": 35,
+  "TRELLIS_FF": 10530
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "device": "LFE5U-85F-6 CABGA381",
+ "target_mhz": 50.0,
+ "seed": 1,
+ "fmax_mhz": 54.45,
+ "timing_pass": true,
+ "yosys_LUT4": 48851,
+ "yosys_TRELLIS_FF": 25376,
+ "yosys_DP16KD": 155,
+ "yosys_MULT18X18D": 50,
+ "yosys_CCU2C": 8315,
+ "yosys_TRELLIS_DPR16X4": 273,
+ "nextpnr_utilization": {
+  "DCCA": [
+   1,
+   56
+  ],
+  "DP16KD": [
+   155,
+   208
+  ],
+  "MULT18X18D": [
+   50,
+   156
+  ],
+  "TRELLIS_COMB": [
+   72351,
+   83640
+  ],
+  "TRELLIS_FF": [
+   25376,
+   83640
+  ],
+  "TRELLIS_IO": [
+   167,
+   365
+  ],
+  "TRELLIS_RAMW": [
+   273,
+   10455
+  ]
+ },
+ "seeds": {
+  "1": 54.45,
+  "2": 52.89,
+  "3": 53.56
+ }
+}

@@ -1,0 +1,50 @@
+# v2.5 proof N2-rq: sd_conv_requant (one requant lane, LAT 5) equals the contract-§2 requant formula
+# (formal/fv_requant.sv). The lane is feed-forward, so k-induction (smtbmc, mode prove) covers every behaviour
+# (unbounded).
+#   prove_a17s4  N2 formal configs a / b (ACCW 17, LOW 16, shift 4): EVERY acc and EVERY M0 (uint16)
+#   prove_c17s3  N2 formal config c (ACCW 17, shift 3): every acc, every M0
+#   prove_l1..3  the hidden layers of rtl/generated/nano (L1 ACCW 17 s18, L2 ACCW 20 s19, L3 ACCW 21 s20): every
+#                acc, M0 restricted to the values in that layer's q-ROM (with M0 free, z3 gave no result in 40 min)
+#   prove_l4     the nano head (ACCW 17, s15, int16 output), M0 of its q-ROM
+#   *_l4_fix     compatibility tasks now exercise the fixed production RTL
+#   mut_min      zero-extended lower clamp (+32768 instead of -32768): EXPECTED FAIL
+#   mut_round    mutant (round-half-up constant dropped), config a: EXPECTED FAIL
+# Every task has a solver time limit (option timeout; run_formal.sh adds an outer limit).
+[tasks]
+prove_a17s4 cfg_a orig
+prove_c17s3 cfg_c orig
+prove_l1 cfg_l1 orig
+prove_l2 cfg_l2 orig
+prove_l3 cfg_l3 orig
+prove_l4 cfg_l4 orig
+prove_l4_fix cfg_l4 orig
+mut_min cfg_l4 badmin
+mut_round cfg_a mut
+pdr_l4_fix cfg_l4 orig pdr
+pdr_l1 cfg_l1 orig pdr
+
+[options]
+timeout 2400
+mode prove
+depth 8
+
+[engines]
+~pdr: smtbmc z3
+pdr: abc pdr
+
+[script]
+read -formal -DSYNTHESIS sd_conv_requant.sv
+read -formal fv_requant.sv
+cfg_a: chparam -set ACCW 17 -set LOW 16 -set SHIFT 4 -set OUT_KIND 0 fv_requant
+cfg_c: chparam -set ACCW 17 -set LOW 16 -set SHIFT 3 -set OUT_KIND 0 fv_requant
+cfg_l1: chparam -set ACCW 17 -set LOW 16 -set SHIFT 18 -set OUT_KIND 0 -set NM0 8 -set M0SET 256'h000000000000000000000000000000008a177dd1773071846d8261975f1b5a8e fv_requant
+cfg_l2: chparam -set ACCW 20 -set LOW 16 -set SHIFT 19 -set OUT_KIND 0 -set NM0 16 -set M0SET 256'ha0028fd484db82e5806c701b6b98693f611b5fe7592c563951114d233ed03ae6 fv_requant
+cfg_l3: chparam -set ACCW 21 -set LOW 16 -set SHIFT 20 -set OUT_KIND 0 -set NM0 16 -set M0SET 256'hf023dbe0d183c783b4b5a6989655939e936793188d0e779f72b0729a702f3acd fv_requant
+cfg_l4: chparam -set ACCW 17 -set LOW 16 -set SHIFT 15 -set OUT_KIND 1 -set NM0 14 -set M0SET 256'h00000000877f71cf6afb6af2668262db628a5c5c5805571b019c019400a2006b fv_requant
+prep -top fv_requant
+
+[files]
+orig: sd_conv_requant.sv ../rtl/sd_conv_requant.sv
+mut: sd_conv_requant.sv ../build/formal/mut/sd_conv_requant_round.sv
+badmin: sd_conv_requant.sv ../build/formal/mut/sd_conv_requant_badmin.sv
+fv_requant.sv

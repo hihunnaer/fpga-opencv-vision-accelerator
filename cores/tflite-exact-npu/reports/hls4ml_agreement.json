@@ -1,0 +1,14 @@
+{
+ "hls4ml": "1.3.1",
+ "keras": "3.16.0",
+ "precision": "ap_fixed<16,6> (all layers)",
+ "io_type": "io_stream",
+ "n_images": 2000,
+ "keras_float_acc": 0.9875,
+ "hls4ml_csim_acc": 0.985,
+ "tflite_ref_int8_acc": 0.9875,
+ "hls4ml_vs_keras_top1_agree": 0.9955,
+ "hls4ml_vs_tflite_top1_agree": 0.9955,
+ "hls4ml_vs_keras_max_abs_logit": 64.96906280517578,
+ "note": "The float model is retrained with the same seeds/recipe; the committed .tflite comes from the original run, so TFLite agreement compares two independently quantized models of the same recipe."
+}

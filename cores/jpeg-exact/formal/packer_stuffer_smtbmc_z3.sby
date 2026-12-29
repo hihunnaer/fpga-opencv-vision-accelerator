@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 8
+
+[engines]
+smtbmc z3
+
+[script]
+read_verilog -sv -formal bit_packer.sv
+read_verilog -sv -formal byte_stuffer.sv
+read_verilog -sv -formal fv_packer_stuffer.sv
+prep -top fv_packer_stuffer
+
+[files]
+../rtl/bit_packer.sv
+../rtl/byte_stuffer.sv
+fv_packer_stuffer.sv

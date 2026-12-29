@@ -1,0 +1,44 @@
+fourier_unit cocotb: 3 passed, 0 failed (17.0 s)
+  PASS test_full_speed
+  PASS test_gaps_and_backpressure
+  PASS test_overflow_boundary
+
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/local/lib/libpython3.13.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '<repo>/.venv/lib/python3.13/site-packages/cocotb/simulator.cpython-313-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.13.8 interpreter at <repo>/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796714640
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from <repo>/.venv/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_fourier.test_full_speed (1/3)
+                                                            No gaps, no back-pressure (the decoder alone holds first beats).
+149080.00ns INFO     cocotb.fourier_unit                seed 1: 80 pixels checked (40 Fourier), first-beat holds 10900 cycles, max in flight 3
+149080.00ns INFO     cocotb.regression                  test_fourier.test_full_speed passed
+149080.00ns INFO     cocotb.regression                  running test_fourier.test_gaps_and_backpressure (2/3)
+                                                            Random beat gaps (also inside pixels) and result back-pressure; long stalls reach the
+340220.00ns INFO     cocotb.fourier_unit                seed 10: 90 pixels checked (57 Fourier), first-beat holds 8215 cycles, max in flight 7
+511580.00ns INFO     cocotb.fourier_unit                seed 11: 90 pixels checked (49 Fourier), first-beat holds 11995 cycles, max in flight 5
+739820.00ns INFO     cocotb.fourier_unit                seed 12: 90 pixels checked (50 Fourier), first-beat holds 4189 cycles, max in flight 4
+924430.00ns INFO     cocotb.fourier_unit                seed 13: 90 pixels checked (52 Fourier), first-beat holds 13978 cycles, max in flight 6
+1062500.00ns INFO     cocotb.fourier_unit                seed 14: 120 pixels checked (19 Fourier), first-beat holds 6608 cycles, max in flight 16
+1062500.00ns INFO     cocotb.regression                  test_fourier.test_gaps_and_backpressure passed
+1062500.00ns INFO     cocotb.regression                  running test_fourier.test_overflow_boundary (3/3)
+                                                            8192 / 8193 photons in one pixel (accumulator envelope / overflow rule) among normal pixels, and
+1162780.00ns INFO     cocotb.fourier_unit                seed 21: 9 pixels checked (2 Fourier), first-beat holds 472 cycles, max in flight 4
+1276330.00ns INFO     cocotb.fourier_unit                seed 22: 9 pixels checked (7 Fourier), first-beat holds 1170 cycles, max in flight 3
+1384290.00ns INFO     cocotb.fourier_unit                seed 23: 9 pixels checked (5 Fourier), first-beat holds 877 cycles, max in flight 3
+1496460.00ns INFO     cocotb.fourier_unit                seed 24: 9 pixels checked (6 Fourier), first-beat holds 907 cycles, max in flight 3
+1668300.00ns INFO     cocotb.fourier_unit                seed 25: 5 pixels checked (3 Fourier), first-beat holds 394 cycles, max in flight 3
+1880580.00ns INFO     cocotb.fourier_unit                seed 26: 5 pixels checked (3 Fourier), first-beat holds 362 cycles, max in flight 3
+2544750.00ns INFO     cocotb.fourier_unit                seed 27: 5 pixels checked (2 Fourier), first-beat holds 360 cycles, max in flight 3
+2544760.00ns INFO     cocotb.regression                  test_fourier.test_overflow_boundary passed
+2544760.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** test_fourier.test_full_speed              PASS      149080.00           0.81     183094.68  **
+                                                        ** test_fourier.test_gaps_and_backpressure   PASS      913420.00           5.26     173783.13  **
+                                                        ** test_fourier.test_overflow_boundary       PASS     1482260.00          10.60     139814.08  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                       2544760.00          16.67     152628.60  **
+                                                        *************************************************************************************************

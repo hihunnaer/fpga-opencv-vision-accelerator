@@ -1,0 +1,938 @@
+{
+ "generated": "2026-12-08T08:44:22+00:00",
+ "pass_": true,
+ "failed": [],
+ "missing": [],
+ "criteria": [
+  {
+   "id": "A1",
+   "title": "Golden model self-test (exhaustive peak math, float cross-check)",
+   "pass_": true,
+   "measured": {
+    "pixels": 261224,
+    "max_depth_err_mm": 1.141
+   },
+   "required": true,
+   "evidence": "reports/golden_selftest.md"
+  },
+  {
+   "id": "A2",
+   "title": "RTL bit-exact vs int64 golden, 3 handshake seeds + directed corners",
+   "pass_": true,
+   "measured": {
+    "pixels": 814863,
+    "runs": 552,
+    "mismatches": 0,
+    "violations": 0
+   },
+   "required": true,
+   "evidence": "reports/bitexact.md"
+  },
+  {
+   "id": "S1",
+   "title": "Stretch (added after the freeze): RTL bit-exact with Coates enabled (CTRL=1 / SHOTS read back from the RTL every run, Coates golden by hash) on pileup/emerge/headline/crlb, 3 seeds",
+   "pass_": true,
+   "measured": {
+    "pixels": 637824,
+    "runs": 246,
+    "mismatches": 0,
+    "violations": 0,
+    "sets": [
+     "crlb",
+     "emerge",
+     "headline",
+     "pileup"
+    ],
+    "ctrl_readback_1": 246,
+    "shots_readback_ok": 246,
+    "exp_hash_ok": "82/82",
+    "manifest_sha_matches": true
+   },
+   "required": true,
+   "evidence": "reports/bitexact_coates.md"
+  },
+  {
+   "id": "S2",
+   "title": "Stretch: COATES_P = 0 build (Verilator) bit-exact vs the Coates-off golden on the directed set (incl. CTRL/SHOTS writes) + pileup, PARAMS.bit16 = 0, CTRL reads 0",
+   "pass_": true,
+   "measured": {
+    "pixels": 33111,
+    "runs": 117,
+    "mismatches": 0,
+    "violations": 0,
+    "params_readback": [
+     "0xa0a"
+    ],
+    "ctrl_readback": [
+     0
+    ]
+   },
+   "required": true,
+   "evidence": "reports/bitexact_nocoates.md"
+  },
+  {
+   "id": "F1",
+   "title": "Stretch 2 (added after the freeze): RTL bit-exact with the Fourier mode on (FOURIER_P = 1, CTRL = 2 read back from the RTL every run, Fourier golden by hash) on headline/emerge/crlb/pileup + the whole directed set with the fourier_p = 1 golden (incl. fourier_* corners), 3 seeds, no back-pressure inside a pixel",
+   "pass_": true,
+   "measured": {
+    "pixels": 669015,
+    "runs": 360,
+    "mismatches": 0,
+    "violations": 0,
+    "sets": [
+     "crlb",
+     "directed",
+     "emerge",
+     "headline",
+     "pileup"
+    ],
+    "ctrl_readback_fourier": "246/246",
+    "exp_hash_ok": "82/82",
+    "fourier_directed": [
+     "fourier_burst",
+     "fourier_corners",
+     "fourier_ovf",
+     "fourier_rand",
+     "fourier_toggle"
+    ],
+    "params_readback": [
+     "0x30a0a"
+    ],
+    "manifest_sha_matches": true
+   },
+   "required": true,
+   "evidence": "reports/bitexact_fourier.md"
+  },
+  {
+   "id": "F2",
+   "title": "Stretch 2: FOURIER_P = 0 (default) build simulated: the A2 regression ran on it, incl. the fourier_* directed streams (CTRL.bit1 written) against the fourier_p = 0 golden; PARAMS.bit17 = 0 and CTRL.bit1 reads 0 in every run",
+   "pass_": true,
+   "measured": {
+    "build_fourier_p": [
+     0
+    ],
+    "params_readback": [
+     "0x10a0a"
+    ],
+    "ctrl_readback": [
+     0,
+     1
+    ],
+    "fourier_directed": [
+     "fourier_burst",
+     "fourier_corners",
+     "fourier_ovf",
+     "fourier_rand",
+     "fourier_toggle"
+    ]
+   },
+   "required": true,
+   "evidence": "reports/bitexact.md"
+  },
+  {
+   "id": "F3",
+   "title": "Stretch 2: fourier_unit standalone cocotb (golden words, beat gaps, result back-pressure, in-flight limit reached, overflow boundary) passes and every hand-over/back-pressure mutant is killed",
+   "pass_": true,
+   "measured": {
+    "tests": "3 pass / 0 fail",
+    "mutants": "11/11 killed"
+   },
+   "required": true,
+   "evidence": "reports/fourier_cocotb.log, reports/json/mutation_fourier.json"
+  },
+  {
+   "id": "F10",
+   "title": "Stretch 2: dtof_top at FOURIER_P = 1 (cocotb, golden): reset in the middle of a pixel while the decoder is busy / a record is held / in the final batch, then a bit-exact fresh run; deep m_axis_depth back-pressure (in-flight count reported)",
+   "pass_": true,
+   "measured": {
+    "tests": "2 pass / 0 fail",
+    "max_inflight_system": 10
+   },
+   "required": true,
+   "evidence": "reports/top_fourier_cocotb.log"
+  },
+  {
+   "id": "F9",
+   "title": "Stretch 2: Fourier decoder-math mutants (search compare, neighbour swap, fraction sign / clamp, Y shift, T_DET compare, conf / depth saturation, overflow threshold, coarse step, decoder ROM word) all killed by the FOURIER_P = 1 bit-exact regression (fourier_* directed, seeds 0, 1)",
+   "pass_": true,
+   "measured": {
+    "killed": 11,
+    "total": 11,
+    "equivalent": []
+   },
+   "required": true,
+   "evidence": "reports/json/mutation_fourier_top.json"
+  },
+  {
+   "id": "F4",
+   "title": "Stretch 2: line coverage >= 95 % of the FOURIER_P = 1 build and of rtl/fourier_unit.sv (toggle reported)",
+   "pass_": true,
+   "measured": {
+    "line_pct": 99.33,
+    "toggle_pct": 94.91,
+    "fourier_unit_line_pct": 98.86
+   },
+   "required": true,
+   "evidence": "reports/coverage_fourier/summary.md"
+  },
+  {
+   "id": "A3",
+   "title": "1 photon/clk sustained (accepted beats / unblocked valid cycles)",
+   "pass_": true,
+   "measured": {
+    "top": 1.0,
+    "hist": {
+     "LOG2B_P=6": 1.0,
+     "LOG2B_P=10": 1.0
+    },
+    "stall_nonfirst_total": 0,
+    "ready_low_midpixel_total": 0,
+    "hist_stall_mid_pixel_total": 0,
+    "pixel_period_l10_max": 1028.0
+   },
+   "required": true,
+   "evidence": "reports/bitexact.md, reports/hist_cocotb.log"
+  },
+  {
+   "id": "A4a",
+   "title": "Formal: histogram increment conservation, unbounded (k-induction), B=16",
+   "pass_": true,
+   "measured": {
+    "kind": "PASS",
+    "kind_pc": "PASS",
+    "bmc": "PASS",
+    "cover": "PASS",
+    "kind_l5": "PASS",
+    "bmc_l5": "PASS",
+    "cover_l5": "PASS",
+    "kind4": "PASS",
+    "bmc4": "PASS",
+    "cover4": "PASS"
+   },
+   "required": true,
+   "evidence": "reports/formal_hist.log"
+  },
+  {
+   "id": "A4b",
+   "title": "Formal: AXI4-Stream / AXI4-Lite protocol (smtbmc z3 k-induction + deep BMC, covers)",
+   "pass_": true,
+   "measured": {
+    "prove": "PASS",
+    "prove_framing": "PASS",
+    "bmc_abc": "PASS",
+    "bmc": "PASS",
+    "cover": "PASS",
+    "reach_c2": "PASS",
+    "prove_coates": "PASS",
+    "prove_framing_c": "PASS",
+    "bmc_c": "PASS",
+    "bmc_abc_c": "PASS",
+    "cover_c": "PASS",
+    "reach_c2_c": "PASS",
+    "prove_fourier": "PASS",
+    "prove_framing_f": "PASS",
+    "bmc_f": "PASS",
+    "cover_f": "PASS",
+    "bmc_abc_f": "PASS",
+    "prove_x4": "PASS",
+    "prove_t2": "PASS",
+    "bmc_abc_x4": "PASS",
+    "bmc_abc_t2": "PASS",
+    "cover_x4": "PASS",
+    "reach_t2a_x4": "PASS",
+    "reach_t2b_x4": "PASS",
+    "reach_t2c_t2": "PASS"
+   },
+   "required": true,
+   "evidence": "reports/formal_streams.log"
+  },
+  {
+   "id": "S4",
+   "title": "Stretch: COATES_P = 0 build sequentially equivalent to the pre-Coates engine (yosys equiv, LOG2B_P = 4)",
+   "pass_": true,
+   "measured": {
+    "status": "PASS",
+    "proven": 5024,
+    "unproven": 0
+   },
+   "required": true,
+   "evidence": "reports/formal_equiv.log"
+  },
+  {
+   "id": "F5",
+   "title": "Stretch 2: formal with the Fourier unit present: PROTO + Fourier hand-over invariants (FIFO never overflows, no record collision, conservation of in-flight pixels, depth word <-> result pairing) unbounded at FOURIER_P = 1 / COATES_P = 1; FRAMING F1-F4 unbounded at FOURIER_P = 1 / COATES_P = 0; bounded only with both units (abc bmc3 to depth 72, past the first depth beat); Fourier covers up to a result push (a completed Fourier decode is not reached formally: simulation only)",
+   "pass_": true,
+   "measured": {
+    "prove_fourier": "PASS",
+    "prove_framing_f": "PASS",
+    "bmc_f": "PASS",
+    "bmc_abc_f": "PASS",
+    "cover_f": "PASS"
+   },
+   "required": true,
+   "evidence": "reports/formal_streams.log"
+  },
+  {
+   "id": "F6",
+   "title": "Stretch 2: FOURIER_P = 0 (default) build sequentially equivalent to the engine before stretch 2 (v1.1, yosys equiv) at LOG2B_P = 4 with COATES_P = 1 and with COATES_P = 0 (LOG2B_P = 10 not attempted; that build is simulated, A2/F2)",
+   "pass_": true,
+   "measured": {
+    "configs": [
+     {
+      "LOG2B_P": 4,
+      "COATES_P": 1,
+      "FOURIER_P": 0,
+      "status": "PASS",
+      "proven": 6345,
+      "unproven": 0
+     },
+     {
+      "LOG2B_P": 4,
+      "COATES_P": 0,
+      "FOURIER_P": 0,
+      "status": "PASS",
+      "proven": 5304,
+      "unproven": 0
+     }
+    ],
+    "negative_control": "not run (set EQUIV_NEGATIVE=1)"
+   },
+   "required": true,
+   "evidence": "reports/formal_equiv_fourier.log, reports/formal_equiv_fourier_c0.log"
+  },
+  {
+   "id": "A5",
+   "title": "verilator --lint-only -Wall clean (all tops, with/without SIM_ASSERT) + yosys synth",
+   "pass_": true,
+   "measured": {
+    "pass": true,
+    "verilator_wall": "clean",
+    "yosys": "clean"
+   },
+   "required": true,
+   "evidence": "make lint"
+  },
+  {
+   "id": "A6",
+   "title": "Line coverage >= 95 % (toggle reported)",
+   "pass_": true,
+   "measured": {
+    "line_pct": 100.0,
+    "toggle_pct": 93.74
+   },
+   "required": true,
+   "evidence": "reports/coverage/"
+  },
+  {
+   "id": "A7",
+   "title": "cocotb suites (hist_unit, dtof_top) all pass",
+   "pass_": true,
+   "measured": {
+    "hist": "48 pass / 0 fail",
+    "top": "9 pass / 0 fail"
+   },
+   "required": true,
+   "evidence": ""
+  },
+  {
+   "id": "S3",
+   "title": "Stretch: coates_unit standalone cocotb (golden per-bin C, input gaps + output back-pressure) passes and every stall/event-logic mutant is killed",
+   "pass_": true,
+   "measured": {
+    "tests": "2 pass / 0 fail",
+    "mutants": "7/7 killed"
+   },
+   "required": true,
+   "evidence": "reports/coates_cocotb.log, reports/json/mutation_coates.json"
+  },
+  {
+   "id": "A8",
+   "title": "P&R: ECP5-85F >= 75 MHz, iCE40 UP5K >= 24 MHz @ B=1024, bitstreams packed",
+   "pass_": true,
+   "measured": {
+    "ecp5_85f_mhz": 90.92,
+    "up5k_mhz": 29.32,
+    "ecp5_bit_bytes": 1934679,
+    "up5k_bin_bytes": 104090
+   },
+   "required": true,
+   "evidence": "reports/ppa_ecp5.md, reports/ppa_up5k.md"
+  },
+  {
+   "id": "I1",
+   "title": "ECP5-85F at 100 MHz over 3 seeds (reported, not gated)",
+   "pass_": false,
+   "measured": {
+    "fmax_mhz": [
+     90.92,
+     94.53,
+     96.65
+    ]
+   },
+   "required": false,
+   "evidence": ""
+  },
+  {
+   "id": "I2",
+   "title": "ECP5-25F fit (reported, not gated)",
+   "pass_": true,
+   "measured": {
+    "fmax_mhz": 96.94
+   },
+   "required": false,
+   "evidence": ""
+  },
+  {
+   "id": "F7",
+   "title": "Stretch 2: P&R of the FOURIER_P = 1 build on ECP5-85F completed and reported (area / Fmax); UP5K fit attempted and reported (default-build gates: A8)",
+   "pass_": true,
+   "measured": {
+    "ecp5_85f_fmax_mhz": 94.29,
+    "ecp5_meets_75": true,
+    "ecp5_comb": [
+     7253,
+     83640
+    ],
+    "ecp5_dp16kd": [
+     12,
+     208
+    ],
+    "ecp5_mult": [
+     12,
+     156
+    ],
+    "up5k_fits": false
+   },
+   "required": true,
+   "evidence": "reports/ppa_fourier.md"
+  },
+  {
+   "id": "A9",
+   "title": "Depth quality: frozen gates met by RTL output",
+   "pass_": true,
+   "measured": {
+    "outlier_rate": 0.0,
+    "inlier_mae_bins": 0.1603
+   },
+   "required": true,
+   "evidence": "reports/quality.md"
+  },
+  {
+   "id": "I4",
+   "title": "Stretch: pile-up bias with RTL Coates (reported, not gated)",
+   "pass_": true,
+   "measured": {
+    "lambda_s=1": {
+     "off": -0.32,
+     "rtl_coates": -0.0167,
+     "float_coates": -0.0104
+    },
+    "lambda_s=4": {
+     "off": -0.9612,
+     "rtl_coates": 0.0087,
+     "float_coates": 0.015
+    }
+   },
+   "required": false,
+   "evidence": "reports/quality.md"
+  },
+  {
+   "id": "F8",
+   "title": "Stretch 2: Fourier vs full-histogram quality comparison computed from RTL outputs verified byte-identical to the Fourier golden (reported, frozen gates unchanged)",
+   "pass_": true,
+   "measured": {
+    "crlb amb=0.05 ls=0.05 outliers hist/fourier": "0.0/0.0",
+    "crlb amb=0.05 ls=0.5 outliers hist/fourier": "0.0/0.0",
+    "crlb amb=0.5 ls=0.05 outliers hist/fourier": "0.0/0.0352",
+    "crlb amb=0.5 ls=0.5 outliers hist/fourier": "0.0/0.0",
+    "memory_bits_per_px_hist_vs_k8": "16384/398 (<= 8192 photons/px)"
+   },
+   "required": true,
+   "evidence": "reports/quality.md"
+  },
+  {
+   "id": "T1",
+   "title": "Stretch 3 (added after the freeze): RTL with 4 bins/clk + top-2 (BPC_P = 4, TOP2_P = 1, COATES_P = 0) bit-exact on every data set with CTRL = 0 (the unchanged default golden), the CTRL = 4 top-2 variants of headline/emerge/crlb/pileup + the two-return set (top2_p = 1 golden, by hash, CTRL = 4 read back, two words per pixel) and the whole directed set incl. t2_* corners (coates_p = 0 / top2_p = 1 golden), 3 seeds, no back-pressure inside a pixel",
+   "pass_": true,
+   "measured": {
+    "depth_words": 2111862,
+    "runs": 804,
+    "mismatches": 0,
+    "violations": 0,
+    "second_words": 649575,
+    "ctrl_readback_top2": "252/252",
+    "exp_hash_ok": "84/84",
+    "params_readback": [
+     "0xc0a0a"
+    ],
+    "t2_directed": [
+     "t2_corners",
+     "t2_rand",
+     "t2_short",
+     "t2_toggle"
+    ]
+   },
+   "required": true,
+   "evidence": "reports/bitexact_x4.md"
+  },
+  {
+   "id": "T2",
+   "title": "Stretch 3: 4 bins/clk without top-2 (BPC_P = 4, TOP2_P = 0) bit-exact on every data set + the directed set (CTRL.bit2 written by the t2_* cases and ignored: one word per pixel, CTRL.bit2 reads 0, PARAMS = BPC4 only), 3 seeds",
+   "pass_": true,
+   "measured": {
+    "depth_words": 814863,
+    "runs": 552,
+    "mismatches": 0,
+    "violations": 0,
+    "params_readback": [
+     "0x40a0a"
+    ],
+    "ctrl_readback": [
+     0
+    ]
+   },
+   "required": true,
+   "evidence": "reports/bitexact_x4n.md"
+  },
+  {
+   "id": "T3",
+   "title": "Stretch 3: top-2 at 1 bin/clk with Coates in the path (BPC_P = 1, TOP2_P = 1, COATES_P = 1; 1 -> 4 gearbox) bit-exact on the CTRL = 4 sets + two-return set (by hash, CTRL read back) and the whole directed set (coates_p = 1 / top2_p = 1 golden: Coates + top-2 together), 3 seeds",
+   "pass_": true,
+   "measured": {
+    "depth_words": 1328190,
+    "runs": 366,
+    "mismatches": 0,
+    "violations": 0,
+    "second_words": 649575,
+    "ctrl_readback_top2": "252/252",
+    "params_readback": [
+     "0x90a0a"
+    ]
+   },
+   "required": true,
+   "evidence": "reports/bitexact_t2.md"
+  },
+  {
+   "id": "T14",
+   "title": "Stretch 3: top-2 at 1 bin/clk without Coates (BPC_P = 1, TOP2_P = 1, COATES_P = 0) bit-exact on the whole directed set (coates_p = 0 / top2_p = 1 golden) + the CTRL = 4 pileup set, 3 seeds",
+   "pass_": true,
+   "measured": {
+    "depth_words": 37182,
+    "runs": 117,
+    "mismatches": 0,
+    "violations": 0,
+    "params_readback": [
+     "0x80a0a"
+    ],
+    "ctrl_readback_top2": "3/3"
+   },
+   "required": true,
+   "evidence": "reports/bitexact_t2n.md"
+  },
+  {
+   "id": "T4",
+   "title": "Stretch 3: default build (BPC_P = 1, TOP2_P = 0) simulated: the A2 regression ran on it incl. the t2_* directed streams (CTRL.bit2 written) against the top2_p = 0 golden; PARAMS bits 18/19 = 0, CTRL.bit2 reads 0, no second word in any run",
+   "pass_": true,
+   "measured": {
+    "params_readback": [
+     "0x10a0a"
+    ],
+    "ctrl_readback": [
+     0,
+     1
+    ],
+    "t2_directed": [
+     "t2_corners",
+     "t2_rand",
+     "t2_short",
+     "t2_toggle"
+    ]
+   },
+   "required": true,
+   "evidence": "reports/bitexact.md"
+  },
+  {
+   "id": "T5",
+   "title": "Stretch 3: default build (BPC_P = 1, TOP2_P = 0) sequentially equivalent to the engine before stretch 3 (v1.2, yosys equiv) at LOG2B_P = 4 with COATES_P = 1 and 0, FOURIER_P = 0 (LOG2B_P = 10 / FOURIER_P = 1 not attempted; simulated, A2 / F1)",
+   "pass_": true,
+   "measured": {
+    "configs": [
+     {
+      "LOG2B_P": 4,
+      "COATES_P": 1,
+      "status": "PASS",
+      "proven": 6387,
+      "unproven": 0
+     },
+     {
+      "LOG2B_P": 4,
+      "COATES_P": 0,
+      "status": "PASS",
+      "proven": 5346,
+      "unproven": 0
+     }
+    ],
+    "negative_control": "not run (set EQUIV_NEGATIVE=1)"
+   },
+   "required": true,
+   "evidence": "reports/formal_equiv_top2.log, reports/formal_equiv_top2_c0.log"
+  },
+  {
+   "id": "T6",
+   "title": "Stretch 3: measured pixel period (Verilator, full speed, short pixels) of the BPC_P = 4 builds <= B/4 + 2 clk at every L (with and without top-2; default build <= B + 16), outputs bit-exact; input-bound pixels reported",
+   "pass_": true,
+   "measured": {
+    "L4": "19.0 -> 6.0 clk",
+    "L5": "35.0 -> 10.0 clk",
+    "L6": "67.0 -> 18.0 clk",
+    "L8": "259.0 -> 66.0 clk",
+    "L9": "515.0 -> 130.0 clk",
+    "L10": "1027.0 -> 258.0 clk",
+    "L10, 600 photons/px": "1027.0 -> 600.0 clk"
+   },
+   "required": true,
+   "evidence": "reports/pixel_period.md, reports/pixel_rate.md"
+  },
+  {
+   "id": "T7",
+   "title": "Stretch 3: peak_unit4 standalone cocotb (golden words incl. second words, gaps, depth / hist back-pressure, output-credit limit, acceptance period B/4 + 2) passes on the RTL and on its Yosys netlist; every hand-over / back-pressure mutant killed",
+   "pass_": true,
+   "measured": {
+    "rtl": "3 pass / 0 fail",
+    "netlist": "3 pass / 0 fail",
+    "mutants": "8/8 killed"
+   },
+   "required": true,
+   "evidence": "reports/peak4_cocotb.log, reports/peak4_netlist_cocotb.log, reports/json/mutation_peak4.json"
+  },
+  {
+   "id": "T8",
+   "title": "Stretch 3: data-path mutants of peak_unit4 (lane ties, padding, window, flush, guard, local-peak test, tie rule, TLAST, credit), hist_unit4 (lane select, scan length, clear, H1 / H2 forwarding, bank id, drain) and the gearbox all killed by the bit-exact regression (directed, seeds 0, 1); kill type per mutant (data mismatch vs abort / checker only) reported",
+   "pass_": true,
+   "measured": {
+    "killed": 25,
+    "total": 25,
+    "killed_by_data": 21,
+    "of_which_without_checker_violation": 13,
+    "killed_only_by_failure": [
+     "gb_first",
+     "gb_ready",
+     "h4_gmask",
+     "t2_credit"
+    ],
+    "data_kill_once_assertions_removed": [
+     "gb_ready",
+     "h4_gmask",
+     "t2_credit"
+    ]
+   },
+   "required": true,
+   "evidence": "reports/json/mutation_x4.json"
+  },
+  {
+   "id": "T9",
+   "title": "Stretch 3: line coverage >= 95 % of the BPC_P = 4 / TOP2_P = 1 and BPC_P = 1 / TOP2_P = 1 builds and of each new file (toggle reported)",
+   "pass_": true,
+   "measured": {
+    "x4_line": 100.0,
+    "x4_toggle": 94.28,
+    "t2_line": 100.0,
+    "t2_toggle": 95.22,
+    "files": {
+     "rtl/hist_unit4.sv": 100.0,
+     "rtl/peak_unit4.sv": 100.0,
+     "rtl/frac_divp.sv": 100.0,
+     "rtl/scan_gb14.sv": 100.0
+    }
+   },
+   "required": true,
+   "evidence": "reports/coverage_x4/summary.md, reports/coverage_t2/summary.md"
+  },
+  {
+   "id": "T10",
+   "title": "Stretch 3: formal with the new units present: PROTO + INV unbounded (k-induction) at BPC_P = 4 / TOP2_P = 1 and at BPC_P = 1 / TOP2_P = 1 / COATES_P = 1; FRAMING with the top-2 model (second word iff CTRL.bit2, TUSER / TLAST placement) BOUNDED only (abc bmc3) in both builds, each to a depth past the build's first second word (witness steps); covers C1, C3-C9 and top-2 witnesses C16 / C17 / C19",
+   "pass_": true,
+   "measured": {
+    "prove_x4": "PASS",
+    "prove_t2": "PASS",
+    "bmc_abc_x4": "PASS (46 frames)",
+    "bmc_abc_t2": "PASS (80 frames)",
+    "cover_x4": "PASS",
+    "reach_t2a_x4": "PASS (41 frames) (step 40)",
+    "reach_t2b_x4": "PASS (43 frames) (step 42)",
+    "reach_t2c_t2": "PASS (73 frames) (step 72)"
+   },
+   "required": true,
+   "evidence": "reports/formal_streams.log"
+  },
+  {
+   "id": "T13",
+   "title": "Stretch 3: hist_unit4 conservation (the hist_unit properties P1-P4 for the banked memory and 4-bin scan beats) proven unbounded by k-induction at LOG2B_P = 4 (kind4) + BMC + covers; H1 / H2 forwarding, bank-id and drain mutants each refuted by a BMC counterexample",
+   "pass_": true,
+   "measured": {
+    "kind4": "PASS",
+    "bmc4": "PASS",
+    "cover4": "PASS",
+    "mutants": "5/5 refuted"
+   },
+   "required": true,
+   "evidence": "reports/formal_hist.log, reports/json/formal.json"
+  },
+  {
+   "id": "T11",
+   "title": "Stretch 3: P&R of the BPC_P = 4 builds on ECP5-85F completed and reported (Fmax, area); UP5K attempted and reported (default-build gates: A8)",
+   "pass_": true,
+   "measured": {
+    "ecp5_x4_fmax": 90.47,
+    "ecp5_x4_meets_75": true,
+    "ecp5_x4_comb": [
+     8513,
+     83640
+    ],
+    "ecp5_x4_mult": [
+     18,
+     156
+    ],
+    "ecp5_x4_dp16kd": [
+     8,
+     208
+    ],
+    "ecp5_x4n_fmax": 93.91,
+    "up5k_x4_fits": false,
+    "up5k_x4n_fits": false,
+    "up5k_x4n_fmax": null
+   },
+   "required": true,
+   "evidence": "reports/ppa_top2.md"
+  },
+  {
+   "id": "T12",
+   "title": "Stretch 3: two-return quality (second-return detection and depth error vs separation and intensity ratio) computed from RTL outputs verified byte-identical to the golden (reported, not gated)",
+   "pass_": true,
+   "measured": {
+    "amb 0.05 sep 4 ratio 1 resolved": 0.688,
+    "amb 0.05 sep 4 ratio 0.25 resolved": 0.062,
+    "amb 0.05 sep 6 ratio 1 resolved": 1.0,
+    "amb 0.05 sep 6 ratio 0.25 resolved": 1.0,
+    "amb 0.05 sep 16 ratio 1 resolved": 1.0,
+    "amb 0.05 sep 16 ratio 0.25 resolved": 1.0,
+    "amb 0.5 sep 4 ratio 1 resolved": 0.812,
+    "amb 0.5 sep 4 ratio 0.25 resolved": 0.125,
+    "amb 0.5 sep 6 ratio 1 resolved": 1.0,
+    "amb 0.5 sep 6 ratio 0.25 resolved": 0.875,
+    "amb 0.5 sep 16 ratio 1 resolved": 1.0,
+    "amb 0.5 sep 16 ratio 0.25 resolved": 0.75
+   },
+   "required": true,
+   "evidence": "reports/quality_top2.md"
+  },
+  {
+   "id": "CC1",
+   "title": "Stretch 5 (added after the freeze): CCL chain (depth_threshold + ccl_blob, 64 x 64, 255 labels) bit-exact vs golden/ccl_ref.py on the scenario depth frames x 4 threshold settings, random + adversarial masks (U / W / comb / spiral / checkerboard / full / empty / border pixels / label overflow) and stream corners (truncated frame, too-wide / too-tall / uneven lines, min-area and column-counter saturation), + a 256 x 160 build for count saturation; runs = stimuli x 3 seeds (gaps / stalls); golden cross-checked against scipy.ndimage.label incl. uneven lines",
+   "pass_": true,
+   "measured": {
+    "frames_per_seed": 2676,
+    "frame_runs": 8028,
+    "boxes_per_seed": 30174,
+    "mismatches": 0,
+    "violations": 0,
+    "overflow_frames": 98,
+    "truncated_frames": 5,
+    "too_tall_frames": 2,
+    "saturated_counts": 5,
+    "runs": "48/48",
+    "scipy_cross": {
+     "frames": 574,
+     "mismatches": 0
+    },
+    "scipy_cross_uneven": {
+     "frames": 600,
+     "mismatches": 0
+    }
+   },
+   "required": true,
+   "evidence": "reports/bitexact_ccl.md"
+  },
+  {
+   "id": "CC2",
+   "title": "Stretch 5: photons -> boxes through dtof_ccl_chain (engine + threshold + CCL, Verilator): depth words inside the chain equal the engine golden, the box packets equal the CCL golden and every frame gives one untruncated packet (on time), headline + emerge + multiframe (per-frame register writes and cfg_h) cases, seeds 0, 1",
+   "pass_": true,
+   "measured": {
+    "runs": 138,
+    "cases": 69,
+    "multiframe_cases": 4,
+    "frames": 150,
+    "packets": 150,
+    "on_time": 138,
+    "depth_bitexact": 138,
+    "boxes_bitexact": 138,
+    "boxes": 234
+   },
+   "required": true,
+   "evidence": "reports/bitexact_ccl.md"
+  },
+  {
+   "id": "CC3",
+   "title": "Stretch 5: RTL mutants of ccl_blob / depth_threshold all killed by output-record data mismatch",
+   "pass_": true,
+   "measured": {
+    "killed": "33/33",
+    "by_data": 33
+   },
+   "required": true,
+   "evidence": "reports/json/ccl_mutation.json"
+  },
+  {
+   "id": "CC4",
+   "title": "Stretch 5: ccl_blob formal (MAX_W 3, MAX_H 2): AXI4-Stream hold, TUSER / TLAST placement, trailer box count == box records, n_box <= n_comp <= n_labels, box sanity, BOUNDED (abc bmc3, the gate) with 2 and 1 labels + covers (incl. too_tall), a union reached (abc bmc3 witness); abc pdr unbounded result at 2 labels reported (not gated)",
+   "pass_": true,
+   "measured": {
+    "bmc": "PASS (depth 32)",
+    "bmc_ovf": "PASS (depth 32)",
+    "cover": "PASS (depth 32) covers 3/3",
+    "cover_ovf": "PASS (depth 32) covers 2/2",
+    "reach_union": "WITNESS (depth 40) at step 29",
+    "prove": "PASS"
+   },
+   "required": true,
+   "evidence": "reports/formal_ccl.log, reports/json/ccl_formal.json"
+  },
+  {
+   "id": "CC5",
+   "title": "Stretch 5: P&R of the CCL chain (64 x 64, 255 labels) on ECP5-85F completed and reported (LUT / FF / EBR / Fmax, 2 seeds)",
+   "pass_": true,
+   "measured": {
+    "lut4": 1276,
+    "ff": 578,
+    "ebr": 2,
+    "fmax_s1": 80.37,
+    "fmax_s2": 74.7,
+    "meets_75": false
+   },
+   "required": true,
+   "evidence": "reports/ppa_ccl.md"
+  },
+  {
+   "id": "CC6",
+   "title": "Stretch 5: figure docs/img/ccl_boxes.png drawn from the RTL photons -> boxes run",
+   "pass_": true,
+   "measured": {
+    "cases": [
+     "h03_b0p5_n1000: 3 boxes",
+     "e_n0010: 13 boxes"
+    ]
+   },
+   "required": true,
+   "evidence": "docs/img/ccl_boxes.png"
+  },
+  {
+   "id": "I3",
+   "title": "Mutation: non-equivalent top-level mutants killed (reported)",
+   "pass_": true,
+   "measured": {
+    "killed": 50,
+    "total": 50
+   },
+   "required": false,
+   "evidence": ""
+  },
+  {
+   "id": "FL1",
+   "title": "Stretch 4 (added after the freeze): flash-array top (FLASH_P lanes of dtof_top) bit-exact vs the per-lane golden and, re-interleaved in raster order, vs the single-pixel golden of the whole image; P = 1, 2, 4, 8, seeds with independent per-lane gaps / output stalls",
+   "pass_": true,
+   "measured": {
+    "runs": "612/612",
+    "depth_words": 665832,
+    "mismatches": 0,
+    "hist_words": 2578080,
+    "hist_mismatches": 0,
+    "raster_mismatches": 0,
+    "violations": 0,
+    "readback_ok": "612/612"
+   },
+   "required": true,
+   "evidence": "reports/bitexact_flash.md"
+  },
+  {
+   "id": "FL2",
+   "title": "Stretch 4: flash glue mutants (join, lane wiring, read-lane select) all killed; the data-path ones by a data mismatch",
+   "pass_": true,
+   "measured": {
+    "killed_non_equivalent": "8/8",
+    "by_data": 6,
+    "sim_equivalent": [
+     "user_rev",
+     "tlast_rev"
+    ],
+    "required_by_data": 6
+   },
+   "required": true,
+   "evidence": "reports/json/mutation_flash.json"
+  },
+  {
+   "id": "FL3",
+   "title": "Stretch 4: formal \u2014 glue G1-G5 unbounded (k-induction, FLASH_P = 3 and 4, lanes abstracted); per-lane framing through the join with 2 real lanes BOUNDED (abc bmc3) + reach witness; glue mutants refuted",
+   "pass_": true,
+   "measured": {
+    "prove_glue4": "PASS",
+    "prove_glue3": "PASS",
+    "bmc_lanes": "PASS (bounded, depth 62, 2 real lanes)",
+    "reach_step": 58,
+    "mutants": "10/10"
+   },
+   "required": true,
+   "evidence": "reports/formal_flash.log, reports/json/formal_flash.json"
+  },
+  {
+   "id": "FL4",
+   "title": "Stretch 4: ECP5 P&R of FLASH_P = 1, 2, 4 on the 85F (built by this make all), DP16KD = 3 x P (model); Fmax reported, not gated (P = 4 misses 75 MHz); xc7z020 RAMB18/RAMB36 estimated analytically (NOT RUN)",
+   "pass_": true,
+   "measured": {
+    "P1": {
+     "dp16kd": 3,
+     "mult": 7,
+     "fmax_85f": 91.21,
+     "fits_25f": true
+    },
+    "P2": {
+     "dp16kd": 6,
+     "mult": 14,
+     "fmax_85f": 90.76,
+     "fits_25f": true
+    },
+    "P4": {
+     "dp16kd": 12,
+     "mult": 28,
+     "fmax_85f": 82.23,
+     "fits_25f": true
+    },
+    "xc7z020_ramb18_per_lane": 3,
+    "xc7z020_pmax_bram": 93,
+    "xc7z020_pmax_dsp_at_least": 31
+   },
+   "required": true,
+   "evidence": "reports/ppa_flash.md, docs/img/flash_ebr_budget.png"
+  },
+  {
+   "id": "FL5",
+   "title": "Stretch 4 (informational): P = 8 / 16 on the 85F from `make pnr_flash_max` (not rebuilt by make all; source log date shown); P = 16 did not finish routing",
+   "pass_": true,
+   "measured": {
+    "P8": {
+     "routed": true,
+     "fmax_85f": 61.06,
+     "source_date": "2026-12-07",
+     "note": null
+    },
+    "P16": {
+     "routed": false,
+     "fmax_85f": null,
+     "source_date": "2026-12-07",
+     "note": "routing NOT completed: the run was stopped (container restart) with 3556 overused wires after 4260 s of router1"
+    }
+   },
+   "required": false,
+   "evidence": "reports/ppa_flash.md"
+  }
+ ]
+}

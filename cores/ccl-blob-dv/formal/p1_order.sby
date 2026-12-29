@@ -1,0 +1,20 @@
+# P1: union-find order invariant MT[l] <= l, MAX_LABELS=16, all frames <=6x6, aborts, bubbles, back-pressure.
+# Unbounded (abc pdr). MIN_AREA=0: FT contents leave the cone of influence (min_area only changes which scanned roots are emitted).
+[options]
+mode prove
+multiclock off
+
+[engines]
+abc pdr
+
+[script]
+verilog_defines -DFORMAL -DCHECK_P1 -DMIN_AREA_ZERO
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

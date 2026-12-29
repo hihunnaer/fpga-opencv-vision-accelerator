@@ -1,0 +1,907 @@
+{
+ "gate_mhz": 50,
+ "cols": {
+  "4": {
+   "regression": {
+    "oneshot": {
+     "tests": 280,
+     "data_fail": 0,
+     "perf_fail": 0,
+     "invalid_skipped": 0,
+     "perf_model_missing": 0
+    },
+    "oneshot_big": {
+     "tests": 9,
+     "data_fail": 0,
+     "perf_fail": 0,
+     "invalid_skipped": 0,
+     "perf_model_missing": 0
+    },
+    "prog": {
+     "m": {
+      "missing": false,
+      "images": 2000,
+      "class_mm": 0,
+      "logit_mm": 0,
+      "perf_mm": 0,
+      "perf_checks": 20,
+      "readback_layers": 300,
+      "readback_mm": 0,
+      "perf_layer": [
+       3206,
+       792,
+       7192,
+       400,
+       7324,
+       152,
+       946
+      ],
+      "perf_total": 20012,
+      "perf_eq_model": true,
+      "wsram_words": 2336,
+      "psram_entries": 68,
+      "ref_logit_mm": 0,
+      "ref_class_mm": 0,
+      "ref_images": 2000,
+      "tiled_mm": 0
+     },
+     "w": {
+      "missing": false,
+      "images": 2000,
+      "class_mm": 0,
+      "logit_mm": 0,
+      "perf_mm": 0,
+      "perf_checks": 20,
+      "readback_layers": 200,
+      "readback_mm": 0,
+      "perf_layer": [
+       3206,
+       792,
+       7192,
+       400,
+       2434
+      ],
+      "perf_total": 14024,
+      "perf_eq_model": true,
+      "wsram_words": 2672,
+      "psram_entries": 36,
+      "ref_logit_mm": 0,
+      "ref_class_mm": 0,
+      "ref_images": 2000,
+      "tiled_mm": 0
+     }
+    },
+    "backpressure_seeds_pass": {
+     "2": true,
+     "3": true
+    },
+    "pass": true
+   },
+   "synth": {
+    "LUT4": 6510,
+    "TRELLIS_FF": 8933,
+    "MULT18X18D": 49,
+    "DP16KD": 34,
+    "CCU2C": 1601,
+    "TRELLIS_DPR16X4": 48
+   },
+   "pnr": {
+    "runs": {
+     "1": {
+      "fmax": 65.83,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        10668,
+        83640
+       ],
+       "TRELLIS_FF": [
+        8933,
+        83640
+       ],
+       "MULT18X18D": [
+        49,
+        156
+       ],
+       "DP16KD": [
+        34,
+        208
+       ]
+      },
+      "pass_": true
+     },
+     "2": {
+      "fmax": 66.17,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        10668,
+        83640
+       ],
+       "TRELLIS_FF": [
+        8933,
+        83640
+       ],
+       "MULT18X18D": [
+        49,
+        156
+       ],
+       "DP16KD": [
+        34,
+        208
+       ]
+      },
+      "pass_": true
+     },
+     "3": {
+      "fmax": 64.84,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        10668,
+        83640
+       ],
+       "TRELLIS_FF": [
+        8933,
+        83640
+       ],
+       "MULT18X18D": [
+        49,
+        156
+       ],
+       "DP16KD": [
+        34,
+        208
+       ]
+      },
+      "pass_": true
+     }
+    },
+    "median_fmax": 65.83,
+    "seeds_pass": 3,
+    "seeds": 3
+   },
+   "cycles": {
+    "net_m": 20012,
+    "net_w": 14024,
+    "net_m_layers": [
+     3206,
+     792,
+     7192,
+     400,
+     7324,
+     152,
+     946
+    ],
+    "net_w_layers": [
+     3206,
+     792,
+     7192,
+     400,
+     2434
+    ]
+   },
+   "inf_per_s": {
+    "net_m_50mhz": 2498.5008994603236,
+    "net_w_50mhz": 3565.3166001140903,
+    "net_m_fmax": 3289.5262842294624,
+    "net_w_fmax": 4694.095835710211
+   },
+   "roofline_net_m": [
+    {
+     "layer": 0,
+     "op": "CONV",
+     "macs": 56448,
+     "act_bytes": 25088,
+     "ai": 2.25,
+     "cycles": 3206,
+     "mac_per_cycle": 17.606986899563317
+    },
+    {
+     "layer": 2,
+     "op": "CONV",
+     "macs": 225792,
+     "act_bytes": 56448,
+     "ai": 4.0,
+     "cycles": 7192,
+     "mac_per_cycle": 31.39488320355951
+    },
+    {
+     "layer": 4,
+     "op": "CONV",
+     "macs": 225792,
+     "act_bytes": 56448,
+     "ai": 4.0,
+     "cycles": 7324,
+     "mac_per_cycle": 30.829055161114145
+    },
+    {
+     "layer": 6,
+     "op": "FC",
+     "macs": 2880,
+     "act_bytes": 864,
+     "ai": 3.3333333333333335,
+     "cycles": 946,
+     "mac_per_cycle": 3.044397463002114
+    }
+   ]
+  },
+  "8": {
+   "regression": {
+    "oneshot": {
+     "tests": 280,
+     "data_fail": 0,
+     "perf_fail": 0,
+     "invalid_skipped": 0,
+     "perf_model_missing": 0
+    },
+    "oneshot_big": {
+     "tests": 9,
+     "data_fail": 0,
+     "perf_fail": 0,
+     "invalid_skipped": 0,
+     "perf_model_missing": 0
+    },
+    "prog": {
+     "m": {
+      "missing": false,
+      "images": 2000,
+      "class_mm": 0,
+      "logit_mm": 0,
+      "perf_mm": 0,
+      "perf_checks": 20,
+      "readback_layers": 300,
+      "readback_mm": 0,
+      "perf_layer": [
+       1609,
+       792,
+       3606,
+       400,
+       3680,
+       152,
+       640
+      ],
+      "perf_total": 10879,
+      "perf_eq_model": true,
+      "wsram_words": 1312,
+      "psram_entries": 72,
+      "ref_logit_mm": 0,
+      "ref_class_mm": 0,
+      "ref_images": 2000,
+      "tiled_mm": 0
+     },
+     "w": {
+      "missing": false,
+      "images": 2000,
+      "class_mm": 0,
+      "logit_mm": 0,
+      "perf_mm": 0,
+      "perf_checks": 20,
+      "readback_layers": 200,
+      "readback_mm": 0,
+      "perf_layer": [
+       1609,
+       792,
+       3606,
+       400,
+       1632
+      ],
+      "perf_total": 8039,
+      "perf_eq_model": true,
+      "wsram_words": 1728,
+      "psram_entries": 40,
+      "ref_logit_mm": 0,
+      "ref_class_mm": 0,
+      "ref_images": 2000,
+      "tiled_mm": 0
+     }
+    },
+    "backpressure_seeds_pass": {
+     "2": true,
+     "3": true
+    },
+    "pass": true
+   },
+   "synth": {
+    "LUT4": 8153,
+    "TRELLIS_FF": 14797,
+    "MULT18X18D": 97,
+    "DP16KD": 49,
+    "CCU2C": 2753,
+    "TRELLIS_DPR16X4": 48
+   },
+   "pnr": {
+    "runs": {
+     "1": {
+      "fmax": 70.27,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        14939,
+        83640
+       ],
+       "TRELLIS_FF": [
+        14797,
+        83640
+       ],
+       "MULT18X18D": [
+        97,
+        156
+       ],
+       "DP16KD": [
+        49,
+        208
+       ]
+      },
+      "pass_": true
+     },
+     "2": {
+      "fmax": 53.21,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        14939,
+        83640
+       ],
+       "TRELLIS_FF": [
+        14797,
+        83640
+       ],
+       "MULT18X18D": [
+        97,
+        156
+       ],
+       "DP16KD": [
+        49,
+        208
+       ]
+      },
+      "pass_": true
+     },
+     "3": {
+      "fmax": 68.08,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        14939,
+        83640
+       ],
+       "TRELLIS_FF": [
+        14797,
+        83640
+       ],
+       "MULT18X18D": [
+        97,
+        156
+       ],
+       "DP16KD": [
+        49,
+        208
+       ]
+      },
+      "pass_": true
+     }
+    },
+    "median_fmax": 68.08,
+    "seeds_pass": 3,
+    "seeds": 3
+   },
+   "cycles": {
+    "net_m": 10879,
+    "net_w": 8039,
+    "net_m_layers": [
+     1609,
+     792,
+     3606,
+     400,
+     3680,
+     152,
+     640
+    ],
+    "net_w_layers": [
+     1609,
+     792,
+     3606,
+     400,
+     1632
+    ]
+   },
+   "inf_per_s": {
+    "net_m_50mhz": 4596.010662744738,
+    "net_w_50mhz": 6219.679064560269,
+    "net_m_fmax": 6257.928118393234,
+    "net_w_fmax": 8468.715014305262
+   },
+   "roofline_net_m": [
+    {
+     "layer": 0,
+     "op": "CONV",
+     "macs": 56448,
+     "act_bytes": 12544,
+     "ai": 4.5,
+     "cycles": 1609,
+     "mac_per_cycle": 35.08266003729024
+    },
+    {
+     "layer": 2,
+     "op": "CONV",
+     "macs": 225792,
+     "act_bytes": 28224,
+     "ai": 8.0,
+     "cycles": 3606,
+     "mac_per_cycle": 62.615640599001665
+    },
+    {
+     "layer": 4,
+     "op": "CONV",
+     "macs": 225792,
+     "act_bytes": 28224,
+     "ai": 8.0,
+     "cycles": 3680,
+     "mac_per_cycle": 61.356521739130436
+    },
+    {
+     "layer": 6,
+     "op": "FC",
+     "macs": 2880,
+     "act_bytes": 576,
+     "ai": 5.0,
+     "cycles": 640,
+     "mac_per_cycle": 4.5
+    }
+   ]
+  },
+  "16": {
+   "regression": {
+    "oneshot": {
+     "tests": 280,
+     "data_fail": 0,
+     "perf_fail": 0,
+     "invalid_skipped": 0,
+     "perf_model_missing": 0
+    },
+    "oneshot_big": {
+     "tests": 9,
+     "data_fail": 0,
+     "perf_fail": 0,
+     "invalid_skipped": 0,
+     "perf_model_missing": 0
+    },
+    "prog": {
+     "m": {
+      "missing": false,
+      "images": 2000,
+      "class_mm": 0,
+      "logit_mm": 0,
+      "perf_mm": 0,
+      "perf_checks": 20,
+      "readback_layers": 300,
+      "readback_mm": 0,
+      "perf_layer": [
+       1617,
+       792,
+       1813,
+       400,
+       1858,
+       152,
+       330
+      ],
+      "perf_total": 6962,
+      "perf_eq_model": true,
+      "wsram_words": 664,
+      "psram_entries": 80,
+      "ref_logit_mm": 0,
+      "ref_class_mm": 0,
+      "ref_images": 2000,
+      "tiled_mm": 0
+     },
+     "w": {
+      "missing": false,
+      "images": 2000,
+      "class_mm": 0,
+      "logit_mm": 0,
+      "perf_mm": 0,
+      "perf_checks": 20,
+      "readback_layers": 200,
+      "readback_mm": 0,
+      "perf_layer": [
+       1617,
+       792,
+       1813,
+       400,
+       826
+      ],
+      "perf_total": 5448,
+      "perf_eq_model": true,
+      "wsram_words": 872,
+      "psram_entries": 48,
+      "ref_logit_mm": 0,
+      "ref_class_mm": 0,
+      "ref_images": 2000,
+      "tiled_mm": 0
+     }
+    },
+    "backpressure_seeds_pass": {
+     "2": true,
+     "3": true
+    },
+    "pass": true
+   },
+   "synth": {
+    "LUT4": 23081,
+    "TRELLIS_FF": 28238,
+    "MULT18X18D": 129,
+    "DP16KD": 79,
+    "CCU2C": 5672,
+    "TRELLIS_DPR16X4": 48
+   },
+   "pnr": {
+    "runs": {
+     "1": {
+      "fmax": 61.38,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        36649,
+        83640
+       ],
+       "TRELLIS_FF": [
+        28238,
+        83640
+       ],
+       "MULT18X18D": [
+        129,
+        156
+       ],
+       "DP16KD": [
+        79,
+        208
+       ]
+      },
+      "pass_": true
+     },
+     "2": {
+      "fmax": 56.62,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        36649,
+        83640
+       ],
+       "TRELLIS_FF": [
+        28238,
+        83640
+       ],
+       "MULT18X18D": [
+        129,
+        156
+       ],
+       "DP16KD": [
+        79,
+        208
+       ]
+      },
+      "pass_": true
+     },
+     "3": {
+      "fmax": 54.62,
+      "rc": 0,
+      "util": {
+       "TRELLIS_COMB": [
+        36649,
+        83640
+       ],
+       "TRELLIS_FF": [
+        28238,
+        83640
+       ],
+       "MULT18X18D": [
+        129,
+        156
+       ],
+       "DP16KD": [
+        79,
+        208
+       ]
+      },
+      "pass_": true
+     }
+    },
+    "median_fmax": 56.62,
+    "seeds_pass": 3,
+    "seeds": 3
+   },
+   "cycles": {
+    "net_m": 6962,
+    "net_w": 5448,
+    "net_m_layers": [
+     1617,
+     792,
+     1813,
+     400,
+     1858,
+     152,
+     330
+    ],
+    "net_w_layers": [
+     1617,
+     792,
+     1813,
+     400,
+     826
+    ]
+   },
+   "inf_per_s": {
+    "net_m_50mhz": 7181.8442976156275,
+    "net_w_50mhz": 9177.679882525697,
+    "net_m_fmax": 8132.720482619937,
+    "net_w_fmax": 10392.8046989721
+   },
+   "roofline_net_m": [
+    {
+     "layer": 0,
+     "op": "CONV",
+     "macs": 56448,
+     "act_bytes": 12544,
+     "ai": 4.5,
+     "cycles": 1617,
+     "mac_per_cycle": 34.90909090909091
+    },
+    {
+     "layer": 2,
+     "op": "CONV",
+     "macs": 225792,
+     "act_bytes": 14112,
+     "ai": 16.0,
+     "cycles": 1813,
+     "mac_per_cycle": 124.54054054054055
+    },
+    {
+     "layer": 4,
+     "op": "CONV",
+     "macs": 225792,
+     "act_bytes": 14112,
+     "ai": 16.0,
+     "cycles": 1858,
+     "mac_per_cycle": 121.52421959095803
+    },
+    {
+     "layer": 6,
+     "op": "FC",
+     "macs": 2880,
+     "act_bytes": 288,
+     "ai": 10.0,
+     "cycles": 330,
+     "mac_per_cycle": 8.727272727272727
+    }
+   ]
+  }
+ },
+ "variant_a": {
+  "4": {
+   "oneshot": {
+    "tests": 280,
+    "data_fail": 0,
+    "perf_fail": 0,
+    "invalid_skipped": 0,
+    "perf_model_missing": 0
+   },
+   "oneshot_big": {
+    "tests": 9,
+    "data_fail": 0,
+    "perf_fail": 0,
+    "invalid_skipped": 0,
+    "perf_model_missing": 0
+   },
+   "prog": {
+    "m": {
+     "missing": false,
+     "images": 2000,
+     "class_mm": 0,
+     "logit_mm": 0,
+     "perf_mm": 0,
+     "perf_checks": 20,
+     "readback_layers": 300,
+     "readback_mm": 0,
+     "perf_layer": [
+      3190,
+      792,
+      7160,
+      400,
+      7260,
+      152,
+      922
+     ],
+     "perf_total": 19876,
+     "perf_eq_model": true,
+     "wsram_words": 2336,
+     "psram_entries": 68,
+     "ref_logit_mm": 0,
+     "ref_class_mm": 0,
+     "ref_images": 2000,
+     "tiled_mm": 0
+    },
+    "w": {
+     "missing": false,
+     "images": 2000,
+     "class_mm": 0,
+     "logit_mm": 0,
+     "perf_mm": 0,
+     "perf_checks": 20,
+     "readback_layers": 200,
+     "readback_mm": 0,
+     "perf_layer": [
+      3190,
+      792,
+      7160,
+      400,
+      2410
+     ],
+     "perf_total": 13952,
+     "perf_eq_model": true,
+     "wsram_words": 2672,
+     "psram_entries": 36,
+     "ref_logit_mm": 0,
+     "ref_class_mm": 0,
+     "ref_images": 2000,
+     "tiled_mm": 0
+    }
+   },
+   "backpressure_seeds_pass": {
+    "2": true,
+    "3": true
+   },
+   "pass": true
+  },
+  "8": {
+   "oneshot": {
+    "tests": 280,
+    "data_fail": 0,
+    "perf_fail": 0,
+    "invalid_skipped": 0,
+    "perf_model_missing": 0
+   },
+   "oneshot_big": {
+    "tests": 9,
+    "data_fail": 0,
+    "perf_fail": 0,
+    "invalid_skipped": 0,
+    "perf_model_missing": 0
+   },
+   "prog": {
+    "m": {
+     "missing": false,
+     "images": 2000,
+     "class_mm": 0,
+     "logit_mm": 0,
+     "perf_mm": 0,
+     "perf_checks": 20,
+     "readback_layers": 300,
+     "readback_mm": 0,
+     "perf_layer": [
+      1597,
+      792,
+      3582,
+      400,
+      3632,
+      152,
+      616
+     ],
+     "perf_total": 10771,
+     "perf_eq_model": true,
+     "wsram_words": 1312,
+     "psram_entries": 72,
+     "ref_logit_mm": 0,
+     "ref_class_mm": 0,
+     "ref_images": 2000,
+     "tiled_mm": 0
+    },
+    "w": {
+     "missing": false,
+     "images": 2000,
+     "class_mm": 0,
+     "logit_mm": 0,
+     "perf_mm": 0,
+     "perf_checks": 20,
+     "readback_layers": 200,
+     "readback_mm": 0,
+     "perf_layer": [
+      1597,
+      792,
+      3582,
+      400,
+      1608
+     ],
+     "perf_total": 7979,
+     "perf_eq_model": true,
+     "wsram_words": 1728,
+     "psram_entries": 40,
+     "ref_logit_mm": 0,
+     "ref_class_mm": 0,
+     "ref_images": 2000,
+     "tiled_mm": 0
+    }
+   },
+   "backpressure_seeds_pass": {
+    "2": true,
+    "3": true
+   },
+   "pass": true
+  },
+  "16": {
+   "oneshot": {
+    "tests": 280,
+    "data_fail": 0,
+    "perf_fail": 0,
+    "invalid_skipped": 0,
+    "perf_model_missing": 0
+   },
+   "oneshot_big": {
+    "tests": 9,
+    "data_fail": 0,
+    "perf_fail": 0,
+    "invalid_skipped": 0,
+    "perf_model_missing": 0
+   },
+   "prog": {
+    "m": {
+     "missing": false,
+     "images": 2000,
+     "class_mm": 0,
+     "logit_mm": 0,
+     "perf_mm": 0,
+     "perf_checks": 20,
+     "readback_layers": 300,
+     "readback_mm": 0,
+     "perf_layer": [
+      1597,
+      792,
+      1793,
+      400,
+      1818,
+      152,
+      310
+     ],
+     "perf_total": 6862,
+     "perf_eq_model": true,
+     "wsram_words": 664,
+     "psram_entries": 80,
+     "ref_logit_mm": 0,
+     "ref_class_mm": 0,
+     "ref_images": 2000,
+     "tiled_mm": 0
+    },
+    "w": {
+     "missing": false,
+     "images": 2000,
+     "class_mm": 0,
+     "logit_mm": 0,
+     "perf_mm": 0,
+     "perf_checks": 20,
+     "readback_layers": 200,
+     "readback_mm": 0,
+     "perf_layer": [
+      1597,
+      792,
+      1793,
+      400,
+      806
+     ],
+     "perf_total": 5388,
+     "perf_eq_model": true,
+     "wsram_words": 872,
+     "psram_entries": 48,
+     "ref_logit_mm": 0,
+     "ref_class_mm": 0,
+     "ref_images": 2000,
+     "tiled_mm": 0
+    }
+   },
+   "backpressure_seeds_pass": {
+    "2": true,
+    "3": true
+   },
+   "pass": true
+  }
+ }
+}

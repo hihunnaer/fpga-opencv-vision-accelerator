@@ -1,0 +1,12 @@
+{
+ "gate": "oracle_window",
+ "passed": true,
+ "metrics": {
+  "index_disagreements": 0,
+  "parity_violations": 0,
+  "window_mismatches": 0,
+  "frames": 48
+ },
+ "note": "0 disagreements on 2x2..9x7",
+ "time": "2026-12-22T12:06:14"
+}

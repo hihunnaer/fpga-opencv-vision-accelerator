@@ -1,0 +1,20 @@
+{
+ "gate": "dvi_csi2_loopback",
+ "passed": true,
+ "metrics": {
+  "sim": "RESULT cycles=2940000 cfg_done_cycle=61567 locked=1 resyncs=1 csi_errs=0 csi_frames=6",
+  "frames_decoded": 6,
+  "matched_tpg_frames": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "max_running_disparity": 8,
+  "problems": []
+ },
+ "note": "ULX3S CSI-2 self-test build (simulation): tpg -> csi2_tx_lite (1 lane RAW8) -> csi2_rx -> ISP -> DVI; 6 decoded frames bit-exact to twin(tpg >> 4); CSI-2 frames 6, errors 0; max disparity 8",
+ "time": "2026-12-22T12:29:27"
+}

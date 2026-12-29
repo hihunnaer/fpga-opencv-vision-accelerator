@@ -1,0 +1,186 @@
+# f50_s2: trimmed nextpnr-ecp5 log (utilisation + pre-route Fmax + everything after routing).
+# Full log: build/pnr/runs/f50_s2.log (not committed). exit code: 0
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:     11372/83640    13%
+Info:         logic LUTs:   7422/83640     8%
+Info:         carry LUTs:   3182/83640     3%
+Info:           RAM LUTs:    512/10455     4%
+Info:          RAMW LUTs:    256/20910     1%
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     6/  365     1%
+Info: 	                DCCA:     1/   56     1%
+Info: 	              DP16KD:    30/  208    14%
+Info: 	          MULT18X18D:    20/  156    12%
+Info: 	              ALU54B:     0/   78     0%
+Info: 	             EHXPLLL:     0/    4     0%
+Info: 	             EXTREFB:     0/    2     0%
+Info: 	                DCUA:     0/    2     0%
+Info: 	           PCSCLKDIV:     0/    2     0%
+Info: 	             IOLOGIC:     0/  224     0%
+Info: 	            SIOLOGIC:     0/  141     0%
+Info: 	                 GSR:     0/    1     0%
+Info: 	               JTAGG:     0/    1     0%
+Info: 	                OSCG:     0/    1     0%
+Info: 	               SEDGA:     0/    1     0%
+Info: 	                 DTR:     0/    1     0%
+Info: 	             USRMCLK:     0/    1     0%
+Info: 	             CLKDIVF:     0/    4     0%
+Info: 	           ECLKSYNCB:     0/   10     0%
+Info: 	             DLLDELD:     0/    8     0%
+Info: 	              DDRDLL:     0/    4     0%
+Info: 	             DQSBUFM:     0/   14     0%
+Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
+Info: 	        ECLKBRIDGECS:     0/    2     0%
+Info: 	                DCSC:     0/    2     0%
+Info: 	          TRELLIS_FF:  7158/83640     8%
+Info: 	        TRELLIS_COMB: 12124/83640    14%
+Info: 	        TRELLIS_RAMW:   128/10455     1%
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 58.02 MHz (PASS at 50.00 MHz)
+Info: Routing complete.
+Info: Router1 time 129.44s
+Info: Checksum: 0x94c78e4a
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source u_isp.u_stats.in_xodd_TRELLIS_FF_Q.Q
+Info:  2.1  2.7    Net u_isp.d_x[0] budget 0.000000 ns (43,21) -> (43,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_6$CCU2_COMB0.A
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/wb.sv:11.25-11.32
+Info:                  rtl/isp_top.sv:327.8-332.6
+Info:  0.4  3.1  Source u_isp.st_gx_CCU2C_S0_6$CCU2_COMB0.FCO
+Info:  0.0  3.1    Net u_isp.st_gx_CCU2C_S0_6$CCU2_FCI_INT budget 0.000000 ns (43,3) -> (43,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_6$CCU2_COMB1.FCI
+Info:  0.0  3.1  Source u_isp.st_gx_CCU2C_S0_6$CCU2_COMB1.FCO
+Info:  0.0  3.1    Net u_isp.st_gx_CCU2C_S0_4_COUT[0] budget 0.000000 ns (43,3) -> (43,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_3$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/isp_top.sv:311.21-311.50
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.2  Source u_isp.st_gx_CCU2C_S0_3$CCU2_COMB0.FCO
+Info:  0.0  3.2    Net u_isp.st_gx_CCU2C_S0_3$CCU2_FCI_INT budget 0.000000 ns (43,3) -> (43,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_3$CCU2_COMB1.FCI
+Info:  0.0  3.2  Source u_isp.st_gx_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0  3.2    Net u_isp.st_gx_CCU2C_S0_4_COUT[2] budget 0.000000 ns (43,3) -> (43,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/isp_top.sv:311.21-311.50
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  3.2  Source u_isp.st_gx_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  3.2    Net u_isp.st_gx_CCU2C_S0_2$CCU2_FCI_INT budget 0.000000 ns (43,3) -> (43,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  3.2  Source u_isp.st_gx_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  3.2    Net u_isp.st_gx_CCU2C_S0_4_COUT[4] budget 0.000000 ns (43,3) -> (44,3)
+Info:                Sink u_isp.st_gx_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/isp_top.sv:311.21-311.50
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4  3.7  Source u_isp.st_gx_CCU2C_S0_1$CCU2_COMB0.F
+Info:  1.4  5.1    Net u_isp.st_gx[6] budget 0.000000 ns (44,3) -> (44,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_1$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4  5.5  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0  5.5    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_1$CCU2_FCI_INT budget 0.000000 ns (44,4) -> (44,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0  5.5  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0  5.5    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C[8] budget 0.000000 ns (44,4) -> (44,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/isp_top.sv:312.50-312.71
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  5.6  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  5.6    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_FCI_INT budget 0.000000 ns (44,4) -> (44,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  5.6  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  5.6    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C[10] budget 0.000000 ns (44,4) -> (44,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_4$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/isp_top.sv:312.50-312.71
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  5.7  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_4$CCU2_COMB0.FCO
+Info:  0.0  5.7    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_4$CCU2_FCI_INT budget 0.000000 ns (44,4) -> (44,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_4$CCU2_COMB1.FCI
+Info:  0.0  5.7  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_4$CCU2_COMB1.FCO
+Info:  0.0  5.7    Net $nextpnr_CCU2C_87$CIN budget 0.000000 ns (44,4) -> (44,4)
+Info:                Sink $nextpnr_CCU2C_87$CCU2_COMB0.FCI
+Info:  0.4  6.1  Source $nextpnr_CCU2C_87$CCU2_COMB0.F
+Info:  1.1  7.2    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z_C[12] budget 5.657000 ns (44,4) -> (41,4)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z.C
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:71.13-85.6
+Info:                  rtl/isp_top.sv:312.50-312.71
+Info:                  /usr/bin/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2  7.5  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD_LUT4_Z.F
+Info:  0.7  8.2    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_SD[6] budget 5.657000 ns (41,4) -> (41,3)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3  8.4  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.7 10.1    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z_C[0] budget 2.262000 ns (41,3) -> (42,19)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z.C
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.4  Source u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR_LUT4_Z.F
+Info:  0.3 10.7    Net u_isp.u_stats.hit1_TRELLIS_FF_Q_LSR budget 2.262000 ns (42,19) -> (42,19)
+Info:                Sink u_isp.u_stats.hit1_TRELLIS_FF_Q.LSR
+Info:  0.4 11.1  Setup u_isp.u_stats.hit1_TRELLIS_FF_Q.LSR
+Info: 3.7 ns logic, 7.4 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info: curr total
+Info:  0.0  0.0  Source rst$tr_io.O
+Info:  1.5  1.5    Net rst$TRELLIS_IO_IN budget 20.000000 ns (69,0) -> (65,5)
+Info:                Sink rst_q_TRELLIS_FF_Q.M
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:8.24-8.27
+Info:  0.0  1.5  Setup rst_q_TRELLIS_FF_Q.M
+Info: 0.0 ns logic, 1.5 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source dout_TRELLIS_FF_Q.Q
+Info:  4.0  4.5    Net dout[3]$TRELLIS_IO_OUT budget 19.475000 ns (67,15) -> (0,14)
+Info:                Sink dout[3]$tr_io.I
+Info:                Defined in:
+Info:                  rtl/pnr_wrapper.sv:9.24-9.28
+Info: 0.5 ns logic, 4.0 ns routing
+
+Info: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 90.03 MHz (PASS at 50.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 1.49 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 4.49 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 37 endpoint(s)
+Info:          + represents [1,37) endpoint(s)
+Info: [  8893,   9402) |+
+Info: [  9402,   9911) |**+
+Info: [  9911,  10420) |***+
+Info: [ 10420,  10929) |**********+
+Info: [ 10929,  11438) |**************************+
+Info: [ 11438,  11947) |*************************+
+Info: [ 11947,  12456) |********************+
+Info: [ 12456,  12965) |*************+
+Info: [ 12965,  13474) |***********+
+Info: [ 13474,  13983) |**********+
+Info: [ 13983,  14492) |**********************+
+Info: [ 14492,  15001) |************************+
+Info: [ 15001,  15510) |*******************************+
+Info: [ 15510,  16019) |*******************************+
+Info: [ 16019,  16528) |*****************************************+
+Info: [ 16528,  17037) |***********************************************************+
+Info: [ 17037,  17546) |************************************************************ 
+Info: [ 17546,  18055) |************************************************+
+Info: [ 18055,  18564) |********************************************+
+Info: [ 18564,  19073) |***************************+
+
+Info: Program finished normally.

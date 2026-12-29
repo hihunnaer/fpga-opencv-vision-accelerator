@@ -1,0 +1,39 @@
+{
+ "gate": "oracle_stages",
+ "passed": true,
+ "metrics": {
+  "DPC (out + fire map)": {
+   "cases": 32,
+   "samples": 5688,
+   "mismatches": 0
+  },
+  "BLC (RAW10/12, bypass)": {
+   "cases": 4,
+   "samples": 396,
+   "mismatches": 0
+  },
+  "WB": {
+   "cases": 4,
+   "samples": 192,
+   "mismatches": 0
+  },
+  "CCM (random s16)": {
+   "cases": 6,
+   "samples": 540,
+   "mismatches": 0
+  },
+  "gamma (LUT lookup)": {
+   "cases": 1,
+   "samples": 12288,
+   "mismatches": 0
+  },
+  "AWB stats": {
+   "cases": 4,
+   "samples": 24,
+   "mismatches": 0
+  },
+  "gamma_lut_max_abs_err": 0.499569740589493
+ },
+ "note": "0 loop mismatches; gamma LUT max err 0.4996",
+ "time": "2026-12-22T12:06:19"
+}

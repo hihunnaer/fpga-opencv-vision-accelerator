@@ -1,0 +1,53 @@
+# G5 property 1: haar_engine ROM / stage index safety (see engine_idx_harness.sv).
+# All tasks run on the exact, unmodified haar_engine (only internal wires are exposed).
+#   prove_nc2 : unbounded proof, NCOPY=2 (haar_top configuration), abc pdr
+#   prove_nc1 : unbounded proof, NCOPY=1 (haar_engine default), abc pdr
+#   sanity    : off-by-one mutant assertion, EXPECTED TO FAIL (vacuity check), abc bmc3
+#   reach_<k> : cover point k of the harness as assert(!cond), EXPECTED TO FAIL = reachable
+#               (abc bmc3; replaces smtbmc cover mode, which the installed z3 cannot load)
+[tasks]
+prove_nc2 nc2 prv std
+prove_nc1 nc1 prv std
+sanity nc2 bmcg
+reach_1 nc2 bmcg
+reach_2 nc2 bmcg
+reach_3 nc2 bmcg
+reach_4 nc2 bmcg
+reach_5 nc2 bmcg
+reach_6 nc2 bmcg
+reach_7 nc2 bmcg
+
+[options]
+prv: mode prove
+bmcg: mode bmc
+bmcg: depth 40
+# counterexamples are replayed by run_formal.sh with `yosys sim`
+aigsmt none
+
+[engines]
+prv: abc pdr
+bmcg: abc bmc3
+
+[script]
+read_verilog -sv -formal -D FORMAL haar_engine.sv
+nc2: chparam -set NCOPY 2 haar_engine
+nc1: chparam -set NCOPY 1 haar_engine
+proc
+expose haar_engine/w:kf haar_engine/w:fcnt haar_engine/w:inflight haar_engine/w:drop_cnt haar_engine/w:ju haar_engine/w:nunits haar_engine/w:st_iss haar_engine/w:stop_iss haar_engine/w:issue haar_engine/w:p1_v haar_engine/w:pa_v haar_engine/w:pb_v haar_engine/w:pc_v haar_engine/w:p2_v haar_engine/w:p3_v haar_engine/w:q3_v haar_engine/w:p4_v haar_engine/w:pl_v haar_engine/w:p5_v haar_engine/w:p6_v haar_engine/w:p1_st haar_engine/w:pa_st haar_engine/w:pb_st haar_engine/w:pc_st haar_engine/w:p2_st haar_engine/w:p3_st haar_engine/w:q3_st haar_engine/w:p4_st haar_engine/w:pl_st haar_engine/w:p5_st haar_engine/w:p6_st
+std: read_verilog -sv -formal -D FORMAL engine_idx_harness.sv
+sanity: read_verilog -sv -formal -D FORMAL -D SANITY engine_idx_harness.sv
+reach_1: read_verilog -sv -formal -D FORMAL -D REACH=1 engine_idx_harness.sv
+reach_2: read_verilog -sv -formal -D FORMAL -D REACH=2 engine_idx_harness.sv
+reach_3: read_verilog -sv -formal -D FORMAL -D REACH=3 engine_idx_harness.sv
+reach_4: read_verilog -sv -formal -D FORMAL -D REACH=4 engine_idx_harness.sv
+reach_5: read_verilog -sv -formal -D FORMAL -D REACH=5 engine_idx_harness.sv
+reach_6: read_verilog -sv -formal -D FORMAL -D REACH=6 engine_idx_harness.sv
+reach_7: read_verilog -sv -formal -D FORMAL -D REACH=7 engine_idx_harness.sv
+nc2: chparam -set NCOPY 2 engine_idx_harness
+nc1: chparam -set NCOPY 1 engine_idx_harness
+prep -top engine_idx_harness
+
+[files]
+../rtl/haar_engine.sv
+../rtl/gen/cascade_stage.vh
+engine_idx_harness.sv

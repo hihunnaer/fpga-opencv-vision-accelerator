@@ -1,0 +1,239 @@
+{
+ "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00",
+ "control_passes": true,
+ "mutants": 20,
+ "caught": 20,
+ "results": [
+  {
+   "mutant": "control_unmutated",
+   "file": "rect_core.sv",
+   "caught": false,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "weights_fx_fy_swapped",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 40247,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "result_truncated_not_rounded",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 32194,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "border_right_off_by_one",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 194,
+    "framing_errors": 0,
+    "shadow_violations": 1470,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "border_left_not_masked",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 0,
+    "shadow_violations": 5141,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "border_bottom_off_by_one",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 517,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "window_one_row_short",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 5222,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "reader_one_row_early",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 5205,
+    "framing_errors": 0,
+    "shadow_violations": 17628,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "reader_waits_for_upper_row_only",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 14,
+    "shadow_violations": 155,
+    "rc": 2
+   }
+  },
+  {
+   "mutant": "writer_one_row_early",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 1206,
+    "framing_errors": 0,
+    "shadow_violations": 2789,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "writer_ignores_rows_up",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 8230,
+    "framing_errors": 0,
+    "shadow_violations": 47336,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "writer_limit_ignores_waiting_row",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 10,
+    "shadow_violations": 0,
+    "rc": 2
+   }
+  },
+  {
+   "mutant": "lanes_share_left_map",
+   "file": "rect_mapgen.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 39772,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "map_half_missing",
+   "file": "rect_mapgen.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 24987,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "map_vertical_lerp_wrong_row",
+   "file": "rect_mapgen.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 39610,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "map_row_base_not_advanced_at_cell",
+   "file": "rect_mapgen.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 36867,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "bank_even_row_not_incremented",
+   "file": "rect_line_buf.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 23968,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "bank_even_col_not_incremented",
+   "file": "rect_line_buf.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 30293,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "swizzle_parity_one_stage_early",
+   "file": "rect_line_buf.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 44263,
+    "framing_errors": 0,
+    "shadow_violations": 0,
+    "rc": 0
+   }
+  },
+  {
+   "mutant": "short_row_not_padded",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 0,
+    "framing_errors": 1,
+    "shadow_violations": 0,
+    "rc": 1
+   }
+  },
+  {
+   "mutant": "frame_restart_before_reader_done",
+   "file": "rect_core.sv",
+   "caught": true,
+   "detail": {
+    "pixel_mismatches": 154,
+    "framing_errors": 11,
+    "shadow_violations": 0,
+    "rc": 1
+   }
+  }
+ ]
+}

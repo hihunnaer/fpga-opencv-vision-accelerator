@@ -1,0 +1,123 @@
+{
+ "total_pixels": 37182,
+ "mismatches": 0,
+ "violations": 0,
+ "harness_failures": 0,
+ "runs": 117,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "throughput_unblocked": 1.0,
+ "stall_nonfirst_total": 0,
+ "config": {
+  "data_manifest": "build/top2/manifest.json",
+  "manifest_sha256": "a5eb34872c9791e05013dafb25c5dd13991dc7a2c1ac10799bc5af11a2ddfe54",
+  "manifest_coates": false,
+  "build_coates_p": [
+   0
+  ],
+  "build_fourier_p": [
+   0
+  ],
+  "manifest_fourier": false,
+  "directed_names": [
+   "back_to_back",
+   "coates_corners",
+   "coates_rand",
+   "coates_sat",
+   "coates_shots",
+   "coates_toggle",
+   "empty_den0",
+   "error_frames",
+   "extreme_regs",
+   "fourier_burst",
+   "fourier_corners",
+   "fourier_ovf",
+   "fourier_rand",
+   "fourier_toggle",
+   "frame_1x1",
+   "h4_hazards",
+   "log2b_sweep",
+   "max_h4095",
+   "max_w4095",
+   "pc_sat",
+   "peaks_edges",
+   "rand_a",
+   "rand_b",
+   "rand_c",
+   "rmw_patterns",
+   "saturation",
+   "shadow_midstream",
+   "sof_nonfirst",
+   "sof_onebeat",
+   "t2_corners",
+   "t2_rand",
+   "t2_short",
+   "t2_toggle",
+   "tdet_high",
+   "throughput",
+   "ties_flat",
+   "tlast_empty_tail",
+   "unaligned_addr"
+  ],
+  "directed_manifest_fourier_p": 0,
+  "params_readback": [
+   526858
+  ],
+  "ctrl_readback": [
+   0,
+   4
+  ],
+  "runs_with_config": 117,
+  "top2_runs": 3,
+  "ctrl_readback_top2": 3,
+  "top2_two_words_ok": 3,
+  "top2_cases": 1,
+  "top2_exp_hash_ok": 1,
+  "top2_sets": [
+   "pileup"
+  ],
+  "build_bpc_p": [
+   1
+  ],
+  "build_top2_p": [
+   1
+  ],
+  "directed_manifest_top2_p": 1,
+  "directed_manifest_coates_p": 0,
+  "second_words_total": 4071,
+  "pixel_period_by_set": {
+   "pileup": 1026.0
+  }
+ },
+ "ready_low_midpixel_total": 0,
+ "pixel_period_l10_median": 1026.0,
+ "pixel_period_l10_max": 1026.0,
+ "sets": {
+  "directed": {
+   "cases": 38,
+   "runs": 114,
+   "pixels": 33342,
+   "mismatches": 0,
+   "hist_beats": 334752,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 13879783
+  },
+  "pileup": {
+   "cases": 1,
+   "runs": 3,
+   "pixels": 3840,
+   "mismatches": 0,
+   "hist_beats": 3072,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 2198331
+  }
+ },
+ "pass": true
+}

@@ -1,0 +1,28 @@
+# C1a directed cover: find of depth >= 2 ending in a first-hop compression write (MT chain 3 -> 2 -> 1).
+# Input frame (6x4, found with golden/ccl_model.py; depth>=2 finds need W=6 and >=4 rows):
+#   .....#
+#   ...#.#
+#   .#####
+#   .#####
+[options]
+mode cover
+depth 90
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DCOVER_C1 -DC1_A -DFRAME_PAT=24'b111110111110101000100000 -DPAT_W=6 -DPAT_H=4 -DNO_ABORT -DR_READY_ONE
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

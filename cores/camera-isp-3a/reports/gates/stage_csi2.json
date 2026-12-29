@@ -1,0 +1,9 @@
+{
+ "gate": "stage_csi2",
+ "passed": true,
+ "metrics": {
+  "exit_code": 0
+ },
+ "note": "make csi2 exit 0",
+ "time": "2026-12-22T13:18:52"
+}

@@ -1,0 +1,45 @@
+{
+ "rows": [
+  {
+   "build": "5x5, D=64",
+   "D": 64,
+   "census_radius": 2,
+   "rtl_vs_golden_mismatch": 0,
+   "bad2_x64": 10.3,
+   "invalid_x64": 0.0,
+   "bad2_x128": 9.82,
+   "invalid_x128": 0.0
+  },
+  {
+   "build": "7x7 (cost>>1), D=64",
+   "D": 64,
+   "census_radius": 3,
+   "rtl_vs_golden_mismatch": 0,
+   "bad2_x64": 10.14,
+   "invalid_x64": 0.0,
+   "bad2_x128": 9.61,
+   "invalid_x128": 0.0
+  },
+  {
+   "build": "5x5, D=128",
+   "D": 128,
+   "census_radius": 2,
+   "rtl_vs_golden_mismatch": 0,
+   "bad2_x64": 18.58,
+   "invalid_x64": 9.55,
+   "bad2_x128": 9.98,
+   "invalid_x128": 0.0
+  },
+  {
+   "build": "7x7 (cost>>1), D=128",
+   "D": 128,
+   "census_radius": 3,
+   "rtl_vs_golden_mismatch": 0,
+   "bad2_x64": 18.37,
+   "invalid_x64": 9.55,
+   "bad2_x128": 9.75,
+   "invalid_x128": 0.0
+  }
+ ],
+ "all_rtl_equal_golden": true
+}

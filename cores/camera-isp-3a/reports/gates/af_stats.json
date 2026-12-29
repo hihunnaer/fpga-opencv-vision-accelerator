@@ -1,0 +1,25 @@
+{
+ "gate": "af_stats",
+ "passed": true,
+ "metrics": {
+  "runs": 315,
+  "runs_passed": 315,
+  "register_checks": 373,
+  "register_checks_nonzero_fv": 263,
+  "profiles": [
+   "always",
+   "bursty",
+   "p10",
+   "p50",
+   "p90"
+  ],
+  "seeds": 315,
+  "opencv_frames": 1064,
+  "opencv_pixels": 54631593,
+  "opencv_filter_mismatch": 0,
+  "opencv_zone_mismatch": 0,
+  "opencv_zones_nonzero": 13962
+ },
+ "note": "AF registers == twin in 373 read-backs (263 with FV != 0) over 315 runs / 5 back-pressure profiles; cv2.filter2D [-1 2 -1] == twin on 54631593/54631593 px (1064 frames), zone sums 0 mismatches",
+ "time": "2026-12-22T12:09:10"
+}

@@ -1,0 +1,2377 @@
+run,strategy,frames,coverage_pct
+ConstrainedTest_s1,constrained-random,1,13.699
+ConstrainedTest_s1,constrained-random,2,28.767
+ConstrainedTest_s1,constrained-random,3,34.247
+ConstrainedTest_s1,constrained-random,4,36.986
+ConstrainedTest_s1,constrained-random,5,38.356
+ConstrainedTest_s1,constrained-random,6,42.466
+ConstrainedTest_s1,constrained-random,7,43.836
+ConstrainedTest_s1,constrained-random,8,45.205
+ConstrainedTest_s1,constrained-random,9,49.315
+ConstrainedTest_s1,constrained-random,10,52.055
+ConstrainedTest_s1,constrained-random,11,52.055
+ConstrainedTest_s1,constrained-random,12,52.055
+ConstrainedTest_s1,constrained-random,13,52.055
+ConstrainedTest_s1,constrained-random,14,52.055
+ConstrainedTest_s1,constrained-random,15,52.055
+ConstrainedTest_s1,constrained-random,16,54.795
+ConstrainedTest_s1,constrained-random,17,56.164
+ConstrainedTest_s1,constrained-random,18,56.164
+ConstrainedTest_s1,constrained-random,19,56.164
+ConstrainedTest_s1,constrained-random,20,57.534
+ConstrainedTest_s1,constrained-random,21,58.904
+ConstrainedTest_s1,constrained-random,22,58.904
+ConstrainedTest_s1,constrained-random,23,60.274
+ConstrainedTest_s1,constrained-random,24,60.274
+ConstrainedTest_s1,constrained-random,25,61.644
+ConstrainedTest_s1,constrained-random,26,63.014
+ConstrainedTest_s1,constrained-random,27,63.014
+ConstrainedTest_s1,constrained-random,28,64.384
+ConstrainedTest_s1,constrained-random,29,64.384
+ConstrainedTest_s1,constrained-random,30,64.384
+ConstrainedTest_s1,constrained-random,31,64.384
+ConstrainedTest_s1,constrained-random,32,65.753
+ConstrainedTest_s1,constrained-random,33,65.753
+ConstrainedTest_s1,constrained-random,34,68.493
+ConstrainedTest_s1,constrained-random,35,68.493
+ConstrainedTest_s1,constrained-random,36,68.493
+ConstrainedTest_s1,constrained-random,37,69.863
+ConstrainedTest_s1,constrained-random,38,69.863
+ConstrainedTest_s1,constrained-random,39,69.863
+ConstrainedTest_s1,constrained-random,40,71.233
+ConstrainedTest_s1,constrained-random,41,71.233
+ConstrainedTest_s1,constrained-random,42,71.233
+ConstrainedTest_s1,constrained-random,43,71.233
+ConstrainedTest_s1,constrained-random,44,72.603
+ConstrainedTest_s1,constrained-random,45,73.973
+ConstrainedTest_s1,constrained-random,46,73.973
+ConstrainedTest_s1,constrained-random,47,73.973
+ConstrainedTest_s1,constrained-random,48,73.973
+ConstrainedTest_s1,constrained-random,49,73.973
+ConstrainedTest_s1,constrained-random,50,73.973
+ConstrainedTest_s1,constrained-random,51,73.973
+ConstrainedTest_s1,constrained-random,52,75.342
+ConstrainedTest_s1,constrained-random,53,76.712
+ConstrainedTest_s1,constrained-random,54,76.712
+ConstrainedTest_s1,constrained-random,55,76.712
+ConstrainedTest_s1,constrained-random,56,76.712
+ConstrainedTest_s1,constrained-random,57,76.712
+ConstrainedTest_s1,constrained-random,58,76.712
+ConstrainedTest_s1,constrained-random,59,76.712
+ConstrainedTest_s1,constrained-random,60,76.712
+ConstrainedTest_s1,constrained-random,61,76.712
+ConstrainedTest_s1,constrained-random,62,78.082
+ConstrainedTest_s1,constrained-random,63,78.082
+ConstrainedTest_s1,constrained-random,64,78.082
+ConstrainedTest_s1,constrained-random,65,78.082
+ConstrainedTest_s1,constrained-random,66,78.082
+ConstrainedTest_s1,constrained-random,67,78.082
+ConstrainedTest_s1,constrained-random,68,78.082
+ConstrainedTest_s1,constrained-random,69,78.082
+ConstrainedTest_s1,constrained-random,70,78.082
+ConstrainedTest_s1,constrained-random,71,79.452
+ConstrainedTest_s1,constrained-random,72,79.452
+ConstrainedTest_s1,constrained-random,73,79.452
+ConstrainedTest_s1,constrained-random,74,79.452
+ConstrainedTest_s1,constrained-random,75,79.452
+ConstrainedTest_s1,constrained-random,76,79.452
+ConstrainedTest_s1,constrained-random,77,79.452
+ConstrainedTest_s1,constrained-random,78,79.452
+ConstrainedTest_s1,constrained-random,79,79.452
+ConstrainedTest_s1,constrained-random,80,79.452
+ConstrainedTest_s1,constrained-random,81,79.452
+ConstrainedTest_s1,constrained-random,82,79.452
+ConstrainedTest_s1,constrained-random,83,80.822
+ConstrainedTest_s1,constrained-random,84,80.822
+ConstrainedTest_s1,constrained-random,85,80.822
+ConstrainedTest_s1,constrained-random,86,80.822
+ConstrainedTest_s1,constrained-random,87,80.822
+ConstrainedTest_s1,constrained-random,88,82.192
+ConstrainedTest_s1,constrained-random,89,82.192
+ConstrainedTest_s1,constrained-random,90,83.562
+ConstrainedTest_s1,constrained-random,91,83.562
+ConstrainedTest_s1,constrained-random,92,83.562
+ConstrainedTest_s1,constrained-random,93,83.562
+ConstrainedTest_s1,constrained-random,94,83.562
+ConstrainedTest_s1,constrained-random,95,86.301
+ConstrainedTest_s1,constrained-random,96,89.041
+ConstrainedTest_s1,constrained-random,97,89.041
+ConstrainedTest_s1,constrained-random,98,89.041
+ConstrainedTest_s1,constrained-random,99,89.041
+ConstrainedTest_s1,constrained-random,100,89.041
+ConstrainedTest_s1,constrained-random,101,89.041
+ConstrainedTest_s1,constrained-random,102,89.041
+ConstrainedTest_s1,constrained-random,103,89.041
+ConstrainedTest_s1,constrained-random,104,89.041
+ConstrainedTest_s1,constrained-random,105,89.041
+ConstrainedTest_s1,constrained-random,106,89.041
+ConstrainedTest_s1,constrained-random,107,89.041
+ConstrainedTest_s1,constrained-random,108,89.041
+ConstrainedTest_s1,constrained-random,109,89.041
+ConstrainedTest_s1,constrained-random,110,89.041
+ConstrainedTest_s1,constrained-random,111,89.041
+ConstrainedTest_s1,constrained-random,112,89.041
+ConstrainedTest_s1,constrained-random,113,89.041
+ConstrainedTest_s1,constrained-random,114,90.411
+ConstrainedTest_s1,constrained-random,115,90.411
+ConstrainedTest_s1,constrained-random,116,90.411
+ConstrainedTest_s1,constrained-random,117,90.411
+ConstrainedTest_s1,constrained-random,118,90.411
+ConstrainedTest_s1,constrained-random,119,90.411
+ConstrainedTest_s1,constrained-random,120,90.411
+ConstrainedTest_s1,constrained-random,121,90.411
+ConstrainedTest_s1,constrained-random,122,90.411
+ConstrainedTest_s1,constrained-random,123,90.411
+ConstrainedTest_s1,constrained-random,124,90.411
+ConstrainedTest_s1,constrained-random,125,90.411
+ConstrainedTest_s1,constrained-random,126,90.411
+ConstrainedTest_s1,constrained-random,127,90.411
+ConstrainedTest_s1,constrained-random,128,91.781
+ConstrainedTest_s1,constrained-random,129,91.781
+ConstrainedTest_s1,constrained-random,130,91.781
+ConstrainedTest_s1,constrained-random,131,91.781
+ConstrainedTest_s1,constrained-random,132,91.781
+ConstrainedTest_s1,constrained-random,133,91.781
+ConstrainedTest_s1,constrained-random,134,91.781
+ConstrainedTest_s1,constrained-random,135,91.781
+ConstrainedTest_s1,constrained-random,136,91.781
+ConstrainedTest_s1,constrained-random,137,91.781
+ConstrainedTest_s1,constrained-random,138,91.781
+ConstrainedTest_s1,constrained-random,139,91.781
+ConstrainedTest_s1,constrained-random,140,91.781
+ConstrainedTest_s1,constrained-random,141,91.781
+ConstrainedTest_s1,constrained-random,142,91.781
+ConstrainedTest_s1,constrained-random,143,91.781
+ConstrainedTest_s1,constrained-random,144,91.781
+ConstrainedTest_s1,constrained-random,145,91.781
+ConstrainedTest_s1,constrained-random,146,91.781
+ConstrainedTest_s1,constrained-random,147,91.781
+ConstrainedTest_s1,constrained-random,148,91.781
+ConstrainedTest_s1,constrained-random,149,91.781
+ConstrainedTest_s1,constrained-random,150,91.781
+ConstrainedTest_s1,constrained-random,151,91.781
+ConstrainedTest_s1,constrained-random,152,91.781
+ConstrainedTest_s1,constrained-random,153,91.781
+ConstrainedTest_s1,constrained-random,154,91.781
+ConstrainedTest_s1,constrained-random,155,91.781
+ConstrainedTest_s1,constrained-random,156,91.781
+ConstrainedTest_s1,constrained-random,157,91.781
+ConstrainedTest_s1,constrained-random,158,91.781
+ConstrainedTest_s1,constrained-random,159,91.781
+ConstrainedTest_s1,constrained-random,160,91.781
+ConstrainedTest_s1,constrained-random,161,91.781
+ConstrainedTest_s1,constrained-random,162,91.781
+ConstrainedTest_s1,constrained-random,163,91.781
+ConstrainedTest_s1,constrained-random,164,93.151
+ConstrainedTest_s1,constrained-random,165,93.151
+ConstrainedTest_s1,constrained-random,166,93.151
+ConstrainedTest_s1,constrained-random,167,93.151
+ConstrainedTest_s1,constrained-random,168,93.151
+ConstrainedTest_s1,constrained-random,169,93.151
+ConstrainedTest_s1,constrained-random,170,93.151
+ConstrainedTest_s1,constrained-random,171,93.151
+ConstrainedTest_s1,constrained-random,172,93.151
+ConstrainedTest_s1,constrained-random,173,93.151
+ConstrainedTest_s1,constrained-random,174,93.151
+ConstrainedTest_s1,constrained-random,175,93.151
+ConstrainedTest_s1,constrained-random,176,93.151
+ConstrainedTest_s1,constrained-random,177,93.151
+ConstrainedTest_s1,constrained-random,178,93.151
+ConstrainedTest_s1,constrained-random,179,93.151
+ConstrainedTest_s1,constrained-random,180,93.151
+ConstrainedTest_s1,constrained-random,181,93.151
+ConstrainedTest_s1,constrained-random,182,93.151
+ConstrainedTest_s1,constrained-random,183,93.151
+ConstrainedTest_s1,constrained-random,184,93.151
+ConstrainedTest_s1,constrained-random,185,93.151
+ConstrainedTest_s1,constrained-random,186,93.151
+ConstrainedTest_s1,constrained-random,187,93.151
+ConstrainedTest_s1,constrained-random,188,93.151
+ConstrainedTest_s1,constrained-random,189,93.151
+ConstrainedTest_s1,constrained-random,190,93.151
+ConstrainedTest_s1,constrained-random,191,94.521
+ConstrainedTest_s1,constrained-random,192,94.521
+ConstrainedTest_s1,constrained-random,193,95.89
+ConstrainedTest_s1,constrained-random,194,95.89
+ConstrainedTest_s1,constrained-random,195,95.89
+ConstrainedTest_s1,constrained-random,196,95.89
+ConstrainedTest_s1,constrained-random,197,95.89
+ConstrainedTest_s1,constrained-random,198,95.89
+ConstrainedTest_s1,constrained-random,199,95.89
+ConstrainedTest_s1,constrained-random,200,95.89
+ConstrainedTest_s1,constrained-random,201,95.89
+ConstrainedTest_s1,constrained-random,202,95.89
+ConstrainedTest_s1,constrained-random,203,95.89
+ConstrainedTest_s1,constrained-random,204,95.89
+ConstrainedTest_s1,constrained-random,205,95.89
+ConstrainedTest_s1,constrained-random,206,95.89
+ConstrainedTest_s1,constrained-random,207,95.89
+ConstrainedTest_s1,constrained-random,208,95.89
+ConstrainedTest_s1,constrained-random,209,95.89
+ConstrainedTest_s1,constrained-random,210,95.89
+ConstrainedTest_s1,constrained-random,211,95.89
+ConstrainedTest_s1,constrained-random,212,95.89
+ConstrainedTest_s1,constrained-random,213,95.89
+ConstrainedTest_s1,constrained-random,214,95.89
+ConstrainedTest_s1,constrained-random,215,95.89
+ConstrainedTest_s1,constrained-random,216,95.89
+ConstrainedTest_s1,constrained-random,217,95.89
+ConstrainedTest_s1,constrained-random,218,95.89
+ConstrainedTest_s1,constrained-random,219,95.89
+ConstrainedTest_s1,constrained-random,220,95.89
+ConstrainedTest_s1,constrained-random,221,97.26
+ConstrainedTest_s1,constrained-random,222,97.26
+ConstrainedTest_s1,constrained-random,223,97.26
+ConstrainedTest_s1,constrained-random,224,97.26
+ConstrainedTest_s1,constrained-random,225,97.26
+ConstrainedTest_s1,constrained-random,226,97.26
+ConstrainedTest_s1,constrained-random,227,97.26
+ConstrainedTest_s1,constrained-random,228,97.26
+ConstrainedTest_s1,constrained-random,229,97.26
+ConstrainedTest_s1,constrained-random,230,97.26
+ConstrainedTest_s1,constrained-random,231,97.26
+ConstrainedTest_s1,constrained-random,232,97.26
+ConstrainedTest_s1,constrained-random,233,97.26
+ConstrainedTest_s1,constrained-random,234,97.26
+ConstrainedTest_s1,constrained-random,235,97.26
+ConstrainedTest_s1,constrained-random,236,97.26
+ConstrainedTest_s1,constrained-random,237,97.26
+ConstrainedTest_s1,constrained-random,238,97.26
+ConstrainedTest_s1,constrained-random,239,97.26
+ConstrainedTest_s1,constrained-random,240,97.26
+ConstrainedTest_s1,constrained-random,241,97.26
+ConstrainedTest_s1,constrained-random,242,97.26
+ConstrainedTest_s1,constrained-random,243,97.26
+ConstrainedTest_s1,constrained-random,244,97.26
+ConstrainedTest_s1,constrained-random,245,97.26
+ConstrainedTest_s1,constrained-random,246,97.26
+ConstrainedTest_s1,constrained-random,247,97.26
+ConstrainedTest_s1,constrained-random,248,97.26
+ConstrainedTest_s1,constrained-random,249,97.26
+ConstrainedTest_s1,constrained-random,250,97.26
+ConstrainedTest_s1,constrained-random,251,97.26
+ConstrainedTest_s1,constrained-random,252,97.26
+ConstrainedTest_s1,constrained-random,253,97.26
+ConstrainedTest_s1,constrained-random,254,97.26
+ConstrainedTest_s1,constrained-random,255,97.26
+ConstrainedTest_s1,constrained-random,256,97.26
+ConstrainedTest_s1,constrained-random,257,97.26
+ConstrainedTest_s1,constrained-random,258,97.26
+ConstrainedTest_s1,constrained-random,259,97.26
+ConstrainedTest_s1,constrained-random,260,97.26
+ConstrainedTest_s1,constrained-random,261,97.26
+ConstrainedTest_s1,constrained-random,262,97.26
+ConstrainedTest_s1,constrained-random,263,97.26
+ConstrainedTest_s1,constrained-random,264,97.26
+ConstrainedTest_s1,constrained-random,265,97.26
+ConstrainedTest_s1,constrained-random,266,97.26
+ConstrainedTest_s1,constrained-random,267,97.26
+ConstrainedTest_s1,constrained-random,268,97.26
+ConstrainedTest_s1,constrained-random,269,97.26
+ConstrainedTest_s1,constrained-random,270,97.26
+ConstrainedTest_s1,constrained-random,271,97.26
+ConstrainedTest_s1,constrained-random,272,97.26
+ConstrainedTest_s1,constrained-random,273,97.26
+ConstrainedTest_s1,constrained-random,274,97.26
+ConstrainedTest_s1,constrained-random,275,97.26
+ConstrainedTest_s1,constrained-random,276,97.26
+ConstrainedTest_s1,constrained-random,277,97.26
+ConstrainedTest_s1,constrained-random,278,97.26
+ConstrainedTest_s1,constrained-random,279,97.26
+ConstrainedTest_s1,constrained-random,280,97.26
+ConstrainedTest_s1,constrained-random,281,97.26
+ConstrainedTest_s1,constrained-random,282,97.26
+ConstrainedTest_s1,constrained-random,283,97.26
+ConstrainedTest_s1,constrained-random,284,97.26
+ConstrainedTest_s1,constrained-random,285,97.26
+ConstrainedTest_s1,constrained-random,286,97.26
+ConstrainedTest_s1,constrained-random,287,97.26
+ConstrainedTest_s1,constrained-random,288,97.26
+ConstrainedTest_s1,constrained-random,289,97.26
+ConstrainedTest_s1,constrained-random,290,97.26
+ConstrainedTest_s1,constrained-random,291,97.26
+ConstrainedTest_s1,constrained-random,292,97.26
+ConstrainedTest_s1,constrained-random,293,97.26
+ConstrainedTest_s1,constrained-random,294,97.26
+ConstrainedTest_s1,constrained-random,295,97.26
+ConstrainedTest_s1,constrained-random,296,97.26
+ConstrainedTest_s1,constrained-random,297,97.26
+ConstrainedTest_s1,constrained-random,298,97.26
+ConstrainedTest_s1,constrained-random,299,97.26
+ConstrainedTest_s1,constrained-random,300,97.26
+ConstrainedTest_s1,constrained-random,301,97.26
+ConstrainedTest_s1,constrained-random,302,97.26
+ConstrainedTest_s1,constrained-random,303,97.26
+ConstrainedTest_s1,constrained-random,304,97.26
+ConstrainedTest_s1,constrained-random,305,97.26
+ConstrainedTest_s1,constrained-random,306,97.26
+ConstrainedTest_s1,constrained-random,307,97.26
+ConstrainedTest_s1,constrained-random,308,97.26
+ConstrainedTest_s1,constrained-random,309,97.26
+ConstrainedTest_s1,constrained-random,310,97.26
+ConstrainedTest_s1,constrained-random,311,97.26
+ConstrainedTest_s1,constrained-random,312,97.26
+ConstrainedTest_s1,constrained-random,313,97.26
+ConstrainedTest_s1,constrained-random,314,97.26
+ConstrainedTest_s1,constrained-random,315,97.26
+ConstrainedTest_s1,constrained-random,316,97.26
+ConstrainedTest_s1,constrained-random,317,97.26
+ConstrainedTest_s1,constrained-random,318,97.26
+ConstrainedTest_s1,constrained-random,319,97.26
+ConstrainedTest_s1,constrained-random,320,97.26
+ConstrainedTest_s1,constrained-random,321,97.26
+ConstrainedTest_s1,constrained-random,322,97.26
+ConstrainedTest_s1,constrained-random,323,97.26
+ConstrainedTest_s1,constrained-random,324,97.26
+ConstrainedTest_s1,constrained-random,325,97.26
+ConstrainedTest_s1,constrained-random,326,97.26
+ConstrainedTest_s1,constrained-random,327,97.26
+ConstrainedTest_s1,constrained-random,328,97.26
+ConstrainedTest_s1,constrained-random,329,97.26
+ConstrainedTest_s1,constrained-random,330,97.26
+ConstrainedTest_s1,constrained-random,331,97.26
+ConstrainedTest_s1,constrained-random,332,97.26
+ConstrainedTest_s1,constrained-random,333,97.26
+ConstrainedTest_s1,constrained-random,334,97.26
+ConstrainedTest_s1,constrained-random,335,97.26
+ConstrainedTest_s1,constrained-random,336,97.26
+ConstrainedTest_s1,constrained-random,337,97.26
+ConstrainedTest_s1,constrained-random,338,97.26
+ConstrainedTest_s1,constrained-random,339,97.26
+ConstrainedTest_s1,constrained-random,340,97.26
+ConstrainedTest_s1,constrained-random,341,97.26
+ConstrainedTest_s1,constrained-random,342,97.26
+ConstrainedTest_s1,constrained-random,343,97.26
+ConstrainedTest_s1,constrained-random,344,97.26
+ConstrainedTest_s1,constrained-random,345,97.26
+ConstrainedTest_s1,constrained-random,346,97.26
+ConstrainedTest_s1,constrained-random,347,97.26
+ConstrainedTest_s1,constrained-random,348,97.26
+ConstrainedTest_s1,constrained-random,349,97.26
+ConstrainedTest_s1,constrained-random,350,97.26
+ConstrainedTest_s1,constrained-random,351,97.26
+ConstrainedTest_s1,constrained-random,352,97.26
+ConstrainedTest_s1,constrained-random,353,97.26
+ConstrainedTest_s1,constrained-random,354,97.26
+ConstrainedTest_s1,constrained-random,355,97.26
+ConstrainedTest_s1,constrained-random,356,97.26
+ConstrainedTest_s1,constrained-random,357,97.26
+ConstrainedTest_s1,constrained-random,358,97.26
+ConstrainedTest_s1,constrained-random,359,97.26
+ConstrainedTest_s1,constrained-random,360,97.26
+ConstrainedTest_s1,constrained-random,361,97.26
+ConstrainedTest_s1,constrained-random,362,97.26
+ConstrainedTest_s1,constrained-random,363,97.26
+ConstrainedTest_s1,constrained-random,364,97.26
+ConstrainedTest_s1,constrained-random,365,97.26
+ConstrainedTest_s1,constrained-random,366,97.26
+ConstrainedTest_s1,constrained-random,367,97.26
+ConstrainedTest_s1,constrained-random,368,97.26
+ConstrainedTest_s1,constrained-random,369,97.26
+ConstrainedTest_s1,constrained-random,370,97.26
+ConstrainedTest_s1,constrained-random,371,97.26
+ConstrainedTest_s1,constrained-random,372,97.26
+ConstrainedTest_s1,constrained-random,373,97.26
+ConstrainedTest_s1,constrained-random,374,98.63
+ConstrainedTest_s1,constrained-random,375,98.63
+ConstrainedTest_s1,constrained-random,376,98.63
+ConstrainedTest_s1,constrained-random,377,98.63
+ConstrainedTest_s1,constrained-random,378,98.63
+ConstrainedTest_s1,constrained-random,379,98.63
+ConstrainedTest_s1,constrained-random,380,98.63
+ConstrainedTest_s1,constrained-random,381,98.63
+ConstrainedTest_s1,constrained-random,382,98.63
+ConstrainedTest_s1,constrained-random,383,98.63
+ConstrainedTest_s1,constrained-random,384,98.63
+ConstrainedTest_s1,constrained-random,385,98.63
+ConstrainedTest_s1,constrained-random,386,98.63
+ConstrainedTest_s1,constrained-random,387,98.63
+ConstrainedTest_s1,constrained-random,388,98.63
+ConstrainedTest_s1,constrained-random,389,98.63
+ConstrainedTest_s1,constrained-random,390,98.63
+ConstrainedTest_s1,constrained-random,391,98.63
+ConstrainedTest_s1,constrained-random,392,98.63
+ConstrainedTest_s1,constrained-random,393,98.63
+ConstrainedTest_s1,constrained-random,394,98.63
+ConstrainedTest_s1,constrained-random,395,98.63
+ConstrainedTest_s1,constrained-random,396,98.63
+ConstrainedTest_s1,constrained-random,397,98.63
+ConstrainedTest_s1,constrained-random,398,98.63
+ConstrainedTest_s1,constrained-random,399,98.63
+ConstrainedTest_s1,constrained-random,400,98.63
+ConstrainedTest_s2,constrained-random,1,15.068
+ConstrainedTest_s2,constrained-random,2,28.767
+ConstrainedTest_s2,constrained-random,3,34.247
+ConstrainedTest_s2,constrained-random,4,38.356
+ConstrainedTest_s2,constrained-random,5,45.205
+ConstrainedTest_s2,constrained-random,6,47.945
+ConstrainedTest_s2,constrained-random,7,50.685
+ConstrainedTest_s2,constrained-random,8,50.685
+ConstrainedTest_s2,constrained-random,9,50.685
+ConstrainedTest_s2,constrained-random,10,52.055
+ConstrainedTest_s2,constrained-random,11,52.055
+ConstrainedTest_s2,constrained-random,12,54.795
+ConstrainedTest_s2,constrained-random,13,54.795
+ConstrainedTest_s2,constrained-random,14,56.164
+ConstrainedTest_s2,constrained-random,15,56.164
+ConstrainedTest_s2,constrained-random,16,56.164
+ConstrainedTest_s2,constrained-random,17,57.534
+ConstrainedTest_s2,constrained-random,18,57.534
+ConstrainedTest_s2,constrained-random,19,60.274
+ConstrainedTest_s2,constrained-random,20,60.274
+ConstrainedTest_s2,constrained-random,21,60.274
+ConstrainedTest_s2,constrained-random,22,60.274
+ConstrainedTest_s2,constrained-random,23,61.644
+ConstrainedTest_s2,constrained-random,24,63.014
+ConstrainedTest_s2,constrained-random,25,65.753
+ConstrainedTest_s2,constrained-random,26,67.123
+ConstrainedTest_s2,constrained-random,27,67.123
+ConstrainedTest_s2,constrained-random,28,67.123
+ConstrainedTest_s2,constrained-random,29,67.123
+ConstrainedTest_s2,constrained-random,30,68.493
+ConstrainedTest_s2,constrained-random,31,68.493
+ConstrainedTest_s2,constrained-random,32,68.493
+ConstrainedTest_s2,constrained-random,33,68.493
+ConstrainedTest_s2,constrained-random,34,69.863
+ConstrainedTest_s2,constrained-random,35,71.233
+ConstrainedTest_s2,constrained-random,36,71.233
+ConstrainedTest_s2,constrained-random,37,71.233
+ConstrainedTest_s2,constrained-random,38,71.233
+ConstrainedTest_s2,constrained-random,39,71.233
+ConstrainedTest_s2,constrained-random,40,71.233
+ConstrainedTest_s2,constrained-random,41,72.603
+ConstrainedTest_s2,constrained-random,42,72.603
+ConstrainedTest_s2,constrained-random,43,73.973
+ConstrainedTest_s2,constrained-random,44,73.973
+ConstrainedTest_s2,constrained-random,45,76.712
+ConstrainedTest_s2,constrained-random,46,76.712
+ConstrainedTest_s2,constrained-random,47,76.712
+ConstrainedTest_s2,constrained-random,48,76.712
+ConstrainedTest_s2,constrained-random,49,78.082
+ConstrainedTest_s2,constrained-random,50,78.082
+ConstrainedTest_s2,constrained-random,51,79.452
+ConstrainedTest_s2,constrained-random,52,80.822
+ConstrainedTest_s2,constrained-random,53,82.192
+ConstrainedTest_s2,constrained-random,54,82.192
+ConstrainedTest_s2,constrained-random,55,82.192
+ConstrainedTest_s2,constrained-random,56,82.192
+ConstrainedTest_s2,constrained-random,57,82.192
+ConstrainedTest_s2,constrained-random,58,82.192
+ConstrainedTest_s2,constrained-random,59,82.192
+ConstrainedTest_s2,constrained-random,60,83.562
+ConstrainedTest_s2,constrained-random,61,83.562
+ConstrainedTest_s2,constrained-random,62,83.562
+ConstrainedTest_s2,constrained-random,63,83.562
+ConstrainedTest_s2,constrained-random,64,83.562
+ConstrainedTest_s2,constrained-random,65,83.562
+ConstrainedTest_s2,constrained-random,66,83.562
+ConstrainedTest_s2,constrained-random,67,83.562
+ConstrainedTest_s2,constrained-random,68,83.562
+ConstrainedTest_s2,constrained-random,69,83.562
+ConstrainedTest_s2,constrained-random,70,83.562
+ConstrainedTest_s2,constrained-random,71,83.562
+ConstrainedTest_s2,constrained-random,72,83.562
+ConstrainedTest_s2,constrained-random,73,84.932
+ConstrainedTest_s2,constrained-random,74,84.932
+ConstrainedTest_s2,constrained-random,75,84.932
+ConstrainedTest_s2,constrained-random,76,84.932
+ConstrainedTest_s2,constrained-random,77,84.932
+ConstrainedTest_s2,constrained-random,78,84.932
+ConstrainedTest_s2,constrained-random,79,84.932
+ConstrainedTest_s2,constrained-random,80,84.932
+ConstrainedTest_s2,constrained-random,81,84.932
+ConstrainedTest_s2,constrained-random,82,84.932
+ConstrainedTest_s2,constrained-random,83,86.301
+ConstrainedTest_s2,constrained-random,84,86.301
+ConstrainedTest_s2,constrained-random,85,86.301
+ConstrainedTest_s2,constrained-random,86,86.301
+ConstrainedTest_s2,constrained-random,87,86.301
+ConstrainedTest_s2,constrained-random,88,86.301
+ConstrainedTest_s2,constrained-random,89,86.301
+ConstrainedTest_s2,constrained-random,90,87.671
+ConstrainedTest_s2,constrained-random,91,87.671
+ConstrainedTest_s2,constrained-random,92,87.671
+ConstrainedTest_s2,constrained-random,93,87.671
+ConstrainedTest_s2,constrained-random,94,87.671
+ConstrainedTest_s2,constrained-random,95,87.671
+ConstrainedTest_s2,constrained-random,96,87.671
+ConstrainedTest_s2,constrained-random,97,87.671
+ConstrainedTest_s2,constrained-random,98,87.671
+ConstrainedTest_s2,constrained-random,99,87.671
+ConstrainedTest_s2,constrained-random,100,87.671
+ConstrainedTest_s2,constrained-random,101,87.671
+ConstrainedTest_s2,constrained-random,102,87.671
+ConstrainedTest_s2,constrained-random,103,87.671
+ConstrainedTest_s2,constrained-random,104,89.041
+ConstrainedTest_s2,constrained-random,105,89.041
+ConstrainedTest_s2,constrained-random,106,89.041
+ConstrainedTest_s2,constrained-random,107,89.041
+ConstrainedTest_s2,constrained-random,108,89.041
+ConstrainedTest_s2,constrained-random,109,89.041
+ConstrainedTest_s2,constrained-random,110,89.041
+ConstrainedTest_s2,constrained-random,111,89.041
+ConstrainedTest_s2,constrained-random,112,89.041
+ConstrainedTest_s2,constrained-random,113,90.411
+ConstrainedTest_s2,constrained-random,114,90.411
+ConstrainedTest_s2,constrained-random,115,90.411
+ConstrainedTest_s2,constrained-random,116,90.411
+ConstrainedTest_s2,constrained-random,117,90.411
+ConstrainedTest_s2,constrained-random,118,90.411
+ConstrainedTest_s2,constrained-random,119,90.411
+ConstrainedTest_s2,constrained-random,120,90.411
+ConstrainedTest_s2,constrained-random,121,90.411
+ConstrainedTest_s2,constrained-random,122,90.411
+ConstrainedTest_s2,constrained-random,123,90.411
+ConstrainedTest_s2,constrained-random,124,90.411
+ConstrainedTest_s2,constrained-random,125,90.411
+ConstrainedTest_s2,constrained-random,126,90.411
+ConstrainedTest_s2,constrained-random,127,90.411
+ConstrainedTest_s2,constrained-random,128,90.411
+ConstrainedTest_s2,constrained-random,129,90.411
+ConstrainedTest_s2,constrained-random,130,90.411
+ConstrainedTest_s2,constrained-random,131,90.411
+ConstrainedTest_s2,constrained-random,132,90.411
+ConstrainedTest_s2,constrained-random,133,90.411
+ConstrainedTest_s2,constrained-random,134,90.411
+ConstrainedTest_s2,constrained-random,135,90.411
+ConstrainedTest_s2,constrained-random,136,90.411
+ConstrainedTest_s2,constrained-random,137,91.781
+ConstrainedTest_s2,constrained-random,138,91.781
+ConstrainedTest_s2,constrained-random,139,91.781
+ConstrainedTest_s2,constrained-random,140,91.781
+ConstrainedTest_s2,constrained-random,141,91.781
+ConstrainedTest_s2,constrained-random,142,91.781
+ConstrainedTest_s2,constrained-random,143,91.781
+ConstrainedTest_s2,constrained-random,144,91.781
+ConstrainedTest_s2,constrained-random,145,91.781
+ConstrainedTest_s2,constrained-random,146,91.781
+ConstrainedTest_s2,constrained-random,147,91.781
+ConstrainedTest_s2,constrained-random,148,91.781
+ConstrainedTest_s2,constrained-random,149,91.781
+ConstrainedTest_s2,constrained-random,150,91.781
+ConstrainedTest_s2,constrained-random,151,93.151
+ConstrainedTest_s2,constrained-random,152,93.151
+ConstrainedTest_s2,constrained-random,153,94.521
+ConstrainedTest_s2,constrained-random,154,94.521
+ConstrainedTest_s2,constrained-random,155,94.521
+ConstrainedTest_s2,constrained-random,156,94.521
+ConstrainedTest_s2,constrained-random,157,94.521
+ConstrainedTest_s2,constrained-random,158,94.521
+ConstrainedTest_s2,constrained-random,159,94.521
+ConstrainedTest_s2,constrained-random,160,95.89
+ConstrainedTest_s2,constrained-random,161,95.89
+ConstrainedTest_s2,constrained-random,162,95.89
+ConstrainedTest_s2,constrained-random,163,95.89
+ConstrainedTest_s2,constrained-random,164,95.89
+ConstrainedTest_s2,constrained-random,165,95.89
+ConstrainedTest_s2,constrained-random,166,95.89
+ConstrainedTest_s2,constrained-random,167,95.89
+ConstrainedTest_s2,constrained-random,168,95.89
+ConstrainedTest_s2,constrained-random,169,95.89
+ConstrainedTest_s2,constrained-random,170,95.89
+ConstrainedTest_s2,constrained-random,171,95.89
+ConstrainedTest_s2,constrained-random,172,95.89
+ConstrainedTest_s2,constrained-random,173,97.26
+ConstrainedTest_s2,constrained-random,174,97.26
+ConstrainedTest_s2,constrained-random,175,97.26
+ConstrainedTest_s2,constrained-random,176,97.26
+ConstrainedTest_s2,constrained-random,177,97.26
+ConstrainedTest_s2,constrained-random,178,97.26
+ConstrainedTest_s2,constrained-random,179,97.26
+ConstrainedTest_s2,constrained-random,180,97.26
+ConstrainedTest_s2,constrained-random,181,97.26
+ConstrainedTest_s2,constrained-random,182,97.26
+ConstrainedTest_s2,constrained-random,183,97.26
+ConstrainedTest_s2,constrained-random,184,97.26
+ConstrainedTest_s2,constrained-random,185,97.26
+ConstrainedTest_s2,constrained-random,186,97.26
+ConstrainedTest_s2,constrained-random,187,97.26
+ConstrainedTest_s2,constrained-random,188,97.26
+ConstrainedTest_s2,constrained-random,189,97.26
+ConstrainedTest_s2,constrained-random,190,97.26
+ConstrainedTest_s2,constrained-random,191,97.26
+ConstrainedTest_s2,constrained-random,192,97.26
+ConstrainedTest_s2,constrained-random,193,97.26
+ConstrainedTest_s2,constrained-random,194,97.26
+ConstrainedTest_s2,constrained-random,195,97.26
+ConstrainedTest_s2,constrained-random,196,97.26
+ConstrainedTest_s2,constrained-random,197,97.26
+ConstrainedTest_s2,constrained-random,198,97.26
+ConstrainedTest_s2,constrained-random,199,97.26
+ConstrainedTest_s2,constrained-random,200,97.26
+ConstrainedTest_s2,constrained-random,201,97.26
+ConstrainedTest_s2,constrained-random,202,97.26
+ConstrainedTest_s2,constrained-random,203,97.26
+ConstrainedTest_s2,constrained-random,204,97.26
+ConstrainedTest_s2,constrained-random,205,97.26
+ConstrainedTest_s2,constrained-random,206,97.26
+ConstrainedTest_s2,constrained-random,207,97.26
+ConstrainedTest_s2,constrained-random,208,97.26
+ConstrainedTest_s2,constrained-random,209,97.26
+ConstrainedTest_s2,constrained-random,210,97.26
+ConstrainedTest_s2,constrained-random,211,97.26
+ConstrainedTest_s2,constrained-random,212,97.26
+ConstrainedTest_s2,constrained-random,213,97.26
+ConstrainedTest_s2,constrained-random,214,97.26
+ConstrainedTest_s2,constrained-random,215,97.26
+ConstrainedTest_s2,constrained-random,216,97.26
+ConstrainedTest_s2,constrained-random,217,97.26
+ConstrainedTest_s2,constrained-random,218,97.26
+ConstrainedTest_s2,constrained-random,219,97.26
+ConstrainedTest_s2,constrained-random,220,97.26
+ConstrainedTest_s2,constrained-random,221,97.26
+ConstrainedTest_s2,constrained-random,222,97.26
+ConstrainedTest_s2,constrained-random,223,97.26
+ConstrainedTest_s2,constrained-random,224,97.26
+ConstrainedTest_s2,constrained-random,225,97.26
+ConstrainedTest_s2,constrained-random,226,97.26
+ConstrainedTest_s2,constrained-random,227,97.26
+ConstrainedTest_s2,constrained-random,228,97.26
+ConstrainedTest_s2,constrained-random,229,97.26
+ConstrainedTest_s2,constrained-random,230,97.26
+ConstrainedTest_s2,constrained-random,231,97.26
+ConstrainedTest_s2,constrained-random,232,97.26
+ConstrainedTest_s2,constrained-random,233,97.26
+ConstrainedTest_s2,constrained-random,234,97.26
+ConstrainedTest_s2,constrained-random,235,97.26
+ConstrainedTest_s2,constrained-random,236,97.26
+ConstrainedTest_s2,constrained-random,237,97.26
+ConstrainedTest_s2,constrained-random,238,97.26
+ConstrainedTest_s2,constrained-random,239,97.26
+ConstrainedTest_s2,constrained-random,240,97.26
+ConstrainedTest_s2,constrained-random,241,97.26
+ConstrainedTest_s2,constrained-random,242,97.26
+ConstrainedTest_s2,constrained-random,243,97.26
+ConstrainedTest_s2,constrained-random,244,97.26
+ConstrainedTest_s2,constrained-random,245,97.26
+ConstrainedTest_s2,constrained-random,246,97.26
+ConstrainedTest_s2,constrained-random,247,97.26
+ConstrainedTest_s2,constrained-random,248,97.26
+ConstrainedTest_s2,constrained-random,249,97.26
+ConstrainedTest_s2,constrained-random,250,97.26
+ConstrainedTest_s2,constrained-random,251,97.26
+ConstrainedTest_s2,constrained-random,252,97.26
+ConstrainedTest_s2,constrained-random,253,97.26
+ConstrainedTest_s2,constrained-random,254,97.26
+ConstrainedTest_s2,constrained-random,255,97.26
+ConstrainedTest_s2,constrained-random,256,97.26
+ConstrainedTest_s2,constrained-random,257,97.26
+ConstrainedTest_s2,constrained-random,258,97.26
+ConstrainedTest_s2,constrained-random,259,97.26
+ConstrainedTest_s2,constrained-random,260,97.26
+ConstrainedTest_s2,constrained-random,261,97.26
+ConstrainedTest_s2,constrained-random,262,97.26
+ConstrainedTest_s2,constrained-random,263,97.26
+ConstrainedTest_s2,constrained-random,264,97.26
+ConstrainedTest_s2,constrained-random,265,97.26
+ConstrainedTest_s2,constrained-random,266,97.26
+ConstrainedTest_s2,constrained-random,267,97.26
+ConstrainedTest_s2,constrained-random,268,97.26
+ConstrainedTest_s2,constrained-random,269,97.26
+ConstrainedTest_s2,constrained-random,270,97.26
+ConstrainedTest_s2,constrained-random,271,97.26
+ConstrainedTest_s2,constrained-random,272,97.26
+ConstrainedTest_s2,constrained-random,273,97.26
+ConstrainedTest_s2,constrained-random,274,97.26
+ConstrainedTest_s2,constrained-random,275,97.26
+ConstrainedTest_s2,constrained-random,276,97.26
+ConstrainedTest_s2,constrained-random,277,97.26
+ConstrainedTest_s2,constrained-random,278,97.26
+ConstrainedTest_s2,constrained-random,279,97.26
+ConstrainedTest_s2,constrained-random,280,97.26
+ConstrainedTest_s2,constrained-random,281,97.26
+ConstrainedTest_s2,constrained-random,282,97.26
+ConstrainedTest_s2,constrained-random,283,97.26
+ConstrainedTest_s2,constrained-random,284,97.26
+ConstrainedTest_s2,constrained-random,285,97.26
+ConstrainedTest_s2,constrained-random,286,97.26
+ConstrainedTest_s2,constrained-random,287,97.26
+ConstrainedTest_s2,constrained-random,288,97.26
+ConstrainedTest_s2,constrained-random,289,97.26
+ConstrainedTest_s2,constrained-random,290,97.26
+ConstrainedTest_s2,constrained-random,291,97.26
+ConstrainedTest_s2,constrained-random,292,97.26
+ConstrainedTest_s2,constrained-random,293,97.26
+ConstrainedTest_s2,constrained-random,294,97.26
+ConstrainedTest_s2,constrained-random,295,97.26
+ConstrainedTest_s2,constrained-random,296,97.26
+ConstrainedTest_s2,constrained-random,297,97.26
+ConstrainedTest_s2,constrained-random,298,97.26
+ConstrainedTest_s2,constrained-random,299,97.26
+ConstrainedTest_s2,constrained-random,300,97.26
+ConstrainedTest_s2,constrained-random,301,97.26
+ConstrainedTest_s2,constrained-random,302,97.26
+ConstrainedTest_s2,constrained-random,303,97.26
+ConstrainedTest_s2,constrained-random,304,97.26
+ConstrainedTest_s2,constrained-random,305,97.26
+ConstrainedTest_s2,constrained-random,306,97.26
+ConstrainedTest_s2,constrained-random,307,97.26
+ConstrainedTest_s2,constrained-random,308,97.26
+ConstrainedTest_s2,constrained-random,309,97.26
+ConstrainedTest_s2,constrained-random,310,97.26
+ConstrainedTest_s2,constrained-random,311,97.26
+ConstrainedTest_s2,constrained-random,312,97.26
+ConstrainedTest_s2,constrained-random,313,97.26
+ConstrainedTest_s2,constrained-random,314,97.26
+ConstrainedTest_s2,constrained-random,315,97.26
+ConstrainedTest_s2,constrained-random,316,97.26
+ConstrainedTest_s2,constrained-random,317,97.26
+ConstrainedTest_s2,constrained-random,318,97.26
+ConstrainedTest_s2,constrained-random,319,97.26
+ConstrainedTest_s2,constrained-random,320,97.26
+ConstrainedTest_s2,constrained-random,321,97.26
+ConstrainedTest_s2,constrained-random,322,97.26
+ConstrainedTest_s2,constrained-random,323,97.26
+ConstrainedTest_s2,constrained-random,324,97.26
+ConstrainedTest_s2,constrained-random,325,97.26
+ConstrainedTest_s2,constrained-random,326,97.26
+ConstrainedTest_s2,constrained-random,327,97.26
+ConstrainedTest_s2,constrained-random,328,97.26
+ConstrainedTest_s2,constrained-random,329,97.26
+ConstrainedTest_s2,constrained-random,330,97.26
+ConstrainedTest_s2,constrained-random,331,97.26
+ConstrainedTest_s2,constrained-random,332,97.26
+ConstrainedTest_s2,constrained-random,333,97.26
+ConstrainedTest_s2,constrained-random,334,97.26
+ConstrainedTest_s2,constrained-random,335,97.26
+ConstrainedTest_s2,constrained-random,336,97.26
+ConstrainedTest_s2,constrained-random,337,97.26
+ConstrainedTest_s2,constrained-random,338,97.26
+ConstrainedTest_s2,constrained-random,339,97.26
+ConstrainedTest_s2,constrained-random,340,97.26
+ConstrainedTest_s2,constrained-random,341,97.26
+ConstrainedTest_s2,constrained-random,342,97.26
+ConstrainedTest_s2,constrained-random,343,97.26
+ConstrainedTest_s2,constrained-random,344,97.26
+ConstrainedTest_s2,constrained-random,345,97.26
+ConstrainedTest_s2,constrained-random,346,97.26
+ConstrainedTest_s2,constrained-random,347,97.26
+ConstrainedTest_s2,constrained-random,348,97.26
+ConstrainedTest_s2,constrained-random,349,97.26
+ConstrainedTest_s2,constrained-random,350,97.26
+ConstrainedTest_s2,constrained-random,351,97.26
+ConstrainedTest_s2,constrained-random,352,97.26
+ConstrainedTest_s2,constrained-random,353,97.26
+ConstrainedTest_s2,constrained-random,354,97.26
+ConstrainedTest_s2,constrained-random,355,97.26
+ConstrainedTest_s2,constrained-random,356,97.26
+ConstrainedTest_s2,constrained-random,357,97.26
+ConstrainedTest_s2,constrained-random,358,97.26
+ConstrainedTest_s2,constrained-random,359,97.26
+ConstrainedTest_s2,constrained-random,360,97.26
+ConstrainedTest_s2,constrained-random,361,97.26
+ConstrainedTest_s2,constrained-random,362,97.26
+ConstrainedTest_s2,constrained-random,363,97.26
+ConstrainedTest_s2,constrained-random,364,97.26
+ConstrainedTest_s2,constrained-random,365,97.26
+ConstrainedTest_s2,constrained-random,366,97.26
+ConstrainedTest_s2,constrained-random,367,97.26
+ConstrainedTest_s2,constrained-random,368,97.26
+ConstrainedTest_s2,constrained-random,369,97.26
+ConstrainedTest_s2,constrained-random,370,97.26
+ConstrainedTest_s2,constrained-random,371,97.26
+ConstrainedTest_s2,constrained-random,372,97.26
+ConstrainedTest_s2,constrained-random,373,97.26
+ConstrainedTest_s2,constrained-random,374,97.26
+ConstrainedTest_s2,constrained-random,375,97.26
+ConstrainedTest_s2,constrained-random,376,97.26
+ConstrainedTest_s2,constrained-random,377,97.26
+ConstrainedTest_s2,constrained-random,378,97.26
+ConstrainedTest_s2,constrained-random,379,97.26
+ConstrainedTest_s2,constrained-random,380,97.26
+ConstrainedTest_s2,constrained-random,381,97.26
+ConstrainedTest_s2,constrained-random,382,97.26
+ConstrainedTest_s2,constrained-random,383,97.26
+ConstrainedTest_s2,constrained-random,384,97.26
+ConstrainedTest_s2,constrained-random,385,97.26
+ConstrainedTest_s2,constrained-random,386,97.26
+ConstrainedTest_s2,constrained-random,387,97.26
+ConstrainedTest_s2,constrained-random,388,97.26
+ConstrainedTest_s2,constrained-random,389,97.26
+ConstrainedTest_s2,constrained-random,390,97.26
+ConstrainedTest_s2,constrained-random,391,97.26
+ConstrainedTest_s2,constrained-random,392,97.26
+ConstrainedTest_s2,constrained-random,393,97.26
+ConstrainedTest_s2,constrained-random,394,97.26
+ConstrainedTest_s2,constrained-random,395,97.26
+ConstrainedTest_s2,constrained-random,396,97.26
+ConstrainedTest_s2,constrained-random,397,97.26
+ConstrainedTest_s2,constrained-random,398,97.26
+ConstrainedTest_s2,constrained-random,399,97.26
+ConstrainedTest_s2,constrained-random,400,97.26
+DirectedTest_s1,directed,1,32.877
+DirectedTest_s1,directed,2,39.726
+DirectedTest_s1,directed,3,45.205
+DirectedTest_s1,directed,4,45.205
+DirectedTest_s1,directed,5,47.945
+DirectedTest_s1,directed,6,47.945
+DirectedTest_s1,directed,7,47.945
+DirectedTest_s1,directed,8,50.685
+DirectedTest_s1,directed,9,56.164
+DirectedTest_s1,directed,10,56.164
+DirectedTest_s1,directed,11,56.164
+DirectedTest_s1,directed,12,56.164
+DirectedTest_s1,directed,13,56.164
+DirectedTest_s1,directed,14,56.164
+DirectedTest_s1,directed,15,57.534
+DirectedTest_s1,directed,16,57.534
+DirectedTest_s1,directed,17,57.534
+DirectedTest_s1,directed,18,58.904
+DirectedTest_s1,directed,19,60.274
+DirectedTest_s1,directed,20,63.014
+DirectedTest_s1,directed,21,64.384
+DirectedTest_s1,directed,22,65.753
+DirectedTest_s1,directed,23,67.123
+DirectedTest_s1,directed,24,68.493
+DirectedTest_s1,directed,25,69.863
+DirectedTest_s1,directed,26,69.863
+DirectedTest_s1,directed,27,71.233
+DirectedTest_s1,directed,28,71.233
+DirectedTest_s1,directed,29,72.603
+DirectedTest_s1,directed,30,72.603
+DirectedTest_s1,directed,31,72.603
+DirectedTest_s1,directed,32,72.603
+DirectedTest_s1,directed,33,73.973
+DirectedTest_s1,directed,34,73.973
+DirectedTest_s1,directed,35,73.973
+DirectedTest_s1,directed,36,73.973
+DirectedTest_s1,directed,37,73.973
+DirectedTest_s1,directed,38,73.973
+DirectedTest_s1,directed,39,73.973
+DirectedTest_s1,directed,40,76.712
+DirectedTest_s1,directed,41,79.452
+DirectedTest_s1,directed,42,82.192
+DirectedTest_s1,directed,43,82.192
+DirectedTest_s1,directed,44,82.192
+DirectedTest_s1,directed,45,82.192
+DirectedTest_s1,directed,46,83.562
+DirectedTest_s1,directed,47,84.932
+DirectedTest_s1,directed,48,86.301
+DirectedTest_s1,directed,49,87.671
+DirectedTest_s1,directed,50,87.671
+DirectedTest_s1,directed,51,87.671
+DirectedTest_s1,directed,52,87.671
+DirectedTest_s1,directed,53,87.671
+DirectedTest_s1,directed,54,89.041
+DirectedTest_s1,directed,55,90.411
+DirectedTest_s1,directed,56,91.781
+DirectedTest_s1,directed,57,91.781
+DirectedTest_s1,directed,58,91.781
+DirectedTest_s1,directed,59,91.781
+DirectedTest_s1,directed,60,91.781
+DirectedTest_s1,directed,61,91.781
+DirectedTest_s1,directed,62,94.521
+DirectedTest_s1,directed,63,94.521
+DirectedTest_s1,directed,64,94.521
+DirectedTest_s1,directed,65,94.521
+DirectedTest_s1,directed,66,94.521
+DirectedTest_s1,directed,67,94.521
+DirectedTest_s1,directed,68,94.521
+DirectedTest_s1,directed,69,94.521
+DirectedTest_s1,directed,70,94.521
+DirectedTest_s1,directed,71,94.521
+DirectedTest_s1,directed,72,94.521
+DirectedTest_s1,directed,73,94.521
+DirectedTest_s1,directed,74,94.521
+DirectedTest_s1,directed,75,94.521
+DirectedTest_s1,directed,76,95.89
+DirectedTest_s1,directed,77,95.89
+DirectedTest_s1,directed,78,97.26
+DirectedTest_s1,directed,79,97.26
+DirectedTest_s1,directed,80,98.63
+DirectedTest_s1,directed,81,98.63
+DirectedTest_s1,directed,82,98.63
+DirectedTest_s1,directed,83,98.63
+DirectedTest_s1,directed,84,98.63
+DirectedTest_s1,directed,85,100.0
+DirectedTest_s1,directed,86,100.0
+DirectedTest_s1,directed,87,100.0
+DirectedTest_s1,directed,88,100.0
+DirectedTest_s1,directed,89,100.0
+DirectedTest_s1,directed,90,100.0
+DirectedTest_s1,directed,91,100.0
+DirectedTest_s1,directed,92,100.0
+DirectedTest_s1,directed,93,100.0
+DirectedTest_s1,directed,94,100.0
+DirectedTest_s1,directed,95,100.0
+DirectedTest_s1,directed,96,100.0
+DirectedTest_s1,directed,97,100.0
+DirectedTest_s1,directed,98,100.0
+DirectedTest_s1,directed,99,100.0
+DirectedTest_s1,directed,100,100.0
+DirectedTest_s1,directed,101,100.0
+DirectedTest_s1,directed,102,100.0
+DirectedTest_s1,directed,103,100.0
+DirectedTest_s1,directed,104,100.0
+DirectedTest_s1,directed,105,100.0
+DirectedTest_s1,directed,106,100.0
+DirectedTest_s1,directed,107,100.0
+DirectedTest_s1,directed,108,100.0
+DirectedTest_s1,directed,109,100.0
+DirectedTest_s1,directed,110,100.0
+DirectedTest_s1,directed,111,100.0
+DirectedTest_s1,directed,112,100.0
+DirectedTest_s1,directed,113,100.0
+DirectedTest_s1,directed,114,100.0
+DirectedTest_s1,directed,115,100.0
+DirectedTest_s1,directed,116,100.0
+DirectedTest_s1,directed,117,100.0
+DirectedTest_s1,directed,118,100.0
+DirectedTest_s1,directed,119,100.0
+DirectedTest_s1,directed,120,100.0
+DirectedTest_s1,directed,121,100.0
+DirectedTest_s1,directed,122,100.0
+DirectedTest_s1,directed,123,100.0
+DirectedTest_s1,directed,124,100.0
+DirectedTest_s1,directed,125,100.0
+DirectedTest_s1,directed,126,100.0
+DirectedTest_s1,directed,127,100.0
+DirectedTest_s1,directed,128,100.0
+DirectedTest_s1,directed,129,100.0
+DirectedTest_s1,directed,130,100.0
+DirectedTest_s1,directed,131,100.0
+DirectedTest_s1,directed,132,100.0
+DirectedTest_s1,directed,133,100.0
+DirectedTest_s1,directed,134,100.0
+DirectedTest_s1,directed,135,100.0
+DirectedTest_s1,directed,136,100.0
+DirectedTest_s1,directed,137,100.0
+DirectedTest_s1,directed,138,100.0
+DirectedTest_s1,directed,139,100.0
+DirectedTest_s1,directed,140,100.0
+DirectedTest_s1,directed,141,100.0
+DirectedTest_s1,directed,142,100.0
+DirectedTest_s1,directed,143,100.0
+DirectedTest_s1,directed,144,100.0
+DirectedTest_s1,directed,145,100.0
+DirectedTest_s1,directed,146,100.0
+DirectedTest_s1,directed,147,100.0
+DirectedTest_s1,directed,148,100.0
+DirectedTest_s1,directed,149,100.0
+DirectedTest_s1,directed,150,100.0
+DirectedTest_s1,directed,151,100.0
+DirectedTest_s1,directed,152,100.0
+DirectedTest_s1,directed,153,100.0
+DirectedTest_s1,directed,154,100.0
+DirectedTest_s1,directed,155,100.0
+DirectedTest_s1,directed,156,100.0
+DirectedTest_s1,directed,157,100.0
+DirectedTest_s1,directed,158,100.0
+DirectedTest_s1,directed,159,100.0
+DirectedTest_s1,directed,160,100.0
+DirectedTest_s1,directed,161,100.0
+DirectedTest_s1,directed,162,100.0
+DirectedTest_s1,directed,163,100.0
+DirectedTest_s1,directed,164,100.0
+DirectedTest_s1,directed,165,100.0
+DirectedTest_s1,directed,166,100.0
+DirectedTest_s1,directed,167,100.0
+DirectedTest_s1,directed,168,100.0
+DirectedTest_s1,directed,169,100.0
+DirectedTest_s1,directed,170,100.0
+DirectedTest_s1,directed,171,100.0
+DirectedTest_s1,directed,172,100.0
+DirectedTest_s1,directed,173,100.0
+DirectedTest_s1,directed,174,100.0
+DirectedTest_s1,directed,175,100.0
+DirectedTest_s1,directed,176,100.0
+DirectedTest_s1,directed,177,100.0
+DirectedTest_s1,directed,178,100.0
+DirectedTest_s1,directed,179,100.0
+DirectedTest_s1,directed,180,100.0
+DirectedTest_s1,directed,181,100.0
+DirectedTest_s1,directed,182,100.0
+DirectedTest_s1,directed,183,100.0
+DirectedTest_s1,directed,184,100.0
+DirectedTest_s1,directed,185,100.0
+DirectedTest_s1,directed,186,100.0
+DirectedTest_s1,directed,187,100.0
+DirectedTest_s1,directed,188,100.0
+DirectedTest_s1,directed,189,100.0
+DirectedTest_s1,directed,190,100.0
+DirectedTest_s1,directed,191,100.0
+DirectedTest_s1,directed,192,100.0
+DirectedTest_s1,directed,193,100.0
+DirectedTest_s1,directed,194,100.0
+DirectedTest_s1,directed,195,100.0
+DirectedTest_s1,directed,196,100.0
+DirectedTest_s1,directed,197,100.0
+DirectedTest_s1,directed,198,100.0
+DirectedTest_s1,directed,199,100.0
+DirectedTest_s1,directed,200,100.0
+DirectedTest_s1,directed,201,100.0
+DirectedTest_s1,directed,202,100.0
+DirectedTest_s1,directed,203,100.0
+DirectedTest_s1,directed,204,100.0
+DirectedTest_s1,directed,205,100.0
+DirectedTest_s1,directed,206,100.0
+DirectedTest_s1,directed,207,100.0
+DirectedTest_s1,directed,208,100.0
+DirectedTest_s1,directed,209,100.0
+DirectedTest_s1,directed,210,100.0
+DirectedTest_s1,directed,211,100.0
+DirectedTest_s1,directed,212,100.0
+DirectedTest_s1,directed,213,100.0
+DirectedTest_s1,directed,214,100.0
+DirectedTest_s1,directed,215,100.0
+DirectedTest_s1,directed,216,100.0
+DirectedTest_s1,directed,217,100.0
+DirectedTest_s1,directed,218,100.0
+DirectedTest_s1,directed,219,100.0
+DirectedTest_s1,directed,220,100.0
+DirectedTest_s1,directed,221,100.0
+DirectedTest_s1,directed,222,100.0
+DirectedTest_s1,directed,223,100.0
+DirectedTest_s1,directed,224,100.0
+DirectedTest_s1,directed,225,100.0
+DirectedTest_s1,directed,226,100.0
+DirectedTest_s1,directed,227,100.0
+DirectedTest_s1,directed,228,100.0
+DirectedTest_s1,directed,229,100.0
+DirectedTest_s1,directed,230,100.0
+DirectedTest_s1,directed,231,100.0
+DirectedTest_s1,directed,232,100.0
+DirectedTest_s1,directed,233,100.0
+DirectedTest_s1,directed,234,100.0
+DirectedTest_s1,directed,235,100.0
+DirectedTest_s1,directed,236,100.0
+DirectedTest_s1,directed,237,100.0
+DirectedTest_s1,directed,238,100.0
+DirectedTest_s1,directed,239,100.0
+DirectedTest_s1,directed,240,100.0
+DirectedTest_s1,directed,241,100.0
+DirectedTest_s1,directed,242,100.0
+DirectedTest_s1,directed,243,100.0
+DirectedTest_s1,directed,244,100.0
+DirectedTest_s1,directed,245,100.0
+DirectedTest_s1,directed,246,100.0
+DirectedTest_s1,directed,247,100.0
+DirectedTest_s1,directed,248,100.0
+DirectedTest_s1,directed,249,100.0
+DirectedTest_s1,directed,250,100.0
+DirectedTest_s1,directed,251,100.0
+DirectedTest_s1,directed,252,100.0
+DirectedTest_s1,directed,253,100.0
+DirectedTest_s1,directed,254,100.0
+DirectedTest_s1,directed,255,100.0
+DirectedTest_s1,directed,256,100.0
+DirectedTest_s1,directed,257,100.0
+DirectedTest_s1,directed,258,100.0
+DirectedTest_s1,directed,259,100.0
+DirectedTest_s1,directed,260,100.0
+DirectedTest_s1,directed,261,100.0
+DirectedTest_s1,directed,262,100.0
+DirectedTest_s1,directed,263,100.0
+DirectedTest_s1,directed,264,100.0
+DirectedTest_s1,directed,265,100.0
+DirectedTest_s1,directed,266,100.0
+DirectedTest_s1,directed,267,100.0
+DirectedTest_s1,directed,268,100.0
+DirectedTest_s1,directed,269,100.0
+DirectedTest_s1,directed,270,100.0
+DirectedTest_s1,directed,271,100.0
+DirectedTest_s1,directed,272,100.0
+DirectedTest_s1,directed,273,100.0
+DirectedTest_s1,directed,274,100.0
+DirectedTest_s1,directed,275,100.0
+DirectedTest_s1,directed,276,100.0
+DirectedTest_s1,directed,277,100.0
+DirectedTest_s1,directed,278,100.0
+DirectedTest_s1,directed,279,100.0
+DirectedTest_s1,directed,280,100.0
+DirectedTest_s1,directed,281,100.0
+DirectedTest_s1,directed,282,100.0
+DirectedTest_s1,directed,283,100.0
+DirectedTest_s1,directed,284,100.0
+DirectedTest_s1,directed,285,100.0
+DirectedTest_s1,directed,286,100.0
+DirectedTest_s1,directed,287,100.0
+DirectedTest_s1,directed,288,100.0
+DirectedTest_s1,directed,289,100.0
+DirectedTest_s1,directed,290,100.0
+DirectedTest_s1,directed,291,100.0
+DirectedTest_s1,directed,292,100.0
+DirectedTest_s1,directed,293,100.0
+DirectedTest_s1,directed,294,100.0
+DirectedTest_s1,directed,295,100.0
+DirectedTest_s1,directed,296,100.0
+DirectedTest_s1,directed,297,100.0
+DirectedTest_s1,directed,298,100.0
+DirectedTest_s1,directed,299,100.0
+DirectedTest_s1,directed,300,100.0
+DirectedTest_s1,directed,301,100.0
+DirectedTest_s1,directed,302,100.0
+DirectedTest_s1,directed,303,100.0
+DirectedTest_s1,directed,304,100.0
+DirectedTest_s1,directed,305,100.0
+DirectedTest_s1,directed,306,100.0
+DirectedTest_s1,directed,307,100.0
+DirectedTest_s1,directed,308,100.0
+DirectedTest_s1,directed,309,100.0
+DirectedTest_s1,directed,310,100.0
+DirectedTest_s1,directed,311,100.0
+DirectedTest_s1,directed,312,100.0
+DirectedTest_s1,directed,313,100.0
+DirectedTest_s1,directed,314,100.0
+DirectedTest_s1,directed,315,100.0
+DirectedTest_s1,directed,316,100.0
+DirectedTest_s1,directed,317,100.0
+DirectedTest_s1,directed,318,100.0
+DirectedTest_s1,directed,319,100.0
+DirectedTest_s1,directed,320,100.0
+DirectedTest_s1,directed,321,100.0
+DirectedTest_s1,directed,322,100.0
+DirectedTest_s1,directed,323,100.0
+DirectedTest_s1,directed,324,100.0
+DirectedTest_s1,directed,325,100.0
+DirectedTest_s1,directed,326,100.0
+DirectedTest_s1,directed,327,100.0
+DirectedTest_s1,directed,328,100.0
+DirectedTest_s1,directed,329,100.0
+DirectedTest_s1,directed,330,100.0
+DirectedTest_s1,directed,331,100.0
+DirectedTest_s1,directed,332,100.0
+DirectedTest_s1,directed,333,100.0
+DirectedTest_s1,directed,334,100.0
+DirectedTest_s1,directed,335,100.0
+DirectedTest_s1,directed,336,100.0
+DirectedTest_s1,directed,337,100.0
+DirectedTest_s1,directed,338,100.0
+DirectedTest_s1,directed,339,100.0
+DirectedTest_s1,directed,340,100.0
+DirectedTest_s1,directed,341,100.0
+DirectedTest_s1,directed,342,100.0
+DirectedTest_s1,directed,343,100.0
+DirectedTest_s1,directed,344,100.0
+DirectedTest_s1,directed,345,100.0
+DirectedTest_s1,directed,346,100.0
+DirectedTest_s1,directed,347,100.0
+DirectedTest_s1,directed,348,100.0
+DirectedTest_s1,directed,349,100.0
+DirectedTest_s1,directed,350,100.0
+DirectedTest_s1,directed,351,100.0
+DirectedTest_s1,directed,352,100.0
+DirectedTest_s1,directed,353,100.0
+DirectedTest_s1,directed,354,100.0
+DirectedTest_s1,directed,355,100.0
+DirectedTest_s1,directed,356,100.0
+DirectedTest_s1,directed,357,100.0
+DirectedTest_s1,directed,358,100.0
+DirectedTest_s1,directed,359,100.0
+DirectedTest_s1,directed,360,100.0
+DirectedTest_s1,directed,361,100.0
+DirectedTest_s1,directed,362,100.0
+DirectedTest_s1,directed,363,100.0
+DirectedTest_s1,directed,364,100.0
+DirectedTest_s1,directed,365,100.0
+DirectedTest_s1,directed,366,100.0
+DirectedTest_s1,directed,367,100.0
+DirectedTest_s1,directed,368,100.0
+DirectedTest_s1,directed,369,100.0
+DirectedTest_s1,directed,370,100.0
+DirectedTest_s1,directed,371,100.0
+DirectedTest_s1,directed,372,100.0
+DirectedTest_s1,directed,373,100.0
+DirectedTest_s1,directed,374,100.0
+DirectedTest_s1,directed,375,100.0
+DirectedTest_s1,directed,376,100.0
+DirectedTest_s1,directed,377,100.0
+DirectedTest_s1,directed,378,100.0
+DirectedTest_s1,directed,379,100.0
+DirectedTest_s1,directed,380,100.0
+DirectedTest_s1,directed,381,100.0
+DirectedTest_s1,directed,382,100.0
+DirectedTest_s1,directed,383,100.0
+DirectedTest_s1,directed,384,100.0
+DirectedTest_s1,directed,385,100.0
+DirectedTest_s1,directed,386,100.0
+DirectedTest_s1,directed,387,100.0
+DirectedTest_s1,directed,388,100.0
+DirectedTest_s2,directed,1,32.877
+DirectedTest_s2,directed,2,38.356
+DirectedTest_s2,directed,3,43.836
+DirectedTest_s2,directed,4,43.836
+DirectedTest_s2,directed,5,47.945
+DirectedTest_s2,directed,6,49.315
+DirectedTest_s2,directed,7,49.315
+DirectedTest_s2,directed,8,52.055
+DirectedTest_s2,directed,9,56.164
+DirectedTest_s2,directed,10,56.164
+DirectedTest_s2,directed,11,56.164
+DirectedTest_s2,directed,12,56.164
+DirectedTest_s2,directed,13,56.164
+DirectedTest_s2,directed,14,56.164
+DirectedTest_s2,directed,15,57.534
+DirectedTest_s2,directed,16,57.534
+DirectedTest_s2,directed,17,57.534
+DirectedTest_s2,directed,18,58.904
+DirectedTest_s2,directed,19,60.274
+DirectedTest_s2,directed,20,63.014
+DirectedTest_s2,directed,21,64.384
+DirectedTest_s2,directed,22,65.753
+DirectedTest_s2,directed,23,67.123
+DirectedTest_s2,directed,24,68.493
+DirectedTest_s2,directed,25,69.863
+DirectedTest_s2,directed,26,69.863
+DirectedTest_s2,directed,27,71.233
+DirectedTest_s2,directed,28,71.233
+DirectedTest_s2,directed,29,72.603
+DirectedTest_s2,directed,30,72.603
+DirectedTest_s2,directed,31,72.603
+DirectedTest_s2,directed,32,72.603
+DirectedTest_s2,directed,33,73.973
+DirectedTest_s2,directed,34,73.973
+DirectedTest_s2,directed,35,73.973
+DirectedTest_s2,directed,36,73.973
+DirectedTest_s2,directed,37,73.973
+DirectedTest_s2,directed,38,73.973
+DirectedTest_s2,directed,39,73.973
+DirectedTest_s2,directed,40,76.712
+DirectedTest_s2,directed,41,79.452
+DirectedTest_s2,directed,42,82.192
+DirectedTest_s2,directed,43,82.192
+DirectedTest_s2,directed,44,82.192
+DirectedTest_s2,directed,45,82.192
+DirectedTest_s2,directed,46,83.562
+DirectedTest_s2,directed,47,84.932
+DirectedTest_s2,directed,48,86.301
+DirectedTest_s2,directed,49,87.671
+DirectedTest_s2,directed,50,87.671
+DirectedTest_s2,directed,51,87.671
+DirectedTest_s2,directed,52,87.671
+DirectedTest_s2,directed,53,87.671
+DirectedTest_s2,directed,54,89.041
+DirectedTest_s2,directed,55,90.411
+DirectedTest_s2,directed,56,91.781
+DirectedTest_s2,directed,57,91.781
+DirectedTest_s2,directed,58,91.781
+DirectedTest_s2,directed,59,91.781
+DirectedTest_s2,directed,60,91.781
+DirectedTest_s2,directed,61,91.781
+DirectedTest_s2,directed,62,94.521
+DirectedTest_s2,directed,63,94.521
+DirectedTest_s2,directed,64,94.521
+DirectedTest_s2,directed,65,94.521
+DirectedTest_s2,directed,66,94.521
+DirectedTest_s2,directed,67,94.521
+DirectedTest_s2,directed,68,94.521
+DirectedTest_s2,directed,69,94.521
+DirectedTest_s2,directed,70,94.521
+DirectedTest_s2,directed,71,94.521
+DirectedTest_s2,directed,72,94.521
+DirectedTest_s2,directed,73,94.521
+DirectedTest_s2,directed,74,94.521
+DirectedTest_s2,directed,75,94.521
+DirectedTest_s2,directed,76,95.89
+DirectedTest_s2,directed,77,95.89
+DirectedTest_s2,directed,78,97.26
+DirectedTest_s2,directed,79,97.26
+DirectedTest_s2,directed,80,98.63
+DirectedTest_s2,directed,81,98.63
+DirectedTest_s2,directed,82,98.63
+DirectedTest_s2,directed,83,98.63
+DirectedTest_s2,directed,84,98.63
+DirectedTest_s2,directed,85,100.0
+DirectedTest_s2,directed,86,100.0
+DirectedTest_s2,directed,87,100.0
+DirectedTest_s2,directed,88,100.0
+DirectedTest_s2,directed,89,100.0
+DirectedTest_s2,directed,90,100.0
+DirectedTest_s2,directed,91,100.0
+DirectedTest_s2,directed,92,100.0
+DirectedTest_s2,directed,93,100.0
+DirectedTest_s2,directed,94,100.0
+DirectedTest_s2,directed,95,100.0
+DirectedTest_s2,directed,96,100.0
+DirectedTest_s2,directed,97,100.0
+DirectedTest_s2,directed,98,100.0
+DirectedTest_s2,directed,99,100.0
+DirectedTest_s2,directed,100,100.0
+DirectedTest_s2,directed,101,100.0
+DirectedTest_s2,directed,102,100.0
+DirectedTest_s2,directed,103,100.0
+DirectedTest_s2,directed,104,100.0
+DirectedTest_s2,directed,105,100.0
+DirectedTest_s2,directed,106,100.0
+DirectedTest_s2,directed,107,100.0
+DirectedTest_s2,directed,108,100.0
+DirectedTest_s2,directed,109,100.0
+DirectedTest_s2,directed,110,100.0
+DirectedTest_s2,directed,111,100.0
+DirectedTest_s2,directed,112,100.0
+DirectedTest_s2,directed,113,100.0
+DirectedTest_s2,directed,114,100.0
+DirectedTest_s2,directed,115,100.0
+DirectedTest_s2,directed,116,100.0
+DirectedTest_s2,directed,117,100.0
+DirectedTest_s2,directed,118,100.0
+DirectedTest_s2,directed,119,100.0
+DirectedTest_s2,directed,120,100.0
+DirectedTest_s2,directed,121,100.0
+DirectedTest_s2,directed,122,100.0
+DirectedTest_s2,directed,123,100.0
+DirectedTest_s2,directed,124,100.0
+DirectedTest_s2,directed,125,100.0
+DirectedTest_s2,directed,126,100.0
+DirectedTest_s2,directed,127,100.0
+DirectedTest_s2,directed,128,100.0
+DirectedTest_s2,directed,129,100.0
+DirectedTest_s2,directed,130,100.0
+DirectedTest_s2,directed,131,100.0
+DirectedTest_s2,directed,132,100.0
+DirectedTest_s2,directed,133,100.0
+DirectedTest_s2,directed,134,100.0
+DirectedTest_s2,directed,135,100.0
+DirectedTest_s2,directed,136,100.0
+DirectedTest_s2,directed,137,100.0
+DirectedTest_s2,directed,138,100.0
+DirectedTest_s2,directed,139,100.0
+DirectedTest_s2,directed,140,100.0
+DirectedTest_s2,directed,141,100.0
+DirectedTest_s2,directed,142,100.0
+DirectedTest_s2,directed,143,100.0
+DirectedTest_s2,directed,144,100.0
+DirectedTest_s2,directed,145,100.0
+DirectedTest_s2,directed,146,100.0
+DirectedTest_s2,directed,147,100.0
+DirectedTest_s2,directed,148,100.0
+DirectedTest_s2,directed,149,100.0
+DirectedTest_s2,directed,150,100.0
+DirectedTest_s2,directed,151,100.0
+DirectedTest_s2,directed,152,100.0
+DirectedTest_s2,directed,153,100.0
+DirectedTest_s2,directed,154,100.0
+DirectedTest_s2,directed,155,100.0
+DirectedTest_s2,directed,156,100.0
+DirectedTest_s2,directed,157,100.0
+DirectedTest_s2,directed,158,100.0
+DirectedTest_s2,directed,159,100.0
+DirectedTest_s2,directed,160,100.0
+DirectedTest_s2,directed,161,100.0
+DirectedTest_s2,directed,162,100.0
+DirectedTest_s2,directed,163,100.0
+DirectedTest_s2,directed,164,100.0
+DirectedTest_s2,directed,165,100.0
+DirectedTest_s2,directed,166,100.0
+DirectedTest_s2,directed,167,100.0
+DirectedTest_s2,directed,168,100.0
+DirectedTest_s2,directed,169,100.0
+DirectedTest_s2,directed,170,100.0
+DirectedTest_s2,directed,171,100.0
+DirectedTest_s2,directed,172,100.0
+DirectedTest_s2,directed,173,100.0
+DirectedTest_s2,directed,174,100.0
+DirectedTest_s2,directed,175,100.0
+DirectedTest_s2,directed,176,100.0
+DirectedTest_s2,directed,177,100.0
+DirectedTest_s2,directed,178,100.0
+DirectedTest_s2,directed,179,100.0
+DirectedTest_s2,directed,180,100.0
+DirectedTest_s2,directed,181,100.0
+DirectedTest_s2,directed,182,100.0
+DirectedTest_s2,directed,183,100.0
+DirectedTest_s2,directed,184,100.0
+DirectedTest_s2,directed,185,100.0
+DirectedTest_s2,directed,186,100.0
+DirectedTest_s2,directed,187,100.0
+DirectedTest_s2,directed,188,100.0
+DirectedTest_s2,directed,189,100.0
+DirectedTest_s2,directed,190,100.0
+DirectedTest_s2,directed,191,100.0
+DirectedTest_s2,directed,192,100.0
+DirectedTest_s2,directed,193,100.0
+DirectedTest_s2,directed,194,100.0
+DirectedTest_s2,directed,195,100.0
+DirectedTest_s2,directed,196,100.0
+DirectedTest_s2,directed,197,100.0
+DirectedTest_s2,directed,198,100.0
+DirectedTest_s2,directed,199,100.0
+DirectedTest_s2,directed,200,100.0
+DirectedTest_s2,directed,201,100.0
+DirectedTest_s2,directed,202,100.0
+DirectedTest_s2,directed,203,100.0
+DirectedTest_s2,directed,204,100.0
+DirectedTest_s2,directed,205,100.0
+DirectedTest_s2,directed,206,100.0
+DirectedTest_s2,directed,207,100.0
+DirectedTest_s2,directed,208,100.0
+DirectedTest_s2,directed,209,100.0
+DirectedTest_s2,directed,210,100.0
+DirectedTest_s2,directed,211,100.0
+DirectedTest_s2,directed,212,100.0
+DirectedTest_s2,directed,213,100.0
+DirectedTest_s2,directed,214,100.0
+DirectedTest_s2,directed,215,100.0
+DirectedTest_s2,directed,216,100.0
+DirectedTest_s2,directed,217,100.0
+DirectedTest_s2,directed,218,100.0
+DirectedTest_s2,directed,219,100.0
+DirectedTest_s2,directed,220,100.0
+DirectedTest_s2,directed,221,100.0
+DirectedTest_s2,directed,222,100.0
+DirectedTest_s2,directed,223,100.0
+DirectedTest_s2,directed,224,100.0
+DirectedTest_s2,directed,225,100.0
+DirectedTest_s2,directed,226,100.0
+DirectedTest_s2,directed,227,100.0
+DirectedTest_s2,directed,228,100.0
+DirectedTest_s2,directed,229,100.0
+DirectedTest_s2,directed,230,100.0
+DirectedTest_s2,directed,231,100.0
+DirectedTest_s2,directed,232,100.0
+DirectedTest_s2,directed,233,100.0
+DirectedTest_s2,directed,234,100.0
+DirectedTest_s2,directed,235,100.0
+DirectedTest_s2,directed,236,100.0
+DirectedTest_s2,directed,237,100.0
+DirectedTest_s2,directed,238,100.0
+DirectedTest_s2,directed,239,100.0
+DirectedTest_s2,directed,240,100.0
+DirectedTest_s2,directed,241,100.0
+DirectedTest_s2,directed,242,100.0
+DirectedTest_s2,directed,243,100.0
+DirectedTest_s2,directed,244,100.0
+DirectedTest_s2,directed,245,100.0
+DirectedTest_s2,directed,246,100.0
+DirectedTest_s2,directed,247,100.0
+DirectedTest_s2,directed,248,100.0
+DirectedTest_s2,directed,249,100.0
+DirectedTest_s2,directed,250,100.0
+DirectedTest_s2,directed,251,100.0
+DirectedTest_s2,directed,252,100.0
+DirectedTest_s2,directed,253,100.0
+DirectedTest_s2,directed,254,100.0
+DirectedTest_s2,directed,255,100.0
+DirectedTest_s2,directed,256,100.0
+DirectedTest_s2,directed,257,100.0
+DirectedTest_s2,directed,258,100.0
+DirectedTest_s2,directed,259,100.0
+DirectedTest_s2,directed,260,100.0
+DirectedTest_s2,directed,261,100.0
+DirectedTest_s2,directed,262,100.0
+DirectedTest_s2,directed,263,100.0
+DirectedTest_s2,directed,264,100.0
+DirectedTest_s2,directed,265,100.0
+DirectedTest_s2,directed,266,100.0
+DirectedTest_s2,directed,267,100.0
+DirectedTest_s2,directed,268,100.0
+DirectedTest_s2,directed,269,100.0
+DirectedTest_s2,directed,270,100.0
+DirectedTest_s2,directed,271,100.0
+DirectedTest_s2,directed,272,100.0
+DirectedTest_s2,directed,273,100.0
+DirectedTest_s2,directed,274,100.0
+DirectedTest_s2,directed,275,100.0
+DirectedTest_s2,directed,276,100.0
+DirectedTest_s2,directed,277,100.0
+DirectedTest_s2,directed,278,100.0
+DirectedTest_s2,directed,279,100.0
+DirectedTest_s2,directed,280,100.0
+DirectedTest_s2,directed,281,100.0
+DirectedTest_s2,directed,282,100.0
+DirectedTest_s2,directed,283,100.0
+DirectedTest_s2,directed,284,100.0
+DirectedTest_s2,directed,285,100.0
+DirectedTest_s2,directed,286,100.0
+DirectedTest_s2,directed,287,100.0
+DirectedTest_s2,directed,288,100.0
+DirectedTest_s2,directed,289,100.0
+DirectedTest_s2,directed,290,100.0
+DirectedTest_s2,directed,291,100.0
+DirectedTest_s2,directed,292,100.0
+DirectedTest_s2,directed,293,100.0
+DirectedTest_s2,directed,294,100.0
+DirectedTest_s2,directed,295,100.0
+DirectedTest_s2,directed,296,100.0
+DirectedTest_s2,directed,297,100.0
+DirectedTest_s2,directed,298,100.0
+DirectedTest_s2,directed,299,100.0
+DirectedTest_s2,directed,300,100.0
+DirectedTest_s2,directed,301,100.0
+DirectedTest_s2,directed,302,100.0
+DirectedTest_s2,directed,303,100.0
+DirectedTest_s2,directed,304,100.0
+DirectedTest_s2,directed,305,100.0
+DirectedTest_s2,directed,306,100.0
+DirectedTest_s2,directed,307,100.0
+DirectedTest_s2,directed,308,100.0
+DirectedTest_s2,directed,309,100.0
+DirectedTest_s2,directed,310,100.0
+DirectedTest_s2,directed,311,100.0
+DirectedTest_s2,directed,312,100.0
+DirectedTest_s2,directed,313,100.0
+DirectedTest_s2,directed,314,100.0
+DirectedTest_s2,directed,315,100.0
+DirectedTest_s2,directed,316,100.0
+DirectedTest_s2,directed,317,100.0
+DirectedTest_s2,directed,318,100.0
+DirectedTest_s2,directed,319,100.0
+DirectedTest_s2,directed,320,100.0
+DirectedTest_s2,directed,321,100.0
+DirectedTest_s2,directed,322,100.0
+DirectedTest_s2,directed,323,100.0
+DirectedTest_s2,directed,324,100.0
+DirectedTest_s2,directed,325,100.0
+DirectedTest_s2,directed,326,100.0
+DirectedTest_s2,directed,327,100.0
+DirectedTest_s2,directed,328,100.0
+DirectedTest_s2,directed,329,100.0
+DirectedTest_s2,directed,330,100.0
+DirectedTest_s2,directed,331,100.0
+DirectedTest_s2,directed,332,100.0
+DirectedTest_s2,directed,333,100.0
+DirectedTest_s2,directed,334,100.0
+DirectedTest_s2,directed,335,100.0
+DirectedTest_s2,directed,336,100.0
+DirectedTest_s2,directed,337,100.0
+DirectedTest_s2,directed,338,100.0
+DirectedTest_s2,directed,339,100.0
+DirectedTest_s2,directed,340,100.0
+DirectedTest_s2,directed,341,100.0
+DirectedTest_s2,directed,342,100.0
+DirectedTest_s2,directed,343,100.0
+DirectedTest_s2,directed,344,100.0
+DirectedTest_s2,directed,345,100.0
+DirectedTest_s2,directed,346,100.0
+DirectedTest_s2,directed,347,100.0
+DirectedTest_s2,directed,348,100.0
+DirectedTest_s2,directed,349,100.0
+DirectedTest_s2,directed,350,100.0
+DirectedTest_s2,directed,351,100.0
+DirectedTest_s2,directed,352,100.0
+DirectedTest_s2,directed,353,100.0
+DirectedTest_s2,directed,354,100.0
+DirectedTest_s2,directed,355,100.0
+DirectedTest_s2,directed,356,100.0
+DirectedTest_s2,directed,357,100.0
+DirectedTest_s2,directed,358,100.0
+DirectedTest_s2,directed,359,100.0
+DirectedTest_s2,directed,360,100.0
+DirectedTest_s2,directed,361,100.0
+DirectedTest_s2,directed,362,100.0
+DirectedTest_s2,directed,363,100.0
+DirectedTest_s2,directed,364,100.0
+DirectedTest_s2,directed,365,100.0
+DirectedTest_s2,directed,366,100.0
+DirectedTest_s2,directed,367,100.0
+DirectedTest_s2,directed,368,100.0
+DirectedTest_s2,directed,369,100.0
+DirectedTest_s2,directed,370,100.0
+DirectedTest_s2,directed,371,100.0
+DirectedTest_s2,directed,372,100.0
+DirectedTest_s2,directed,373,100.0
+DirectedTest_s2,directed,374,100.0
+DirectedTest_s2,directed,375,100.0
+DirectedTest_s2,directed,376,100.0
+DirectedTest_s2,directed,377,100.0
+DirectedTest_s2,directed,378,100.0
+DirectedTest_s2,directed,379,100.0
+DirectedTest_s2,directed,380,100.0
+DirectedTest_s2,directed,381,100.0
+DirectedTest_s2,directed,382,100.0
+DirectedTest_s2,directed,383,100.0
+DirectedTest_s2,directed,384,100.0
+DirectedTest_s2,directed,385,100.0
+DirectedTest_s2,directed,386,100.0
+DirectedTest_s2,directed,387,100.0
+DirectedTest_s2,directed,388,100.0
+RandomTest_s1,pure random,1,12.329
+RandomTest_s1,pure random,2,27.397
+RandomTest_s1,pure random,3,32.877
+RandomTest_s1,pure random,4,34.247
+RandomTest_s1,pure random,5,36.986
+RandomTest_s1,pure random,6,42.466
+RandomTest_s1,pure random,7,43.836
+RandomTest_s1,pure random,8,43.836
+RandomTest_s1,pure random,9,47.945
+RandomTest_s1,pure random,10,47.945
+RandomTest_s1,pure random,11,47.945
+RandomTest_s1,pure random,12,47.945
+RandomTest_s1,pure random,13,49.315
+RandomTest_s1,pure random,14,49.315
+RandomTest_s1,pure random,15,49.315
+RandomTest_s1,pure random,16,49.315
+RandomTest_s1,pure random,17,50.685
+RandomTest_s1,pure random,18,50.685
+RandomTest_s1,pure random,19,53.425
+RandomTest_s1,pure random,20,54.795
+RandomTest_s1,pure random,21,54.795
+RandomTest_s1,pure random,22,54.795
+RandomTest_s1,pure random,23,54.795
+RandomTest_s1,pure random,24,54.795
+RandomTest_s1,pure random,25,54.795
+RandomTest_s1,pure random,26,54.795
+RandomTest_s1,pure random,27,54.795
+RandomTest_s1,pure random,28,54.795
+RandomTest_s1,pure random,29,54.795
+RandomTest_s1,pure random,30,56.164
+RandomTest_s1,pure random,31,56.164
+RandomTest_s1,pure random,32,56.164
+RandomTest_s1,pure random,33,56.164
+RandomTest_s1,pure random,34,56.164
+RandomTest_s1,pure random,35,56.164
+RandomTest_s1,pure random,36,56.164
+RandomTest_s1,pure random,37,57.534
+RandomTest_s1,pure random,38,57.534
+RandomTest_s1,pure random,39,57.534
+RandomTest_s1,pure random,40,57.534
+RandomTest_s1,pure random,41,57.534
+RandomTest_s1,pure random,42,57.534
+RandomTest_s1,pure random,43,57.534
+RandomTest_s1,pure random,44,57.534
+RandomTest_s1,pure random,45,57.534
+RandomTest_s1,pure random,46,57.534
+RandomTest_s1,pure random,47,57.534
+RandomTest_s1,pure random,48,58.904
+RandomTest_s1,pure random,49,58.904
+RandomTest_s1,pure random,50,58.904
+RandomTest_s1,pure random,51,58.904
+RandomTest_s1,pure random,52,58.904
+RandomTest_s1,pure random,53,58.904
+RandomTest_s1,pure random,54,60.274
+RandomTest_s1,pure random,55,60.274
+RandomTest_s1,pure random,56,60.274
+RandomTest_s1,pure random,57,60.274
+RandomTest_s1,pure random,58,61.644
+RandomTest_s1,pure random,59,61.644
+RandomTest_s1,pure random,60,61.644
+RandomTest_s1,pure random,61,61.644
+RandomTest_s1,pure random,62,61.644
+RandomTest_s1,pure random,63,61.644
+RandomTest_s1,pure random,64,61.644
+RandomTest_s1,pure random,65,61.644
+RandomTest_s1,pure random,66,61.644
+RandomTest_s1,pure random,67,61.644
+RandomTest_s1,pure random,68,61.644
+RandomTest_s1,pure random,69,61.644
+RandomTest_s1,pure random,70,61.644
+RandomTest_s1,pure random,71,61.644
+RandomTest_s1,pure random,72,61.644
+RandomTest_s1,pure random,73,61.644
+RandomTest_s1,pure random,74,61.644
+RandomTest_s1,pure random,75,61.644
+RandomTest_s1,pure random,76,61.644
+RandomTest_s1,pure random,77,61.644
+RandomTest_s1,pure random,78,61.644
+RandomTest_s1,pure random,79,61.644
+RandomTest_s1,pure random,80,61.644
+RandomTest_s1,pure random,81,61.644
+RandomTest_s1,pure random,82,61.644
+RandomTest_s1,pure random,83,61.644
+RandomTest_s1,pure random,84,61.644
+RandomTest_s1,pure random,85,61.644
+RandomTest_s1,pure random,86,61.644
+RandomTest_s1,pure random,87,63.014
+RandomTest_s1,pure random,88,63.014
+RandomTest_s1,pure random,89,63.014
+RandomTest_s1,pure random,90,63.014
+RandomTest_s1,pure random,91,63.014
+RandomTest_s1,pure random,92,63.014
+RandomTest_s1,pure random,93,63.014
+RandomTest_s1,pure random,94,63.014
+RandomTest_s1,pure random,95,63.014
+RandomTest_s1,pure random,96,63.014
+RandomTest_s1,pure random,97,63.014
+RandomTest_s1,pure random,98,63.014
+RandomTest_s1,pure random,99,63.014
+RandomTest_s1,pure random,100,63.014
+RandomTest_s1,pure random,101,63.014
+RandomTest_s1,pure random,102,63.014
+RandomTest_s1,pure random,103,63.014
+RandomTest_s1,pure random,104,63.014
+RandomTest_s1,pure random,105,63.014
+RandomTest_s1,pure random,106,63.014
+RandomTest_s1,pure random,107,63.014
+RandomTest_s1,pure random,108,63.014
+RandomTest_s1,pure random,109,63.014
+RandomTest_s1,pure random,110,63.014
+RandomTest_s1,pure random,111,63.014
+RandomTest_s1,pure random,112,63.014
+RandomTest_s1,pure random,113,63.014
+RandomTest_s1,pure random,114,63.014
+RandomTest_s1,pure random,115,63.014
+RandomTest_s1,pure random,116,63.014
+RandomTest_s1,pure random,117,63.014
+RandomTest_s1,pure random,118,63.014
+RandomTest_s1,pure random,119,63.014
+RandomTest_s1,pure random,120,63.014
+RandomTest_s1,pure random,121,63.014
+RandomTest_s1,pure random,122,63.014
+RandomTest_s1,pure random,123,63.014
+RandomTest_s1,pure random,124,63.014
+RandomTest_s1,pure random,125,63.014
+RandomTest_s1,pure random,126,63.014
+RandomTest_s1,pure random,127,63.014
+RandomTest_s1,pure random,128,63.014
+RandomTest_s1,pure random,129,63.014
+RandomTest_s1,pure random,130,63.014
+RandomTest_s1,pure random,131,63.014
+RandomTest_s1,pure random,132,63.014
+RandomTest_s1,pure random,133,63.014
+RandomTest_s1,pure random,134,63.014
+RandomTest_s1,pure random,135,63.014
+RandomTest_s1,pure random,136,63.014
+RandomTest_s1,pure random,137,63.014
+RandomTest_s1,pure random,138,63.014
+RandomTest_s1,pure random,139,63.014
+RandomTest_s1,pure random,140,63.014
+RandomTest_s1,pure random,141,63.014
+RandomTest_s1,pure random,142,63.014
+RandomTest_s1,pure random,143,63.014
+RandomTest_s1,pure random,144,63.014
+RandomTest_s1,pure random,145,63.014
+RandomTest_s1,pure random,146,63.014
+RandomTest_s1,pure random,147,63.014
+RandomTest_s1,pure random,148,63.014
+RandomTest_s1,pure random,149,64.384
+RandomTest_s1,pure random,150,64.384
+RandomTest_s1,pure random,151,64.384
+RandomTest_s1,pure random,152,64.384
+RandomTest_s1,pure random,153,65.753
+RandomTest_s1,pure random,154,65.753
+RandomTest_s1,pure random,155,65.753
+RandomTest_s1,pure random,156,65.753
+RandomTest_s1,pure random,157,65.753
+RandomTest_s1,pure random,158,65.753
+RandomTest_s1,pure random,159,65.753
+RandomTest_s1,pure random,160,65.753
+RandomTest_s1,pure random,161,65.753
+RandomTest_s1,pure random,162,65.753
+RandomTest_s1,pure random,163,65.753
+RandomTest_s1,pure random,164,65.753
+RandomTest_s1,pure random,165,65.753
+RandomTest_s1,pure random,166,65.753
+RandomTest_s1,pure random,167,65.753
+RandomTest_s1,pure random,168,65.753
+RandomTest_s1,pure random,169,65.753
+RandomTest_s1,pure random,170,67.123
+RandomTest_s1,pure random,171,67.123
+RandomTest_s1,pure random,172,67.123
+RandomTest_s1,pure random,173,67.123
+RandomTest_s1,pure random,174,67.123
+RandomTest_s1,pure random,175,67.123
+RandomTest_s1,pure random,176,67.123
+RandomTest_s1,pure random,177,67.123
+RandomTest_s1,pure random,178,67.123
+RandomTest_s1,pure random,179,67.123
+RandomTest_s1,pure random,180,67.123
+RandomTest_s1,pure random,181,67.123
+RandomTest_s1,pure random,182,67.123
+RandomTest_s1,pure random,183,67.123
+RandomTest_s1,pure random,184,67.123
+RandomTest_s1,pure random,185,67.123
+RandomTest_s1,pure random,186,68.493
+RandomTest_s1,pure random,187,68.493
+RandomTest_s1,pure random,188,68.493
+RandomTest_s1,pure random,189,68.493
+RandomTest_s1,pure random,190,68.493
+RandomTest_s1,pure random,191,68.493
+RandomTest_s1,pure random,192,68.493
+RandomTest_s1,pure random,193,68.493
+RandomTest_s1,pure random,194,68.493
+RandomTest_s1,pure random,195,68.493
+RandomTest_s1,pure random,196,68.493
+RandomTest_s1,pure random,197,68.493
+RandomTest_s1,pure random,198,68.493
+RandomTest_s1,pure random,199,68.493
+RandomTest_s1,pure random,200,68.493
+RandomTest_s1,pure random,201,68.493
+RandomTest_s1,pure random,202,68.493
+RandomTest_s1,pure random,203,68.493
+RandomTest_s1,pure random,204,68.493
+RandomTest_s1,pure random,205,68.493
+RandomTest_s1,pure random,206,68.493
+RandomTest_s1,pure random,207,68.493
+RandomTest_s1,pure random,208,68.493
+RandomTest_s1,pure random,209,68.493
+RandomTest_s1,pure random,210,68.493
+RandomTest_s1,pure random,211,68.493
+RandomTest_s1,pure random,212,68.493
+RandomTest_s1,pure random,213,68.493
+RandomTest_s1,pure random,214,68.493
+RandomTest_s1,pure random,215,68.493
+RandomTest_s1,pure random,216,68.493
+RandomTest_s1,pure random,217,68.493
+RandomTest_s1,pure random,218,68.493
+RandomTest_s1,pure random,219,68.493
+RandomTest_s1,pure random,220,68.493
+RandomTest_s1,pure random,221,68.493
+RandomTest_s1,pure random,222,68.493
+RandomTest_s1,pure random,223,68.493
+RandomTest_s1,pure random,224,68.493
+RandomTest_s1,pure random,225,68.493
+RandomTest_s1,pure random,226,68.493
+RandomTest_s1,pure random,227,68.493
+RandomTest_s1,pure random,228,68.493
+RandomTest_s1,pure random,229,68.493
+RandomTest_s1,pure random,230,68.493
+RandomTest_s1,pure random,231,68.493
+RandomTest_s1,pure random,232,68.493
+RandomTest_s1,pure random,233,68.493
+RandomTest_s1,pure random,234,68.493
+RandomTest_s1,pure random,235,68.493
+RandomTest_s1,pure random,236,68.493
+RandomTest_s1,pure random,237,68.493
+RandomTest_s1,pure random,238,68.493
+RandomTest_s1,pure random,239,68.493
+RandomTest_s1,pure random,240,68.493
+RandomTest_s1,pure random,241,68.493
+RandomTest_s1,pure random,242,68.493
+RandomTest_s1,pure random,243,68.493
+RandomTest_s1,pure random,244,68.493
+RandomTest_s1,pure random,245,68.493
+RandomTest_s1,pure random,246,68.493
+RandomTest_s1,pure random,247,68.493
+RandomTest_s1,pure random,248,68.493
+RandomTest_s1,pure random,249,68.493
+RandomTest_s1,pure random,250,68.493
+RandomTest_s1,pure random,251,68.493
+RandomTest_s1,pure random,252,68.493
+RandomTest_s1,pure random,253,68.493
+RandomTest_s1,pure random,254,68.493
+RandomTest_s1,pure random,255,68.493
+RandomTest_s1,pure random,256,68.493
+RandomTest_s1,pure random,257,68.493
+RandomTest_s1,pure random,258,68.493
+RandomTest_s1,pure random,259,68.493
+RandomTest_s1,pure random,260,68.493
+RandomTest_s1,pure random,261,68.493
+RandomTest_s1,pure random,262,68.493
+RandomTest_s1,pure random,263,68.493
+RandomTest_s1,pure random,264,68.493
+RandomTest_s1,pure random,265,68.493
+RandomTest_s1,pure random,266,68.493
+RandomTest_s1,pure random,267,68.493
+RandomTest_s1,pure random,268,68.493
+RandomTest_s1,pure random,269,68.493
+RandomTest_s1,pure random,270,68.493
+RandomTest_s1,pure random,271,68.493
+RandomTest_s1,pure random,272,68.493
+RandomTest_s1,pure random,273,68.493
+RandomTest_s1,pure random,274,68.493
+RandomTest_s1,pure random,275,68.493
+RandomTest_s1,pure random,276,68.493
+RandomTest_s1,pure random,277,68.493
+RandomTest_s1,pure random,278,68.493
+RandomTest_s1,pure random,279,68.493
+RandomTest_s1,pure random,280,68.493
+RandomTest_s1,pure random,281,68.493
+RandomTest_s1,pure random,282,68.493
+RandomTest_s1,pure random,283,68.493
+RandomTest_s1,pure random,284,68.493
+RandomTest_s1,pure random,285,68.493
+RandomTest_s1,pure random,286,69.863
+RandomTest_s1,pure random,287,69.863
+RandomTest_s1,pure random,288,69.863
+RandomTest_s1,pure random,289,69.863
+RandomTest_s1,pure random,290,69.863
+RandomTest_s1,pure random,291,69.863
+RandomTest_s1,pure random,292,69.863
+RandomTest_s1,pure random,293,69.863
+RandomTest_s1,pure random,294,69.863
+RandomTest_s1,pure random,295,69.863
+RandomTest_s1,pure random,296,69.863
+RandomTest_s1,pure random,297,69.863
+RandomTest_s1,pure random,298,69.863
+RandomTest_s1,pure random,299,69.863
+RandomTest_s1,pure random,300,69.863
+RandomTest_s1,pure random,301,69.863
+RandomTest_s1,pure random,302,69.863
+RandomTest_s1,pure random,303,69.863
+RandomTest_s1,pure random,304,69.863
+RandomTest_s1,pure random,305,69.863
+RandomTest_s1,pure random,306,69.863
+RandomTest_s1,pure random,307,69.863
+RandomTest_s1,pure random,308,69.863
+RandomTest_s1,pure random,309,69.863
+RandomTest_s1,pure random,310,69.863
+RandomTest_s1,pure random,311,69.863
+RandomTest_s1,pure random,312,69.863
+RandomTest_s1,pure random,313,69.863
+RandomTest_s1,pure random,314,69.863
+RandomTest_s1,pure random,315,69.863
+RandomTest_s1,pure random,316,69.863
+RandomTest_s1,pure random,317,69.863
+RandomTest_s1,pure random,318,69.863
+RandomTest_s1,pure random,319,69.863
+RandomTest_s1,pure random,320,69.863
+RandomTest_s1,pure random,321,69.863
+RandomTest_s1,pure random,322,69.863
+RandomTest_s1,pure random,323,69.863
+RandomTest_s1,pure random,324,69.863
+RandomTest_s1,pure random,325,69.863
+RandomTest_s1,pure random,326,69.863
+RandomTest_s1,pure random,327,69.863
+RandomTest_s1,pure random,328,69.863
+RandomTest_s1,pure random,329,69.863
+RandomTest_s1,pure random,330,69.863
+RandomTest_s1,pure random,331,69.863
+RandomTest_s1,pure random,332,69.863
+RandomTest_s1,pure random,333,69.863
+RandomTest_s1,pure random,334,69.863
+RandomTest_s1,pure random,335,69.863
+RandomTest_s1,pure random,336,69.863
+RandomTest_s1,pure random,337,69.863
+RandomTest_s1,pure random,338,69.863
+RandomTest_s1,pure random,339,69.863
+RandomTest_s1,pure random,340,69.863
+RandomTest_s1,pure random,341,69.863
+RandomTest_s1,pure random,342,69.863
+RandomTest_s1,pure random,343,69.863
+RandomTest_s1,pure random,344,69.863
+RandomTest_s1,pure random,345,69.863
+RandomTest_s1,pure random,346,69.863
+RandomTest_s1,pure random,347,69.863
+RandomTest_s1,pure random,348,69.863
+RandomTest_s1,pure random,349,69.863
+RandomTest_s1,pure random,350,69.863
+RandomTest_s1,pure random,351,69.863
+RandomTest_s1,pure random,352,69.863
+RandomTest_s1,pure random,353,69.863
+RandomTest_s1,pure random,354,69.863
+RandomTest_s1,pure random,355,69.863
+RandomTest_s1,pure random,356,69.863
+RandomTest_s1,pure random,357,69.863
+RandomTest_s1,pure random,358,69.863
+RandomTest_s1,pure random,359,69.863
+RandomTest_s1,pure random,360,69.863
+RandomTest_s1,pure random,361,69.863
+RandomTest_s1,pure random,362,69.863
+RandomTest_s1,pure random,363,69.863
+RandomTest_s1,pure random,364,69.863
+RandomTest_s1,pure random,365,69.863
+RandomTest_s1,pure random,366,69.863
+RandomTest_s1,pure random,367,69.863
+RandomTest_s1,pure random,368,69.863
+RandomTest_s1,pure random,369,69.863
+RandomTest_s1,pure random,370,69.863
+RandomTest_s1,pure random,371,69.863
+RandomTest_s1,pure random,372,69.863
+RandomTest_s1,pure random,373,69.863
+RandomTest_s1,pure random,374,69.863
+RandomTest_s1,pure random,375,69.863
+RandomTest_s1,pure random,376,69.863
+RandomTest_s1,pure random,377,69.863
+RandomTest_s1,pure random,378,69.863
+RandomTest_s1,pure random,379,69.863
+RandomTest_s1,pure random,380,69.863
+RandomTest_s1,pure random,381,69.863
+RandomTest_s1,pure random,382,69.863
+RandomTest_s1,pure random,383,69.863
+RandomTest_s1,pure random,384,69.863
+RandomTest_s1,pure random,385,69.863
+RandomTest_s1,pure random,386,69.863
+RandomTest_s1,pure random,387,69.863
+RandomTest_s1,pure random,388,69.863
+RandomTest_s1,pure random,389,69.863
+RandomTest_s1,pure random,390,69.863
+RandomTest_s1,pure random,391,69.863
+RandomTest_s1,pure random,392,69.863
+RandomTest_s1,pure random,393,69.863
+RandomTest_s1,pure random,394,69.863
+RandomTest_s1,pure random,395,69.863
+RandomTest_s1,pure random,396,69.863
+RandomTest_s1,pure random,397,69.863
+RandomTest_s1,pure random,398,69.863
+RandomTest_s1,pure random,399,69.863
+RandomTest_s1,pure random,400,69.863
+RandomTest_s2,pure random,1,10.959
+RandomTest_s2,pure random,2,28.767
+RandomTest_s2,pure random,3,32.877
+RandomTest_s2,pure random,4,36.986
+RandomTest_s2,pure random,5,42.466
+RandomTest_s2,pure random,6,42.466
+RandomTest_s2,pure random,7,46.575
+RandomTest_s2,pure random,8,46.575
+RandomTest_s2,pure random,9,46.575
+RandomTest_s2,pure random,10,49.315
+RandomTest_s2,pure random,11,53.425
+RandomTest_s2,pure random,12,54.795
+RandomTest_s2,pure random,13,54.795
+RandomTest_s2,pure random,14,54.795
+RandomTest_s2,pure random,15,57.534
+RandomTest_s2,pure random,16,57.534
+RandomTest_s2,pure random,17,58.904
+RandomTest_s2,pure random,18,58.904
+RandomTest_s2,pure random,19,58.904
+RandomTest_s2,pure random,20,58.904
+RandomTest_s2,pure random,21,58.904
+RandomTest_s2,pure random,22,58.904
+RandomTest_s2,pure random,23,58.904
+RandomTest_s2,pure random,24,58.904
+RandomTest_s2,pure random,25,58.904
+RandomTest_s2,pure random,26,58.904
+RandomTest_s2,pure random,27,58.904
+RandomTest_s2,pure random,28,60.274
+RandomTest_s2,pure random,29,60.274
+RandomTest_s2,pure random,30,60.274
+RandomTest_s2,pure random,31,60.274
+RandomTest_s2,pure random,32,60.274
+RandomTest_s2,pure random,33,60.274
+RandomTest_s2,pure random,34,60.274
+RandomTest_s2,pure random,35,60.274
+RandomTest_s2,pure random,36,60.274
+RandomTest_s2,pure random,37,60.274
+RandomTest_s2,pure random,38,60.274
+RandomTest_s2,pure random,39,60.274
+RandomTest_s2,pure random,40,60.274
+RandomTest_s2,pure random,41,60.274
+RandomTest_s2,pure random,42,60.274
+RandomTest_s2,pure random,43,60.274
+RandomTest_s2,pure random,44,60.274
+RandomTest_s2,pure random,45,60.274
+RandomTest_s2,pure random,46,60.274
+RandomTest_s2,pure random,47,60.274
+RandomTest_s2,pure random,48,60.274
+RandomTest_s2,pure random,49,60.274
+RandomTest_s2,pure random,50,60.274
+RandomTest_s2,pure random,51,60.274
+RandomTest_s2,pure random,52,60.274
+RandomTest_s2,pure random,53,60.274
+RandomTest_s2,pure random,54,60.274
+RandomTest_s2,pure random,55,60.274
+RandomTest_s2,pure random,56,60.274
+RandomTest_s2,pure random,57,60.274
+RandomTest_s2,pure random,58,60.274
+RandomTest_s2,pure random,59,60.274
+RandomTest_s2,pure random,60,60.274
+RandomTest_s2,pure random,61,60.274
+RandomTest_s2,pure random,62,60.274
+RandomTest_s2,pure random,63,60.274
+RandomTest_s2,pure random,64,61.644
+RandomTest_s2,pure random,65,61.644
+RandomTest_s2,pure random,66,61.644
+RandomTest_s2,pure random,67,61.644
+RandomTest_s2,pure random,68,61.644
+RandomTest_s2,pure random,69,61.644
+RandomTest_s2,pure random,70,61.644
+RandomTest_s2,pure random,71,61.644
+RandomTest_s2,pure random,72,61.644
+RandomTest_s2,pure random,73,61.644
+RandomTest_s2,pure random,74,61.644
+RandomTest_s2,pure random,75,61.644
+RandomTest_s2,pure random,76,61.644
+RandomTest_s2,pure random,77,61.644
+RandomTest_s2,pure random,78,61.644
+RandomTest_s2,pure random,79,61.644
+RandomTest_s2,pure random,80,61.644
+RandomTest_s2,pure random,81,61.644
+RandomTest_s2,pure random,82,61.644
+RandomTest_s2,pure random,83,61.644
+RandomTest_s2,pure random,84,61.644
+RandomTest_s2,pure random,85,61.644
+RandomTest_s2,pure random,86,61.644
+RandomTest_s2,pure random,87,61.644
+RandomTest_s2,pure random,88,61.644
+RandomTest_s2,pure random,89,61.644
+RandomTest_s2,pure random,90,61.644
+RandomTest_s2,pure random,91,61.644
+RandomTest_s2,pure random,92,61.644
+RandomTest_s2,pure random,93,63.014
+RandomTest_s2,pure random,94,63.014
+RandomTest_s2,pure random,95,63.014
+RandomTest_s2,pure random,96,63.014
+RandomTest_s2,pure random,97,63.014
+RandomTest_s2,pure random,98,63.014
+RandomTest_s2,pure random,99,63.014
+RandomTest_s2,pure random,100,63.014
+RandomTest_s2,pure random,101,63.014
+RandomTest_s2,pure random,102,63.014
+RandomTest_s2,pure random,103,63.014
+RandomTest_s2,pure random,104,63.014
+RandomTest_s2,pure random,105,63.014
+RandomTest_s2,pure random,106,63.014
+RandomTest_s2,pure random,107,63.014
+RandomTest_s2,pure random,108,63.014
+RandomTest_s2,pure random,109,63.014
+RandomTest_s2,pure random,110,63.014
+RandomTest_s2,pure random,111,63.014
+RandomTest_s2,pure random,112,63.014
+RandomTest_s2,pure random,113,63.014
+RandomTest_s2,pure random,114,63.014
+RandomTest_s2,pure random,115,64.384
+RandomTest_s2,pure random,116,64.384
+RandomTest_s2,pure random,117,64.384
+RandomTest_s2,pure random,118,64.384
+RandomTest_s2,pure random,119,64.384
+RandomTest_s2,pure random,120,64.384
+RandomTest_s2,pure random,121,65.753
+RandomTest_s2,pure random,122,65.753
+RandomTest_s2,pure random,123,65.753
+RandomTest_s2,pure random,124,65.753
+RandomTest_s2,pure random,125,65.753
+RandomTest_s2,pure random,126,65.753
+RandomTest_s2,pure random,127,65.753
+RandomTest_s2,pure random,128,65.753
+RandomTest_s2,pure random,129,65.753
+RandomTest_s2,pure random,130,65.753
+RandomTest_s2,pure random,131,65.753
+RandomTest_s2,pure random,132,65.753
+RandomTest_s2,pure random,133,65.753
+RandomTest_s2,pure random,134,65.753
+RandomTest_s2,pure random,135,65.753
+RandomTest_s2,pure random,136,65.753
+RandomTest_s2,pure random,137,65.753
+RandomTest_s2,pure random,138,65.753
+RandomTest_s2,pure random,139,65.753
+RandomTest_s2,pure random,140,65.753
+RandomTest_s2,pure random,141,65.753
+RandomTest_s2,pure random,142,65.753
+RandomTest_s2,pure random,143,65.753
+RandomTest_s2,pure random,144,65.753
+RandomTest_s2,pure random,145,65.753
+RandomTest_s2,pure random,146,65.753
+RandomTest_s2,pure random,147,65.753
+RandomTest_s2,pure random,148,65.753
+RandomTest_s2,pure random,149,65.753
+RandomTest_s2,pure random,150,65.753
+RandomTest_s2,pure random,151,65.753
+RandomTest_s2,pure random,152,65.753
+RandomTest_s2,pure random,153,65.753
+RandomTest_s2,pure random,154,65.753
+RandomTest_s2,pure random,155,65.753
+RandomTest_s2,pure random,156,65.753
+RandomTest_s2,pure random,157,65.753
+RandomTest_s2,pure random,158,65.753
+RandomTest_s2,pure random,159,65.753
+RandomTest_s2,pure random,160,65.753
+RandomTest_s2,pure random,161,65.753
+RandomTest_s2,pure random,162,65.753
+RandomTest_s2,pure random,163,65.753
+RandomTest_s2,pure random,164,65.753
+RandomTest_s2,pure random,165,65.753
+RandomTest_s2,pure random,166,65.753
+RandomTest_s2,pure random,167,65.753
+RandomTest_s2,pure random,168,65.753
+RandomTest_s2,pure random,169,65.753
+RandomTest_s2,pure random,170,65.753
+RandomTest_s2,pure random,171,65.753
+RandomTest_s2,pure random,172,65.753
+RandomTest_s2,pure random,173,65.753
+RandomTest_s2,pure random,174,65.753
+RandomTest_s2,pure random,175,65.753
+RandomTest_s2,pure random,176,65.753
+RandomTest_s2,pure random,177,65.753
+RandomTest_s2,pure random,178,65.753
+RandomTest_s2,pure random,179,65.753
+RandomTest_s2,pure random,180,65.753
+RandomTest_s2,pure random,181,65.753
+RandomTest_s2,pure random,182,65.753
+RandomTest_s2,pure random,183,65.753
+RandomTest_s2,pure random,184,65.753
+RandomTest_s2,pure random,185,65.753
+RandomTest_s2,pure random,186,65.753
+RandomTest_s2,pure random,187,65.753
+RandomTest_s2,pure random,188,65.753
+RandomTest_s2,pure random,189,65.753
+RandomTest_s2,pure random,190,65.753
+RandomTest_s2,pure random,191,65.753
+RandomTest_s2,pure random,192,65.753
+RandomTest_s2,pure random,193,65.753
+RandomTest_s2,pure random,194,65.753
+RandomTest_s2,pure random,195,67.123
+RandomTest_s2,pure random,196,67.123
+RandomTest_s2,pure random,197,67.123
+RandomTest_s2,pure random,198,67.123
+RandomTest_s2,pure random,199,67.123
+RandomTest_s2,pure random,200,67.123
+RandomTest_s2,pure random,201,67.123
+RandomTest_s2,pure random,202,67.123
+RandomTest_s2,pure random,203,67.123
+RandomTest_s2,pure random,204,67.123
+RandomTest_s2,pure random,205,67.123
+RandomTest_s2,pure random,206,67.123
+RandomTest_s2,pure random,207,67.123
+RandomTest_s2,pure random,208,67.123
+RandomTest_s2,pure random,209,67.123
+RandomTest_s2,pure random,210,67.123
+RandomTest_s2,pure random,211,67.123
+RandomTest_s2,pure random,212,67.123
+RandomTest_s2,pure random,213,67.123
+RandomTest_s2,pure random,214,67.123
+RandomTest_s2,pure random,215,67.123
+RandomTest_s2,pure random,216,67.123
+RandomTest_s2,pure random,217,67.123
+RandomTest_s2,pure random,218,67.123
+RandomTest_s2,pure random,219,67.123
+RandomTest_s2,pure random,220,67.123
+RandomTest_s2,pure random,221,67.123
+RandomTest_s2,pure random,222,67.123
+RandomTest_s2,pure random,223,67.123
+RandomTest_s2,pure random,224,67.123
+RandomTest_s2,pure random,225,67.123
+RandomTest_s2,pure random,226,67.123
+RandomTest_s2,pure random,227,67.123
+RandomTest_s2,pure random,228,67.123
+RandomTest_s2,pure random,229,67.123
+RandomTest_s2,pure random,230,67.123
+RandomTest_s2,pure random,231,67.123
+RandomTest_s2,pure random,232,67.123
+RandomTest_s2,pure random,233,67.123
+RandomTest_s2,pure random,234,67.123
+RandomTest_s2,pure random,235,67.123
+RandomTest_s2,pure random,236,67.123
+RandomTest_s2,pure random,237,67.123
+RandomTest_s2,pure random,238,67.123
+RandomTest_s2,pure random,239,67.123
+RandomTest_s2,pure random,240,67.123
+RandomTest_s2,pure random,241,67.123
+RandomTest_s2,pure random,242,67.123
+RandomTest_s2,pure random,243,67.123
+RandomTest_s2,pure random,244,67.123
+RandomTest_s2,pure random,245,67.123
+RandomTest_s2,pure random,246,67.123
+RandomTest_s2,pure random,247,67.123
+RandomTest_s2,pure random,248,67.123
+RandomTest_s2,pure random,249,67.123
+RandomTest_s2,pure random,250,67.123
+RandomTest_s2,pure random,251,67.123
+RandomTest_s2,pure random,252,67.123
+RandomTest_s2,pure random,253,67.123
+RandomTest_s2,pure random,254,67.123
+RandomTest_s2,pure random,255,67.123
+RandomTest_s2,pure random,256,67.123
+RandomTest_s2,pure random,257,67.123
+RandomTest_s2,pure random,258,67.123
+RandomTest_s2,pure random,259,67.123
+RandomTest_s2,pure random,260,67.123
+RandomTest_s2,pure random,261,67.123
+RandomTest_s2,pure random,262,67.123
+RandomTest_s2,pure random,263,67.123
+RandomTest_s2,pure random,264,67.123
+RandomTest_s2,pure random,265,67.123
+RandomTest_s2,pure random,266,67.123
+RandomTest_s2,pure random,267,67.123
+RandomTest_s2,pure random,268,67.123
+RandomTest_s2,pure random,269,67.123
+RandomTest_s2,pure random,270,67.123
+RandomTest_s2,pure random,271,67.123
+RandomTest_s2,pure random,272,67.123
+RandomTest_s2,pure random,273,67.123
+RandomTest_s2,pure random,274,67.123
+RandomTest_s2,pure random,275,67.123
+RandomTest_s2,pure random,276,67.123
+RandomTest_s2,pure random,277,67.123
+RandomTest_s2,pure random,278,67.123
+RandomTest_s2,pure random,279,67.123
+RandomTest_s2,pure random,280,67.123
+RandomTest_s2,pure random,281,67.123
+RandomTest_s2,pure random,282,67.123
+RandomTest_s2,pure random,283,67.123
+RandomTest_s2,pure random,284,67.123
+RandomTest_s2,pure random,285,67.123
+RandomTest_s2,pure random,286,67.123
+RandomTest_s2,pure random,287,67.123
+RandomTest_s2,pure random,288,67.123
+RandomTest_s2,pure random,289,67.123
+RandomTest_s2,pure random,290,67.123
+RandomTest_s2,pure random,291,67.123
+RandomTest_s2,pure random,292,67.123
+RandomTest_s2,pure random,293,67.123
+RandomTest_s2,pure random,294,67.123
+RandomTest_s2,pure random,295,67.123
+RandomTest_s2,pure random,296,67.123
+RandomTest_s2,pure random,297,67.123
+RandomTest_s2,pure random,298,67.123
+RandomTest_s2,pure random,299,67.123
+RandomTest_s2,pure random,300,67.123
+RandomTest_s2,pure random,301,67.123
+RandomTest_s2,pure random,302,67.123
+RandomTest_s2,pure random,303,67.123
+RandomTest_s2,pure random,304,67.123
+RandomTest_s2,pure random,305,67.123
+RandomTest_s2,pure random,306,67.123
+RandomTest_s2,pure random,307,67.123
+RandomTest_s2,pure random,308,67.123
+RandomTest_s2,pure random,309,67.123
+RandomTest_s2,pure random,310,67.123
+RandomTest_s2,pure random,311,67.123
+RandomTest_s2,pure random,312,67.123
+RandomTest_s2,pure random,313,67.123
+RandomTest_s2,pure random,314,67.123
+RandomTest_s2,pure random,315,67.123
+RandomTest_s2,pure random,316,67.123
+RandomTest_s2,pure random,317,67.123
+RandomTest_s2,pure random,318,67.123
+RandomTest_s2,pure random,319,67.123
+RandomTest_s2,pure random,320,67.123
+RandomTest_s2,pure random,321,67.123
+RandomTest_s2,pure random,322,67.123
+RandomTest_s2,pure random,323,67.123
+RandomTest_s2,pure random,324,67.123
+RandomTest_s2,pure random,325,67.123
+RandomTest_s2,pure random,326,67.123
+RandomTest_s2,pure random,327,67.123
+RandomTest_s2,pure random,328,67.123
+RandomTest_s2,pure random,329,67.123
+RandomTest_s2,pure random,330,67.123
+RandomTest_s2,pure random,331,67.123
+RandomTest_s2,pure random,332,67.123
+RandomTest_s2,pure random,333,67.123
+RandomTest_s2,pure random,334,68.493
+RandomTest_s2,pure random,335,68.493
+RandomTest_s2,pure random,336,68.493
+RandomTest_s2,pure random,337,68.493
+RandomTest_s2,pure random,338,68.493
+RandomTest_s2,pure random,339,68.493
+RandomTest_s2,pure random,340,68.493
+RandomTest_s2,pure random,341,68.493
+RandomTest_s2,pure random,342,68.493
+RandomTest_s2,pure random,343,68.493
+RandomTest_s2,pure random,344,68.493
+RandomTest_s2,pure random,345,68.493
+RandomTest_s2,pure random,346,68.493
+RandomTest_s2,pure random,347,68.493
+RandomTest_s2,pure random,348,68.493
+RandomTest_s2,pure random,349,68.493
+RandomTest_s2,pure random,350,68.493
+RandomTest_s2,pure random,351,68.493
+RandomTest_s2,pure random,352,68.493
+RandomTest_s2,pure random,353,68.493
+RandomTest_s2,pure random,354,68.493
+RandomTest_s2,pure random,355,68.493
+RandomTest_s2,pure random,356,68.493
+RandomTest_s2,pure random,357,68.493
+RandomTest_s2,pure random,358,68.493
+RandomTest_s2,pure random,359,68.493
+RandomTest_s2,pure random,360,68.493
+RandomTest_s2,pure random,361,68.493
+RandomTest_s2,pure random,362,68.493
+RandomTest_s2,pure random,363,68.493
+RandomTest_s2,pure random,364,68.493
+RandomTest_s2,pure random,365,68.493
+RandomTest_s2,pure random,366,68.493
+RandomTest_s2,pure random,367,68.493
+RandomTest_s2,pure random,368,68.493
+RandomTest_s2,pure random,369,68.493
+RandomTest_s2,pure random,370,68.493
+RandomTest_s2,pure random,371,68.493
+RandomTest_s2,pure random,372,68.493
+RandomTest_s2,pure random,373,68.493
+RandomTest_s2,pure random,374,68.493
+RandomTest_s2,pure random,375,68.493
+RandomTest_s2,pure random,376,68.493
+RandomTest_s2,pure random,377,68.493
+RandomTest_s2,pure random,378,68.493
+RandomTest_s2,pure random,379,68.493
+RandomTest_s2,pure random,380,68.493
+RandomTest_s2,pure random,381,68.493
+RandomTest_s2,pure random,382,68.493
+RandomTest_s2,pure random,383,68.493
+RandomTest_s2,pure random,384,68.493
+RandomTest_s2,pure random,385,68.493
+RandomTest_s2,pure random,386,68.493
+RandomTest_s2,pure random,387,68.493
+RandomTest_s2,pure random,388,68.493
+RandomTest_s2,pure random,389,68.493
+RandomTest_s2,pure random,390,68.493
+RandomTest_s2,pure random,391,68.493
+RandomTest_s2,pure random,392,68.493
+RandomTest_s2,pure random,393,68.493
+RandomTest_s2,pure random,394,68.493
+RandomTest_s2,pure random,395,68.493
+RandomTest_s2,pure random,396,68.493
+RandomTest_s2,pure random,397,68.493
+RandomTest_s2,pure random,398,68.493
+RandomTest_s2,pure random,399,68.493
+RandomTest_s2,pure random,400,68.493

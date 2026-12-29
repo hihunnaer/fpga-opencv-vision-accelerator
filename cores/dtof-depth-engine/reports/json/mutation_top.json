@@ -1,0 +1,426 @@
+{
+ "mutants": {
+  "sumh_9bit": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 27,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "rd_hold": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 0,
+   "violations": 168,
+   "harness_failures": 56
+  },
+  "argmax_ge": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 12939,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "ym1_no_zero": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 2481,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "flush_data": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 3041,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "clamp127": {
+   "file": "frac_div.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "sign_fix": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 7860,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "shift_logical": {
+   "file": "peak_unit.sv",
+   "equivalent": true,
+   "detected": false,
+   "mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "load_any_sof": {
+   "file": "dtof_top.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 336,
+   "violations": 3,
+   "harness_failures": 3
+  },
+  "fifo_rd_wp": {
+   "file": "dtof_fifo.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 49053,
+   "violations": 16921,
+   "harness_failures": 84
+  },
+  "hist_noready": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 78727,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "col_no_reset": {
+   "file": "dtof_top.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 117,
+   "violations": 123,
+   "harness_failures": 9
+  },
+  "no_credit": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 14,
+   "violations": 7,
+   "harness_failures": 7
+  },
+  "short_flag": {
+   "file": "dtof_top.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 0,
+   "violations": 75,
+   "harness_failures": 75
+  },
+  "taps_from_F": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 3,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "conf_sat": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 108,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "bg_shift": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 723,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "valid_ge": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 69,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "dbg_cur": {
+   "file": "dtof_top.sv",
+   "equivalent": true,
+   "detected": false,
+   "mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "stall_cnt": {
+   "file": "dtof_top.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 0,
+   "violations": 81,
+   "harness_failures": 81
+  },
+  "cur_w_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 18,
+   "violations": 30,
+   "harness_failures": 6
+  },
+  "cur_h_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 0,
+   "violations": 6,
+   "harness_failures": 6
+  },
+  "cur_l_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 23571,
+   "violations": 228,
+   "harness_failures": 60
+  },
+  "cur_taps_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "cur_tdet_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 3,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "cur_mm_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "cur_off_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "cur_cs_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "cur_dbg_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 7917,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "tdet_27bit": {
+   "file": "peak_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "wstrb_ignored_w": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 8424,
+   "violations": 8624,
+   "harness_failures": 40
+  },
+  "wstrb_ignored_clr": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 0,
+   "violations": 129,
+   "harness_failures": 34
+  },
+  "ready_midpixel": {
+   "file": "hist_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 0,
+   "violations": 234,
+   "harness_failures": 78
+  },
+  "addr_unaligned": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 4629,
+   "violations": 51,
+   "harness_failures": 3
+  },
+  "c_d_nosat": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 54,
+   "violations": 27,
+   "harness_failures": 27
+  },
+  "c_d0_prev": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 15336,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_round": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6714,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_csat": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 6,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_ln0": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 177,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_interp_rnd": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 1740,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_interp_row": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 30,
+   "violations": 12,
+   "harness_failures": 12
+  },
+  "c_phi_3": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 9,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_lprev_first": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 168,
+   "violations": 84,
+   "harness_failures": 84
+  },
+  "c_n_early": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 52,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_md_early": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 9,
+   "violations": 5,
+   "harness_failures": 1
+  },
+  "c_slot_last": {
+   "file": "coates_unit.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 168,
+   "violations": 84,
+   "harness_failures": 84
+  },
+  "c_rom_word": {
+   "file": "coates_ln_rom.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 27,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_etab": {
+   "file": "coates_ln_rom.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 60,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_dbg_hold": {
+   "file": "dtof_top.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 8728,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_ctrl_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 9,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_shots_act": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 12,
+   "violations": 0,
+   "harness_failures": 0
+  },
+  "c_ctrl_wstrb": {
+   "file": "axil_regs.sv",
+   "equivalent": false,
+   "detected": true,
+   "mismatches": 1438,
+   "violations": 3,
+   "harness_failures": 3
+  }
+ },
+ "killed": 50,
+ "total": 52,
+ "equivalent": [
+  "dbg_cur",
+  "shift_logical"
+ ]
+}

@@ -1,0 +1,14 @@
+data pass 15
+golden pass 267
+compile pass 413
+unit-log pass 109
+sim pass 2634
+golden pass 203
+regress-a pass 338
+lint-ok pass 0
+synth pass 85
+coverage pass 29
+formal pass 70
+pnr pass 4726
+xilinx pass 69
+docs pass 244

@@ -1,0 +1,126 @@
+{
+ "line_pct": 99.33,
+ "toggle_pct": 94.91,
+ "line": [
+  446,
+  449
+ ],
+ "toggle": [
+  9062,
+  9548
+ ],
+ "runs": 80,
+ "failed_runs": 0,
+ "per_file": {
+  "rtl/axil_regs.sv": {
+   "line": [
+    83,
+    83
+   ],
+   "toggle": [
+    820,
+    955
+   ]
+  },
+  "rtl/coates_ln_rom.sv": {
+   "toggle": [
+    59,
+    59
+   ],
+   "line": [
+    21,
+    21
+   ]
+  },
+  "rtl/coates_unit.sv": {
+   "toggle": [
+    829,
+    882
+   ],
+   "line": [
+    79,
+    79
+   ]
+  },
+  "rtl/dtof_fifo.sv": {
+   "toggle": [
+    222,
+    253
+   ],
+   "line": [
+    30,
+    30
+   ]
+  },
+  "rtl/dtof_top.sv": {
+   "toggle": [
+    1007,
+    1086
+   ],
+   "line": [
+    13,
+    13
+   ]
+  },
+  "rtl/fourier_drom.sv": {
+   "toggle": [
+    54,
+    54
+   ],
+   "line": [
+    3,
+    4
+   ]
+  },
+  "rtl/fourier_rom.sv": {
+   "toggle": [
+    38,
+    44
+   ],
+   "line": [
+    3,
+    4
+   ]
+  },
+  "rtl/fourier_unit.sv": {
+   "line": [
+    87,
+    88
+   ],
+   "toggle": [
+    3421,
+    3519
+   ]
+  },
+  "rtl/frac_div.sv": {
+   "toggle": [
+    137,
+    156
+   ],
+   "line": [
+    14,
+    14
+   ]
+  },
+  "rtl/hist_unit.sv": {
+   "line": [
+    44,
+    44
+   ],
+   "toggle": [
+    888,
+    888
+   ]
+  },
+  "rtl/peak_unit.sv": {
+   "toggle": [
+    1587,
+    1652
+   ],
+   "line": [
+    69,
+    69
+   ]
+  }
+ }
+}

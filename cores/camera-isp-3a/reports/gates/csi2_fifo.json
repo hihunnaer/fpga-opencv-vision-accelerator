@@ -1,0 +1,189 @@
+{
+ "gate": "csi2_fifo",
+ "passed": true,
+ "metrics": {
+  "rows": [
+   {
+    "W": 640,
+    "line_gap_byte_clk": 4,
+    "line_period_us": 2.17,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": 478.5,
+    "predicted_backlog_frame_px": 5742.0,
+    "fifo_ovf": 913,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 162,
+    "line_period_us": 3.75,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": 361.2,
+    "predicted_backlog_frame_px": 4334.0,
+    "fifo_ovf": 591,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 324,
+    "line_period_us": 5.38,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": 240.9,
+    "predicted_backlog_frame_px": 2891.0,
+    "fifo_ovf": 260,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 453,
+    "line_period_us": 6.67,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": 145.1,
+    "predicted_backlog_frame_px": 1741.0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 551,
+    "line_period_us": 7.64,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": 72.4,
+    "predicted_backlog_frame_px": 868.0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 648,
+    "line_period_us": 8.62,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": 0.3,
+    "predicted_backlog_frame_px": 4.0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 713,
+    "line_period_us": 9.27,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": -47.9,
+    "predicted_backlog_frame_px": 0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 640,
+    "line_gap_byte_clk": 842,
+    "line_period_us": 10.55,
+    "isp_needs_us": 8.62,
+    "backlog_px_per_line": -143.7,
+    "predicted_backlog_frame_px": 0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 4,
+    "line_period_us": 6.17,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": 1461.5,
+    "predicted_backlog_frame_px": 17538.0,
+    "fifo_ovf": 4506,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 493,
+    "line_period_us": 11.06,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": 1098.4,
+    "predicted_backlog_frame_px": 13181.0,
+    "fifo_ovf": 4286,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 986,
+    "line_period_us": 15.99,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": 732.4,
+    "predicted_backlog_frame_px": 8788.0,
+    "fifo_ovf": 4324,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 1380,
+    "line_period_us": 19.93,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": 439.8,
+    "predicted_backlog_frame_px": 5278.0,
+    "fifo_ovf": 3806,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 1676,
+    "line_period_us": 22.89,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": 220.0,
+    "predicted_backlog_frame_px": 2641.0,
+    "fifo_ovf": 3342,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 1972,
+    "line_period_us": 25.86,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": 0.3,
+    "predicted_backlog_frame_px": 3.0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 2169,
+    "line_period_us": 27.82,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": -146.0,
+    "predicted_backlog_frame_px": 0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   },
+   {
+    "W": 1920,
+    "line_gap_byte_clk": 2564,
+    "line_period_us": 31.77,
+    "isp_needs_us": 25.86,
+    "backlog_px_per_line": -439.3,
+    "predicted_backlog_frame_px": 0,
+    "fifo_ovf": 0,
+    "passed": true,
+    "problems": []
+   }
+  ],
+  "fifo_pixels": 2048,
+  "clocks": "byte 100 MHz, ISP 74.25 MHz",
+  "format": "RAW10, 4 lanes, ISP always ready, 12 lines"
+ },
+ "note": "FIFO sizing measured: 8/16 blanking settings without overflow; overflow exactly where the backlog model predicts more than the 2048-px FIFO (7 fit / 6 overflow cases agree); no hang, sticky STATUS set on overflow",
+ "time": "2026-12-22T13:00:45"
+}

@@ -1,0 +1,174 @@
+{
+ "total_pixels": 814863,
+ "mismatches": 0,
+ "violations": 0,
+ "harness_failures": 0,
+ "runs": 552,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "throughput_unblocked": 1.0,
+ "stall_nonfirst_total": 0,
+ "config": {
+  "data_manifest": "build/data/manifest.json",
+  "manifest_sha256": "1fd5a18abb745f7414e71abb54dd22423d52c27e6893e7b33dcb906e7bda526b",
+  "manifest_coates": false,
+  "build_coates_p": [
+   1
+  ],
+  "build_fourier_p": [
+   0
+  ],
+  "manifest_fourier": false,
+  "directed_names": [
+   "back_to_back",
+   "coates_corners",
+   "coates_rand",
+   "coates_sat",
+   "coates_shots",
+   "coates_toggle",
+   "empty_den0",
+   "error_frames",
+   "extreme_regs",
+   "fourier_burst",
+   "fourier_corners",
+   "fourier_ovf",
+   "fourier_rand",
+   "fourier_toggle",
+   "frame_1x1",
+   "h4_hazards",
+   "log2b_sweep",
+   "max_h4095",
+   "max_w4095",
+   "pc_sat",
+   "peaks_edges",
+   "rand_a",
+   "rand_b",
+   "rand_c",
+   "rmw_patterns",
+   "saturation",
+   "shadow_midstream",
+   "sof_nonfirst",
+   "sof_onebeat",
+   "t2_corners",
+   "t2_rand",
+   "t2_short",
+   "t2_toggle",
+   "tdet_high",
+   "throughput",
+   "ties_flat",
+   "tlast_empty_tail",
+   "unaligned_addr"
+  ],
+  "directed_manifest_fourier_p": 0,
+  "params_readback": [
+   68106
+  ],
+  "ctrl_readback": [
+   0,
+   1
+  ],
+  "runs_with_config": 552,
+  "build_bpc_p": [
+   1
+  ],
+  "build_top2_p": [
+   0
+  ],
+  "directed_manifest_top2_p": 0,
+  "directed_manifest_coates_p": 1,
+  "second_words_total": 0,
+  "pixel_period_by_set": {
+   "headline": 1027.0,
+   "emerge": 1027.0,
+   "bulk": 1027.0,
+   "crlb": 1027.0,
+   "pileup": 1027.0
+  }
+ },
+ "ready_low_midpixel_total": 0,
+ "pixel_period_l10_median": 1027.0,
+ "pixel_period_l10_max": 1028.0,
+ "sets": {
+  "directed": {
+   "cases": 38,
+   "runs": 114,
+   "pixels": 31191,
+   "mismatches": 0,
+   "hist_beats": 334752,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 13838605
+  },
+  "headline": {
+   "cases": 60,
+   "runs": 180,
+   "pixels": 552960,
+   "mismatches": 0,
+   "hist_beats": 184320,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 605466319
+  },
+  "emerge": {
+   "cases": 5,
+   "runs": 15,
+   "pixels": 46080,
+   "mismatches": 0,
+   "hist_beats": 15360,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 48362462
+  },
+  "multiframe": {
+   "cases": 4,
+   "runs": 12,
+   "pixels": 7608,
+   "mismatches": 0,
+   "hist_beats": 19296,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 7709609
+  },
+  "bulk": {
+   "cases": 60,
+   "runs": 180,
+   "pixels": 138240,
+   "mismatches": 0,
+   "hist_beats": 184320,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 151674995
+  },
+  "crlb": {
+   "cases": 16,
+   "runs": 48,
+   "pixels": 36864,
+   "mismatches": 0,
+   "hist_beats": 49152,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 39906241
+  },
+  "pileup": {
+   "cases": 1,
+   "runs": 3,
+   "pixels": 1920,
+   "mismatches": 0,
+   "hist_beats": 3072,
+   "hist_mismatches": 0,
+   "violations": 0,
+   "harness_failures": 0,
+   "cycles": 2215528
+  }
+ },
+ "pass": true
+}

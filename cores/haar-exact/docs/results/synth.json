@@ -1,0 +1,72 @@
+{
+ "e1c2": {
+  "NENG": 1,
+  "NCOPY": 2,
+  "LUT4": 15197,
+  "TRELLIS_FF": 14374,
+  "DP16KD": 115,
+  "MULT18X18D": 21,
+  "TRELLIS_DPR16X4": 53,
+  "CCU2C": 2511,
+  "L6MUX21": 426,
+  "PFUMX": 2329,
+  "check_problems": 0,
+  "latches": 0
+ },
+ "e2c2": {
+  "NENG": 2,
+  "NCOPY": 2,
+  "LUT4": 17801,
+  "TRELLIS_FF": 16410,
+  "DP16KD": 137,
+  "MULT18X18D": 27,
+  "TRELLIS_DPR16X4": 53,
+  "CCU2C": 2808,
+  "L6MUX21": 505,
+  "PFUMX": 2911,
+  "check_problems": 0,
+  "latches": 0
+ },
+ "e4c2": {
+  "NENG": 4,
+  "NCOPY": 2,
+  "LUT4": 23758,
+  "TRELLIS_FF": 20484,
+  "DP16KD": 181,
+  "MULT18X18D": 39,
+  "TRELLIS_DPR16X4": 53,
+  "CCU2C": 3402,
+  "L6MUX21": 649,
+  "PFUMX": 4659,
+  "check_problems": 0,
+  "latches": 0
+ },
+ "e1c1": {
+  "NENG": 1,
+  "NCOPY": 1,
+  "LUT4": 14952,
+  "TRELLIS_FF": 14306,
+  "DP16KD": 104,
+  "MULT18X18D": 20,
+  "TRELLIS_DPR16X4": 53,
+  "CCU2C": 2488,
+  "L6MUX21": 450,
+  "PFUMX": 2301,
+  "check_problems": 0,
+  "latches": 0
+ },
+ "e4c1": {
+  "NENG": 4,
+  "NCOPY": 1,
+  "LUT4": 22456,
+  "TRELLIS_FF": 20212,
+  "DP16KD": 137,
+  "MULT18X18D": 35,
+  "TRELLIS_DPR16X4": 53,
+  "CCU2C": 3310,
+  "L6MUX21": 660,
+  "PFUMX": 4377,
+  "check_problems": 0,
+  "latches": 0
+ }
+}

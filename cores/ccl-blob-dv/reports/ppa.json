@@ -1,0 +1,17 @@
+{
+  "lut4": 2853,
+  "ff": 1238,
+  "dp16kd": 34,
+  "mult": 0,
+  "latches": 0,
+  "resource_gate": true,
+  "timing_gate": true,
+  "gate_mhz": 75,
+  "target_mhz": 100,
+  "xc7z020": {
+    "lut": 1879,
+    "ff": 1241,
+    "ramb36": 14,
+    "ramb18": 4
+  }
+}

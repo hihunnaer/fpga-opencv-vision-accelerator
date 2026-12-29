@@ -1,0 +1,9 @@
+{
+ "gate": "stage_docs",
+ "passed": true,
+ "metrics": {
+  "exit_code": 0
+ },
+ "note": "make docs exit 0",
+ "time": "2026-12-22T13:20:08"
+}

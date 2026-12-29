@@ -1,0 +1,3 @@
+RESULT mode=random frames=3000 markers=3146 mismatches=0 errors=0 cycles=3175901 blobs=8589 aborted=470 overflow=0 reg_latency_max=2 max_peak_live=32 max_blobs_frame=345 early_records=5939 pre_abort_records=426 seconds=1.59 frames_per_s=1980
+RESULT mode=random-stream frames=2000 markers=2020 mismatches=0 errors=0 cycles=1545285 blobs=5014 aborted=66 overflow=0 reg_latency_max=2 max_peak_live=63 max_blobs_frame=369 early_records=4950 pre_abort_records=20 seconds=0.68 frames_per_s=2989
+RESULT mode=random frames=3000 markers=3065 mismatches=0 errors=0 cycles=404488 blobs=2024 aborted=215 overflow=250 reg_latency_max=4 max_peak_live=2 max_blobs_frame=8 early_records=521 pre_abort_records=31 seconds=0.13 frames_per_s=23990

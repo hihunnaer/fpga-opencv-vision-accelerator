@@ -1,0 +1,14 @@
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -sv -formal result_unit.sv
+read_verilog -sv -formal argmax_formal.sv
+prep -flatten -top argmax_formal
+
+[files]
+../rtl/result_unit.sv
+argmax_formal.sv

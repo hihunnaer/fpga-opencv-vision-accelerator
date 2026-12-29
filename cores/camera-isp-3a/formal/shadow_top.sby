@@ -1,0 +1,41 @@
+# shadow_top (review round 2, F15): frame_guard + pipe_track + shadow_regs composed as in
+# isp_top (MAX_W = MAX_H = 4); the shadow set changes only when the pipeline is empty and
+# every pixel handed to the datapath is processed with one configuration.
+#   prove : abc pdr (unbounded)
+#   bmc   : smtbmc z3, depth 24
+#   cover : reachability
+[tasks]
+prove pdr
+bmc
+cover
+
+[options]
+pdr:    aigsmt z3
+prove:  mode prove
+bmc:    mode bmc
+bmc:    depth 24
+cover:  mode cover
+cover:  depth 30
+
+[engines]
+pdr:    abc pdr
+~pdr:   smtbmc z3
+
+[script]
+cover:  read -define SHADOW_TOP_COVER
+read_verilog -sv -nosynthesis frame_guard.sv
+read_verilog -sv -nosynthesis pipe_track.sv
+read_verilog -sv -nosynthesis shadow_regs.sv
+read -formal shadow_top_props.sv
+prep -top shadow_top_props
+flatten
+techmap
+opt -fast
+aigmap
+opt_clean
+
+[files]
+../rtl/frame_guard.sv
+../rtl/pipe_track.sv
+../rtl/shadow_regs.sv
+shadow_top_props.sv

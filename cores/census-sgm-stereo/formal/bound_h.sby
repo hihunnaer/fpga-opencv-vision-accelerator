@@ -1,0 +1,55 @@
+# bound_h: path_h 6-bit bound (see bound_h_wrap.sv and README.md)
+#   d8 / d4      abc pdr, helper invariant m <= min(L)        (required)
+#   d4_eq        abc pdr, helper invariant m == min(L)        (required)
+#   d8_eq_kind   smtbmc z3 k-induction, m == min(L)           (required)
+#   d4_equiv     abc pdr: RTL step == golden recurrence, P1 stable (bonus)
+#   neg          sanity mutation p2 <= 40: must FAIL          (expected FAIL)
+[tasks]
+d8 pdr le
+d4 pdr le
+d4_eq pdr eq
+d8_eq_kind kind eq
+neg bmc
+d4_equiv pdr equiv
+
+[options]
+pdr: mode prove
+kind: mode prove
+kind: depth 2
+bmc: mode bmc
+bmc: depth 8
+
+[engines]
+pdr: abc pdr
+kind: smtbmc z3
+bmc: smtbmc z3
+
+[script]
+le: read -formal -I. -DHELPER_LE min_tree.sv path_h.sv bound_h_wrap.sv
+eq: read -formal -I. min_tree.sv path_h.sv bound_h_wrap.sv
+neg: read -formal -I. -DNEG_P2 min_tree.sv path_h.sv bound_h_wrap.sv
+equiv: read -formal -I. -DEQUIV min_tree.sv path_h.sv bound_h_wrap.sv
+d4_equiv: chparam -set D 4 bound_h_wrap
+d8: chparam -set D 8 bound_h_wrap
+d4: chparam -set D 4 bound_h_wrap
+d4_eq: chparam -set D 4 bound_h_wrap
+d8_eq_kind: chparam -set D 8 bound_h_wrap
+neg: chparam -set D 4 bound_h_wrap
+prep -top bound_h_wrap
+equiv: flatten
+equiv: connect -set probe_lp1 u_dut.lp1
+equiv: connect -set probe_lnew u_dut.lnew
+equiv: opt_clean
+# smtbmc tasks: lower to an AIG first (z3 4.8.12 blows up on the word-level smt2)
+kind: techmap
+kind: aigmap
+kind: opt -fast
+bmc: techmap
+bmc: aigmap
+bmc: opt -fast
+
+[files]
+../rtl/sgm_step.svh
+../rtl/min_tree.sv
+../rtl/path_h.sv
+bound_h_wrap.sv

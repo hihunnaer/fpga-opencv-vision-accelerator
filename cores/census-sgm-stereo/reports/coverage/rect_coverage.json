@@ -1,0 +1,48 @@
+{
+ "line_coverage_pct": 98.15,
+ "lines_found": 54,
+ "lines_hit": 53,
+ "per_file": {
+  "axis_fifo2.sv": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  },
+  "rect_core.sv": {
+   "found": 19,
+   "hit": 19,
+   "pct": 100.0
+  },
+  "rect_line_buf.sv": {
+   "found": 2,
+   "hit": 2,
+   "pct": 100.0
+  },
+  "rect_mapgen.sv": {
+   "found": 12,
+   "hit": 12,
+   "pct": 100.0
+  },
+  "rect_regs.sv": {
+   "found": 18,
+   "hit": 17,
+   "pct": 94.4
+  },
+  "sgm_step.svh": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  },
+  "stereo_top.sv": {
+   "found": 1,
+   "hit": 1,
+   "pct": 100.0
+  }
+ },
+ "gate_pct": 95.0,
+ "pass_line": true,
+ "branch_coverage_pct": 97.33,
+ "branch_points": 150,
+ "method": "RECT_ONLY and D=16 stereo_top builds; same metric definition as line_coverage.json",
+ "rtl_sha256": "3cfb45d932e9e10d7a80f283c705e5a4abfc62bb9eae5e7f6b23cd8c82b9bf00"
+}

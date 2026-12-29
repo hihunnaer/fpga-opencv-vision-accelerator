@@ -1,0 +1,32 @@
+# G4: dual-clock FIFO, two free clocks (multiclock: any edge interleaving = any frequency ratio).
+#   prove : abc pdr (unbounded), AW = 2 (depth 4)
+#   bmc   : abc bmc3, depth 40, AW = 3
+[tasks]
+prove
+bmc
+
+[options]
+multiclock on
+prove: mode prove
+prove: aigsmt z3
+bmc:   mode bmc
+bmc:   depth 40
+bmc:   aigsmt z3
+
+[engines]
+prove: abc pdr
+bmc:   abc bmc3
+
+[script]
+read -formal csi2_afifo.sv
+prove: chparam -set W 1 -set AW 2 csi2_afifo
+bmc:   chparam -set W 1 -set AW 3 csi2_afifo
+prep -top csi2_afifo
+flatten
+techmap
+opt -fast
+aigmap
+opt_clean
+
+[files]
+../rtl/csi2_afifo.sv

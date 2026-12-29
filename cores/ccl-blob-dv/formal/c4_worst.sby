@@ -1,0 +1,23 @@
+# Depth-formula check: worst-case 4x4 frame must reach its marker at step 92 (reported 93: clocked checks are registered).
+[options]
+mode cover
+depth 95
+multiclock off
+
+[engines]
+smtbmc --nopresat --unroll z3
+
+[script]
+verilog_defines -DFORMAL -DCOVER_C1 -DC4_WORST -DMIN_AREA_ZERO -DFRAME_PAT=16'b1010001101001001 -DPAT_W=4 -DPAT_H=4 -DR_READY_ONE -DNO_ABORT
+read -formal sdp_ram.sv eof_scanner.sv cca_core.sv ccl_formal.sv
+hierarchy -top ccl_formal
+prep -top ccl_formal
+flatten
+memory_map
+opt -fast
+
+[files]
+../rtl/sdp_ram.sv
+../rtl/eof_scanner.sv
+../rtl/cca_core.sv
+ccl_formal.sv

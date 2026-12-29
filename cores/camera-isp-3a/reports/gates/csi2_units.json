@@ -1,0 +1,80 @@
+{
+ "gate": "csi2_units",
+ "passed": true,
+ "metrics": {
+  "crc_nb1": {
+   "nb": 1,
+   "packets": 100000,
+   "bytes": 205267361,
+   "nonmultiple": 0,
+   "mismatches": 0,
+   "spec_examples": 1,
+   "python_crosscheck_packets": 2000,
+   "python_crosscheck_mismatch": 0
+  },
+  "crc_nb2": {
+   "nb": 2,
+   "packets": 100000,
+   "bytes": 204449444,
+   "nonmultiple": 49904,
+   "mismatches": 0,
+   "spec_examples": 1,
+   "python_crosscheck_packets": 2000,
+   "python_crosscheck_mismatch": 0
+  },
+  "crc_nb4": {
+   "nb": 4,
+   "packets": 100000,
+   "bytes": 205635764,
+   "nonmultiple": 74855,
+   "mismatches": 0,
+   "spec_examples": 1,
+   "python_crosscheck_packets": 2000,
+   "python_crosscheck_mismatch": 0
+  },
+  "ecc": {
+   "headers": 100000,
+   "single": 3000000,
+   "double": 43500000,
+   "bad_clean": 0,
+   "bad_single": 0,
+   "bad_double": 0,
+   "vcx_single": 3200000,
+   "vcx_double": 49600000,
+   "vcx_bad_clean": 0,
+   "vcx_bad_single": 0,
+   "vcx_bad_double": 0,
+   "vcx_bad_swap": 0
+  },
+  "vcx_model": {
+   "seeds": 2000,
+   "mismatches": 0,
+   "failed": []
+  },
+  "embedded_data_model": {
+   "seeds": 2000,
+   "embedded_lines": 5938,
+   "corrupted_seeds": 463,
+   "mismatches": 0,
+   "failed": []
+  },
+  "yuv422_model": {
+   "seeds": 2000,
+   "bytes": 369828,
+   "mismatches": 0,
+   "failed": []
+  },
+  "golden_self_check": {
+   "crc_check_123456789": true,
+   "crc_spec_example_1": true,
+   "crc_spec_example_2": true,
+   "ecc_columns_distinct": true,
+   "vcx_columns_are_the_two_left": true,
+   "vcx_columns_forced_by_sec_ded": true,
+   "vcx_sec_ded_distance_4": true,
+   "ecc_columns_not_single_bit": true
+  }
+ },
+ "note": "CRC-16 RTL (8/16/32 bit per clock) == bit-serial model on 300,000 random packets (1..4096 B), spec examples 0x00F0 / 0xE569 ok; header ECC on 100,000 headers x 30 single + 435 double errors: 0 / 0 failures; embedded data (DT 0x12) TX/RX model on 2000 seeds (5938 lines, 463 with a corrupted line): 0 mismatches; YUV422 8-bit (UYVY) model on 2000 seeds (369828 bytes): 0 mismatches; VCX mode (UNVERIFIED D24 / D25 columns): 100,000 headers x 32 single + 496 double errors, 0 / 0 failures, model on 2000 seeds: 0 mismatches",
+ "time": "2026-12-22T12:59:26"
+}

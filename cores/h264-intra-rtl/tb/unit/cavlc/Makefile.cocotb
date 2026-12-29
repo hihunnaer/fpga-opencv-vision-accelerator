@@ -1,0 +1,16 @@
+# One cocotb bench; invoked by Makefile with DUT=<cavlc_blk|bit_packer|ep_insert|expgolomb>
+SIM            ?= icarus
+TOPLEVEL_LANG  := verilog
+RTL            := $(abspath ../../../rtl)
+
+COCOTB_TOPLEVEL     := h264_$(DUT)
+COCOTB_TEST_MODULES := test_$(DUT)
+VERILOG_SOURCES     := $(RTL)/h264_$(DUT).sv
+VERILOG_INCLUDE_DIRS := $(RTL)
+CUSTOM_COMPILE_DEPS := $(RTL)/h264_cavlc_tables.svh
+SIM_BUILD           := sim_build/$(DUT)
+COCOTB_RESULTS_FILE := sim_build/$(DUT)/results.xml
+
+export PYTHONPATH := $(CURDIR):$(abspath ../../../golden):$(PYTHONPATH)
+
+include $(shell cocotb-config --makefiles)/Makefile.sim

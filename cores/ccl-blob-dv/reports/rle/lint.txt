@@ -1,0 +1,11 @@
+lint clean (verilator -Wall: rle_top 1024/4096/512 and 4/8/2; yosys synth 8/8/4: 0 latches); sha256 of the linted files:
+85a38aa9b3a410086581bf9f747821521753a356fbb773793ff2f16b80ca72e7  rtl/sdp_ram.sv
+7b7d7f3d31286a313e2498acfe056e8569ceaaf7e85f7e240d69d50cbe004cbd  rtl/axis_skid.sv
+e7e73f1242047fcef4d9cd4cece4b2fdcef57ce580a75d116db627e74dbf30e0  rtl/record_fifo.sv
+9383bad046ce83a77530e306b63eeb0707eece9c4fcbf67ac3d3d8f86eea7f33  rtl/fwft_fifo.sv
+d96bf51a60ccb1bb3174d855d76c6eab4ff55d4cf3b5e679da5e73ca93c32cb4  rtl/eof_scanner.sv
+095c32d0fc5be454ec8370c5565bb789e9ce1629e8da21abb34a241ad97bec0b  rtl/axil_regs.sv
+ac0b2724d2caa69d51356450dfc84206f71a0403c661d138bcda7b325f90545c  rtl/rle/rle_guard.sv
+70efc37cf6d754c2cedb47bf74d293cb1766efe436d428933310f4a56da01fe0  rtl/rle/rle_runs.sv
+74cbace5678dc524305a63e812b86724987c698b5467fd7ac6c30d3272d544ef  rtl/rle/cca_rle_core.sv
+c41787418afcbcbb4f371a8f22971b31ab4ed7e2daf62e64a955bc1835b83062  rtl/rle/rle_top.sv

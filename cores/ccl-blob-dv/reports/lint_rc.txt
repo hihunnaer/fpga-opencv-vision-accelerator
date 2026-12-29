@@ -1,0 +1,1 @@
+lint clean (ccl_top_rc, cca_core_rc 4/4/3 and 640/512, ice40_vga_top); latches ccl_top_rc: 0

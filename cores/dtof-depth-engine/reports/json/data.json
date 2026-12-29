@@ -1,0 +1,52 @@
+{
+ "n_cases": 146,
+ "total_evt_mb": 154.77,
+ "total_beats": 77385597,
+ "total_pixels": 261224,
+ "per_set": {
+  "headline": {
+   "cases": 60,
+   "evt_bytes": 113445692,
+   "beats": 56722846,
+   "pixels": 184320,
+   "evt_mb": 113.45
+  },
+  "bulk": {
+   "cases": 60,
+   "evt_bytes": 27288688,
+   "beats": 13644344,
+   "pixels": 46080,
+   "evt_mb": 27.29
+  },
+  "emerge": {
+   "cases": 5,
+   "evt_bytes": 4160866,
+   "beats": 2080433,
+   "pixels": 15360,
+   "evt_mb": 4.16
+  },
+  "crlb": {
+   "cases": 16,
+   "evt_bytes": 7242638,
+   "beats": 3621319,
+   "pixels": 12288,
+   "evt_mb": 7.24
+  },
+  "pileup": {
+   "cases": 1,
+   "evt_bytes": 576616,
+   "beats": 288308,
+   "pixels": 640,
+   "evt_mb": 0.58
+  },
+  "multiframe": {
+   "cases": 4,
+   "evt_bytes": 2056694,
+   "beats": 1028347,
+   "pixels": 2536,
+   "evt_mb": 2.06
+  }
+ },
+ "gen_seconds": 4.9,
+ "jobs": 4
+}

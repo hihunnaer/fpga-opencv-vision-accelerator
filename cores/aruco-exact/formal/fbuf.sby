@@ -1,0 +1,25 @@
+# ae_fbuf ping-pong safety (see the FORMAL block of rtl/ae_fbuf.v):
+#  P1 tracer side changes only after a cycle with all tracers idle + writer frame done
+#  P2 a busy tracer stays on the side it was started on, which holds a completed,
+#     unmodified frame (ghost f_cmpl set at writer eof, cleared by writer writes)
+#  P3 no tracer write / used read on the side being written
+#  P4 the writer never writes the side a busy tracer uses
+#  + no double write per bank, writer/tracer addresses in range.
+# Mutants that must FAIL: tb/tracer/formal_mutants.sh (run by tracer-formal).
+# Run via tb/tracer/tracer.mk (tracer-formal), which runs sby from formal/
+[options]
+mode prove
+# no z3 trace replay (z3 hangs on these models); a FAIL still leaves engine_0/trace.aiw
+aigsmt none
+
+[engines]
+abc pdr
+
+[script]
+read -formal ae_fbuf.v
+chparam -set MAX_W 16 -set MAX_H 6 ae_fbuf
+prep -top ae_fbuf
+memory_map
+
+[files]
+../rtl/ae_fbuf.v

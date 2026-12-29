@@ -1,0 +1,81 @@
+# mutants for cca_core+eof_scanner @ MAX_W=64 MAX_LABELS=256; yosys mutate -list 3000 -seed 7, stratified pick of 80; id = line index (1-based)
+mutate -mode inv -module cca_core -cell $procmux$2454_CMP0 -port B -portbit 3 -src rtl/cca_core.sv:272.13-399.20
+mutate -mode inv -module cca_core -cell $ne$rtl/cca_core.sv:156$317 -port A -portbit 0 -src rtl/cca_core.sv:156.59-156.71
+mutate -mode inv -module cca_core -cell $add$rtl/cca_core.sv:289$434 -port A -portbit 2 -src rtl/cca_core.sv:289.45-289.60
+mutate -mode inv -module cca_core -cell $procmux$1671 -port B -portbit 15 -src rtl/cca_core.sv:270.13-270.83
+mutate -mode inv -module cca_core -cell $logic_and$rtl/cca_core.sv:156$316 -port B -portbit 0 -src rtl/cca_core.sv:156.32-156.54
+mutate -mode inv -module cca_core -cell u_scan -port ft_ra -portbit 2 -wire sc_ft_ra -wirebit 2 -src rtl/cca_core.sv:167.40-167.48 -src rtl/cca_core.sv:172.46-183.10
+mutate -mode inv -module cca_core -cell $procdff$2880 -port Q -portbit 18 -wire st_stall_cycles -wirebit 18 -src rtl/cca_core.sv:32.25-32.40 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode inv -module cca_core -cell $ne$rtl/cca_core.sv:251$390 -port A -portbit 0 -src rtl/cca_core.sv:251.32-251.42
+mutate -mode inv -module cca_core -cell $logic_and$rtl/cca_core.sv:137$268 -port Y -portbit 0 -wire acc -wirebit 0 -src rtl/cca_core.sv:137.20-137.23 -src rtl/cca_core.sv:137.27-137.63
+mutate -mode inv -module cca_core -cell $eq$rtl/cca_core.sv:283$433 -port B -portbit 1 -src rtl/cca_core.sv:283.44-283.69
+mutate -mode inv -module cca_core -cell $procmux$2293 -port B -portbit 8 -src rtl/cca_core.sv:281.25-284.28
+mutate -mode const0 -module cca_core -cell $ternary$rtl/cca_core.sv:161$462 -port Y -portbit 0 -src rtl/cca_core.sv:161.23-161.68
+mutate -mode const0 -module cca_core -cell $procdff$2908 -port Q -portbit 0 -wire f_orig -wirebit 0 -src rtl/cca_core.sv:129.27-129.33 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode const0 -module cca_core -cell $procmux$2081 -port Y -portbit 10 -src rtl/cca_core.sv:288.29-298.32
+mutate -mode const0 -module cca_core -cell $procdff$2889 -port Q -portbit 0 -wire overflow -wirebit 0 -src rtl/cca_core.sv:114.20-114.28 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode const0 -module cca_core -cell u_ft -port rd -portbit 0 -wire ft_q -wirebit 0 -src rtl/cca_core.sv:94.27-94.31 -src rtl/cca_core.sv:100.44-101.90
+mutate -mode const0 -module cca_core -cell u_scan -port mt_wa -portbit 6 -wire sc_mt_wa -wirebit 6 -src rtl/cca_core.sv:167.30-167.38 -src rtl/cca_core.sv:172.46-183.10
+mutate -mode const0 -module cca_core -cell $add$rtl/cca_core.sv:155$310 -port B -portbit 0 -src rtl/cca_core.sv:155.36-155.47
+mutate -mode const0 -module cca_core -cell $procmux$1735 -port S -portbit 0 -src rtl/cca_core.sv:350.29-353.50
+mutate -mode const0 -module cca_core -cell u_mt -port rd -portbit 1 -wire mt_q -wirebit 1 -src rtl/cca_core.sv:91.41-91.45 -src rtl/cca_core.sv:98.44-99.90
+mutate -mode const0 -module cca_core -cell $logic_or$rtl/cca_core.sv:152$307 -port Y -portbit 0 -wire flush_now -wirebit 0 -src rtl/cca_core.sv:152.20-152.29 -src rtl/cca_core.sv:152.32-152.75
+mutate -mode const0 -module cca_core -cell $procdff$2885 -port Q -portbit 0 -wire rawC -wirebit 0 -src rtl/cca_core.sv:111.32-111.36 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode const1 -module cca_core -cell $logic_and$rtl/cca_core.sv:325$466 -port Y -portbit 0 -src rtl/cca_core.sv:325.29-325.61
+mutate -mode const1 -module cca_core -cell $logic_and$rtl/cca_core.sv:146$291 -port B -portbit 0 -src rtl/cca_core.sv:146.33-146.73
+mutate -mode const1 -module cca_core -cell u_scan -port mt_ra -portbit 2 -wire sc_mt_ra -wirebit 2 -src rtl/cca_core.sv:167.20-167.28 -src rtl/cca_core.sv:172.46-183.10
+mutate -mode const1 -module cca_core -cell u_ft -port wd -portbit 62 -wire ft_wd -wirebit 62 -src rtl/cca_core.sv:94.20-94.25 -src rtl/cca_core.sv:100.44-101.90
+mutate -mode const1 -module cca_core -cell $lt$rtl/cca_core.sv:201$353 -port B -portbit 4 -src rtl/cca_core.sv:201.33-201.60
+mutate -mode const1 -module cca_core -cell $ternary$rtl/cca_core.sv:155$313 -port Y -portbit 2 -wire rawN -wirebit 2 -src rtl/cca_core.sv:155.20-155.24 -src rtl/cca_core.sv:155.27-155.76
+mutate -mode const1 -module cca_core -cell $procdff$2900 -port D -portbit 0 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode const1 -module cca_core -cell $procmux$632 -port B -portbit 0 -src rtl/cca_core.sv:230.17-236.20
+mutate -mode const1 -module cca_core -cell $procmux$1725 -port A -portbit 0 -src rtl/cca_core.sv:374.30-377.42
+mutate -mode const1 -module cca_core -cell $procmux$725 -port B -portbit 0 -wire sc_ft_we -wirebit 0 -src rtl/cca_core.sv:166.50-166.58 -src rtl/cca_core.sv:195.9-247.16
+mutate -mode cnot0 -module cca_core -cell $procmux$583 -port Y -portbit 5 -ctrlbit 1 -src rtl/cca_core.sv:231.21-233.24
+mutate -mode cnot0 -module cca_core -cell $eq$rtl/cca_core.sv:230$387 -port A -portbit 1 -ctrlbit 4 -src rtl/cca_core.sv:230.21-230.33
+mutate -mode cnot0 -module cca_core -cell $procdff$2887 -port Q -portbit 4 -ctrlbit 7 -wire lbr -wirebit 4 -src rtl/cca_core.sv:112.20-112.23 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot0 -module cca_core -cell $eq$rtl/cca_core.sv:320$445 -port A -portbit 4 -ctrlbit 0 -src rtl/cca_core.sv:320.35-320.45
+mutate -mode cnot0 -module cca_core -cell $procmux$2416 -port B -portbit 5 -ctrlbit 11 -wire sc_blobs -wirebit 5 -src rtl/cca_core.sv:168.20-168.28 -src rtl/cca_core.sv:381.26-395.20
+mutate -mode cnot0 -module cca_core -cell $procmux$1861 -port A -portbit 7 -ctrlbit 4 -src rtl/cca_core.sv:256.9-400.12
+mutate -mode cnot0 -module cca_core -cell $ne$rtl/cca_core.sv:270$412 -port A -portbit 1 -ctrlbit 2 -src rtl/cca_core.sv:270.40-270.51
+mutate -mode cnot0 -module cca_core -cell $ternary$rtl/cca_core.sv:75$379 -port Y -portbit 5 -ctrlbit 4 -src rtl/cca_core.sv:75.19-75.90
+mutate -mode cnot0 -module cca_core -cell $procmux$2460 -port A -portbit 2 -ctrlbit 0 -src rtl/cca_core.sv:323.30-324.98
+mutate -mode cnot0 -module cca_core -cell $procmux$2553 -port B -portbit 5 -ctrlbit 4 -src rtl/cca_core.sv:278.30-326.24
+mutate -mode cnot1 -module cca_core -cell $procdff$2884 -port Q -portbit 5 -ctrlbit 0 -wire y -wirebit 5 -src rtl/cca_core.sv:110.23-110.24 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot1 -module cca_core -cell $procdff$2915 -port Q -portbit 20 -ctrlbit 9 -wire stall_cnt -wirebit 20 -src rtl/cca_core.sv:134.20-134.29 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot1 -module cca_core -cell $procdff$2897 -port Q -portbit 1 -ctrlbit 8 -wire run_sx -wirebit 1 -src rtl/cca_core.sv:123.20-123.26 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot1 -module cca_core -cell $procmux$1793 -port A -portbit 0 -ctrlbit 7 -src rtl/cca_core.sv:346.21-362.24
+mutate -mode cnot1 -module cca_core -cell $procdff$2875 -port Q -portbit 0 -ctrlbit 7 -wire D -wirebit 0 -src rtl/cca_core.sv:111.29-111.30 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot1 -module cca_core -cell $procdff$2906 -port Q -portbit 22 -ctrlbit 48 -wire u_loq -wirebit 22 -src rtl/cca_core.sv:127.27-127.32 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot1 -module cca_core -cell $ne$rtl/cca_core.sv:156$315 -port A -portbit 3 -ctrlbit 7 -src rtl/cca_core.sv:156.43-156.53
+mutate -mode cnot1 -module cca_core -cell $ne$rtl/cca_core.sv:151$300 -port A -portbit 1 -ctrlbit 7 -src rtl/cca_core.sv:151.39-151.49
+mutate -mode cnot1 -module cca_core -cell $procdff$2905 -port Q -portbit 51 -ctrlbit 11 -wire u_hiq -wirebit 51 -src rtl/cca_core.sv:127.20-127.25 -src rtl/cca_core.sv:253.5-401.8
+mutate -mode cnot1 -module cca_core -cell $ne$rtl/cca_core.sv:251$391 -port B -portbit 2 -ctrlbit 5 -src rtl/cca_core.sv:251.48-251.60
+mutate -mode inv -module eof_scanner -cell $add$rtl/eof_scanner.sv:135$531 -port Y -portbit 5 -src rtl/eof_scanner.sv:135.39-135.56
+mutate -mode inv -module eof_scanner -cell $procmux$2609 -port Y -portbit 0 -src rtl/eof_scanner.sv:123.30-123.35 -src rtl/eof_scanner.sv:123.26-128.20
+mutate -mode inv -module eof_scanner -cell $procdff$2935 -port Q -portbit 10 -wire feat -wirebit 10 -src rtl/eof_scanner.sv:59.20-59.24 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode inv -module eof_scanner -cell $sub$rtl/eof_scanner.sv:74$516 -port Y -portbit 4 -src rtl/eof_scanner.sv:74.26-74.57
+mutate -mode inv -module eof_scanner -cell $procmux$2836 -port B -portbit 3 -src rtl/eof_scanner.sv:80.13-80.53 -src rtl/eof_scanner.sv:80.9-86.12
+mutate -mode inv -module eof_scanner -cell $eq$rtl/eof_scanner.sv:63$507 -port A -portbit 4 -src rtl/eof_scanner.sv:63.27-63.36
+mutate -mode const0 -module eof_scanner -cell $logic_and$rtl/eof_scanner.sv:63$508 -port A -portbit 0 -src rtl/eof_scanner.sv:63.17-63.37
+mutate -mode const0 -module eof_scanner -cell $procdff$2935 -port Q -portbit 56 -wire f_xmin -wirebit 2 -src rtl/eof_scanner.sv:68.19-68.25 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode const0 -module eof_scanner -cell $procdff$2935 -port Q -portbit 40 -wire f_ymax -wirebit 4 -src rtl/eof_scanner.sv:71.19-71.25 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode const0 -module eof_scanner -cell $procdff$2932 -port Q -portbit 0 -wire disc -wirebit 0 -src rtl/eof_scanner.sv:58.20-58.24 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode const0 -module eof_scanner -cell $add$rtl/eof_scanner.sv:74$517 -port A -portbit 5 -src rtl/eof_scanner.sv:74.26-74.64
+mutate -mode const0 -module eof_scanner -cell $procmux$2644 -port Y -portbit 1 -src rtl/eof_scanner.sv:118.13-118.16 -src rtl/eof_scanner.sv:118.9-156.12
+mutate -mode const1 -module eof_scanner -cell $procmux$2585 -port B -portbit 52 -wire ft_q -wirebit 52 -src rtl/eof_scanner.sv:24.27-24.31 -src rtl/eof_scanner.sv:0.0-0.0 -src rtl/eof_scanner.sv:122.13-155.20
+mutate -mode const1 -module eof_scanner -cell $ge$rtl/eof_scanner.sv:63$509 -port B -portbit 12 -wire min_area -wirebit 12 -src rtl/eof_scanner.sv:15.27-15.35 -src rtl/eof_scanner.sv:63.42-63.88
+mutate -mode const1 -module eof_scanner -cell $procmux$2635 -port Y -portbit 2 -src rtl/eof_scanner.sv:142.30-142.37 -src rtl/eof_scanner.sv:142.26-147.20
+mutate -mode const1 -module eof_scanner -cell $procmux$2764 -port B -portbit 7 -src rtl/eof_scanner.sv:84.22-84.29 -src rtl/eof_scanner.sv:84.18-86.12
+mutate -mode const1 -module eof_scanner -cell $procdff$2928 -port Q -portbit 2 -wire st -wirebit 2 -src rtl/eof_scanner.sv:55.20-55.22 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode const1 -module eof_scanner -cell $eq$rtl/eof_scanner.sv:80$519 -port A -portbit 0 -src rtl/eof_scanner.sv:80.13-80.26
+mutate -mode cnot0 -module eof_scanner -cell $procdff$2935 -port Q -portbit 45 -ctrlbit 68 -wire f_ymin -wirebit 3 -src rtl/eof_scanner.sv:70.19-70.25 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode cnot0 -module eof_scanner -cell $procdff$2926 -port Q -portbit 1 -ctrlbit 4 -wire blob_count -wirebit 1 -src rtl/eof_scanner.sv:34.27-34.37 -src rtl/eof_scanner.sv:116.5-157.8
+mutate -mode cnot0 -module eof_scanner -cell $eq$rtl/eof_scanner.sv:127$529 -port A -portbit 2 -ctrlbit 7 -src rtl/eof_scanner.sv:127.28-127.42
+mutate -mode cnot0 -module eof_scanner -cell $add$rtl/eof_scanner.sv:139$533 -port Y -portbit 0 -ctrlbit 5 -src rtl/eof_scanner.sv:139.30-139.38
+mutate -mode cnot0 -module eof_scanner -cell $procmux$2743 -port B -portbit 63 -ctrlbit 67 -wire f_h1 -wirebit 1 -src rtl/eof_scanner.sv:74.19-74.23 -src rtl/eof_scanner.sv:0.0-0.0 -src rtl/eof_scanner.sv:94.17-100.24
+mutate -mode cnot1 -module eof_scanner -cell $procmux$2744_CMP0 -port A -portbit 2 -ctrlbit 1 -src rtl/eof_scanner.sv:0.0-0.0 -src rtl/eof_scanner.sv:94.17-100.24
+mutate -mode cnot1 -module eof_scanner -cell $ne$rtl/eof_scanner.sv:114$527 -port A -portbit 1 -ctrlbit 2 -src rtl/eof_scanner.sv:114.20-114.33
+mutate -mode cnot1 -module eof_scanner -cell $procmux$2575 -port B -portbit 7 -ctrlbit 5 -wire mt_q -wirebit 7 -src rtl/eof_scanner.sv:19.27-19.31 -src rtl/eof_scanner.sv:0.0-0.0 -src rtl/eof_scanner.sv:122.13-155.20
+mutate -mode cnot1 -module eof_scanner -cell $add$rtl/eof_scanner.sv:73$515 -port A -portbit 6 -ctrlbit 2 -src rtl/eof_scanner.sv:73.26-73.64
+mutate -mode cnot1 -module eof_scanner -cell $procdff$2935 -port Q -portbit 50 -ctrlbit 13 -wire f_xmax -wirebit 2 -src rtl/eof_scanner.sv:69.19-69.25 -src rtl/eof_scanner.sv:116.5-157.8

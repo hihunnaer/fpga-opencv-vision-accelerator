@@ -1,0 +1,121 @@
+frame 0: complete, W=4 H=3  ('#'=fg, '.'=bg, '?'=not yet accepted)
+  #.#.
+  ....
+  #.#.
+frame 1: complete, W=4 H=3  ('#'=fg, '.'=bg, '?'=not yet accepted)
+  #.#.
+  .#..
+  ...#
+
+step   0: st=PIX   rst
+step   1: st=PIX   accept px(0,0)=1 MT[1]<=1
+step   2: st=PIX   accept px(1,0)=0
+step   3: st=FL1  
+step   4: st=FL2  
+step   5: st=FL3  
+step   6: st=PIX   accept px(2,0)=1 MT[2]<=2
+step   7: st=PIX   accept px(3,0)=0
+step   8: st=FL1  
+step   9: st=FL2  
+step  10: st=FL3  
+step  11: st=PR0  
+step  12: st=PR1  
+step  13: st=PR2  
+step  14: st=PR3  
+step  15: st=FRD  
+step  16: st=FCH1 
+step  17: st=FCHK  find cur=1 q=1 dep=0 orig=1
+step  18: st=PIX   accept px(0,1)=0
+step  19: st=FRD  
+step  20: st=FCH1 
+step  21: st=FCHK  find cur=2 q=2 dep=0 orig=2
+step  22: st=PIX   accept px(1,1)=0
+step  23: st=PIX   accept px(2,1)=0
+step  24: st=PIX   accept px(3,1)=0
+step  25: st=PR0  
+step  26: st=PR1  
+step  27: st=PR2  
+step  28: st=PR3  
+step  29: st=PIX   accept px(0,2)=1 MT[3]<=3
+step  30: st=PIX   accept px(1,2)=0
+step  31: st=FL1  
+step  32: st=FL2  
+step  33: st=FL3  
+step  34: st=PIX   accept px(2,2)=1
+step  35: st=PIX   accept px(3,2)=0
+step  36: st=SCAN 
+step  37: st=SWAIT MT[1]<=0
+step  38: st=SWAIT
+step  39: st=SWAIT MT[2]<=0
+step  40: st=SWAIT
+step  41: st=SWAIT MT[3]<=0
+step  42: st=SWAIT
+step  43: st=SWAIT rec data=0xef000000
+step  44: st=SWAIT rec LAST data=0x00030001
+step  45: st=SWAIT
+step  46: st=PIX   accept px(0,0)=1 MT[1]<=1 frame_done
+step  47: st=PIX   accept px(1,0)=0
+step  48: st=FL1  
+step  49: st=FL2  
+step  50: st=FL3  
+step  51: st=PIX   accept px(2,0)=1 MT[2]<=2
+step  52: st=PIX   accept px(3,0)=0
+step  53: st=FL1  
+step  54: st=FL2  
+step  55: st=FL3  
+step  56: st=PR0  
+step  57: st=PR1  
+step  58: st=PR2  
+step  59: st=PR3  
+step  60: st=FRD  
+step  61: st=FCH1 
+step  62: st=FCHK  find cur=1 q=1 dep=0 orig=1
+step  63: st=PIX   accept px(0,1)=0
+step  64: st=FRD  
+step  65: st=FCH1 
+step  66: st=FCHK  find cur=2 q=2 dep=0 orig=2
+step  67: st=PIX   accept px(1,1)=1
+step  68: st=UN1   MT[2]<=1 union hi=2 lo=1
+step  69: st=UN2  
+step  70: st=UN3  
+step  71: st=UN4  
+step  72: st=PIX   accept px(2,1)=0
+step  73: st=FL1  
+step  74: st=FL2  
+step  75: st=FL3  
+step  76: st=PIX   accept px(3,1)=0
+step  77: st=PR0  
+step  78: st=PR1  
+step  79: st=PR2  
+step  80: st=PR3  
+step  81: st=FRD  
+step  82: st=FCH1 
+step  83: st=FCHK  find cur=1 q=1 dep=0 orig=1
+step  84: st=PIX   accept px(0,2)=0
+step  85: st=PIX   accept px(1,2)=0
+step  86: st=PIX   accept px(2,2)=0
+step  87: st=PIX   accept px(3,2)=1 MT[3]<=3
+step  88: st=FL1  
+step  89: st=FL2  
+step  90: st=FL3  
+step  91: st=SCAN 
+step  92: st=SWAIT MT[1]<=0
+step  93: st=SWAIT
+step  94: st=SWAIT rec data=0x00000000
+step  95: st=SWAIT rec data=0x00020003
+step  96: st=SWAIT rec data=0x00000003
+step  97: st=SWAIT rec data=0x00000003
+step  98: st=SWAIT rec data=0x00000001
+step  99: st=SWAIT MT[2]<=0
+step 100: st=SWAIT
+step 101: st=SWAIT MT[3]<=0
+step 102: st=SWAIT
+step 103: st=SWAIT rec data=0x00020003
+step 104: st=SWAIT rec data=0x00010001
+step 105: st=SWAIT rec data=0x00000001
+step 106: st=SWAIT rec data=0x00000003
+step 107: st=SWAIT rec data=0x00000002
+step 108: st=SWAIT rec data=0xef010002
+step 109: st=SWAIT rec LAST data=0x00030000
+step 110: st=SWAIT
+step 111: st=SWAIT

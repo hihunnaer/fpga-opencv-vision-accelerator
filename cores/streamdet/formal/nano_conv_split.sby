@@ -1,0 +1,117 @@
+# v2.5 proof N2 decomposed (formal/fv_nano_conv_split.sv): the v2.3 whole-frame N2 tasks without a result in
+# 90 min (bmc_a22e / a22f / a32e / b42e of nano_conv.sby) split into
+#   acc_*   N2-acc: accumulator events (acc + bias, M0 / shift at the requant inputs) of the tagged frame equal
+#           the contract sums; requant output cut (free), so no multiplier in the model
+#   out_*   N2-out: requant output dut.y FREE every clock; events delayed by 5, outputs = P x P max of the y
+#           of the block, sof/eol, AXI, frame order
+# + formal/requant.sby (N2-rq: requant lane = contract formula for every acc / M0, unbounded).
+# Same configurations, frame sizes, timing modes and bmc depths as the v2.3 tasks:
+#   a22e  cfg a (3x3, CIN 1, COUT 2), 2x2, eager            depth 125
+#   a22f  cfg a, 2x2, free valid/ready                       depth 160
+#   a32e  cfg a, 3x2 (non-power-of-two width), eager         depth 230
+#   b42e  cfg b (3x3, COUT 1, fused 2x2 pool), 4x2, eager    depth 200
+#   sacc_*   N2-acc with a symbolic event (FV_SYM): one arbitrary (co, r, c) of the tagged frame (anyconst) compared
+#   reach_*  witnesses (FV_REACH, EXPECTED FAIL = witness): acc: the tagged frame's last accumulator event;
+#            out: the first whole output frame -- reached within the depths above
+#   mut_*    the v2.3 nano_conv mutants, each against the part that observes it: EXPECTED FAIL
+# DUT internals are observed with `connect -set obs_x \dut.x` and the requant output is cut with `cutpoint`
+# after flatten (Yosys 0.33: no hierarchical references). Every task has a solver time limit (option timeout;
+# run_formal.sh adds an outer limit).
+[tasks]
+acc_a22e bmc acc ca e g22 nar a22e
+acc_a22f bmc acc ca f g22 nar a22f
+acc_a32e bmc acc ca e g32 nar a32e
+acc_b42e bmc acc cb e g42 nar b42e
+sacc_a22f bmc acc sym ca f g22 nar a22f
+sacc_a32e bmc acc sym ca e g32 nar a32e
+sacc_b42e bmc acc sym cb e g42 nar b42e
+out_a22e bmc out ca e g22 nar a22e
+out_a22f bmc out ca f g22 nar a22f
+out_a32e bmc out ca e g32 nar a32e
+out_b42e bmc out cb e g42 nar b42e
+reach_acc_a22e reach acc ca e g22 nar a22e
+reach_acc_a22f reach acc ca f g22 nar a22f
+reach_acc_a32e reach acc ca e g32 nar a32e
+reach_acc_b42e reach acc cb e g42 nar b42e
+reach_out_a22e reach out ca e g22 nar a22e
+reach_out_a22f reach out ca f g22 nar a22f
+reach_out_a32e reach out ca e g32 nar a32e
+reach_out_b42e reach out cb e g42 nar b42e
+mut_no_left_pad mut acc ca e g22 nar
+mut_no_bottom_pad mut acc ca e g22 nar
+mut_row_select mut acc ca e g22 nar
+mut_dep_early mut acc ca f g22 nar
+mut_overwrite mut acc cb e g22 nar
+mut_no_bias mut acc ca e g22 nar
+mut_k1_chan mut acc cc e g22 nar
+mut_pool_stale mut out cb e g42 nar
+mut_pool_rows mut out cb e g42 nar
+mut_eol mut out ca e g22 nar
+
+[options]
+aigsmt z3
+timeout 5400
+bmc: mode bmc
+reach: mode bmc
+mut: mode bmc
+a22e: depth 125
+a22f: depth 160
+a32e: depth 230
+b42e: depth 200
+mut: depth 200
+
+[engines]
+abc bmc3
+
+[script]
+read -formal -DSYNTHESIS sd_ram_sdp.sv sd_rom.sv sd_conv_mul4x8.sv sd_conv_requant.sv
+read -formal -DSYNTHESIS sd_nano_conv.sv
+nar: verilog_defines -DFV_NARROW
+e: verilog_defines -DFV_EAGER
+reach: verilog_defines -DFV_REACH
+acc: verilog_defines -DFV_ACC
+sym: verilog_defines -DFV_SYM
+out: verilog_defines -DFV_OUT
+read -formal fv_nano_conv_split.sv
+ca: chparam -set K 3 -set CIN 1 -set COUT 2 -set POOL 0 -set SH 4 -set W_FILE "nano_conv_a_w.hex" -set Q_FILE "nano_conv_a_q.hex" fv_nano_conv_split
+cb: chparam -set K 3 -set CIN 1 -set COUT 1 -set POOL 1 -set SH 4 -set W_FILE "nano_conv_b_w.hex" -set Q_FILE "nano_conv_b_q.hex" fv_nano_conv_split
+cc: chparam -set K 1 -set CIN 2 -set COUT 2 -set POOL 0 -set SH 3 -set W_FILE "nano_conv_c_w.hex" -set Q_FILE "nano_conv_c_q.hex" fv_nano_conv_split
+g22: chparam -set FIX_W 2 -set FIX_H 2 fv_nano_conv_split
+g32: chparam -set FIX_W 3 -set FIX_H 2 fv_nano_conv_split
+g42: chparam -set FIX_W 4 -set FIX_H 2 fv_nano_conv_split
+prep -top fv_nano_conv_split
+flatten
+cutpoint w:dut.y
+connect -set obs_a_v \dut.a_v; connect -set obs_a_px \dut.a_pxlast; connect -set obs_a_co \dut.a_co
+acc: connect -set obs_acc \dut.acc; connect -set obs_m0 \dut.rq_m0; connect -set obs_sm1 \dut.rq_sm1
+out: connect -set obs_rq_v \dut.rq_v; connect -set obs_rq_px \dut.rq_pxlast; connect -set obs_rq_co \dut.rq_co; connect -set obs_y \dut.y
+memory_map
+opt
+techmap
+opt -fast
+abc -g AND
+opt_clean
+
+[files]
+sd_ram_sdp.sv ../rtl/sd_ram_sdp.sv
+sd_rom.sv ../rtl/sd_rom.sv
+sd_conv_mul4x8.sv ../rtl/sd_conv_mul4x8.sv
+sd_conv_requant.sv ../rtl/sd_conv_requant.sv
+~mut: sd_nano_conv.sv ../rtl/sd_nano_conv.sv
+mut_no_left_pad: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_no_left_pad.sv
+mut_no_bottom_pad: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_no_bottom_pad.sv
+mut_row_select: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_row_select.sv
+mut_dep_early: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_dep_early.sv
+mut_overwrite: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_overwrite.sv
+mut_pool_stale: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_pool_stale.sv
+mut_pool_rows: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_pool_rows.sv
+mut_no_bias: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_no_bias.sv
+mut_eol: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_eol.sv
+mut_k1_chan: sd_nano_conv.sv ../build/formal/mut/sd_nano_conv_k1_chan.sv
+fv_nano_conv_split.sv
+nano_conv_a_w.hex
+nano_conv_a_q.hex
+nano_conv_b_w.hex
+nano_conv_b_q.hex
+nano_conv_c_w.hex
+nano_conv_c_q.hex

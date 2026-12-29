@@ -1,0 +1,10 @@
+pan     64x48 qp28 db=1: 8 pictures OK, 116 B/P vs 145 B IDR
+pan     48x32 qp12 db=0: 8 pictures OK, 130 B/P vs 357 B IDR
+moving  64x48 qp36 db=1: 8 pictures OK, 166 B/P vs 304 B IDR
+static  48x48 qp30 db=1: 8 pictures OK, 10 B/P vs 241 B IDR
+noise   32x32 qp0 db=1: 8 pictures OK, 2713 B/P vs 2645 B IDR
+pan     40x30 qp20 db=1: 8 pictures OK, 78 B/P vs 113 B IDR
+moving  33x17 qp44 db=0: 8 pictures OK, 73 B/P vs 75 B IDR
+pan     96x64 qp22 db=1: 8 pictures OK, 299 B/P vs 984 B IDR
+grad    32x32 qp51 db=1: 8 pictures OK, 17 B/P vs 51 B IDR
+PASS pictures 72; P MBs: inter 469, skip 112, I_PCM 0; distinct inter CBP 39

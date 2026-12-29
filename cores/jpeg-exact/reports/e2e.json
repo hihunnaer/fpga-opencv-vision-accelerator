@@ -1,0 +1,154 @@
+{
+ "frames": 24,
+ "size": "192x144",
+ "mode": "4:2:0",
+ "quality": 75,
+ "all_ok": true,
+ "rows": [
+  {
+   "frame": 0,
+   "bytes": 5548,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 1,
+   "bytes": 5552,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 2,
+   "bytes": 5508,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 3,
+   "bytes": 5401,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 4,
+   "bytes": 5352,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 5,
+   "bytes": 5287,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 6,
+   "bytes": 5292,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 7,
+   "bytes": 5241,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 8,
+   "bytes": 5297,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 9,
+   "bytes": 5460,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 10,
+   "bytes": 5611,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 11,
+   "bytes": 5640,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 12,
+   "bytes": 5691,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 13,
+   "bytes": 5637,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 14,
+   "bytes": 5627,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 15,
+   "bytes": 5615,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 16,
+   "bytes": 5592,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 17,
+   "bytes": 5518,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 18,
+   "bytes": 5379,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 19,
+   "bytes": 5269,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 20,
+   "bytes": 5175,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 21,
+   "bytes": 4962,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 22,
+   "bytes": 4758,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  },
+  {
+   "frame": 23,
+   "bytes": 4531,
+   "sha_equal_pillow": true,
+   "pixels_equal_pillow": true
+  }
+ ],
+ "note": "camera -> encoder RTL (bursty TREADY) -> decoder RTL (bursty TREADY); encoder bytes == Pillow save, decoder pixels == Pillow decode"
+}

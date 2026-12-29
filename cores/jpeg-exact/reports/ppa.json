@@ -1,0 +1,1136 @@
+{
+ "bitstream": {
+  "bytes": 2386689,
+  "path": "build/pnr/jpeg_exact.bit",
+  "rc": 0,
+  "seconds": 1.4
+ },
+ "capacity": {
+  "DP16KD": 208,
+  "LUT4": 83640,
+  "MULT18X18D": 156,
+  "TRELLIS_DPR16X4": 10455,
+  "TRELLIS_FF": 83640,
+  "TRELLIS_SLICE": 41820
+ },
+ "core": {
+  "CCU2C": 1570,
+  "DP16KD": 198,
+  "L6MUX21": 360,
+  "LUT4": 11788,
+  "MULT18X18D": 34,
+  "PFUMX": 1879,
+  "TRELLIS_DPR16X4": 315,
+  "TRELLIS_FF": 7177
+ },
+ "device": "LFE5U-85F-6BG381 (CABGA381, speed 6)",
+ "gate_freq_mhz": 50.0,
+ "gate_pass": true,
+ "lint": {
+  "jpeg_enc_top": {
+   "latch_lines": 0,
+   "log": "reports/lint_yosys_jpeg_enc_top.log",
+   "ok": true,
+   "rc": 0,
+   "seconds": 1.6
+  },
+  "pnr_wrapper": {
+   "latch_lines": 0,
+   "log": "reports/lint_yosys_pnr_wrapper.log",
+   "ok": true,
+   "rc": 0,
+   "seconds": 2.2
+  },
+  "wrapper_frontends": {
+   "iverilog": true,
+   "verilator": true
+  }
+ },
+ "memory_mapping": [
+  "mapping memory jpeg_enc_top.$flatten\\u_huff.$auto$proc_rom.cc:150:do_switch$4019 via $__ECP5_PDPW16KD_",
+  "using FF mapping for memory jpeg_enc_top.$flatten\\u_huff.$auto$proc_rom.cc:150:do_switch$4023",
+  "mapping memory jpeg_enc_top.$flatten\\u_mux.$auto$proc_rom.cc:150:do_switch$4003 via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.$flatten\\u_mux.$auto$proc_rom.cc:150:do_switch$4007 via $__ECP5_DP16KD_",
+  "using FF mapping for memory jpeg_enc_top.$flatten\\u_mux.$auto$proc_rom.cc:150:do_switch$4011",
+  "using FF mapping for memory jpeg_enc_top.$flatten\\u_peng.$auto$proc_rom.cc:150:do_switch$4015",
+  "using FF mapping for memory jpeg_enc_top.$flatten\\u_pstore.$auto$proc_rom.cc:150:do_switch$3999",
+  "mapping memory jpeg_enc_top.$flatten\\u_quant.$auto$proc_rom.cc:150:do_switch$3995 via $__ECP5_PDPW16KD_",
+  "using FF mapping for memory jpeg_enc_top.$flatten\\u_sym.$auto$proc_rom.cc:150:do_switch$3991",
+  "mapping memory jpeg_enc_top.u_cfifo.mem via $__ECP5_PDPW16KD_",
+  "mapping memory jpeg_enc_top.u_dct.trow via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_fifo.mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_opt.bits via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_opt.cd_mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_opt.cnt0 via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_opt.cnt_mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_opt.fq_mem via $__ECP5_PDPW16KD_",
+  "mapping memory jpeg_enc_top.u_opt.hv_mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_opt.nd_mem via $__ECP5_PDPW16KD_",
+  "mapping memory jpeg_enc_top.u_opt.off via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_peng.gbuf via $__ECP5_DP16KD_",
+  "using FF mapping for memory jpeg_enc_top.u_peng.lastdc",
+  "mapping memory jpeg_enc_top.u_peng.lr via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[0].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[10].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[11].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[12].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[13].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[14].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[15].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[16].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[17].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[18].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[19].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[1].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[20].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[21].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[22].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[23].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[24].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[25].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[26].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[27].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[28].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[2].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[3].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[4].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[5].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[6].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[7].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[8].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_pstore.g_bank[9].mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_strip.crbuf via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_strip.fq via $__TRELLIS_DPR16X4_",
+  "mapping memory jpeg_enc_top.u_strip.mem via $__ECP5_DP16KD_",
+  "mapping memory jpeg_enc_top.u_sym.zmem via $__ECP5_DP16KD_"
+ ],
+ "placed_util": {
+  "ALU54B": [
+   0,
+   78
+  ],
+  "CLKDIVF": [
+   0,
+   4
+  ],
+  "DCCA": [
+   1,
+   56
+  ],
+  "DCSC": [
+   0,
+   2
+  ],
+  "DCUA": [
+   0,
+   2
+  ],
+  "DDRDLL": [
+   0,
+   4
+  ],
+  "DLLDELD": [
+   0,
+   8
+  ],
+  "DP16KD": [
+   198,
+   208
+  ],
+  "DQSBUFM": [
+   0,
+   14
+  ],
+  "DTR": [
+   0,
+   1
+  ],
+  "ECLKBRIDGECS": [
+   0,
+   2
+  ],
+  "ECLKSYNCB": [
+   0,
+   10
+  ],
+  "EHXPLLL": [
+   0,
+   4
+  ],
+  "EXTREFB": [
+   0,
+   2
+  ],
+  "GSR": [
+   0,
+   1
+  ],
+  "IOLOGIC": [
+   0,
+   224
+  ],
+  "JTAGG": [
+   0,
+   1
+  ],
+  "MULT18X18D": [
+   34,
+   156
+  ],
+  "OSCG": [
+   0,
+   1
+  ],
+  "PCSCLKDIV": [
+   0,
+   2
+  ],
+  "SEDGA": [
+   0,
+   1
+  ],
+  "SIOLOGIC": [
+   0,
+   141
+  ],
+  "TRELLIS_COMB": [
+   17975,
+   83640
+  ],
+  "TRELLIS_ECLKBUF": [
+   0,
+   8
+  ],
+  "TRELLIS_FF": [
+   7411,
+   83640
+  ],
+  "TRELLIS_IO": [
+   8,
+   365
+  ],
+  "TRELLIS_RAMW": [
+   315,
+   10455
+  ],
+  "USRMCLK": [
+   0,
+   1
+  ]
+ },
+ "pnr_runs": [
+  {
+   "clock": "$glbnet$clk$TRELLIS_IO_IN",
+   "cmd": "nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json build/pnr/jpeg_exact.json --lpf scripts/pnr_wrapper.lpf --textcfg build/pnr/jpeg_exact_s1.config --seed 1 --freq 50.0 --report build/pnr/nextpnr_report_gate_s1.json",
+   "config": "build/pnr/jpeg_exact_s1.config",
+   "critical_path": {
+    "cells": 17,
+    "end": "u_dut.u_opt.bits.0.11$DPRAM_COMB0.WD",
+    "logic_ns": 3.6,
+    "routing_ns": 9.6,
+    "start": "u_dut.u_opt.st_TRELLIS_FF_Q_8.Q"
+   },
+   "fmax_mhz": 75.23,
+   "freq": 50.0,
+   "gate": true,
+   "log": "reports/pnr_seed1.log",
+   "rc": 0,
+   "seconds": 324.3,
+   "seed": 1,
+   "tag": "gate_s1",
+   "target_mhz": 50.0,
+   "timing": "PASS",
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     198,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     34,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     17975,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     7411,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     315,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "clock": "$glbnet$clk$TRELLIS_IO_IN",
+   "cmd": "nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json build/pnr/jpeg_exact.json --lpf scripts/pnr_wrapper.lpf --textcfg build/pnr/jpeg_exact_s2.config --seed 2 --freq 50.0 --report build/pnr/nextpnr_report_gate_s2.json",
+   "config": "build/pnr/jpeg_exact_s2.config",
+   "critical_path": {
+    "cells": 7,
+    "end": "u_dut.u_pstore.g_bank[4].mem.0.0_DOB1_TRELLIS_FF_Q.M",
+    "logic_ns": 1.9,
+    "routing_ns": 13.0,
+    "start": "u_dut.u_peng.st_TRELLIS_FF_Q_3.Q"
+   },
+   "fmax_mhz": 67.46,
+   "freq": 50.0,
+   "gate": true,
+   "log": "reports/pnr_seed2.log",
+   "rc": 0,
+   "seconds": 261.6,
+   "seed": 2,
+   "tag": "gate_s2",
+   "target_mhz": 50.0,
+   "timing": "PASS",
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     198,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     34,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     17975,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     7411,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     315,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "clock": "$glbnet$clk$TRELLIS_IO_IN",
+   "cmd": "nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json build/pnr/jpeg_exact.json --lpf scripts/pnr_wrapper.lpf --textcfg build/pnr/jpeg_exact_s3.config --seed 3 --freq 50.0 --report build/pnr/nextpnr_report_gate_s3.json",
+   "config": "build/pnr/jpeg_exact_s3.config",
+   "critical_path": {
+    "cells": 6,
+    "end": "u_dut.u_mux.m_tdata_TRELLIS_FF_Q_2.M",
+    "logic_ns": 7.0,
+    "routing_ns": 9.2,
+    "start": "u_dut.u_fifo.mem.0.0.DOB5"
+   },
+   "fmax_mhz": 61.45,
+   "freq": 50.0,
+   "gate": true,
+   "log": "reports/pnr_seed3.log",
+   "rc": 0,
+   "seconds": 325.1,
+   "seed": 3,
+   "tag": "gate_s3",
+   "target_mhz": 50.0,
+   "timing": "PASS",
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     198,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     34,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     17975,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     7411,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     315,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "clock": "$glbnet$clk$TRELLIS_IO_IN",
+   "cmd": "nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json build/pnr/jpeg_exact.json --lpf scripts/pnr_wrapper.lpf --textcfg build/pnr/jpeg_exact74_s1.config --seed 1 --freq 74.25 --report build/pnr/nextpnr_report_r74_s1.json --timing-allow-fail",
+   "config": "build/pnr/jpeg_exact74_s1.config",
+   "critical_path": {
+    "cells": 17,
+    "end": "u_dut.u_opt.bits.0.11$DPRAM_COMB0.WD",
+    "logic_ns": 3.6,
+    "routing_ns": 9.6,
+    "start": "u_dut.u_opt.st_TRELLIS_FF_Q_8.Q"
+   },
+   "fmax_mhz": 75.23,
+   "freq": 74.25,
+   "gate": false,
+   "log": "reports/pnr74_seed1.log",
+   "rc": 0,
+   "seconds": 325.0,
+   "seed": 1,
+   "tag": "r74_s1",
+   "target_mhz": 74.25,
+   "timing": "PASS",
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     198,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     34,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     17975,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     7411,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     315,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "clock": "$glbnet$clk$TRELLIS_IO_IN",
+   "cmd": "nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json build/pnr/jpeg_exact.json --lpf scripts/pnr_wrapper.lpf --textcfg build/pnr/jpeg_exact74_s2.config --seed 2 --freq 74.25 --report build/pnr/nextpnr_report_r74_s2.json --timing-allow-fail",
+   "config": "build/pnr/jpeg_exact74_s2.config",
+   "critical_path": {
+    "cells": 7,
+    "end": "u_dut.u_pstore.g_bank[4].mem.0.0_DOB1_TRELLIS_FF_Q.M",
+    "logic_ns": 1.9,
+    "routing_ns": 13.0,
+    "start": "u_dut.u_peng.st_TRELLIS_FF_Q_3.Q"
+   },
+   "fmax_mhz": 67.46,
+   "freq": 74.25,
+   "gate": false,
+   "log": "reports/pnr74_seed2.log",
+   "rc": 0,
+   "seconds": 244.0,
+   "seed": 2,
+   "tag": "r74_s2",
+   "target_mhz": 74.25,
+   "timing": "FAIL",
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     198,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     34,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     17975,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     7411,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     315,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "clock": "$glbnet$clk$TRELLIS_IO_IN",
+   "cmd": "nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json build/pnr/jpeg_exact.json --lpf scripts/pnr_wrapper.lpf --textcfg build/pnr/jpeg_exact74_s3.config --seed 3 --freq 74.25 --report build/pnr/nextpnr_report_r74_s3.json --timing-allow-fail",
+   "config": "build/pnr/jpeg_exact74_s3.config",
+   "critical_path": {
+    "cells": 6,
+    "end": "u_dut.u_mux.m_tdata_TRELLIS_FF_Q_2.M",
+    "logic_ns": 7.0,
+    "routing_ns": 9.2,
+    "start": "u_dut.u_fifo.mem.0.0.DOB5"
+   },
+   "fmax_mhz": 61.45,
+   "freq": 74.25,
+   "gate": false,
+   "log": "reports/pnr74_seed3.log",
+   "rc": 0,
+   "seconds": 289.6,
+   "seed": 3,
+   "tag": "r74_s3",
+   "target_mhz": 74.25,
+   "timing": "FAIL",
+   "util": {
+    "ALU54B": [
+     0,
+     78
+    ],
+    "CLKDIVF": [
+     0,
+     4
+    ],
+    "DCCA": [
+     1,
+     56
+    ],
+    "DCSC": [
+     0,
+     2
+    ],
+    "DCUA": [
+     0,
+     2
+    ],
+    "DDRDLL": [
+     0,
+     4
+    ],
+    "DLLDELD": [
+     0,
+     8
+    ],
+    "DP16KD": [
+     198,
+     208
+    ],
+    "DQSBUFM": [
+     0,
+     14
+    ],
+    "DTR": [
+     0,
+     1
+    ],
+    "ECLKBRIDGECS": [
+     0,
+     2
+    ],
+    "ECLKSYNCB": [
+     0,
+     10
+    ],
+    "EHXPLLL": [
+     0,
+     4
+    ],
+    "EXTREFB": [
+     0,
+     2
+    ],
+    "GSR": [
+     0,
+     1
+    ],
+    "IOLOGIC": [
+     0,
+     224
+    ],
+    "JTAGG": [
+     0,
+     1
+    ],
+    "MULT18X18D": [
+     34,
+     156
+    ],
+    "OSCG": [
+     0,
+     1
+    ],
+    "PCSCLKDIV": [
+     0,
+     2
+    ],
+    "SEDGA": [
+     0,
+     1
+    ],
+    "SIOLOGIC": [
+     0,
+     141
+    ],
+    "TRELLIS_COMB": [
+     17975,
+     83640
+    ],
+    "TRELLIS_ECLKBUF": [
+     0,
+     8
+    ],
+    "TRELLIS_FF": [
+     7411,
+     83640
+    ],
+    "TRELLIS_IO": [
+     8,
+     365
+    ],
+    "TRELLIS_RAMW": [
+     315,
+     10455
+    ],
+    "USRMCLK": [
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "range_checks": {
+  "DP16KD": {
+   "hi": 208,
+   "lo": 80,
+   "ok": true,
+   "value": 198
+  },
+  "LUT4": {
+   "hi": 15000,
+   "lo": 6000,
+   "ok": true,
+   "value": 11788
+  },
+  "MULT18X18D": {
+   "hi": 40,
+   "lo": 0,
+   "ok": true,
+   "value": 34
+  }
+ },
+ "report_fmax": {
+  "max": 75.23,
+  "median": 67.46,
+  "meets_74_25": 1,
+  "min": 61.45
+ },
+ "report_freq_mhz": 74.25,
+ "rtl_sha256": {
+  "rtl/axil_regs.sv": "6ed56cff8ede47f2",
+  "rtl/bit_packer.sv": "0982c94787d55184",
+  "rtl/byte_stuffer.sv": "f8259e183907b1f7",
+  "rtl/dct1d.sv": "40fc090c11100df9",
+  "rtl/dct2d.sv": "befd02448501c280",
+  "rtl/frame_guard.sv": "7e427a56c596bc47",
+  "rtl/gen/hdr_rom.svh": "aece848573976578",
+  "rtl/gen/huff_rom.svh": "39a010bcc5c4d3f9",
+  "rtl/gen/recip_rom.svh": "4fe402ae0c253fc6",
+  "rtl/gen/std_huff.svh": "7cf6d64bf140103d",
+  "rtl/gen/zigzag.svh": "e4b862359a664f14",
+  "rtl/huff_enc.sv": "ebbc856ead3f9e38",
+  "rtl/huff_opt.sv": "da393585a244c630",
+  "rtl/jpeg_enc_top.sv": "3b1cdceec3b3ac43",
+  "rtl/out_fifo.sv": "391dd6df470c813f",
+  "rtl/out_mux.sv": "8d772347eb6567c9",
+  "rtl/pnr_wrapper.sv": "6cb317a2b910248b",
+  "rtl/prog_engine.sv": "5863179920140022",
+  "rtl/prog_huff.sv": "53dfacefe7e35186",
+  "rtl/prog_store.sv": "2e6ca5cd0736dc62",
+  "rtl/quantizer.sv": "3c5291c6ba01b6ff",
+  "rtl/rgb2ycc.sv": "d939a38e953bbb3b",
+  "rtl/skid_buf.sv": "91f5382d895c9e68",
+  "rtl/strip_reader.sv": "df5be8e994174f33",
+  "rtl/symbol_gen.sv": "45c1c221acfba689"
+ },
+ "synth_warnings": [
+  "Replacing memory \\bq with list of registers. See rtl/prog_store.sv:48",
+  "Replacing memory \\d with list of registers. See rtl/dct1d.sv:20",
+  "Replacing memory \\o with list of registers. See rtl/dct1d.sv:84",
+  "Replacing memory \\o with list of registers. See rtl/dct1d.sv:87"
+ ],
+ "tools": {
+  "ecppack": "fpga-trellis 1.4 (apt)",
+  "nextpnr": "nextpnr-ecp5 0.6 (apt)",
+  "yosys": "0.33 (apt)"
+ },
+ "wrapper": {
+  "CCU2C": 1594,
+  "DP16KD": 198,
+  "L6MUX21": 469,
+  "LUT4": 12049,
+  "MULT18X18D": 34,
+  "PFUMX": 1968,
+  "TRELLIS_DPR16X4": 315,
+  "TRELLIS_FF": 7411
+ },
+ "xc7z020_estimate": {
+  "BRAM36_equiv": 97.0,
+  "CARRY4": 699,
+  "DSP48E1": 34,
+  "FF": 5251,
+  "LUT": 8514,
+  "LUT_as_memory": 962,
+  "LUT_logic": 7552,
+  "MUXF7": 18,
+  "MUXF8": 1,
+  "RAMB18E1": 94,
+  "RAMB36E1": 50,
+  "capacity": {
+   "BRAM36": 140,
+   "DSP48E1": 220,
+   "FF": 106400,
+   "LUT": 53200,
+   "LUTRAM": 17400
+  },
+  "seconds": 53.8,
+  "tool": "Yosys 0.72 (git sha1 fef57373c, Release, Clang clang++ 22.1.0)"
+ }
+}

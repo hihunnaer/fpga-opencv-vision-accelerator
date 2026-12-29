@@ -1,0 +1,18 @@
+# Toolchain versions (recorded by make versions)
+date: 2026-12-22T12:49:02Z
+os: Ubuntu 24.04.5 LTS
+yosys: Yosys 0.33 (git sha1 2584903a060)
+iverilog: Icarus Verilog version 12.0 (stable) ()
+verilator: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+nextpnr-ecp5: "nextpnr-ecp5" -- Next Generation Place and Route (Version 0.6-3build5)
+fpga-trellis (ecppack): 1.4-2build4
+z3: Z3 version 4.8.12 - 64 bit
+sby: usage: sby [options] [<jobname>.sby [tasknames] | <dirname>] (git tag yosys-0.33)
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+python: Python 3.13.18
+numpy 2.5.5
+opencv 5.1.0
+scikit-image 0.26.0
+matplotlib 3.11.2
+cocotb 2.1.0
+yowasp-yosys: Yosys 0.71 (git sha1 b4c586fd3, Release, Clang 22.1.0)

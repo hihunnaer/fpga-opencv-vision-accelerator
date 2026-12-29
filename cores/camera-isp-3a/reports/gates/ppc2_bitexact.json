@@ -1,0 +1,14 @@
+{
+ "gate": "ppc2_bitexact",
+ "passed": true,
+ "metrics": {
+  "runs": 36,
+  "passed": 36,
+  "pixels": 14674900,
+  "px_per_clk_1080p": 1.909,
+  "real_runs": 5,
+  "runtime_s": 50.1
+ },
+ "note": "2 px/clk stripes: 36/36 runs bit-exact to the full-frame twin (14674900 px), per-lane statistics exact, 1.909 px/clk at 1080p (incl. register traffic)",
+ "time": "2026-12-22T12:28:42"
+}

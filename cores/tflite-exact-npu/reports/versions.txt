@@ -1,0 +1,19 @@
+date: Fri Dec  4 13:20:17 UTC 2026
+Linux x86_64
+Python 3.13.18
+tensorflow 2.22.0
+keras 3.16.0
+numpy 2.5.5
+sklearn 1.9.1
+matplotlib 3.11.2
+cocotb 2.1.0
+Yosys 0.33 (git sha1 2584903a060)
+Icarus Verilog version 12.0 (stable) ()
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+"nextpnr-ecp5" -- Next Generation Place and Route (Version 0.6-3build5)
+Error: input file is mandatory.
+Z3 version 4.8.12 - 64 bit
+Preparing to run yowasp-yosys. This might take a while...
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang clang++ 22.1.0)
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+10.9.9

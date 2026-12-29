@@ -1,0 +1,46 @@
+frame 0: complete, W=4 H=3  ('#'=fg, '.'=bg, '?'=not yet accepted)
+  #.#.
+  ....
+  #.#.
+frame 1: complete, W=4 H=3  ('#'=fg, '.'=bg, '?'=not yet accepted)
+  ????
+  ????
+  ???.
+
+step   0: st=SWAIT rst
+step   1: st=PIX   accept px(0,0)=1 MT[1]<=1
+step   2: st=PIX   accept px(1,0)=0
+step   3: st=FL1  
+step   4: st=FL2  
+step   5: st=FL3  
+step   6: st=PIX   accept px(2,0)=1 MT[2]<=2
+step   7: st=PIX   accept px(3,0)=0
+step   8: st=FL1  
+step   9: st=FL2  
+step  10: st=FL3  
+step  11: st=PR0  
+step  12: st=PR1  
+step  13: st=PR2  
+step  14: st=PR3  
+step  15: st=FRD  
+step  16: st=FCH1 
+step  17: st=FCHK  find cur=1 q=1 dep=0 orig=1
+step  18: st=PIX   accept px(0,1)=0
+step  19: st=FRD  
+step  20: st=FCH1 
+step  21: st=FCHK  find cur=2 q=2 dep=0 orig=2
+step  22: st=PIX   accept px(1,1)=0
+step  23: st=PIX   accept px(2,1)=0
+step  24: st=PIX   accept px(3,1)=0
+step  25: st=PR0  
+step  26: st=PR1  
+step  27: st=PR2  
+step  28: st=PR3  
+step  29: st=PIX   accept px(0,2)=1 MT[3]<=3
+step  30: st=PIX   accept px(1,2)=0
+step  31: st=FL1  
+step  32: st=FL2  
+step  33: st=FL3  
+step  34: st=PIX   accept px(2,2)=1
+step  35: st=PIX   accept px(3,2)=0
+step  36: st=PIX   accept px(3,2)=0

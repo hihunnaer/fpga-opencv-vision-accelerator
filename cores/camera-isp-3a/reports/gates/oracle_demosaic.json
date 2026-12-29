@@ -1,0 +1,11 @@
+{
+ "gate": "oracle_demosaic",
+ "passed": true,
+ "metrics": {
+  "samples": 22766004,
+  "mismatches": 0,
+  "alias_diffs": 0
+ },
+ "note": "0 mismatches / 22766004 samples vs cv2 bilinear (u8/u10/u16, 4 phases)",
+ "time": "2026-12-22T12:06:15"
+}

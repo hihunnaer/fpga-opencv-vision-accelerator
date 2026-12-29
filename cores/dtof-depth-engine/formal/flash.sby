@@ -1,0 +1,150 @@
+# Flash-array mode (stretch 4): formal checks of rtl/dtof_flash_top.sv. Wrapper / properties: flash_fv.sv.
+# Runner: formal/run_flash_formal.py (-> reports/json/formal_flash.json, reports/formal_flash.log).
+#   prove_glue4 / prove_glue3  UNBOUNDED k-induction (smtbmc z3), FLASH_P = 4 / 3, lanes = flash_lane_stub.sv
+#                              (abstract dtof_top constrained by its proven stream rules): G1-G4 (glue: join,
+#                              per-lane order, P-wide hold, read-lane routing)
+#   bmc_lanes                  BOUNDED (abc bmc3), FLASH_P = 2 real dtof_top lanes at LOG2B_P = 4, COATES_P = 0,
+#                              data path cut as in dtof_streams.sby, no AXI-Lite writes: L1-L4 per-lane framing
+#                              through the join + G3; depth set by the runner (first P-wide beat at ~step 58)
+#   reach_lanes                witness search: the negated cover 'P-wide beat with TUSER set in both lanes' is asserted
+#                              and abc bmc3 must FAIL it (the step of the failure = the cover step): not vacuous
+[tasks]
+prove_glue4 glue p4
+prove_glue3 glue p3
+bmc_lanes lanes
+reach_lanes lanes reach
+
+[options]
+glue: mode prove
+glue: depth 3
+bmc_lanes: mode bmc
+bmc_lanes: depth 62
+bmc_lanes: vcd_sim on
+reach_lanes: mode bmc
+reach_lanes: depth 72
+reach_lanes: vcd_sim on
+
+[engines]
+glue: smtbmc z3
+bmc_lanes: abc bmc3
+reach_lanes: abc bmc3
+
+[script]
+glue: read_verilog -sv dtof_flash_top.sv
+glue: read_verilog -sv -formal flash_lane_stub.sv
+glue: read_verilog -sv -formal -DFV_STUB flash_fv.sv
+p4: chparam -set FLASH_P 4 flash_fv
+p3: chparam -set FLASH_P 3 flash_fv
+lanes: read_verilog -sv dtof_fifo.sv frac_div.sv hist_unit.sv peak_unit.sv axil_regs.sv dtof_top.sv coates_unit.sv coates_ln_rom.sv fourier_unit.sv fourier_rom.sv fourier_drom.sv hist_unit4.sv peak_unit4.sv frac_divp.sv scan_gb14.sv dtof_flash_top.sv
+bmc_lanes: read_verilog -sv -formal -DFV_NOWRITE flash_fv.sv
+reach: read_verilog -sv -formal -DFV_NOWRITE -DFV_REACH flash_fv.sv
+lanes: chparam -set FLASH_P 2 -set LOG2B_P 4 -set COATES_P 0 flash_fv
+prep -top flash_fv
+flatten
+glue: cd flash_fv
+glue: connect -set f_l_dv[0] dut.g_lane[0].u_lane.a_dv
+glue: connect -set f_l_dr[0] dut.g_lane[0].u_lane.m_axis_depth_tready
+glue: connect -set f_l_dd[31:0] dut.g_lane[0].u_lane.a_dd
+glue: connect -set f_l_du[0] dut.g_lane[0].u_lane.a_du
+glue: connect -set f_l_dl[0] dut.g_lane[0].u_lane.a_dl
+glue: connect -set f_l_rd[31:0] dut.g_lane[0].u_lane.a_rd
+glue: connect -set f_l_td[15:0] dut.g_lane[0].u_lane.s_axis_evt_tdata
+glue: connect -set f_l_tu[0] dut.g_lane[0].u_lane.s_axis_evt_tuser
+glue: connect -set f_l_tl[0] dut.g_lane[0].u_lane.s_axis_evt_tlast
+glue: connect -set f_l_tv[0] dut.g_lane[0].u_lane.s_axis_evt_tvalid
+glue: connect -set f_l_tr[0] dut.g_lane[0].u_lane.a_tready
+glue: connect -set f_l_hd[15:0] dut.g_lane[0].u_lane.a_hd
+glue: connect -set f_l_hl[0] dut.g_lane[0].u_lane.a_hl
+glue: connect -set f_l_hv[0] dut.g_lane[0].u_lane.a_hv
+glue: connect -set f_l_hr[0] dut.g_lane[0].u_lane.m_axis_hist_tready
+glue: connect -set f_awh[0] dut.g_lane[0].u_lane.aw_have
+glue: connect -set f_wh[0] dut.g_lane[0].u_lane.w_have
+glue: connect -set f_l_dv[1] dut.g_lane[1].u_lane.a_dv
+glue: connect -set f_l_dr[1] dut.g_lane[1].u_lane.m_axis_depth_tready
+glue: connect -set f_l_dd[63:32] dut.g_lane[1].u_lane.a_dd
+glue: connect -set f_l_du[1] dut.g_lane[1].u_lane.a_du
+glue: connect -set f_l_dl[1] dut.g_lane[1].u_lane.a_dl
+glue: connect -set f_l_rd[63:32] dut.g_lane[1].u_lane.a_rd
+glue: connect -set f_l_td[31:16] dut.g_lane[1].u_lane.s_axis_evt_tdata
+glue: connect -set f_l_tu[1] dut.g_lane[1].u_lane.s_axis_evt_tuser
+glue: connect -set f_l_tl[1] dut.g_lane[1].u_lane.s_axis_evt_tlast
+glue: connect -set f_l_tv[1] dut.g_lane[1].u_lane.s_axis_evt_tvalid
+glue: connect -set f_l_tr[1] dut.g_lane[1].u_lane.a_tready
+glue: connect -set f_l_hd[31:16] dut.g_lane[1].u_lane.a_hd
+glue: connect -set f_l_hl[1] dut.g_lane[1].u_lane.a_hl
+glue: connect -set f_l_hv[1] dut.g_lane[1].u_lane.a_hv
+glue: connect -set f_l_hr[1] dut.g_lane[1].u_lane.m_axis_hist_tready
+glue: connect -set f_awh[1] dut.g_lane[1].u_lane.aw_have
+glue: connect -set f_wh[1] dut.g_lane[1].u_lane.w_have
+glue: connect -set f_l_dv[2] dut.g_lane[2].u_lane.a_dv
+glue: connect -set f_l_dr[2] dut.g_lane[2].u_lane.m_axis_depth_tready
+glue: connect -set f_l_dd[95:64] dut.g_lane[2].u_lane.a_dd
+glue: connect -set f_l_du[2] dut.g_lane[2].u_lane.a_du
+glue: connect -set f_l_dl[2] dut.g_lane[2].u_lane.a_dl
+glue: connect -set f_l_rd[95:64] dut.g_lane[2].u_lane.a_rd
+glue: connect -set f_l_td[47:32] dut.g_lane[2].u_lane.s_axis_evt_tdata
+glue: connect -set f_l_tu[2] dut.g_lane[2].u_lane.s_axis_evt_tuser
+glue: connect -set f_l_tl[2] dut.g_lane[2].u_lane.s_axis_evt_tlast
+glue: connect -set f_l_tv[2] dut.g_lane[2].u_lane.s_axis_evt_tvalid
+glue: connect -set f_l_tr[2] dut.g_lane[2].u_lane.a_tready
+glue: connect -set f_l_hd[47:32] dut.g_lane[2].u_lane.a_hd
+glue: connect -set f_l_hl[2] dut.g_lane[2].u_lane.a_hl
+glue: connect -set f_l_hv[2] dut.g_lane[2].u_lane.a_hv
+glue: connect -set f_l_hr[2] dut.g_lane[2].u_lane.m_axis_hist_tready
+glue: connect -set f_awh[2] dut.g_lane[2].u_lane.aw_have
+glue: connect -set f_wh[2] dut.g_lane[2].u_lane.w_have
+p4: connect -set f_l_dv[3] dut.g_lane[3].u_lane.a_dv
+p4: connect -set f_l_dr[3] dut.g_lane[3].u_lane.m_axis_depth_tready
+p4: connect -set f_l_dd[127:96] dut.g_lane[3].u_lane.a_dd
+p4: connect -set f_l_du[3] dut.g_lane[3].u_lane.a_du
+p4: connect -set f_l_dl[3] dut.g_lane[3].u_lane.a_dl
+p4: connect -set f_l_rd[127:96] dut.g_lane[3].u_lane.a_rd
+p4: connect -set f_l_td[63:48] dut.g_lane[3].u_lane.s_axis_evt_tdata
+p4: connect -set f_l_tu[3] dut.g_lane[3].u_lane.s_axis_evt_tuser
+p4: connect -set f_l_tl[3] dut.g_lane[3].u_lane.s_axis_evt_tlast
+p4: connect -set f_l_tv[3] dut.g_lane[3].u_lane.s_axis_evt_tvalid
+p4: connect -set f_l_tr[3] dut.g_lane[3].u_lane.a_tready
+p4: connect -set f_l_hd[63:48] dut.g_lane[3].u_lane.a_hd
+p4: connect -set f_l_hl[3] dut.g_lane[3].u_lane.a_hl
+p4: connect -set f_l_hv[3] dut.g_lane[3].u_lane.a_hv
+p4: connect -set f_l_hr[3] dut.g_lane[3].u_lane.m_axis_hist_tready
+p4: connect -set f_awh[3] dut.g_lane[3].u_lane.aw_have
+p4: connect -set f_wh[3] dut.g_lane[3].u_lane.w_have
+glue: connect -set f_l_rv dut.rvalid
+glue: connect -set f_l_bv dut.bvalid
+glue: connect -set f_l_arr dut.arready
+glue: connect -set f_l_awr dut.awready
+glue: connect -set f_l_wr dut.wready
+glue: connect -set f_rsel_q dut.rsel_q
+glue: cd ..
+lanes: cutpoint w:dut.g_lane?0?.u_lane.g_hist1.u_hist.rd0 w:dut.g_lane?0?.u_lane.g_hist1.u_hist.rd1 w:dut.g_lane?0?.u_lane.g_hist1.u_hist.sc_data w:dut.g_lane?0?.u_lane.g_hist1.u_hist.sat_pulse
+lanes: cutpoint w:dut.g_lane?1?.u_lane.g_hist1.u_hist.rd0 w:dut.g_lane?1?.u_lane.g_hist1.u_hist.rd1 w:dut.g_lane?1?.u_lane.g_hist1.u_hist.sc_data w:dut.g_lane?1?.u_lane.g_hist1.u_hist.sat_pulse
+lanes: cutpoint w:dut.g_lane?0?.u_lane.g_peak1.u_peak.c_valid w:dut.g_lane?0?.u_lane.g_peak1.u_peak.c_conf w:dut.g_lane?0?.u_lane.g_peak1.u_peak.h_depth
+lanes: cutpoint w:dut.g_lane?1?.u_lane.g_peak1.u_peak.c_valid w:dut.g_lane?1?.u_lane.g_peak1.u_peak.c_conf w:dut.g_lane?1?.u_lane.g_peak1.u_peak.h_depth
+lanes: cutpoint w:dut.g_lane?0?.u_lane.u_regs.rmux w:dut.g_lane?0?.u_lane.cur_taps w:dut.g_lane?0?.u_lane.cur_tdet w:dut.g_lane?0?.u_lane.cur_mm w:dut.g_lane?0?.u_lane.cur_off w:dut.g_lane?0?.u_lane.cur_cs
+lanes: cutpoint w:dut.g_lane?1?.u_lane.u_regs.rmux w:dut.g_lane?1?.u_lane.cur_taps w:dut.g_lane?1?.u_lane.cur_tdet w:dut.g_lane?1?.u_lane.cur_mm w:dut.g_lane?1?.u_lane.cur_off w:dut.g_lane?1?.u_lane.cur_cs
+opt_clean
+opt -fast
+memory_map
+opt -fast
+check -assert
+
+[files]
+../rtl/dtof_fifo.sv
+../rtl/frac_div.sv
+../rtl/hist_unit.sv
+../rtl/peak_unit.sv
+../rtl/axil_regs.sv
+../rtl/dtof_top.sv
+../rtl/coates_unit.sv
+../rtl/coates_ln_rom.sv
+../rtl/fourier_unit.sv
+../rtl/fourier_rom.sv
+../rtl/fourier_drom.sv
+../rtl/hist_unit4.sv
+../rtl/peak_unit4.sv
+../rtl/frac_divp.sv
+../rtl/scan_gb14.sv
+../rtl/dtof_flash_top.sv
+flash_fv.sv
+flash_lane_stub.sv

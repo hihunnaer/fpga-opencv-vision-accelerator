@@ -1,0 +1,18 @@
+{
+ "generated_unix": 1796719435.293268,
+ "figure": "docs/img/ccl_boxes.png",
+ "cases": [
+  {
+   "case": "h03_b0p5_n1000",
+   "boxes": 3,
+   "comps": 3,
+   "labels": 6
+  },
+  {
+   "case": "e_n0010",
+   "boxes": 13,
+   "comps": 49,
+   "labels": 77
+  }
+ ]
+}

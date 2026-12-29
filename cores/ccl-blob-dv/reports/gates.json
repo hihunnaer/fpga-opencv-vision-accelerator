@@ -1,0 +1,28 @@
+{
+  "model_vs_opencv": {
+    "images": 300,
+    "blobs": 44694,
+    "mismatching_images": 0,
+    "max_chain": 6,
+    "max_find_depth": 3,
+    "unions": 5325
+  },
+  "morph_vs_opencv": {
+    "masks": 500,
+    "mismatches": 0
+  },
+  "bfs_vs_opencv": {
+    "frames": 1000,
+    "blobs": 34179,
+    "mismatches": 0,
+    "morph_frames": 131,
+    "gray_threshold_frames": 388,
+    "min_area_frames": 303,
+    "seed": 3084,
+    "max_size": [
+      128,
+      128
+    ],
+    "bfs_seconds": 0.042
+  }
+}
