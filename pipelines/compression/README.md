@@ -10,7 +10,7 @@ From the repository root with Bash, Python 3.10+, NumPy, OpenCV, Verilator 5 wit
 bash pipelines/compression/test.sh
 ```
 
-The script builds in `build/compression/` using two compile jobs by default. Set `JOBS=1` to use one. [namespace.py](../../common/namespace.py) stages source files there to disambiguate shared module names. The original cores remain unchanged.
+The script builds in `build/compression/` using two compile jobs by default. Set `JOBS=1` to use one. [namespace.py](../../common/namespace.py) stages source files there to disambiguate shared module names. The first run also generates the ignored H.264 CAVLC tables and verifies their hashes. For offline operation, set `FFMPEG_H264_CAVLC_C` to the pinned source described in [the third-party notices](../../cores/h264-intra-rtl/THIRD_PARTY_NOTICES.md). No tracked files in the cores change.
 
 | Output under `build/compression/` | Contents |
 |---|---|

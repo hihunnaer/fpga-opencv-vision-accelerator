@@ -5,6 +5,8 @@ export PYTHONDONTWRITEBYTECODE=1
 for tool in verilator ffmpeg ffprobe; do
     command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 1; }
 done
+# This entry point must also work before the platform-wide RTL lint run.
+make -s -C cores/h264-intra-rtl tables PY="$(command -v python3)"
 out=build/compression
 python3 common/namespace.py --out "$out/src" camera-isp-3a jpeg-exact
 cd "$out"
