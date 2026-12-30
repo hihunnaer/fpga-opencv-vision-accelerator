@@ -1,32 +1,41 @@
-# FPGA Vision Accelerators
+# FPGA Vision Computing Platform
 
-[繁體中文](README.zh-TW.md) · [Verification record](docs/verification.md) · [GitHub Actions](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/actions)
+[繁體中文](README.zh-TW.md) · [Engineering report](docs/platform.md) · [Host SDK](sdk/) · [Board guide](boards/) · [Releases](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/releases) · [CI](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/actions)
 
-**12 FPGA vision cores** spanning image capture, feature extraction, depth, inference and compression. Each design has its own RTL or HLS source, reference model, tests and build instructions. The root build checks the collection and runs an end-to-end example on a Linux host.
+Build and verify **five vision applications from 12 FPGA cores**. Stream RAW pixels from an ISP to edge detection and measurement, track matching features, locate near objects, run quantized inference or encode video. The examples use synthesizable Verilog and SystemVerilog, a portable Sobel HLS kernel, and independent software references.
 
-| Circuit board input | Sobel magnitude | Connected components |
-|:---:|:---:|:---:|
-| ![Synthetic gray circuit board](examples/board.png) | ![Sobel edges](examples/edges.png) | ![Component boxes and centroids](examples/blobs.png) |
+![Camera pixels, Sobel edges and connected components on the simulated board](docs/assets/camera.png)
 
-The example sends the Sobel C++ output into a Verilator simulation of the SystemVerilog component detector. OpenCV independently checks **153,600 pixel values and 114 component records**. The frame crosses between kernels in software. The CCL simulation exercises AXI4-Stream input gaps and back-pressure.
+The RAW12 camera example checks all 153,600 pixels and 134 objects through an ISP, Sobel and label-recycling CCL in a single simulation. The grayscale example skips the ISP and detects 114 objects on its own test image.
 
 ## Run the example
 
-Use Linux with Python 3.10+, a C++17 compiler, GNU Make and Verilator 5. The commands below use the Ubuntu 24.04 packages. Keep the checkout path free of spaces.
+Use Ubuntu 24.04 with Python 3.12, a C++17 compiler and a path without spaces. No physical FPGA is required. For a quick look, download `vision-platform.html` from the [release page](https://github.com/hihunnaer/fpga-opencv-vision-accelerator/releases/latest) and open it offline.
 
 ```sh
-sudo apt-get install build-essential python3-venv verilator
+sudo apt-get update
+sudo apt-get install git build-essential python3-venv verilator iverilog yosys tcl ffmpeg
 git clone https://github.com/hihunnaer/fpga-opencv-vision-accelerator.git
 cd fpga-opencv-vision-accelerator
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
-make demo
+python -m pip install -r requirements-verified.txt
+python -m sdk inspection
 ```
 
-Open `build/integration/blobs.png` and `blobs.csv` to inspect the boxes, areas and centroid sums. The default mask keeps edge values above 127 and components of at least 10 pixels. Try a different image with `python integration/sobel_ccl.py image.png --threshold 192 --min-area 5`. See [the pipeline guide](integration/) for limits, error handling and output formats.
+Inspect `build/inspection/preview.png` and `boxes.csv`. To process your own 8-bit image, run `python -m sdk inspection --input image.png --threshold 192 --min-area 5`. Either dimension can be 3–1024 pixels. Use `make camera-inspection` for the full RAW12 route.
 
-Without Verilator, run `make test` or follow the [portable C++ and Windows guide](docs/sobel.md).
+## Applications
+
+| Command | Hardware path | Additional check |
+|---|---|---|
+| [`python -m sdk inspection`](pipelines/inspection/) | Gray8 → Sobel → CCL | [Camera input](pipelines/camera_inspection/) and [DMA framing](drivers/) |
+| [`python -m sdk localization`](pipelines/localization/) | ISP → FAST → rotated BRIEF → matching | 749 matches, host ArUco ID 23 |
+| [`python -m sdk depth`](pipelines/depth/) | Rectification → stereo → mask → boxes | Host fusion with simulated dToF samples |
+| [`python -m sdk detection`](pipelines/detection/) | StreamDet PCB inference | [NPU and Haar RTL](pipelines/classification/) with `make classification` |
+| [`python -m sdk compression`](pipelines/compression/) | ISP → JPEG | H.264 host reference and FFmpeg reconstruction |
+
+Run `make platform` for the complete application regression including cycle counts. The applications are separately selectable. Each pipeline has its own topology, pixel format and resource budget. The [source staging tool](common/) isolates conflicting RTL names. For the original HLS C++ to CCL simulation run [`make demo`](integration/). The [Sobel guide](docs/sobel.md) also covers Windows.
 
 ## Pick a core
 
@@ -49,7 +58,11 @@ Without Verilator, run `make test` or follow the [portable C++ and Windows guide
 
 | From the repository root | Purpose |
 |---|---|
-| `make list` | Show the 14 RTL top modules and their owning cores |
+| `make platform` | Verify the cores, five applications, extended classifiers and camera path |
+| `make benchmark` | Run five workloads and report cycles, CSV and frequency projections |
+| `make hardware` | [Independent board simulation and routing](boards/) with additional tools |
+| `make showcase` | Create the offline viewer in `dist/vision-platform.html` |
+| `make list` | Show the 15 RTL top modules and their owning cores |
 | `make test` | Check catalog links and file sets, then run the portable Sobel tests |
 | `make rtl` | Elaborate 11 isolated RTL libraries with Verilator. Select one with `python scripts/check_rtl.py jpeg-exact` |
 | `make integration` | Exercise the Sobel to CCL pipeline with several thresholds, area filters and error cases |

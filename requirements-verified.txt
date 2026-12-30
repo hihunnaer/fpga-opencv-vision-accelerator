@@ -1,0 +1,6 @@
+# Python 3.12 on x86-64 Linux, independent of the per-core development environments.
+numpy==2.6.0
+opencv-python-headless==5.1.0.95
+pytest==9.2.0
+imageio==2.39.0
+pillow==13.0.0

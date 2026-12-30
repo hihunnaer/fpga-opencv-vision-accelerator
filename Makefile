@@ -8,6 +8,10 @@ help:
 	@echo "make demo          Verify Sobel + CCL on the example board and write a CSV and PNGs"
 	@echo "make integration   Test the Sobel to CCL pipeline and its failure paths"
 	@echo "make verify        Run test, rtl, integration and demo in order"
+	@echo "make platform      Run core checks, all five pipelines, benchmark and classifiers"
+	@echo "make board-sim     Verify the iCEBreaker VGA design in simulation"
+	@echo "make icebreaker    Build and time the iCEBreaker VGA design with five seeds"
+	@echo "make ecp5          Route the inspection top on a generic ECP5 with three seeds"
 	@echo "make dist          Archive the current committed suite under dist/"
 
 list:
@@ -36,3 +40,46 @@ verify:
 dist:
 	mkdir -p dist
 	git archive --format=zip --prefix=fpga-opencv-vision-accelerator/ -o dist/fpga-opencv-vision-accelerator.zip HEAD
+
+.PHONY: pipelines benchmark board-sim icebreaker ecp5 platform
+pipelines:
+	$(PYTHON) -m sdk all
+
+benchmark: pipelines
+	$(PYTHON) benchmarks/report.py
+
+board-sim:
+	bash boards/icebreaker.sh sim
+
+icebreaker:
+	bash boards/icebreaker.sh build
+
+ecp5:
+	bash boards/ecp5.sh
+
+platform:
+	$(MAKE) verify
+	$(MAKE) benchmark
+	$(MAKE) classification
+	$(MAKE) camera-inspection
+	$(MAKE) video-test
+
+.PHONY: camera-inspection classification video-test hardware showcase
+camera-inspection:
+	bash pipelines/camera_inspection/test.sh
+
+classification:
+	bash pipelines/classification/test.sh
+
+video-test:
+	bash verification/test_video.sh
+	bash verification/test_dma.sh
+
+hardware:
+	$(MAKE) ecp5
+	$(MAKE) icebreaker
+	$(MAKE) board-sim
+	$(PYTHON) benchmarks/hardware.py
+
+showcase:
+	$(PYTHON) demos/export.py

@@ -27,6 +27,7 @@ CORES = {
 
 EXTRA_TOPS = {
     "ccl-blob-dv": [
+        ("ccl_top_rc", [], ["rtl/*.sv"]),
         ("rimg_top", [], ["rtl/*.sv", "rtl/v2/*.sv", "rtl/v2/rom_32x1024/*.sv"]),
         ("rle_top", [], ["rtl/*.sv", "rtl/rle/*.sv"]),
     ],

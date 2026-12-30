@@ -56,3 +56,23 @@ def test_previous_output_cannot_be_its_own_input(tmp_path, monkeypatch):
     with pytest.raises(SystemExit, match="2"):
         pipeline.main()
     assert edges.read_bytes() == original
+
+
+@pytest.mark.parametrize("n", [4095, 4096])
+def test_dense_sobel_edges_recycle_labels(board, n):
+    img = np.zeros((260, 260), np.uint8)
+    img[3:259:4, 3:259:4] = 255
+    if n == 4095:
+        img[255, 255] = 0
+    stats = {}
+    _, _, blobs = pipeline.run(img, 127, 1, stats)
+    assert len(blobs) == n
+    assert 0 < stats["peak_live"] <= (3 * img.shape[1] + 1) // 4
+
+
+def test_saturated_footer_preserves_32bit_blob_count(board):
+    img = np.zeros((512, 512), np.uint8)
+    img[::2, ::2] = 255
+    actual = pipeline.rtl_blobs(img, 127, 1)
+    assert len(actual) == 65536
+    assert actual == pipeline.opencv_blobs(img, 1)

@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -27,8 +28,8 @@ def build():
         [sys.executable, ROOT / "scripts/build_host.py", "--out", BUILD], check=True
     )
     subprocess.run(
-        ["make", "-s", "-C", BENCH, "custom", f"MDIR={BUILD / 'ccl'}",
-         "HMAX_W=1024", "HMAX_LABELS=4096", "ASSERT=1", "JOBS=2"],
+        ["make", "-s", "-C", BENCH, "rc", f"MDIR={BUILD / 'ccl_rc'}",
+         "HMAX_W=1024", "HMAX_LABELS=1024", "ASSERT=1", "JOBS=2"],
         check=True,
     )
 
@@ -44,31 +45,37 @@ def opencv_blobs(mask, min_area):
     )
 
 
-def rtl_blobs(edges, threshold, min_area):
+def rtl_blobs(edges, threshold, min_area, stats=None):
     # Supply grayscale responses, letting frame_guard perform the threshold in RTL.
     with tempfile.TemporaryDirectory(dir=BUILD) as work:
         source, result = Path(work) / "in.bin", Path(work) / "out.bin"
         vlio.write_frames(source, [dict(img=edges, thresh=threshold, min_area=min_area)])
         subprocess.run(
-            [BUILD / "ccl/harness", "--file", source, "--out", result,
+            [BUILD / "ccl_rc/harness", "--file", source, "--out", result,
              "--gap", "0.1", "--bp", "0.2", "--seed", "1"],
             check=True, timeout=60,
         )
-        records = vlio.read_results(result)
+        records = vlio.read_results_rc(result)
 
     if len(records) != 1:
         raise ValueError(f"expected one CCL result, got {len(records)}")
     rec = records[0]
     if rec["overflow"]:
-        raise ValueError("CCL exhausted its 4,095 provisional labels")
+        raise ValueError("CCL exhausted the live label table")
     if rec["framing_err"] or rec["reg_status"] or rec["reg_frame_count"] != 1:
         raise ValueError("CCL reported a frame or status error")
-    if not rec["reg_blob_count"] == rec["blob_count"] == len(rec["blobs"]):
+    count = len(rec["blobs"])
+    if rec["reg_blob_count"] != count or rec["blob_count"] != min(count, 65535):
         raise ValueError("CCL register, marker and record counts disagree")
+    if rec["labels_used"] != rec["reg_labels_used"] or rec["labels_used"] > 768:
+        raise ValueError("invalid peak live label count")
+    if stats is not None:
+        stats.update(width=edges.shape[1], height=edges.shape[0], frames=1, cycles=rec["cycles"],
+                     blobs=count, peak_live=rec["labels_used"], stalls=rec["reg_stall_cycles"])
     return sorted(rec["blobs"])
 
 
-def run(img, threshold, min_area):
+def run(img, threshold, min_area, stats=None):
     edges = demo.host_edges(img, BUILD / "sobel_host")
     reference = demo.opencv_edges(img)
     mismatches = np.count_nonzero(edges != reference)
@@ -77,7 +84,7 @@ def run(img, threshold, min_area):
 
     _, mask = cv2.threshold(reference, threshold, 255, cv2.THRESH_BINARY)
     expected = opencv_blobs(mask, min_area)
-    actual = rtl_blobs(edges, threshold, min_area)
+    actual = rtl_blobs(edges, threshold, min_area, stats)
     if len(actual) != len(expected):
         raise ValueError(f"RTL returned {len(actual)} components, OpenCV found {len(expected)}")
     for index, (got, want) in enumerate(zip(actual, expected)):
@@ -104,14 +111,15 @@ def main():
     if not 0 <= args.threshold <= 255 or not 1 <= args.min_area <= 1024**2:
         parser.error("threshold must be 0..255 and min-area must be 1..1048576")
     try:
-        for name in ("edges.png", "mask.png", "blobs.png", "blobs.csv"):
+        for name in ("edges.png", "mask.png", "blobs.png", "blobs.csv", "metrics.json"):
             if (BUILD / name).exists() and args.input.samefile(BUILD / name):
                 parser.error("use a source file separate from the generated reports")
         img = demo.read_frame(args.input)
         if max(img.shape) > 1024:
             parser.error("CCL supports at most 1024 pixels per dimension")
         build()
-        edges, mask, blobs = run(img, args.threshold, args.min_area)
+        stats = {}
+        edges, mask, blobs = run(img, args.threshold, args.min_area, stats)
         for name, pixels in [("edges.png", edges), ("mask.png", mask),
                              ("blobs.png", draw_blobs(mask, blobs))]:
             if not cv2.imwrite(str(BUILD / name), pixels):
@@ -120,6 +128,7 @@ def main():
             writer = csv.writer(f)
             writer.writerow(FIELDS)
             writer.writerows(blobs)
+        (BUILD / "metrics.json").write_text(json.dumps(stats, indent=2) + "\n")
     except (OSError, ValueError, subprocess.SubprocessError, cv2.error) as exc:
         parser.error(str(exc))
     print(f"PASS | {edges.size} Sobel pixels and {len(blobs)} RTL blobs match OpenCV | {BUILD}")

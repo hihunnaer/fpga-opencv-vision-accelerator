@@ -1,0 +1,107 @@
+{
+  "ecp5": {
+    "top": "inspection_top",
+    "clock_mhz": 50,
+    "device": "LFE5U-85F-6 CABGA381",
+    "fixed_pins": false,
+    "runs": [
+      {
+        "seed": 1,
+        "fmax_mhz": 79.71,
+        "cells": {
+          "TRELLIS_COMB": 4546,
+          "TRELLIS_FF": 1594,
+          "DP16KD": 15,
+          "MULT18X18D": 0
+        }
+      },
+      {
+        "seed": 2,
+        "fmax_mhz": 78.03,
+        "cells": {
+          "TRELLIS_COMB": 4546,
+          "TRELLIS_FF": 1594,
+          "DP16KD": 15,
+          "MULT18X18D": 0
+        }
+      },
+      {
+        "seed": 3,
+        "fmax_mhz": 78.75,
+        "cells": {
+          "TRELLIS_COMB": 4546,
+          "TRELLIS_FF": 1594,
+          "DP16KD": 15,
+          "MULT18X18D": 0
+        }
+      }
+    ]
+  },
+  "ice40": {
+    "top": "ice40_vga_top",
+    "device": "iCE40UP5K-SG48",
+    "clock_mhz": 25.125,
+    "fmax_mhz": [
+      29.11,
+      29.35,
+      29.68,
+      29.95,
+      29.5
+    ],
+    "cells": {
+      "SB_LUT4": 3159,
+      "SB_CARRY": 1136,
+      "SB_RAM40_4K": 29,
+      "SB_SPRAM256KA": 4,
+      "SB_PLL40_PAD": 1,
+      "SB_MAC16": 0,
+      "FF": 1288
+    },
+    "icetime": {
+      "seed": 4,
+      "rc": 0,
+      "path_ns": 34.16,
+      "fmax_mhz": 29.27,
+      "pass_": true
+    },
+    "bitstream_sha256": "3ecde065375bf0a6d811911dffad70232c1d222b59ef0845e653428f1c558242",
+    "vga": {
+      "shapes": {
+        "periods": 6,
+        "drop": 0,
+        "late": 0,
+        "overlay_ok": 6,
+        "real_time": true
+      },
+      "blocks": {
+        "periods": 3,
+        "drop": 3,
+        "late": 0,
+        "overlay_ok": 1,
+        "real_time": false
+      },
+      "lattice": {
+        "periods": 3,
+        "drop": 3,
+        "late": 0,
+        "overlay_ok": 1,
+        "real_time": false
+      },
+      "stripes": {
+        "periods": 3,
+        "drop": 3,
+        "late": 0,
+        "overlay_ok": 1,
+        "real_time": false
+      },
+      "shapes_long": {
+        "periods": 300,
+        "drop": 0,
+        "late": 0,
+        "overlay_ok": 300,
+        "real_time": true
+      }
+    }
+  },
+  "physical_measurements": false
+}

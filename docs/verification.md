@@ -1,5 +1,7 @@
 # Verification record · 驗證紀錄
 
+The [platform report](platform.md) covers the new end-to-end simulations, the VGA board flow and the ECP5 timing runs. The per-core sections below preserve the scope of the initial integration.
+
 ## Reproduce the suite checks
 
 Run [the setup steps](../README.md#run-the-example) from a fresh checkout. The suite was checked with Python 3.12, GCC 14, GNU Make, Verilator 5.020, Icarus 12 and Yosys 0.33. The root environment uses OpenCV 5.1.0.95. Run `make verify` from the root. For the additional hardware and video checks, install Yosys, Icarus Verilog and FFmpeg, then run
@@ -12,7 +14,7 @@ make -C cores/census-sgm-stereo verify-reports
 
 The suite compiles one top at a time. Verilator's `--lint-only` resolves module connections and widths. It does not simulate input sequences or establish a maximum clock frequency. In the Sobel to CCL example the host simulation also runs the RTL with randomized stalls and compares complete records, independent of their output ordering.
 
-A fresh export passed all **66 root tests** and **9 integration tests**. Verilator elaborated **14 tops across 11 RTL cores**. The 480×320 example produced 114 records and the bounding-box image matched the checked-in example byte for byte.
+The platform release passed **104 root tests** and **12 integration tests**. The additional video and DMA fixtures checked 7,844 and 8,270 pixels respectively. The platform now includes the recycling top for a total of **15 tops across 11 RTL cores**. The 480×320 example produced 114 records and the bounding-box image matched the checked-in example byte for byte.
 
 ## Scope of the checks
 

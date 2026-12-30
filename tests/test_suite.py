@@ -34,7 +34,8 @@ def test_catalog_and_docs():
         assert f"(cores/{name}/" in index and f"(cores/{name}/" in chinese
     for doc in [*ROOT.glob("README*.md"), *ROOT.glob("cores/*/README*.md"),
                 ROOT / "integration/README.md", ROOT / "THIRD_PARTY_NOTICES.md",
-                *ROOT.glob("docs/*.md")]:
+                *ROOT.glob("docs/*.md"), *ROOT.glob("pipelines/*/README.md"),
+                *(ROOT / d / "README.md" for d in ("common", "sdk", "boards", "drivers"))]:
         for link in re.findall(r"\]\(([^\s)]+)", doc.read_text()):
             if link.startswith(("#", "https://", "http://", "mailto:")):
                 continue

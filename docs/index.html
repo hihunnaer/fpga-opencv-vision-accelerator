@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPGA Vision Computing Platform · 硬體模擬實驗室</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1118;--fg:#f2f7fb;--muted:#9eb1c1;--line:#2b3a47;--accent:#73f0ca;--panel:#101c26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+main,header,footer{max-width:1220px;padding:0 40px;margin:auto}
+header,footer,.row,.controls,.buttons{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{height:78px;border-bottom:1px solid var(--line)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.logo{display:flex;align-items:center;gap:14px;color:white}
+.eyebrow,.num,.command,.logo,footer{font:600 12px/1.6 ui-monospace,'DejaVu Sans Mono',monospace;letter-spacing:.08em}
+.eyebrow{color:var(--accent);letter-spacing:.13em}
+h1{font-size:clamp(33px,4.2vw,59px);letter-spacing:-.05em;line-height:1.08;margin:14px 0}
+h2{font-size:28px;line-height:1.3;letter-spacing:-.02em;margin:10px 0 12px}
+p,small,footer{color:var(--muted)}p{margin:8px 0 20px}
+.hero{padding:40px 0 14px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+button,input{font:inherit;cursor:pointer}
+button{border:1px solid var(--line);color:#cedee8;background:#101922;padding:7px 13px;border-radius:6px}
+button:hover{background:#1a3040}button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#112e2c}
+nav button{padding:14px 18px;text-align:left;font-weight:600}
+.num{font-size:12px;opacity:.8;margin-right:12px}
+.lab{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(295px,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.screen{display:flex;flex-direction:column;min-width:0;background:radial-gradient(#24313b 1px,transparent 1px) 0 0/16px 16px,#080e14}
+.buttons{justify-content:center;gap:5px;padding:16px 5px;font-size:14px}
+.frame{flex:1;display:grid;place-items:center;min-height:290px;padding:10px 22px 24px}
+.frame>*{grid-area:1/1;max-width:100%;max-height:410px;object-fit:contain;min-width:0}
+.frame img,.frame canvas{width:100%}
+[hidden]{display:none!important}
+aside{padding:26px;background:var(--panel);border-left:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.facts>div{padding-top:13px;border-top:1px solid var(--line)}
+.big{font-size:24px;letter-spacing:-.03em;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums}
+.controls{font-size:14px;margin:14px 0 0}.controls input{width:100%;accent-color:var(--accent)}
+output{font-weight:700;color:var(--accent)}
+.command{background:#081017;font-size:13px;letter-spacing:0;color:#c7f1eb;border-radius:5px;padding:12px;margin-top:18px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:30px 0}
+.meta div{border-top:1px solid var(--line);padding:18px 0}
+footer{padding-bottom:32px}svg{color:var(--accent)}
+@media(max-width:830px){main,header,footer{padding-left:18px;padding-right:18px}.lab,.meta{grid-template-columns:1fr}.hero{padding-top:25px}nav{grid-template-columns:repeat(3,1fr)}nav button{text-align:center;padding:10px 2px;font-size:14px}.num{display:none}.frame{min-height:175px;padding:6px 12px 18px}.meta{gap:0}aside{border:0;border-top:1px solid var(--line);padding:20px}.logo{gap:8px}header{font-size:13px}}
+</style>
+<header>
+<div class="logo"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11V3H11M21 3H29V11M29 21V29H21M11 29H3V21"/><path d="M6 16H11L14 10L18 22L21 16H26"/></svg>FPGA VISION / 01</div>
+<a href="https://github.com/hihunnaer/fpga-opencv-vision-accelerator">GitHub ↗</a>
+</header>
+<main>
+<div class="hero"><span class="eyebrow">12 CORES &nbsp; / &nbsp; 05 PIPELINES</span>
+<h1>FPGA Vision Computing Platform</h1>
+<p>從相機像素到物件座標。點選應用，查看電路模擬實際輸出的影像和數據。</p></div>
+<nav id="tabs" aria-label="選擇應用"></nav>
+<section class="lab">
+<div class="screen">
+<div id="choices" class="buttons"></div>
+<div class="frame"><img id="image" alt="模擬輸出"><canvas id="plot" width="480" height="320" hidden aria-label="互動式連通區域分析"></canvas></div>
+</div>
+<aside>
+<span class="eyebrow" id="arch"></span>
+<h2 id="title"></h2><p id="desc"></p>
+<div id="tune">
+<label class="controls">邊緣門檻值 <output id="limit"></output><input id="threshold" aria-label="邊緣門檻值" type="range" value="127" min="0" max="255"></label>
+<label class="controls">最小面積（像素）<output id="area"></output><input id="minimum" aria-label="最小面積" type="range" value="10" min="1" max="200"></label>
+</div>
+<div class="facts" aria-live="polite"><div><small id="statName"></small><div class="big" id="stat"></div></div><div><small>輸入尺寸</small><div class="big" id="shape"></div></div><div><small>測試畫面數</small><div class="big" id="frames"></div></div><div><small>原始模擬週期</small><div class="big" id="cycles"></div></div></div>
+<div class="command" id="cmd"></div>
+</aside>
+</section>
+<div class="meta">
+<div><span class="eyebrow">01 &nbsp; / &nbsp; ECP5</span><h2>78.03 – 79.71 MHz</h2><p>灰階 Sobel 與連通元件串流在 ECP5-85K 的三次佈線估算均達 50 MHz。未指定實體腳位。</p></div>
+<div><span class="eyebrow">02 &nbsp; / &nbsp; iCEBREAKER</span><h2>29.11 – 29.95 MHz</h2><p>獨立的 VGA 連通元件展示使用 25.125 MHz 像素時脈，五次佈線均達標。密集條紋壓力測試仍會丟幀。</p></div>
+</div>
+</main>
+<footer>SIMULATION &amp; ROUTING ESTIMATES · 尚未實體上板 <a href="https://github.com/hihunnaer/fpga-opencv-vision-accelerator/blob/main/docs/platform.md">驗證方法與限制 ↗</a></footer>
+<script src="assets/results.js"></script>
+<script src="assets/viewer.js"></script>
+</html>

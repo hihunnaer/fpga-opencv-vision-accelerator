@@ -1,0 +1,67 @@
+{
+  "assumed_mhz": 50,
+  "physical_measurements": false,
+  "workloads": [
+    {
+      "workload": "inspection",
+      "width": 480,
+      "height": 320,
+      "frames": 1,
+      "cycles": 244897,
+      "pixels": 153600,
+      "clocks_per_pixel": 1.5944,
+      "projected_ms_per_frame": 4.8979,
+      "projected_frames_per_s": 204.17
+    },
+    {
+      "workload": "localization",
+      "width": 192,
+      "height": 128,
+      "frames": 2,
+      "cycles": 288596,
+      "pixels": 49152,
+      "clocks_per_pixel": 5.8715,
+      "projected_ms_per_frame": 2.886,
+      "projected_frames_per_s": 346.51
+    },
+    {
+      "workload": "depth",
+      "width": 128,
+      "height": 96,
+      "frames": 12,
+      "cycles": 247235,
+      "pixels": 147456,
+      "clocks_per_pixel": 1.6767,
+      "projected_ms_per_frame": 0.4121,
+      "projected_frames_per_s": 2426.84
+    },
+    {
+      "workload": "detection",
+      "width": 256,
+      "height": 256,
+      "frames": 1,
+      "cycles": 287536,
+      "pixels": 65536,
+      "clocks_per_pixel": 4.3875,
+      "projected_ms_per_frame": 5.7507,
+      "projected_frames_per_s": 173.89
+    },
+    {
+      "workload": "compression",
+      "width": 161,
+      "height": 97,
+      "frames": 2,
+      "cycles": 116906,
+      "pixels": 31234,
+      "clocks_per_pixel": 3.7429,
+      "projected_ms_per_frame": 1.1691,
+      "projected_frames_per_s": 855.39
+    }
+  ],
+  "inspection_cpu": {
+    "opencv": "5.1.0",
+    "threads": 1,
+    "runs": 31,
+    "median_ms": 1.5575
+  }
+}

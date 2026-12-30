@@ -1,0 +1,4 @@
+`verilator_config
+// morph_open3's two stages assign ready and valid in the same always_comb.
+// The forward valid equations do not read ready (morph_open3.sv:78-93).
+lint_off -rule UNOPTFLAT -file "*/morph_open3.sv" -match "*m_valid*"

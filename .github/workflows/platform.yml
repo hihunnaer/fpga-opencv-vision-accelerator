@@ -1,0 +1,76 @@
+name: Vision platform
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pipelines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install simulation and reference tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends verilator iverilog yosys ffmpeg
+          python -m pip install -r requirements-verified.txt
+      - name: Simulate continuous video with random stalls
+        run: make video-test
+      - name: Run all five applications, compare references and collect cycle counts
+        run: make benchmark
+        env:
+          LOCALIZATION_YOSYS: '1'
+          DEPTH_YOSYS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+      - name: Check RAW camera to bounding boxes
+        run: make camera-inspection
+      - name: Verify Net-W and Haar outputs
+        run: make classification
+      - name: Export offline explorer
+        run: make showcase
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-vision-outputs
+          path: |
+            build/*/metrics.json
+            build/*/preview.png
+            build/benchmarks/*
+            build/inspection/boxes.csv
+            build/localization/matches.csv
+            build/compression/*.jpg
+            build/compression/isp.h264
+            build/detection/detections.*
+            dist/vision-platform.html
+          retention-days: 14
+
+  hardware:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install open source implementation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys nextpnr-ice40 nextpnr-ecp5 fpga-icestorm fpga-icestorm-chipdb
+          python -m pip install -r requirements-verified.txt
+      - run: make hardware
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: implementation-diagnostics
+          path: |
+            build/ecp5/seed-*
+            build/icebreaker/build/reports/
+            build/icebreaker/sim/reports/
+            build/benchmarks/hardware.json
+          retention-days: 14
